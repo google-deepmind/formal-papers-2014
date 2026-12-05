@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1411.3488"
+  description: "Lean 4 formalization of \"The subordinated processes controlled by a family of subordinators and corresponding Fokker-Planck type equations\" (arXiv:1411.3488)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The subordinated processes controlled by a family of subordinators and corresponding Fokker-Planck type equations"
+    authors:
+      - "Long Shi"
+      - "Zu-Guo Yu"
+      - "Hai-Lan Huang"
+      - "Zhi Mao"
+      - "Ai-Guo Xiao"
+    id: "https://arxiv.org/abs/1411.3488"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1411.3488"
+    source_category: "arxiv"
+    arxiv: "1411.3488"
+    arxiv_version: "v1"
+    submitted_date: "2014-11-13"
+    updated_date: "2014-11-13"
+    doi: "10.1088/1742-5468/2014/12/P12002"
+    venue: "J. Stat. Mech.: Theor. Exp., 2014: P12002"
+
+classification:
+  arxiv:
+    - "cond-mat.stat-mech"
+    - "math.ST"
+    - "stat.TH"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

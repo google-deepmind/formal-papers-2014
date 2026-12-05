@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1402.7108"
+  description: "Lean 4 formalization of \"On certain 2-categories admitting localisation by bicategories of fractions\" (arXiv:1402.7108)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On certain 2-categories admitting localisation by bicategories of fractions"
+    authors:
+      - "David Michael Roberts"
+    id: "https://arxiv.org/abs/1402.7108"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1402.7108"
+    source_category: "arxiv"
+    arxiv: "1402.7108"
+    arxiv_version: "v2"
+    submitted_date: "2014-02-27"
+    updated_date: "2015-06-11"
+    doi: "10.1007/s10485-015-9400-4"
+    venue: "Applied Categorical Structures Volume 24, Issue 4 (2016) pp 373-384"
+
+classification:
+  arxiv:
+    - "math.CT"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

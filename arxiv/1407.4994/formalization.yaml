@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Papers/arxiv-1407.4994"
+  description: "This directory contains a complete Lean 4 formalization of Alp Arslan Kıraç's paper *\"On the asymptotically simplicity of periodic eigenvalues and Titchmarsh's formula\"* (`arXiv:1407.4994v1`, 2014-07-18). Every theorem, lemma, corollary, and remark in the paper is proved from scratch in Lean 4 under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry` and zero external megatheorems."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On the asymptotically simplicity of periodic eigenvalues and Titchmarsh's formula"
+    authors:
+      - "Alp Arslan Kıraç"
+    id: "https://arxiv.org/abs/1407.4994"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1407.4994"
+    source_category: "arxiv"
+    arxiv: "1407.4994"
+    arxiv_version: "v1"
+    language: "en"
+
+classification:
+  arxiv:
+    - "math.SP"
+
+automation:
+  methods:
+    - method: "autonomous"
+  notes: "Autonomous Lean 4 formalization verified by independent kernel and static faithfulness gates."
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"
+  notes: "Verified by Lean 4 kernel, module-system, linter, axioms, and static faithfulness checks. See README.md#formalization-notes."

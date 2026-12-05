@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1407.7289"
+  description: "Lean 4 formalization of \"Hardy-Littlewood Conjecture and Exceptional real Zero\" (arXiv:1407.7289v1)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Hardy-Littlewood Conjecture and Exceptional real Zero"
+    authors:
+      - "JinHua Fei"
+    id: "https://arxiv.org/abs/1407.7289"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1407.7289"
+    source_category: "arxiv"
+    arxiv: "1407.7289"
+    arxiv_version: "v1"
+    note: "Formalizes the July 2014 v1 preprint (main.tex title \"Hardy-Littlewood Conjecture and Exceptional real Zero\"); later arXiv metadata under 1407.7289 reflects a 2025 revision with a different title."
+
+classification:
+  arxiv:
+    - "math.GM"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"

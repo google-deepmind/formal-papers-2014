@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1406.7317"
+  description: "Lean 4 formalization of \"Combinatorial Interpretation of General Eulerian Numbers\" (arXiv:1406.7317)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Combinatorial Interpretation of General Eulerian Numbers"
+    authors:
+      - "Tingyao Xiong"
+      - "Jonathan I. Hall"
+      - "Hung-ping Tsao"
+    id: "https://arxiv.org/abs/1406.7317"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1406.7317"
+    source_category: "arxiv"
+    arxiv: "1406.7317"
+    arxiv_version: "v1"
+    submitted_date: "2014-06-27"
+    updated_date: "2014-06-27"
+    doi: "10.1155/2014/870596"
+
+classification:
+  arxiv:
+    - "math.CO"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

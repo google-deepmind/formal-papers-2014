@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1401.6271"
+  description: "Lean 4 formalization of \"More Properties on Multi Poly-Euler Polynomials\" (arXiv:1401.6271)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "More Properties on Multi Poly-Euler Polynomials"
+    authors:
+      - "Hassan Jolany"
+      - "Roberto B. Corcino"
+    id: "https://arxiv.org/abs/1401.6271"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1401.6271"
+    source_category: "arxiv"
+    arxiv: "1401.6271"
+    arxiv_version: "v1"
+    submitted_date: "2014-01-24"
+    updated_date: "2014-11-18"
+    doi: "10.1007/s40590-015-0061-y"
+    venue: "Boletin de la Sociedad Matematica Mexicana, 2015, Volume 21, Issue 2, pp. 149-162"
+
+classification:
+  arxiv:
+    - "math.NT"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md (## Formalization Notes)"
+
+review:
+  status: "agent-reviewed"

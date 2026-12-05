@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1409.6142"
+  description: "Lean 4 formalization of \"A connected 3-state reversible Mealy automaton cannot generate an infinite Burnside group\" (arXiv:1409.6142)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A connected 3-state reversible Mealy automaton cannot generate an infinite Burnside group"
+    authors:
+      - "Ines Klimann"
+      - "Matthieu Picantin"
+      - "Dmytro Savchuk"
+    id: "https://arxiv.org/abs/1409.6142"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1409.6142"
+    source_category: "arxiv"
+    arxiv: "1409.6142"
+    arxiv_version: "v1"
+    submitted_date: "2014-09-22"
+
+classification:
+  arxiv:
+    - "cs.FL"
+    - "math.GR"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes (Definition 19 factor-length bound repaired from cd(A) to cd(A) + 1; minor index shift in the proof of Proposition 26 noted)."
+
+review:
+  status: "agent-reviewed"

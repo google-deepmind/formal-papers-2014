@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1404.5106"
+  description: "Lean 4 formalization of \"The Hockey Stick Theorems in Pascal and Trinomial Triangles\" (arXiv:1404.5106)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The Hockey Stick Theorems in Pascal and Trinomial Triangles"
+    authors:
+      - "Sima Mehri"
+    id: "https://arxiv.org/abs/1404.5106"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1404.5106"
+    source_category: "arxiv"
+    arxiv: "1404.5106"
+    arxiv_version: "v2"
+    submitted_date: "2014-04-21"
+    updated_date: "2016-05-30"
+    venue: "arXiv math.HO (2014)"
+    note: "source_tarball_sha256=f792ade9bccd48fd48923ceb26fccf26a9a07d6b2f54dd1579b0e468773507e3"
+
+classification:
+  arxiv:
+    - "math.HO"
+    - "math.CO"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

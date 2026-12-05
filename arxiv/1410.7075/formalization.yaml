@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1410.7075"
+  description: "Lean 4 formalization of \"A note on the Vilenkin-Fourier coefficients\" (arXiv:1410.7075)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A note on the Vilenkin-Fourier coefficients"
+    authors:
+      - "George Tephnadze"
+    id: "https://arxiv.org/abs/1410.7075"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1410.7075"
+    source_category: "arxiv"
+    arxiv: "1410.7075"
+    arxiv_version: "v1"
+    submitted_date: "2014-10-04"
+    doi: "10.1515/gmj-2013-0007"
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.FA"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md (Formalization Notes): Theorem 1(a) adds the boundary hypothesis 1 <= n for the n^(1/p - 1) bound (alongside an unconditional (n + 1)^(1/p - 1) bound for all n : Nat) and records the explicit dependence of c_p(m) on sup_k m_k as well as p."
+
+review:
+  status: "agent-reviewed"

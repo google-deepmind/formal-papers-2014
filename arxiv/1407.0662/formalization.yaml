@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1407.0662"
+  description: "Lean 4 formalization of \"New Approach to the Stability of Chemical Reaction Networks: Piecewise Linear in Rates Lyapunov Functions\" (arXiv:1407.0662)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "New Approach to the Stability of Chemical Reaction Networks: Piecewise Linear in Rates Lyapunov Functions"
+    authors:
+      - "M. Ali Al-Radhawi"
+      - "David Angeli"
+    id: "https://arxiv.org/abs/1407.0662"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1407.0662"
+    source_category: "arxiv"
+    arxiv: "1407.0662"
+    arxiv_version: "v2"
+    submitted_date: "2014-07-02"
+    updated_date: "2016-09-07"
+    doi: "10.1109/TAC.2015.2427691"
+    venue: "arXiv math.OC (2014)"
+    note: "source_tarball_sha256=c2265df769f4e63a8025350705cc463061c9f333ad461b4813db374c633a2e26"
+
+classification:
+  arxiv:
+    - "math.OC"
+    - "math.DS"
+    - "q-bio.MN"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

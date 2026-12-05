@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv-1404.7458"
+  description: "Lean 4 formalization of \"Automata in SageMath---Combinatorics meets Theoretical Computer Science\" (arxiv:1404.7458)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Automata in SageMath---Combinatorics meets Theoretical Computer Science"
+    authors:
+      - "Clemens Heuberger"
+      - "Daniel Krenn"
+      - "Sara Kropf"
+    id: "arxiv:1404.7458"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2014
+    url: "https://arxiv.org/abs/1404.7458"
+    source_category: "arxiv"
+    arxiv: "1404.7458"
+    arxiv_version: "v4"
+    submitted_date: "2014-04-29"
+    updated_date: "2016-05-05"
+    doi: "10.46298/dmtcs.1352"
+    venue: "Discrete Mathematics & Theoretical Computer Science, Vol. 18 no. 3, Analysis of Algorithms (May 10, 2016) dmtcs:1352"
+    note: "source_tarball_sha256=e67da7b0b71a0129178e377fdc4413142806e10f88d868dda27b6880a7345bb6"
+
+classification:
+  arxiv:
+    - "cs.FL"
+    - "math.CO"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"
