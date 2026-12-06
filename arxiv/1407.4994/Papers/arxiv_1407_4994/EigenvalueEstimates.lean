@@ -653,8 +653,8 @@ private lemma abs_eig_sub_le_rhoOsc_of_pos_mode {a : ℝ} (ha : 0 < a) {q : ℝ 
     nlinarith [mul_le_mul_of_nonneg_right hAB_small hΛ_nn]
   nlinarith [rhoOsc_nonneg a q N.natAbs]
 
-/-- Unified first-stage `O(ρ(|N|))` eigenvalue bound (**Lemma 3**) for normalized
-twisted Hill eigenpairs. -/
+/-- Unified first-stage `O(ρ(|N|))` eigenvalue bound (**Lemma 3**, `main.tex:288–295`) for
+normalized twisted Hill eigenpairs. -/
 theorem abs_eig_sub_le_rhoOsc {a : ℝ} (ha : 0 < a) {q : ℝ → ℝ}
     (hq : IntervalIntegrable q volume 0 a) (hq0 : ∫ t in (0 : ℝ)..a, q t = 0) :
     ∃ N₀ : ℕ, ∃ C > 0, 3 ≤ N₀ ∧ ∀ {N : ℤ} {lam : ℝ} {y y' : ℝ → ℂ},
@@ -730,7 +730,7 @@ theorem abs_eig_sub_le_rhoOsc {a : ℝ} (ha : 0 < a) {q : ℝ → ℝ}
       push_cast; ring
     rwa [hsq, Int.natAbs_neg] at hres
 
-/-- **Lemma 3 ( `main.tex:288–295`)**: the periodic Hill eigenvalues
+/-- **Lemma 3 (Eq. (3.1), `main.tex:288–295`)**: the periodic Hill eigenvalues
 `λ_{2m+1}, λ_{2m+2}` satisfy `λ_{2m+1}, λ_{2m+2} = (2m+2)² π² / a² + O(ρ(m))` as `m → ∞`. -/
 theorem hillPeriodicEigOn_sub_le_rhoOsc {a : ℝ} (ha : 0 < a) {q : ℝ → ℝ}
     (hq : IntervalIntegrable q volume 0 a) (hq0 : ∫ t in (0 : ℝ)..a, q t = 0) :

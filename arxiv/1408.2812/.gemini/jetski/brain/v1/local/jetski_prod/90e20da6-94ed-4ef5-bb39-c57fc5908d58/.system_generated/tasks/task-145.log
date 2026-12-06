@@ -1,0 +1,157 @@
+✔ [5647/5771] Built TauCeti.GroupTheory.PushoutI.Basic (2.1s)
+✔ [5779/5831] Built PaperLib.GroupTheory.Pushout.Basic (3.5s)
+✔ [5915/5983] Built TauCeti.CategoryTheory.InducedCategory (2.6s)
+✔ [6025/6201] Built TauCeti.GroupTheory.Abelianization.Basic (2.8s)
+✔ [6598/6777] Built TauCeti.Topology.MetricSpace.Lebesgue (3.2s)
+✔ [6713/6905] Built TauCeti.Topology.UnitInterval.Contractible (3.3s)
+✔ [7103/7255] Built TauCeti.AlgebraicTopology.FundamentalGroupoid.BasepointSet (3.7s)
+✔ [7105/7255] Built TauCeti.GroupTheory.QuotientGroup.MulAut (2.8s)
+✔ [7199/7389] Built TauCeti.AlgebraicTopology.FundamentalGroup.Product (3.8s)
+✔ [7201/7389] Built TauCeti.CategoryTheory.Equivalence.Classes (2.7s)
+✔ [7693/7781] Built TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv (4.3s)
+✔ [7695/7781] Built TauCeti.AlgebraicTopology.FundamentalGroupoid.CoverGeneration (4.2s)
+✔ [7721/7817] Built TauCeti.Algebra.Group.Subgroup.Conjugates (3.4s)
+✔ [7744/7847] Built PaperLib.Combinatorics.SimpleGraph.LoopGraph.Basic (6.7s)
+✔ [7866/7999] Built TauCeti.GroupTheory.PushoutI.DehnTwist (4.5s)
+✔ [7899/8021] Built TauCeti.Topology.Circle.Punctured (4.5s)
+✔ [7914/8033] Built TauCeti.Topology.Homotopy.Isotopy.Basic (4.4s)
+✔ [8067/8167] Built TauCeti.CategoryTheory.Equivalence.Transport (3.6s)
+✔ [8075/8171] Built TauCeti.GroupTheory.GroupAction.FixingSubgroup (3.3s)
+✔ [8098/8213] Built PaperLib.Topology.MetricSpace.GromovHyperbolic (5.6s)
+✔ [8114/8215] Built TauCeti.AlgebraicTopology.SimplicialObject.ChainHomotopy (4.1s)
+✔ [8124/8219] Built TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms (3.6s)
+✔ [8128/8227] Built TauCeti.AlgebraicTopology.FundamentalGroup.CoverGeneration (4.0s)
+✔ [8135/8227] Built TauCeti.CategoryTheory.Monoidal.Closed.Cartesian (4.0s)
+✔ [8137/8227] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict (4.3s)
+✔ [8147/8233] Built TauCeti.CategoryTheory.Preadditive.Projective.Basic (2.3s)
+✔ [8161/8245] Built TauCeti.AlgebraicTopology.SimplicialSet.Fiber (4.2s)
+✔ [8163/8245] Built TauCeti.Topology.Closure (2.5s)
+✔ [8164/8271] Built TauCeti.Topology.Homotopy.AmbientIsotopyConj (4.9s)
+✔ [8169/8275] Built TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex (5.0s)
+✔ [8171/8275] Built TauCeti.AlgebraicTopology.FundamentalGroupoid.Glue (7.9s)
+✔ [8175/8277] Built PaperLib.CategoryTheory.Equivalence.OuterAut (5.3s)
+✔ [8177/8277] Built TauCeti.Topology.PartialHomeomorph.Basic (3.5s)
+✔ [8179/8277] Built TauCeti.Order.Filter.Basic (2.6s)
+✔ [8181/8277] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Excision (7.7s)
+✔ [8183/8293] Built TauCeti.Topology.Category.TopTriple (5.8s)
+✔ [8196/8317] Built TauCeti.CategoryTheory.Abelian.DiagramLemmas.CokernelComp (4.5s)
+✔ [8218/8365] Built TauCeti.Algebra.Homology.ShortComplex.Biproduct (3.4s)
+✔ [8268/8393] Built TauCeti.AlgebraicTopology.Singular.Empty (5.8s)
+✔ [8277/8393] Built TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Relative (4.0s)
+✔ [8279/8445] Built TauCeti.Topology.OpenPartialHomeomorph.ClosedBall (4.3s)
+✔ [8582/8765] Built TauCeti.Topology.OpenPartialHomeomorph.Basic (2.3s)
+✔ [8644/8805] Built PaperLib.GroupTheory.HyperbolicProjectionHierarchy.TightGeodesic.RipsHyperbolic (7.5s)
+✔ [8973/9197] Built TauCeti.Algebra.Module.Equiv.SpanSingleton (3.1s)
+✔ [9072/9235] Built TauCeti.Topology.Homeomorph.Congr (2.2s)
+✔ [9449/9589] Built TauCeti.CategoryTheory.Abelian.Projective.Dimension (6.5s)
+✔ [9891/10097] Built TauCeti.CategoryTheory.Exact.KernelCokernelPair (3.5s)
+✔ [10222/10422] Built TauCeti.Topology.Instances.AddCircle.UnitInterval (3.7s)
+✔ [10280/10422] Built TauCeti.AlgebraicTopology.FundamentalGroupoid.Pushout (4.0s)
+✔ [10282/10422] Built TauCeti.AlgebraicTopology.SimplicialSet.InternalHom (5.6s)
+✔ [10284/10422] Built TauCeti.CategoryTheory.Limits.Shapes.Biproduct (5.8s)
+✔ [10286/10422] Built TauCeti.Topology.Homotopy.StarConvexComplement (9.5s)
+✔ [10288/10422] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coefficients (4.4s)
+✔ [10290/10422] Built TauCeti.Topology.Circle.MatrixAction (4.0s)
+✔ [10292/10422] Built PaperLib.GroupTheory.Automorphism.Outer (5.0s)
+✔ [10294/10422] Built TauCeti.Topology.Homotopy.AddCircle (2.4s)
+✔ [10296/10422] Built TauCeti.Algebra.Homology.ShortComplex.ShortExact (2.9s)
+✔ [10298/10422] Built TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic (3.5s)
+✔ [10300/10422] Built TauCeti.AlgebraicTopology.SimplicialSet.Homotopy (3.6s)
+✔ [10302/10422] Built PaperLib.GroupTheory.HyperbolicProjectionHierarchy.TightGeodesic.Basic (6.6s)
+✔ [10304/10422] Built TauCeti.AlgebraicTopology.Singular.Homotopy.Basic (2.4s)
+✔ [10306/10422] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance (2.6s)
+✔ [10308/10422] Built TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative.MayerVietoris (3.8s)
+✔ [10310/10422] Built TauCeti.AlgebraicTopology.Singular.Triple (8.2s)
+✔ [10312/10422] Built PaperLib.GroupTheory.HyperbolicProjectionHierarchy.TightGeodesic.FineGraph (3.3s)
+✔ [10314/10422] Built PaperLib.GroupTheory.Pushout.Amalgamated (21s)
+✔ [10316/10422] Built TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance (3.2s)
+✔ [10318/10422] Built PaperLib.GroupTheory.HyperbolicProjectionHierarchy.SurfaceTopology.Defs (3.4s)
+✔ [10320/10422] Built TauCeti.AlgebraicTopology.Singular.Excision (4.3s)
+✔ [10322/10422] Built TauCeti.AlgebraicTopology.Singular.MayerVietoris.Relative (7.9s)
+✔ [10324/10422] Built PaperLib.GroupTheory.Pushout.Category (6.9s)
+✔ [10326/10422] Built PaperLib.GroupTheory.HyperbolicProjectionHierarchy.SurfaceTopology.Annulus (5.4s)
+✔ [10328/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic (5.8s)
+✔ [10330/10422] Built PaperLib.AlgebraicTopology.FundamentalGroup.Abelianization (5.8s)
+✔ [10332/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.System (5.5s)
+✔ [10334/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding (3.2s)
+✔ [10336/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.Neighborhood (3.3s)
+✔ [10338/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.MayerVietoris (3.8s)
+✔ [10340/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Basic (4.0s)
+✔ [10342/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.Union (2.5s)
+✔ [10344/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Transport (2.3s)
+✔ [10346/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.Compact (3.3s)
+✔ [10348/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological (3.4s)
+✔ [10350/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.Section (2.9s)
+✔ [10352/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.OpenEmbedding (2.9s)
+✔ [10354/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.TopHomology (3.1s)
+✔ [10356/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass (4.7s)
+✔ [10358/10422] Built TauCeti.AlgebraicTopology.Singular.LocalHomology.Degree (3.8s)
+✔ [10360/10422] Built PaperLib.Topology.SurfaceMappingClass.Defs (5.1s)
+✔ [10362/10422] Built PaperLib.Topology.SurfaceMappingClass.CurveSystem.Basic (3.3s)
+✔ [10364/10422] Built PaperLib.Topology.SurfaceMappingClass.CurveSystem.PantsGraph (3.0s)
+✔ [10366/10422] Built PaperLib.Topology.SurfaceMappingClass.CurveSystem.Examples (3.7s)
+✔ [10368/10422] Built PaperLib.Topology.SurfaceMappingClass.WalkHomotopy (5.8s)
+✔ [10370/10422] Built PaperLib.Combinatorics.SimpleGraph.LewisHomotopy (4.7s)
+✔ [10372/10422] Built PaperLib.Combinatorics.SimpleGraph.LoopGraph.Groupoid (3.9s)
+✖ [10374/10422] Building Papers.arxiv_1408_2812.Defs (3.6s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1408_2812/Defs.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1408_2812/Defs.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1408_2812/Defs.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1408_2812/Defs.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1408_2812/Defs.setup.json --json
+error: Papers/arxiv_1408_2812/Defs.lean:27:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:84:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:106:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:111:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:138:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:152:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:168:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:173:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:562:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:568:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:576:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:585:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:588:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:590:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:593:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:597:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:631:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Papers/arxiv_1408_2812/Defs.lean:636:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✔ [10384/10422] Built PaperLib.Combinatorics.SimpleGraph.LoopGraph.PrimitiveRoot (4.2s)
+✔ [10386/10422] Built PaperLib.Combinatorics.SimpleGraph.LoopGraph.Conjugacy (7.2s)
+✔ [10394/10422] Built PaperLib.Combinatorics.SimpleGraph.LoopGraph.SimultaneousConjugacy (15s)
+Some required targets logged failures:
+- Papers.arxiv_1408_2812.Defs
+error: build failed

@@ -9,7 +9,9 @@ module
    README.md.
 -/
 
-public import Papers.arxiv_1407_4994.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.PSeries

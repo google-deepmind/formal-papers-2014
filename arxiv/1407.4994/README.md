@@ -153,6 +153,19 @@ formulas fail.
   `Papers.arxiv_1407_4994.hillGapLengthOn_even_asymp_of_conditionC2`
   ($\ell_{2m+2} = 2 |c_{2m+2}| (1 + O(\rho(m)))$)
 
+### 3. Domain and Totalization Guards
+
+- **Non-vanishing denominators in Eqs. (1.5)–(1.6) (`main.tex:154–163`)**:
+  `Papers.arxiv_1407_4994.HasMainCondition`, `Papers.arxiv_1407_4994.HasAntiperiodicMainCondition`,
+  and `Papers.arxiv_1407_4994.AsympSim` explicitly include eventual non-vanishing of the
+  denominator (`fourierCoeffQ a q (2 * m + 2) ≠ 0`, `fourierCoeffQ a q (2 * m + 1) ≠ 0`, and
+  `v m ≠ 0`, respectively), guarding against Lean's totalized division `x / 0 = 0` at `q = 0`.
+- **Non-zero supremum in strict Eq. (2.3) (`main.tex:212–216`)**:
+  For the strict inequality `< 3 M` (`Papers.arxiv_1407_4994.norm_innerOn_potential_mul_lt_three_mul_sup`),
+  `0 < supFourierCoeffQ a q` is required because both sides equal `0` when `q = 0` a.e.; the
+  unconditional non-strict bound `≤ (5 / 2) M` holds for all `q ∈ L¹[0, a]` in
+  `Papers.arxiv_1407_4994.norm_innerOn_potential_mul_le_five_halves_sup`.
+
 ## Paper-to-Lean Correspondence
 
 | Paper Reference (`main.tex`) | Mathematical Statement | Lean Declaration |
@@ -176,19 +189,18 @@ formulas fail.
 ## Module Structure
 
 - `PaperLib/Analysis/Fourier/UniformRiemannLebesgue.lean`: general uniform Riemann–Lebesgue theorem for indefinite Fourier integrals of Bochner-integrable functions on `[a, b]`.
-- `Papers/arxiv-1407.4994/Defs.lean`: `[0, a]` Hill eigenvalues/eigenpairs, Fourier setup, `rhoOsc`, Lemma 1, hypotheses, and perturbation series definitions.
-- `Papers/arxiv-1407.4994/EigenfunctionFourier.lean`: inner-product algebra, Parseval's identity, orthogonality, spectral separation, and moment identities.
-- `Papers/arxiv-1407.4994/EigenfunctionTailSums.lean`: reciprocal sum bounds $O(\ln |N| / |N|)$ and $O(|N|^{-2})$.
-- `Papers/arxiv-1407.4994/EigenfunctionBounds.lean`: uniform $L^\infty$ eigenfunction bound, remainder bounds Eqs. (2.11)–(2.13), and Eq. (2.3).
-- `Papers/arxiv-1407.4994/PerturbationEquations.lean`: second-order perturbation equations Eq. (2.5) and repaired Eq. (2.8).
-- `Papers/arxiv-1407.4994/FourierAntiderivatives.lean`: properties and Fourier coefficients of `auxQ` and `auxG`, and Eq. (3.15).
-- `Papers/arxiv-1407.4994/ZeroPotentialSingleSums.lean`: Parseval evaluation and $O(\rho(|N|) / |N|)$ bounds for Eqs. (3.4), (3.9), (3.10), and (3.12).
-- `Papers/arxiv-1407.4994/ZeroPotentialDoubleSums.lean`: partial-fraction decomposition Eqs. (3.21), (3.24) and integral evaluations Eqs. (3.22)–(3.23), (3.25).
-- `Papers/arxiv-1407.4994/EigenvalueEstimates.lean`: single-series comparisons and Lemma 3 (Eq. (3.1)).
-- `Papers/arxiv-1407.4994/RemainderEstimates.lean`: Lemma 4 (Eq. (3.16)) and antiperiodic counterpart.
-- `Papers/arxiv-1407.4994/AsymptoticSimplicity.lean`: Theorem 2, Eqs. (1.6)–(1.7) corollaries, and Section 4, Remarks 1–2.
-- `Papers/arxiv-1407.4994/ExplicitPotentials.lean`: sawtooth witness and formalization-note witnesses.
-- `Papers/arxiv-1407.4994.lean`: top-level umbrella module re-exporting all formalization modules.
+- `Papers/arxiv_1407_4994/Defs.lean`: `[0, a]` Hill eigenvalues/eigenpairs, Fourier setup, `rhoOsc`, Lemma 1, hypotheses, and perturbation series definitions.
+- `Papers/arxiv_1407_4994/EigenfunctionFourier.lean`: inner-product algebra, Parseval's identity, orthogonality, spectral separation, and moment identities.
+- `Papers/arxiv_1407_4994/EigenfunctionTailSums.lean`: reciprocal sum bounds $O(\ln |N| / |N|)$ and $O(|N|^{-2})$.
+- `Papers/arxiv_1407_4994/EigenfunctionBounds.lean`: uniform $L^\infty$ eigenfunction bound, remainder bounds Eqs. (2.11)–(2.13), and Eq. (2.3).
+- `Papers/arxiv_1407_4994/PerturbationEquations.lean`: second-order perturbation equations Eq. (2.5) and repaired Eq. (2.8).
+- `Papers/arxiv_1407_4994/FourierAntiderivatives.lean`: properties and Fourier coefficients of `auxQ` and `auxG`, and Eq. (3.15).
+- `Papers/arxiv_1407_4994/ZeroPotentialSingleSums.lean`: Parseval evaluation and $O(\rho(|N|) / |N|)$ bounds for Eqs. (3.4), (3.9), (3.10), and (3.12).
+- `Papers/arxiv_1407_4994/ZeroPotentialDoubleSums.lean`: partial-fraction decomposition Eqs. (3.21), (3.24) and integral evaluations Eqs. (3.22)–(3.23), (3.25).
+- `Papers/arxiv_1407_4994/EigenvalueEstimates.lean`: single-series comparisons and Lemma 3 (Eq. (3.1)).
+- `Papers/arxiv_1407_4994/RemainderEstimates.lean`: Lemma 4 (Eq. (3.16)) and antiperiodic counterpart.
+- `Papers/arxiv_1407_4994/AsymptoticSimplicity.lean`: Theorem 2, Eqs. (1.6)–(1.7) corollaries, and Section 4, Remarks 1–2.
+- `Papers/arxiv_1407_4994/ExplicitPotentials.lean`: sawtooth witness and formalization-note witnesses.
 
 ## Axiom Verification
 

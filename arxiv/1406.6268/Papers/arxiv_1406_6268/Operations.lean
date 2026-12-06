@@ -15,7 +15,7 @@ public import Papers.arxiv_1406_6268.Instances
 /-!
 # Substitution, Isomorphism Functoriality, and Tuplification on Simplicial Databases
 
-Formalization of Section 2.3 (`\label{Subsection: simplicial databases}`, lines 428–487) and
+Formalization of Section 2.3 (lines 428–487) and
 Appendix Part 1 (Lemmas 7–8, restating Lemmas 2–3, lines 1236–1268) of Forssell, Gylterud, and
 Spivak, *Type theoretical databases* (`arXiv:1406.6268v1`, `database-model.tex`). Dependent
 products (`xiProd`, `piProd`) and other type formers (`0`, `1`, `Σ`, `Id`, `+`) live in
@@ -26,7 +26,7 @@ products (`xiProd`, `piProd`) and other type formers (`0`, `1`, `Σ`, `Id`, `+`)
 * **Substitution & Lemma 2**: `substTrm`, `genericVar`, `liftHom`, `isDisplay_liftHom`, Lemma 2
   equations (`substTrm_sectionHom_genericVar`, `liftHom_comp_elementsProj`,
   `sectionHom_substTrm_comp_liftHom`, `substTrm_liftHom_genericVar`, `liftHom_comp`,
-  `sectionHom_genericVar_comp_liftHom_elementsProj`).
+  `sectionHom_genericVar_comp_liftHom_elementsProj`, `soundness_for_substitution`).
 * **Isomorphism functoriality**: `elementsHom`, `elementsIso`, `isDisplay_elementsHom`,
   `isDisplay_elementsIso_hom`, `elementsIso_hom_comp_elementsProj`, `elementsHom_map_trm`,
   `liftIso`.
@@ -41,7 +41,7 @@ products (`xiProd`, `piProd`) and other type formers (`0`, `1`, `Σ`, `Id`, `+`)
    tuple-form equality.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268
 
@@ -52,7 +52,7 @@ universe u
 /-! ### Coherence helpers -/
 
 /-- Canonical morphism `⟨x, a⟩ ⟶ ⟨y, J.obj.map (homOfLE h) a⟩` in `elementsSchema J`. -/
-def schemaElemHom {X : SimplicialSchema.{u}} (J : RelCat X) {x y : X} (h : x ≤ y)
+@[expose] def schemaElemHom {X : SimplicialSchema.{u}} (J : RelCat X) {x y : X} (h : x ≤ y)
     (a : J.obj.obj x) :
     (SchemaElem.mk' (F := J.obj) x a : elementsSchema J) ⟶
       SchemaElem.mk' y (J.obj.map (homOfLE h) a) := homOfLE ⟨h, rfl⟩
@@ -73,7 +73,7 @@ theorem schemaElem_ext_of_heq {X : SimplicialSchema.{u}} {F : X ⥤ FintypeCat.{
   rw [← SchemaElem.mk'_obj_val e₁, ← SchemaElem.mk'_obj_val e₂]; exact mk'_eq_of_heq hobj hval
 
 /-- Componentwise isomorphism in `FintypeCat` extracted from `e : J₁ ≅ J₂` in `RelCat X`. -/
-def relIsoApp {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (e : J₁ ≅ J₂) (x : X) :
+@[expose] def relIsoApp {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (e : J₁ ≅ J₂) (x : X) :
     J₁.obj.obj x ≅ J₂.obj.obj x where
   hom := e.hom.hom.app x; inv := e.inv.hom.app x
   hom_inv_id := congrArg (fun α : J₁ ⟶ J₁ ↦ α.hom.app x) e.hom_inv_id
@@ -104,8 +104,9 @@ private theorem trm_comp_eqToHom_of_heq {X : SimplicialSchema.{u}} {K₁ K₂ : 
 
 /-! ### 1. Substitution operations and Lemma 2 -/
 
-/-- Substitution of a full tuple `t : Trm J` along a schema morphism `f : X ⟶ Y`. -/
-def substTrm {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) {J : RelCat Y} (t : Trm J) :
+/-- **Definition 4(2)** (`database-model.tex`, Section 2.3, line 435): substitution of a full
+tuple `t : Trm J` along a schema morphism `f : X ⟶ Y`. -/
+@[expose] def substTrm {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) {J : RelCat Y} (t : Trm J) :
     Trm (substInstance f J) := Trm.mk (fun x ↦ t.app (f x)) fun h ↦ t.naturality (f.monotone h)
 @[simp, grind =] theorem substTrm_app {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) {J : RelCat Y}
     (t : Trm J) (x : X) : (substTrm f t).app x = t.app (f x) := rfl
@@ -116,7 +117,8 @@ theorem substTrm_id {X : SimplicialSchema.{u}} {J : RelCat X} (t : Trm J) (x : X
 theorem substTrm_id_eq {X : SimplicialSchema.{u}} {J : RelCat X} (t : Trm J) :
     substTrm (𝟙 X) t ≫ eqToHom (substInstance_id J) = t :=
   trm_comp_eqToHom_of_heq _ _ _ fun _ ↦ HEq.rfl
-/-- Pointwise composition law for `substTrm`. -/
+/-- **Definition 4(2)** (`database-model.tex`, Section 2.3, line 435): pointwise composition law
+`t[f][g] = t[f ∘ g]` for `substTrm`. -/
 theorem substTrm_comp {Z X Y : SimplicialSchema.{u}} (g : Z ⟶ X) (f : X ⟶ Y) {J : RelCat Y}
     (t : Trm J) (z : Z) : (substTrm g (substTrm f t)).app z = (substTrm (g ≫ f) t).app z := rfl
 /-- Categorical composition law for `substTrm` in `RelCat Z`. -/
@@ -127,14 +129,16 @@ theorem substTrm_comp_eq {Z X Y : SimplicialSchema.{u}} (g : Z ⟶ X) (f : X ⟶
 theorem substTrm_comp_hom {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) {J₁ J₂ : RelCat Y}
     (t : Trm J₁) (α : J₁ ⟶ J₂) :
     substTrm f (t ≫ α) = substTrm f t ≫ (substInstanceFunctor f).map α := Trm.ext fun _ ↦ rfl
-/-- The generic variable `v_J : Trm (substInstance (elementsProj J) J)`. -/
-def genericVar {Y : SimplicialSchema.{u}} (J : RelCat Y) :
+/-- **Definition 4(3)** (`database-model.tex`, Section 2.3, line 437): the generic variable
+`v_J : Trm (substInstance (elementsProj J) J)`. -/
+@[expose] def genericVar {Y : SimplicialSchema.{u}} (J : RelCat Y) :
     Trm (substInstance (elementsProj J) J) := Trm.mk (fun e ↦ e.val) fun h ↦ h.2
 @[simp, grind =] theorem genericVar_app {Y : SimplicialSchema.{u}} (J : RelCat Y)
     (e : elementsSchema J) : (genericVar J).app e = e.val := rfl
 
-/-- The lifted schema morphism `f̃ : elementsSchema (substInstance f J) ⟶ elementsSchema J`. -/
-def liftHom {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) (J : RelCat Y) :
+/-- **Definition 4(4)** (`database-model.tex`, Section 2.3, line 439): the lifted schema morphism
+`f̃ : elementsSchema (substInstance f J) ⟶ elementsSchema J`. -/
+@[expose] def liftHom {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) (J : RelCat Y) :
     elementsSchema (substInstance f J) ⟶ elementsSchema J where
   toFun e := SchemaElem.mk' (f e.obj) e.val
   monotone' _ _ h := ⟨f.monotone h.1, h.2⟩
@@ -159,24 +163,36 @@ def liftHom {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) (J : RelCat Y) :
 /-- Lifting along a display map yields a display map. -/
 theorem isDisplay_liftHom {X Y : SimplicialSchema.{u}} {f : X ⟶ Y} (hf : IsDisplay f)
     (J : RelCat Y) : IsDisplay (liftHom f J) := isDisplay_of_comp_elementsProj hf (by ext e; rfl)
-/-- **Lemma 2(1b)**: `v[t↑] = t` pointwise. -/
+/-- **Lemma 2(1b)** (`database-model.tex`,
+Section 2.3, line 451; restated in Appendix Part 1 as **Lemma 7(2)**, line 1241):
+`v[t↑] = t` pointwise. -/
 theorem substTrm_sectionHom_genericVar {X : SimplicialSchema.{u}} {I : RelCat X} (t : Trm I)
     (x : X) : (substTrm (sectionHom t) (genericVar I)).app x = t.app x := rfl
-/-- **Lemma 2(1b) (categorical form)**: `v[t↑] = t` in `RelCat X`. -/
+/-- **Lemma 2(1b) (categorical form)** (`database-model.tex`, Section 2.3, line 451):
+`v[t↑] = t` in `RelCat X`. -/
 theorem substTrm_sectionHom_genericVar_eq {X : SimplicialSchema.{u}} {I : RelCat X} (t : Trm I) :
     substTrm (sectionHom t) (genericVar I) ≫
         eqToHom (by rw [← substInstance_comp, sectionHom_comp_elementsProj, substInstance_id]) =
       t := trm_comp_eqToHom_of_heq _ _ _ fun _ ↦ HEq.rfl
+/-- **Lemma 2(2a)** (`database-model.tex`,
+Section 2.3, line 455; restated in Appendix Part 1 as **Lemma 7(3)**, line 1243):
+`p ∘ f̃ = f ∘ p`. -/
 @[simp] theorem liftHom_comp_elementsProj {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) (J : RelCat Y) :
     liftHom f J ≫ elementsProj J = elementsProj (substInstance f J) ≫ f := by ext e; rfl
+/-- **Lemma 2(2b)** (`database-model.tex`,
+Section 2.3, line 457; restated in Appendix Part 1 as **Lemma 7(4)**, line 1245):
+`f̃ ∘ (t[f])↑ = t↑ ∘ f`. -/
 @[simp] theorem sectionHom_substTrm_comp_liftHom {X Y : SimplicialSchema.{u}} (f : X ⟶ Y)
     {J : RelCat Y} (t : Trm J) :
     sectionHom (substTrm f t) ≫ liftHom f J = f ≫ sectionHom t := by ext x; rfl
-/-- **Lemma 2(2c)**: `v_J[f̃] = v_{J[f]}` pointwise. -/
+/-- **Lemma 2(2c)** (`database-model.tex`,
+Section 2.3, line 459; restated in Appendix Part 1 as **Lemma 7(5)**, line 1247):
+`v_J[f̃] = v_{J[f]}` pointwise. -/
 theorem substTrm_liftHom_genericVar {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) (J : RelCat Y)
     (e : elementsSchema (substInstance f J)) :
     (substTrm (liftHom f J) (genericVar J)).app e = (genericVar (substInstance f J)).app e := rfl
-/-- **Lemma 2(2c) (categorical form)**: `v_J[f̃] = v_{J[f]}` via `eqToHom`. -/
+/-- **Lemma 2(2c) (categorical form)** (`database-model.tex`, Section 2.3, line 459):
+`v_J[f̃] = v_{J[f]}` via `eqToHom`. -/
 theorem substTrm_liftHom_genericVar_eq {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) (J : RelCat Y) :
     substTrm (liftHom f J) (genericVar J) ≫ eqToHom (by
       rw [← substInstance_comp, liftHom_comp_elementsProj, substInstance_comp]) =
@@ -185,7 +201,9 @@ theorem substTrm_liftHom_genericVar_eq {X Y : SimplicialSchema.{u}} (f : X ⟶ Y
 theorem liftHom_comp_mk {Z X Y : SimplicialSchema.{u}} (g : Z ⟶ X) (f : X ⟶ Y) (J : RelCat Y)
     (z : Z) (a : J.obj.obj (f (g z))) : liftHom (g ≫ f) J (SchemaElem.mk' z a) =
       liftHom f J (liftHom g (substInstance f J) (SchemaElem.mk' z a)) := rfl
-/-- **Lemma 2(3)**: lifting commutes with composition of schema morphisms. -/
+/-- **Lemma 2(3)** (`database-model.tex`,
+Section 2.3, line 463; restated in Appendix Part 1 as **Lemma 7(6)**, line 1249):
+lifting commutes with composition of schema morphisms. -/
 theorem liftHom_comp {Z X Y : SimplicialSchema.{u}} (g : Z ⟶ X) (f : X ⟶ Y) (J : RelCat Y) :
     liftHom (g ≫ f) J = eqToHom (congrArg elementsSchema (substInstance_comp g f J)) ≫
       liftHom g (substInstance f J) ≫ liftHom f J := by
@@ -206,14 +224,43 @@ theorem liftHom_id {X : SimplicialSchema.{u}} (J : RelCat X) :
   change SchemaElem.mk' e.obj e.val = SchemaElem.mk' (eqToHom (congrArg elementsSchema h) e).obj
     (eqToHom (congrArg elementsSchema h) e).val
   exact mk'_eq_of_heq (schemaElem_eqToHom_obj h e).symm (schemaElem_eqToHom_heq h e).symm
+/-- **Lemma 2(4)** (`database-model.tex`,
+Section 2.3, line 465; restated in Appendix Part 1 as **Lemma 7(7)**, line 1251):
+`v↑ ≫ p̃ = id`. -/
 @[simp] theorem sectionHom_genericVar_comp_liftHom_elementsProj {X : SimplicialSchema.{u}}
     (I : RelCat X) : sectionHom (genericVar I) ≫ liftHom (elementsProj I) I =
       𝟙 (elementsSchema I) := by ext e; rfl
 
+/-- **Lemma 2** (`database-model.tex`, Section 2.3,
+lines 446–469; restated in Appendix Part 1 as **Lemma 7**, lines 1236–1258): combined substitution
+soundness identities for `elementsProj`, `sectionHom`, `genericVar`, and `liftHom`. -/
+theorem soundness_for_substitution :
+    (∀ {X : SimplicialSchema.{u}} {I : RelCat X} (t : Trm I),
+      sectionHom t ≫ elementsProj I = 𝟙 X ∧
+      substTrm (sectionHom t) (genericVar I) ≫
+        eqToHom (by rw [← substInstance_comp, sectionHom_comp_elementsProj, substInstance_id]) =
+          t) ∧
+    (∀ {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) (J : RelCat Y) (t : Trm J),
+      liftHom f J ≫ elementsProj J = elementsProj (substInstance f J) ≫ f ∧
+      sectionHom (substTrm f t) ≫ liftHom f J = f ≫ sectionHom t ∧
+      substTrm (liftHom f J) (genericVar J) ≫ eqToHom (by
+        rw [← substInstance_comp, liftHom_comp_elementsProj, substInstance_comp]) =
+        genericVar (substInstance f J)) ∧
+    (∀ {Z X Y : SimplicialSchema.{u}} (g : Z ⟶ X) (f : X ⟶ Y) (J : RelCat Y),
+      liftHom (g ≫ f) J = eqToHom (congrArg elementsSchema (substInstance_comp g f J)) ≫
+        liftHom g (substInstance f J) ≫ liftHom f J) ∧
+    (∀ {X : SimplicialSchema.{u}} (I : RelCat X),
+      sectionHom (genericVar I) ≫ liftHom (elementsProj I) I = 𝟙 (elementsSchema I)) :=
+  ⟨fun t ↦ ⟨sectionHom_comp_elementsProj t, substTrm_sectionHom_genericVar_eq t⟩,
+   fun f J t ↦ ⟨liftHom_comp_elementsProj f J, sectionHom_substTrm_comp_liftHom f t,
+     substTrm_liftHom_genericVar_eq f J⟩,
+   fun g f J ↦ liftHom_comp g f J,
+   fun I ↦ sectionHom_genericVar_comp_liftHom_elementsProj I⟩
+
 /-! ### 2. Schema and instance isomorphism functoriality -/
 
 /-- Functorial action of `α : J₁ ⟶ J₂` in `RelCat X` on `elementsSchema`. -/
-def elementsHom {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (α : J₁ ⟶ J₂) :
+@[expose] def elementsHom {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (α : J₁ ⟶ J₂) :
     elementsSchema J₁ ⟶ elementsSchema J₂ where
   toFun e := SchemaElem.mk' e.obj (α.hom.app e.obj e.val)
   monotone' _ _ h := ⟨h.1, (FunctorToFintypeCat.naturality J₁.obj J₂.obj α.hom (homOfLE h.1)
@@ -265,7 +312,7 @@ theorem elementsHom_substInstance_comp_liftHom {X Y : SimplicialSchema.{u}} (f :
       liftHom f J₁ ≫ elementsHom α := by ext e; rfl
 
 /-- Isomorphism `elementsSchema J₁ ≅ elementsSchema J₂` induced by `e : J₁ ≅ J₂` in `RelCat X`. -/
-def elementsIso {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (e : J₁ ≅ J₂) :
+@[expose] def elementsIso {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (e : J₁ ≅ J₂) :
     elementsSchema J₁ ≅ elementsSchema J₂ where
   hom := elementsHom e.hom; inv := elementsHom e.inv
   hom_inv_id := by rw [← elementsHom_comp, e.hom_inv_id, elementsHom_id]
@@ -283,7 +330,7 @@ theorem elementsIso_hom_comp_elementsProj {X : SimplicialSchema.{u}} {J₁ J₂ 
   elementsHom_comp_elementsProj e.hom
 
 /-- Lifting `e : X ≅ Y` along `J` yields `elementsSchema (J[e.hom]) ≅ elementsSchema J`. -/
-def liftIso {X Y : SimplicialSchema.{u}} (e : X ≅ Y) (J : RelCat Y) :
+@[expose] def liftIso {X Y : SimplicialSchema.{u}} (e : X ≅ Y) (J : RelCat Y) :
     elementsSchema (substInstance e.hom J) ≅ elementsSchema J where
   hom := liftHom e.hom J
   inv := eqToHom (congrArg elementsSchema
@@ -323,14 +370,14 @@ theorem liftIso_inv_comp_elementsProj {X Y : SimplicialSchema.{u}} (e : X ≅ Y)
 /-! ### 3. Tuplification and Repaired Lemma 3 -/
 
 /-- Canonical projection sending `k : J.obj.obj x` to its attribute tuple. -/
-def tupleMap {X : SimplicialSchema.{u}} (J : RelCat X) (x : X) (k : J.obj.obj x) :
+@[expose] def tupleMap {X : SimplicialSchema.{u}} (J : RelCat X) (x : X) (k : J.obj.obj x) :
     (A : attrs X x) → J.obj.obj A.1 := fun A ↦ J.obj.map (homOfLE A.2.2) k
 /-- Definitional equation for `tupleMap`. -/
 theorem tupleMap_def {X : SimplicialSchema.{u}} (J : RelCat X) (x : X) (k : J.obj.obj x)
     (A : attrs X x) : tupleMap J x k A = J.obj.map (homOfLE A.2.2) k := rfl
 
 /-- Tuplification of a relational instance `J : RelCat X`. -/
-def tuplify {X : SimplicialSchema.{u}} (J : RelCat X) : RelCat X := RelCat.mk
+@[expose] def tuplify {X : SimplicialSchema.{u}} (J : RelCat X) : RelCat X := RelCat.mk
     { obj := fun x ↦ FintypeCat.of
         {t : (A : attrs X x) → J.obj.obj A.1 // ∃ k : J.obj.obj x, tupleMap J x k = t}
       map := fun {x _} f ↦ FintypeCat.homMk fun t ↦
@@ -345,7 +392,7 @@ def tuplify {X : SimplicialSchema.{u}} (J : RelCat X) : RelCat X := RelCat.mk
       congrFun (congrArg Subtype.val (hab A.1 A.2.1 A.2.2)) ⟨A.1, A.2.1, le_rfl⟩)
 
 /-- Underlying attribute-indexed function of an element of `(tuplify J).obj.obj x`. -/
-@[reducible] def tuplifyCoord {X : SimplicialSchema.{u}} {J : RelCat X} {x : X}
+@[expose, reducible] def tuplifyCoord {X : SimplicialSchema.{u}} {J : RelCat X} {x : X}
     (t : (tuplify J).obj.obj x) (A : attrs X x) : J.obj.obj A.1 :=
   (show {t : (A : attrs X x) → J.obj.obj A.1 // ∃ k : J.obj.obj x, tupleMap J x k = t} from t).1 A
 /-- Extensionality for elements of `(tuplify J).obj.obj x`. -/
@@ -358,7 +405,7 @@ def tuplify {X : SimplicialSchema.{u}} (J : RelCat X) : RelCat X := RelCat.mk
       tuplifyCoord t ⟨A.1, (le_iff_attrs_subset X).mp f.le A.2⟩ := rfl
 
 /-- Canonical isomorphism `J ≅ tuplify J` in `RelCat X`. -/
-noncomputable def tuplifyIso {X : SimplicialSchema.{u}} (J : RelCat X) : J ≅ tuplify J :=
+@[expose] noncomputable def tuplifyIso {X : SimplicialSchema.{u}} (J : RelCat X) : J ≅ tuplify J :=
   RelCat.isoMk <| NatIso.ofComponents
     (fun x ↦ FintypeCat.equivEquivIso <| Equiv.ofBijective (fun k ↦ (⟨tupleMap J x k, k, rfl⟩ :
         {t : (A : attrs X x) → J.obj.obj A.1 // ∃ k : J.obj.obj x, tupleMap J x k = t}))
@@ -375,7 +422,7 @@ noncomputable def tuplifyIso {X : SimplicialSchema.{u}} (J : RelCat X) : J ≅ t
   congrArg Subtype.val (FintypeCat.inv_hom_id_apply (relIsoApp (tuplifyIso J) x) t)
 
 /-- Morphism action of `tuplify` on `α : J₁ ⟶ J₂` in `RelCat X`. -/
-def tuplifyMap {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (α : J₁ ⟶ J₂) :
+@[expose] def tuplifyMap {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (α : J₁ ⟶ J₂) :
     tuplify J₁ ⟶ tuplify J₂ := ObjectProperty.homMk
     { app := fun x ↦ FintypeCat.homMk fun t ↦
         (⟨fun A ↦ α.hom.app A.1 (tuplifyCoord t A),
@@ -403,14 +450,16 @@ theorem tuplifyIso_hom_naturality {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat
     J₂.obj.map (homOfLE A.2.2) (α.hom.app x k)
   exact FunctorToFintypeCat.naturality _ _ α.hom (homOfLE A.2.2) k
 /-- Congruence of `tuplify` along an isomorphism `e : J₁ ≅ J₂` in `RelCat X`. -/
-def tuplifyCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (e : J₁ ≅ J₂) :
+@[expose] def tuplifyCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (e : J₁ ≅ J₂) :
     tuplify J₁ ≅ tuplify J₂ where
   hom := tuplifyMap e.hom; inv := tuplifyMap e.inv
   hom_inv_id := by rw [← tuplifyMap_comp, e.hom_inv_id, tuplifyMap_id]
   inv_hom_id := by rw [← tuplifyMap_comp, e.inv_hom_id, tuplifyMap_id]
 @[simp] theorem tuplifyCong_hom {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (e : J₁ ≅ J₂) :
     (tuplifyCong e).hom = tuplifyMap e.hom := rfl
-/-- **Repaired Lemma 3**: `f : X ⟶ Y` is display iff tuple reindexing along `f` is bijective. -/
+/-- **Repaired Lemma 3** (`database-model.tex`,
+Section 2.3, lines 473–481; restated in Appendix Part 1 as **Lemma 8**, lines 1261–1266):
+`f : X ⟶ Y` is display iff tuple reindexing along `f` is bijective. -/
 theorem isDisplay_iff_bijective_tupleReindex {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) :
     IsDisplay f ↔
       ∀ (J : RelCat Y) (x : X), Function.Bijective
@@ -444,8 +493,10 @@ theorem isDisplay_iff_bijective_tupleReindex {X Y : SimplicialSchema.{u}} (f : X
       (congrFun ht ⟨A₁, hA₁⟩).symm.trans ((congrArg t hB).trans (congrFun ht ⟨A₂, hA₂⟩))
     simp only [u, ↓reduceIte, Ne.symm hne] at hu; exact Bool.noConfusion (congrArg ULift.down hu)
 
-/-- Canonical isomorphism `substInstance f (tuplify J) ≅ tuplify (substInstance f J)` for a
-display map `f : X ⟶ Y`. -/
+/-- **Repaired Lemma 3 / Lemma 8** (`database-model.tex`, lines 473–481, 1261–1266): canonical
+isomorphism `substInstance f (tuplify J) ≅ tuplify (substInstance f J)` for a display map
+`f : X ⟶ Y`. -/
+@[expose]
 noncomputable def substTuplifyIso {X Y : SimplicialSchema.{u}} {f : X ⟶ Y} (hf : IsDisplay f)
     (J : RelCat Y) : substInstance f (tuplify J) ≅ tuplify (substInstance f J) :=
   RelCat.isoMk <| NatIso.ofComponents

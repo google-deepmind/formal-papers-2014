@@ -1,0 +1,13 @@
+✔ [11760/11776] Built Papers.arxiv_1412_3258.ThetaTwoTorsion (6.4s)
+✔ [11762/11776] Built Papers.arxiv_1412_3258.RankZeroCurves (11s)
+✔ [11764/11776] Built Papers.arxiv_1412_3258.LocalObstructions (15s)
+✖ [11766/11776] Building Papers.arxiv_1412_3258.FujiwaraTorsion (17s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1412_3258/FujiwaraTorsion.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1412_3258/FujiwaraTorsion.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1412_3258/FujiwaraTorsion.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1412_3258/FujiwaraTorsion.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1412_3258/FujiwaraTorsion.setup.json --json
+error: Papers/arxiv_1412_3258/FujiwaraTorsion.lean:1217:33: Invalid field `not_isAddCyclic_iff`: The environment does not contain `PaperLib.AlgebraicGeometry.AbelianVariety.IsMazurTorsionGroup.not_isAddCyclic_iff`, so it is not possible to project the field `not_isAddCyclic_iff` from an expression
+  PaperLib.AlgebraicGeometry.AbelianVariety.mazur_torsion (thetaCongruentCurve r s n)
+of type
+  PaperLib.AlgebraicGeometry.AbelianVariety.IsMazurTorsionGroup
+    ↥(AddCommGroup.torsion (thetaCongruentCurve r s n).toAffine.Point)
+Some required targets logged failures:
+- Papers.arxiv_1412_3258.FujiwaraTorsion
+error: build failed

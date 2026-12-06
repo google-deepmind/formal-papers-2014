@@ -15,7 +15,7 @@ public import Papers.arxiv_1406_6268.Operations
 # Worked Examples: The 2-Horn Schema and 2-Simplex Instance
 
 Formalization of the concrete database examples from Section 2.2.1
-(`\label{Subsubsection: Examples}`, lines 281–419) of Forssell, Gylterud, and Spivak,
+(lines 281–419) of Forssell, Gylterud, and Spivak,
 *Type theoretical databases* (`arXiv:1406.6268v1`,
 `database-model.tex`). The Section 2.3 natural join example is
 formalized in `Papers.«arxiv-1406.6268».NaturalJoinExamples`, and the Section 3.8 schema/instance
@@ -23,7 +23,7 @@ introduction and query examples are formalized in `Papers.«arxiv-1406.6268».Qu
 
 ## Main declarations
 
-* **Section 2.2.1 Item 1 (`\label{Subsubsection: Examples}`)**:
+* **Section 2.2.1 Item 1 (lines 281–419)**:
   - Value and row carriers `ValA`, `ValB`, `ValC`, `RowR`, `RowQ`.
   - `hornComplex`, `HornObj`, `hornSchema`, `hornInstance`, `hornFullTuple1`, `hornFullTuple2`,
     `hornFullTuple1_ne_hornFullTuple2`, `hornTrmEquiv`, `ncard_trm_hornInstance`.
@@ -36,11 +36,11 @@ introduction and query examples are formalized in `Papers.«arxiv-1406.6268».Qu
 
 ## Source correspondence
 
-* `\label{Subsubsection: Examples}` (lines 281–419): `hornSchema`, `hornInstance`,
+* Section 2.2.1 (lines 281–419): `hornSchema`, `hornInstance`,
   `delta2ExampleInstance`, `hornToDelta2`, `substDelta2ExampleIsoHorn`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268.Examples
 
@@ -54,7 +54,7 @@ private theorem nat_card_bool_eq : Nat.card Bool = 2 := by
 /-- Values for attribute `A` in Section 2.2.1: `{a, a'}`. -/
 inductive ValA : Type | a | a' deriving DecidableEq
 /-- Canonical equivalence `ValA ≃ Bool`. -/
-def ValA.equivBool : ValA ≃ Bool where
+@[expose] def ValA.equivBool : ValA ≃ Bool where
   toFun := fun | .a => true | .a' => false
   invFun := fun | true => .a | false => .a'
   left_inv := fun | .a => rfl | .a' => rfl
@@ -64,7 +64,7 @@ instance : Fintype ValA := Fintype.ofEquiv Bool ValA.equivBool.symm
 /-- Values for attribute `B` in Section 2.2.1: `{b, d}`. -/
 inductive ValB : Type | b | d deriving DecidableEq
 /-- Canonical equivalence `ValB ≃ Bool`. -/
-def ValB.equivBool : ValB ≃ Bool where
+@[expose] def ValB.equivBool : ValB ≃ Bool where
   toFun := fun | .b => true | .d => false
   invFun := fun | true => .b | false => .d
   left_inv := fun | .b => rfl | .d => rfl
@@ -74,7 +74,7 @@ instance : Fintype ValB := Fintype.ofEquiv Bool ValB.equivBool.symm
 /-- Values for attribute `C` in Section 2.2.1: `{c, e}`. -/
 inductive ValC : Type | c | e deriving DecidableEq
 /-- Canonical equivalence `ValC ≃ Bool`. -/
-def ValC.equivBool : ValC ≃ Bool where
+@[expose] def ValC.equivBool : ValC ≃ Bool where
   toFun := fun | .c => true | .e => false
   invFun := fun | true => .c | false => .e
   left_inv := fun | .c => rfl | .e => rfl
@@ -84,7 +84,7 @@ instance : Fintype ValC := Fintype.ofEquiv Bool ValC.equivBool.symm
 /-- Rows of relation `R : AB` in Section 2.2.1: `{1, 2}`. -/
 inductive RowR : Type | r1 | r2 deriving DecidableEq
 /-- Canonical equivalence `RowR ≃ Bool`. -/
-def RowR.equivBool : RowR ≃ Bool where
+@[expose] def RowR.equivBool : RowR ≃ Bool where
   toFun := fun | .r1 => true | .r2 => false
   invFun := fun | true => .r1 | false => .r2
   left_inv := fun | .r1 => rfl | .r2 => rfl
@@ -94,7 +94,7 @@ instance : Fintype RowR := Fintype.ofEquiv Bool RowR.equivBool.symm
 /-- Rows of relation `Q : BC` in Section 2.2.1: `{1, 2}`. -/
 inductive RowQ : Type | q1 | q2 deriving DecidableEq
 /-- Canonical equivalence `RowQ ≃ Bool`. -/
-def RowQ.equivBool : RowQ ≃ Bool where
+@[expose] def RowQ.equivBool : RowQ ≃ Bool where
   toFun := fun | .q1 => true | .q2 => false
   invFun := fun | true => .q1 | false => .q2
   left_inv := fun | .q1 => rfl | .q2 => rfl
@@ -103,7 +103,7 @@ instance : Fintype RowQ := Fintype.ofEquiv Bool RowQ.equivBool.symm
 
 /-- Abstract simplicial complex on `Fin 3` representing the 2-horn with faces `{0}`, `{1}`,
 `{2}`, `{0, 1}`, and `{1, 2}`. -/
-def hornComplex : AbstractSimplicialComplex (Fin 3) where
+@[expose] def hornComplex : AbstractSimplicialComplex (Fin 3) where
   faces := {σ : Finset (Fin 3) | σ.Nonempty ∧ (σ ⊆ {0, 1} ∨ σ ⊆ {1, 2})}
   isRelLowerSet_faces {σ} hσ :=
     ⟨hσ.1, fun _ hτσ hτne ↦ ⟨hτne, hσ.2.imp (fun h ↦ hτσ.trans h) (fun h ↦ hτσ.trans h)⟩⟩
@@ -124,11 +124,11 @@ instance : Fintype HornObj :=
         | .attrA => rfl | .attrB => rfl | .attrC => rfl | .relR => rfl | .relQ => rfl }
 
 /-- Face of `Fin 3` associated to each object of `HornObj`. -/
-def HornObj.toFinset : HornObj → Finset (Fin 3)
+@[expose] def HornObj.toFinset : HornObj → Finset (Fin 3)
   | .attrA => {0} | .attrB => {1} | .attrC => {2} | .relR => {0, 1} | .relQ => {1, 2}
 
 /-- Decidable Boolean predicate encoding the schema partial order on `HornObj`. -/
-def HornObj.leBool : HornObj → HornObj → Bool
+@[expose] def HornObj.leBool : HornObj → HornObj → Bool
   | .attrA, .attrA | .attrB, .attrB | .attrC, .attrC | .relR, .relR | .relQ, .relQ => true
   | .relR, .attrA | .relR, .attrB | .relQ, .attrB | .relQ, .attrC => true
   | _, _ => false
@@ -163,7 +163,7 @@ theorem hornObj_toFinset_mem (x : HornObj) : x.toFinset ∈ hornComplex := by
   | relQ => exact ⟨Finset.insert_nonempty 1 {2}, Or.inr (by decide)⟩
 
 /-- Map a face in `hornComplex` back to `HornObj`. -/
-def hornComplexToObj (σ : {σ : Finset (Fin 3) // σ ∈ hornComplex}) : HornObj :=
+@[expose] def hornComplexToObj (σ : {σ : Finset (Fin 3) // σ ∈ hornComplex}) : HornObj :=
   if σ.1 = {0} then .attrA
   else if σ.1 = {1} then .attrB
   else if σ.1 = {2} then .attrC
@@ -188,7 +188,7 @@ theorem hornComplexToObj_toFinset (σ : {σ : Finset (Fin 3) // σ ∈ hornCompl
   exact h1 σ.1 σ.2.1 σ.2.2
 
 /-- Order isomorphism `HornObjᵒᵈ ≃o {σ : Finset (Fin 3) // σ ∈ hornComplex}`. -/
-def hornDualOrderIso : HornObjᵒᵈ ≃o {σ : Finset (Fin 3) // σ ∈ hornComplex} where
+@[expose] def hornDualOrderIso : HornObjᵒᵈ ≃o {σ : Finset (Fin 3) // σ ∈ hornComplex} where
   toFun x := ⟨(OrderDual.ofDual x).toFinset, hornObj_toFinset_mem _⟩
   invFun σ := OrderDual.toDual (hornComplexToObj σ)
   left_inv x := by
@@ -203,27 +203,27 @@ def hornDualOrderIso : HornObjᵒᵈ ≃o {σ : Finset (Fin 3) // σ ∈ hornCom
 
 /-- The 2-horn simplicial schema `S` of Section 2.2.1 with attributes `A, B, C` and binary
 relation variables `R : AB`, `Q : BC`. -/
-def hornSchema : SimplicialSchema.{0} where
+@[expose] def hornSchema : SimplicialSchema.{0} where
   carrier := HornObj
   partialOrder := inferInstance
   finite := inferInstance
   isSimplicialComplex_dual := IsSimplicialComplex.of_orderIso hornDualOrderIso
 
 /-- Order isomorphism identifying `hornSchema` with `HornObj`. -/
-def hornOrderIsoHornObj : hornSchema ≃o HornObj :=
+@[expose] def hornOrderIsoHornObj : hornSchema ≃o HornObj :=
   { toFun := fun x ↦ x, invFun := fun x ↦ x, left_inv := fun _ ↦ rfl, right_inv := fun _ ↦ rfl,
     map_rel_iff' := Iff.rfl }
 
 /-- Attribute `A` of `hornSchema`. -/
-def attrA : hornSchema := hornOrderIsoHornObj.symm HornObj.attrA
+@[expose] def attrA : hornSchema := hornOrderIsoHornObj.symm HornObj.attrA
 /-- Attribute `B` of `hornSchema`. -/
-def attrB : hornSchema := hornOrderIsoHornObj.symm HornObj.attrB
+@[expose] def attrB : hornSchema := hornOrderIsoHornObj.symm HornObj.attrB
 /-- Attribute `C` of `hornSchema`. -/
-def attrC : hornSchema := hornOrderIsoHornObj.symm HornObj.attrC
+@[expose] def attrC : hornSchema := hornOrderIsoHornObj.symm HornObj.attrC
 /-- Binary relation variable `R : AB` of `hornSchema`. -/
-def relR : hornSchema := hornOrderIsoHornObj.symm HornObj.relR
+@[expose] def relR : hornSchema := hornOrderIsoHornObj.symm HornObj.relR
 /-- Binary relation variable `Q : BC` of `hornSchema`. -/
-def relQ : hornSchema := hornOrderIsoHornObj.symm HornObj.relQ
+@[expose] def relQ : hornSchema := hornOrderIsoHornObj.symm HornObj.relQ
 
 @[simp] theorem hornOrderIsoHornObj_attrA : hornOrderIsoHornObj attrA = .attrA := rfl
 @[simp] theorem hornOrderIsoHornObj_attrB : hornOrderIsoHornObj attrB = .attrB := rfl
@@ -373,7 +373,7 @@ theorem dimLevel_ge_two_hornSchema {n : ℕ} (hn : 2 ≤ n) : dimLevel hornSchem
 /-! ### 2. The example instance `hornInstance` and its induced schema (Section 2.2.1, Item 1) -/
 
 /-- Carrier family for `hornInstance` over `hornSchema`. -/
-def HornCarrier : HornObj → Type
+@[expose] def HornCarrier : HornObj → Type
   | .attrA => ValA | .attrB => ValB | .attrC => ValC | .relR => RowR | .relQ => RowQ
 
 instance (x : HornObj) : Fintype (HornCarrier x) := by
@@ -382,13 +382,17 @@ instance (x : HornObj) : Fintype (HornCarrier x) := by
 instance (x : HornObj) : DecidableEq (HornCarrier x) := by
   cases x <;> dsimp [HornCarrier] <;> infer_instance
 
-/-- First projection of `RowR` onto `ValA`. -/ def rowRToA : RowR → ValA | .r1 => .a | .r2 => .a'
-/-- Second projection of `RowR` onto `ValB`. -/ def rowRToB : RowR → ValB | .r1 => .b | .r2 => .b
-/-- First projection of `RowQ` onto `ValB`. -/ def rowQToB : RowQ → ValB | .q1 => .b | .q2 => .d
-/-- Second projection of `RowQ` onto `ValC`. -/ def rowQToC : RowQ → ValC | .q1 => .c | .q2 => .e
+/-- First projection of `RowR` onto `ValA`. -/
+@[expose] def rowRToA : RowR → ValA | .r1 => .a | .r2 => .a'
+/-- Second projection of `RowR` onto `ValB`. -/
+@[expose] def rowRToB : RowR → ValB | .r1 => .b | .r2 => .b
+/-- First projection of `RowQ` onto `ValB`. -/
+@[expose] def rowQToB : RowQ → ValB | .q1 => .b | .q2 => .d
+/-- Second projection of `RowQ` onto `ValC`. -/
+@[expose] def rowQToC : RowQ → ValC | .q1 => .c | .q2 => .e
 
 /-- Underlying raw projection map for `hornInstance` over `HornObj`. -/
-def hornMapRaw : (x y : HornObj) → HornCarrier x → HornCarrier y
+@[expose] def hornMapRaw : (x y : HornObj) → HornCarrier x → HornCarrier y
   | .attrA, .attrA, v => v
   | .attrB, .attrB, v => v
   | .attrC, .attrC, v => v
@@ -405,7 +409,7 @@ def hornMapRaw : (x y : HornObj) → HornCarrier x → HornCarrier y
   | _, .relQ, _ => .q1
 
 /-- Projection map of `hornInstance` along `x ≤ y` in `HornObj`. -/
-def hornMap {x y : HornObj} (_ : x ≤ y) (v : HornCarrier x) : HornCarrier y :=
+@[expose] def hornMap {x y : HornObj} (_ : x ≤ y) (v : HornCarrier x) : HornCarrier y :=
   hornMapRaw x y v
 
 /-- Identity law for `hornMap`. -/
@@ -419,7 +423,7 @@ theorem hornMap_comp {x y z : HornObj} (h₁ : x ≤ y) (h₂ : y ≤ z) (v : Ho
     first | rfl | exact absurd h₁ (by decide) | exact absurd h₂ (by decide)
 
 /-- The concrete relational instance `I` over `hornSchema` from Section 2.2.1. -/
-def hornInstance : RelCat hornSchema :=
+@[expose] def hornInstance : RelCat hornSchema :=
   RelCat.mk
     { obj := fun x ↦ FintypeCat.of (HornCarrier (hornOrderIsoHornObj x))
       map := fun {x y} f ↦ FintypeCat.homMk (hornMap (hornOrderIsoHornObj.monotone f.le))
@@ -450,17 +454,17 @@ def hornInstance : RelCat hornSchema :=
     hornInstance.obj.map f v = hornMap (hornOrderIsoHornObj.monotone f.le) v := rfl
 
 /-- Component values of `hornFullTuple1` indexed by `HornObj`. -/
-def hornFull1Obj : (x : HornObj) → HornCarrier x
+@[expose] def hornFull1Obj : (x : HornObj) → HornCarrier x
   | .attrA => ValA.a | .attrB => ValB.b | .attrC => ValC.c
   | .relR => RowR.r1 | .relQ => RowQ.q1
 
 /-- Component values of `hornFullTuple2` indexed by `HornObj`. -/
-def hornFull2Obj : (x : HornObj) → HornCarrier x
+@[expose] def hornFull2Obj : (x : HornObj) → HornCarrier x
   | .attrA => ValA.a' | .attrB => ValB.b | .attrC => ValC.c
   | .relR => RowR.r2 | .relQ => RowQ.q1
 
 /-- First full tuple `⟨a, b, c⟩` of `hornInstance`. -/
-def hornFullTuple1 : Trm hornInstance :=
+@[expose] def hornFullTuple1 : Trm hornInstance :=
   Trm.mk (fun x ↦ hornFull1Obj (hornOrderIsoHornObj x)) fun {x y} h ↦ by
     rcases horn_cases x with rfl | rfl | rfl | rfl | rfl <;>
       rcases horn_cases y with rfl | rfl | rfl | rfl | rfl <;>
@@ -472,7 +476,7 @@ def hornFullTuple1 : Trm hornInstance :=
       | rfl
 
 /-- Second full tuple `⟨a', b, c⟩` of `hornInstance`. -/
-def hornFullTuple2 : Trm hornInstance :=
+@[expose] def hornFullTuple2 : Trm hornInstance :=
   Trm.mk (fun x ↦ hornFull2Obj (hornOrderIsoHornObj x)) fun {x y} h ↦ by
     rcases horn_cases x with rfl | rfl | rfl | rfl | rfl <;>
       rcases horn_cases y with rfl | rfl | rfl | rfl | rfl <;>
@@ -544,7 +548,7 @@ theorem hornInstance_trm_eq_iff (t : Trm hornInstance) :
     · exact hq_eq.trans hornFullTuple2_relQ.symm
 
 /-- `Trm hornInstance` is equivalent to `Bool`. -/
-def hornTrmEquiv : Trm hornInstance ≃ Bool where
+@[expose] def hornTrmEquiv : Trm hornInstance ≃ Bool where
   toFun t := match (t.app attrA : ValA) with | .a => true | .a' => false
   invFun b := if b then hornFullTuple1 else hornFullTuple2
   left_inv t := by
@@ -658,7 +662,7 @@ theorem dimLevel_ge_two_elements_hornInstance {n : ℕ} (hn : 2 ≤ n) :
 /-- Rows of `J({0, 2}) = {(a, c), (a', c)}` in Section 2.2.1 Item 2. -/
 inductive Row02 : Type | ac | a'c deriving DecidableEq
 /-- Canonical equivalence `Row02 ≃ Bool`. -/
-def Row02.equivBool : Row02 ≃ Bool where
+@[expose] def Row02.equivBool : Row02 ≃ Bool where
   toFun := fun | .ac => true | .a'c => false
   invFun := fun | true => .ac | false => .a'c
   left_inv := fun | .ac => rfl | .a'c => rfl
@@ -676,12 +680,12 @@ instance : Fintype Row012 :=
 inductive Delta2Face : Type | f0 | f1 | f2 | f01 | f02 | f12 | f012 deriving DecidableEq
 
 /-- Underlying finset of `Delta2Face`. -/
-def Delta2Face.toFinset : Delta2Face → Finset (Fin 3)
+@[expose] def Delta2Face.toFinset : Delta2Face → Finset (Fin 3)
   | .f0 => {0} | .f1 => {1} | .f2 => {2}
   | .f01 => {0, 1} | .f02 => {0, 2} | .f12 => {1, 2} | .f012 => {0, 1, 2}
 
 /-- Decidable Boolean relation encoding the partial order on `Delta2Face`. -/
-def Delta2Face.leBool : Delta2Face → Delta2Face → Bool
+@[expose] def Delta2Face.leBool : Delta2Face → Delta2Face → Bool
   | x, y =>
     x == y || match x, y with
       | .f01, .f0 | .f01, .f1 | .f02, .f0 | .f02, .f2 | .f12, .f1 | .f12, .f2 => true
@@ -708,7 +712,7 @@ instance : DecidableRel (· ≤ · : Delta2Face → Delta2Face → Prop) :=
   fun x y ↦ inferInstanceAs (Decidable (x.leBool y = true))
 
 /-- Classify an element of `simplexSchema 2` into `Delta2Face`. -/
-def delta2FaceOf (s : simplexSchema 2) : Delta2Face :=
+@[expose] def delta2FaceOf (s : simplexSchema 2) : Delta2Face :=
   match decide ((0 : Fin 3) ∈ s.1), decide ((1 : Fin 3) ∈ s.1),
       decide ((2 : Fin 3) ∈ s.1) with
   | true, false, false => .f0 | false, true, false => .f1 | false, false, true => .f2
@@ -737,7 +741,7 @@ theorem delta2FaceOf_toFinset (s : simplexSchema 2) :
   exact hb _ _ _ rfl rfl rfl
 
 /-- Order isomorphism between `simplexSchema 2` and `Delta2Face`. -/
-def delta2OrderIso : simplexSchema 2 ≃o Delta2Face where
+@[expose] def delta2OrderIso : simplexSchema 2 ≃o Delta2Face where
   toFun := delta2FaceOf
   invFun x := ⟨x.toFinset, by cases x <;> decide⟩
   left_inv s := Subtype.ext (delta2FaceOf_toFinset s)
@@ -747,19 +751,19 @@ def delta2OrderIso : simplexSchema 2 ≃o Delta2Face where
     rw [delta2Face_leBool_iff, delta2FaceOf_toFinset s, delta2FaceOf_toFinset t]
 
 /-- Face `{0}` of `simplexSchema 2`. -/
-def s0 : simplexSchema 2 := ⟨{0}, Finset.singleton_nonempty 0⟩
+@[expose] def s0 : simplexSchema 2 := ⟨{0}, Finset.singleton_nonempty 0⟩
 /-- Face `{1}` of `simplexSchema 2`. -/
-def s1 : simplexSchema 2 := ⟨{1}, Finset.singleton_nonempty 1⟩
+@[expose] def s1 : simplexSchema 2 := ⟨{1}, Finset.singleton_nonempty 1⟩
 /-- Face `{2}` of `simplexSchema 2`. -/
-def s2 : simplexSchema 2 := ⟨{2}, Finset.singleton_nonempty 2⟩
+@[expose] def s2 : simplexSchema 2 := ⟨{2}, Finset.singleton_nonempty 2⟩
 /-- Face `{0, 1}` of `simplexSchema 2`. -/
-def s01 : simplexSchema 2 := ⟨{0, 1}, Finset.insert_nonempty 0 {1}⟩
+@[expose] def s01 : simplexSchema 2 := ⟨{0, 1}, Finset.insert_nonempty 0 {1}⟩
 /-- Face `{0, 2}` of `simplexSchema 2`. -/
-def s02 : simplexSchema 2 := ⟨{0, 2}, Finset.insert_nonempty 0 {2}⟩
+@[expose] def s02 : simplexSchema 2 := ⟨{0, 2}, Finset.insert_nonempty 0 {2}⟩
 /-- Face `{1, 2}` of `simplexSchema 2`. -/
-def s12 : simplexSchema 2 := ⟨{1, 2}, Finset.insert_nonempty 1 {2}⟩
+@[expose] def s12 : simplexSchema 2 := ⟨{1, 2}, Finset.insert_nonempty 1 {2}⟩
 /-- Face `{0, 1, 2}` of `simplexSchema 2`. -/
-def s012 : simplexSchema 2 := ⟨{0, 1, 2}, Finset.insert_nonempty 0 {1, 2}⟩
+@[expose] def s012 : simplexSchema 2 := ⟨{0, 1, 2}, Finset.insert_nonempty 0 {1, 2}⟩
 
 @[simp] theorem delta2OrderIso_s0 : delta2OrderIso s0 = .f0 := rfl
 @[simp] theorem delta2OrderIso_s1 : delta2OrderIso s1 = .f1 := rfl
@@ -770,7 +774,7 @@ def s012 : simplexSchema 2 := ⟨{0, 1, 2}, Finset.insert_nonempty 0 {1, 2}⟩
 @[simp] theorem delta2OrderIso_s012 : delta2OrderIso s012 = .f012 := rfl
 
 /-- Carrier family of `delta2ExampleInstance` indexed by `Delta2Face`. -/
-def Delta2Carrier : Delta2Face → Type
+@[expose] def Delta2Carrier : Delta2Face → Type
   | .f0 => ValA | .f1 => ValB | .f2 => ValC
   | .f01 => RowR | .f02 => Row02 | .f12 => RowQ | .f012 => Row012
 
@@ -781,7 +785,7 @@ instance (x : Delta2Face) : DecidableEq (Delta2Carrier x) := by
   cases x <;> dsimp [Delta2Carrier] <;> infer_instance
 
 /-- Underlying raw projection map for `delta2ExampleInstance` over `Delta2Face`. -/
-def delta2FaceMapRaw : (x y : Delta2Face) → Delta2Carrier x → Delta2Carrier y
+@[expose] def delta2FaceMapRaw : (x y : Delta2Face) → Delta2Carrier x → Delta2Carrier y
   | .f0, .f0, v => v | .f1, .f1, v => v | .f2, .f2, v => v
   | .f01, .f01, v => v | .f02, .f02, v => v | .f12, .f12, v => v | .f012, .f012, v => v
   | .f01, .f0, v => rowRToA v | .f01, .f1, v => rowRToB v
@@ -795,6 +799,7 @@ def delta2FaceMapRaw : (x y : Delta2Face) → Delta2Carrier x → Delta2Carrier 
   | _, .f01, _ => .r1 | _, .f02, _ => .ac | _, .f12, _ => .q1 | _, .f012, _ => .abc
 
 /-- Projection map of `delta2ExampleInstance` indexed by `Delta2Face`. -/
+@[expose]
 def delta2FaceMap {x y : Delta2Face} (_ : x ≤ y) (v : Delta2Carrier x) : Delta2Carrier y :=
   delta2FaceMapRaw x y v
 
@@ -849,7 +854,7 @@ theorem delta2Face_sep (x : Delta2Face) (a b : Delta2Carrier x)
   | f012 => cases a; cases b; rfl
 
 /-- The relational instance `J : RelCat (simplexSchema 2)` from Section 2.2.1 Item 2. -/
-def delta2ExampleInstance : RelCat (simplexSchema 2) :=
+@[expose] def delta2ExampleInstance : RelCat (simplexSchema 2) :=
   RelCat.mk
     { obj := fun s ↦ FintypeCat.of (Delta2Carrier (delta2OrderIso s))
       map := fun {s t} f ↦ FintypeCat.homMk (delta2FaceMap (delta2OrderIso.monotone f.le))
@@ -867,7 +872,7 @@ def delta2ExampleInstance : RelCat (simplexSchema 2) :=
     delta2ExampleInstance.obj.obj s = FintypeCat.of (Delta2Carrier (delta2OrderIso s)) := rfl
 
 /-- Component values of `delta2UniqueTrm` indexed by `Delta2Face`. -/
-def delta2UniqueVal : (x : Delta2Face) → Delta2Carrier x
+@[expose] def delta2UniqueVal : (x : Delta2Face) → Delta2Carrier x
   | .f0 => .a | .f1 => .b | .f2 => .c
   | .f01 => .r1 | .f02 => .ac | .f12 => .q1 | .f012 => .abc
 
@@ -877,7 +882,7 @@ theorem delta2UniqueVal_nat {x y : Delta2Face} (h : x ≤ y) :
   cases x <;> cases y <;> first | exact absurd h (by decide) | rfl
 
 /-- The unique full tuple `⟨a, b, c⟩` of `delta2ExampleInstance`. -/
-def delta2UniqueTrm : Trm delta2ExampleInstance :=
+@[expose] def delta2UniqueTrm : Trm delta2ExampleInstance :=
   Trm.mk (fun s ↦ delta2UniqueVal (delta2OrderIso s))
     fun h ↦ delta2UniqueVal_nat (delta2OrderIso.monotone h)
 
@@ -898,12 +903,12 @@ theorem ncard_trm_delta2Example : Nat.card (Trm delta2ExampleInstance) = 1 :=
   Nat.card_unique
 
 /-- Underlying map of `hornToDelta2`. -/
-def hornToDelta2Fun (x : hornSchema) : simplexSchema 2 :=
+@[expose] def hornToDelta2Fun (x : hornSchema) : simplexSchema 2 :=
   ⟨(hornOrderIsoHornObj x).toFinset, (hornObj_toFinset_mem (hornOrderIsoHornObj x)).1⟩
 
 /-- Schema inclusion `f : hornSchema ⟶ simplexSchema 2` sending `A ↦ {0}`, `B ↦ {1}`, `C ↦ {2}`,
 `R ↦ {0, 1}`, and `Q ↦ {1, 2}` (Section 2.2.1 Item 3). -/
-def hornToDelta2 : hornSchema ⟶ simplexSchema 2 where
+@[expose] def hornToDelta2 : hornSchema ⟶ simplexSchema 2 where
   toFun := hornToDelta2Fun
   monotone' _ _ h := (hornSchema_le_iff _ _).mp h
   map_attrs' x := by
@@ -966,7 +971,7 @@ theorem delta2_hornToDelta2_carrier_eq (x : hornSchema) :
 
 /-- Component equivalence between `(substInstance hornToDelta2 delta2ExampleInstance).obj.obj x`
 and `hornInstance.obj.obj x`. -/
-def hornDelta2FaceEquiv (x : hornSchema) :
+@[expose] def hornDelta2FaceEquiv (x : hornSchema) :
     ((substInstance hornToDelta2 delta2ExampleInstance).obj.obj x : Type) ≃
       (hornInstance.obj.obj x : Type) :=
   Equiv.cast (delta2_hornToDelta2_carrier_eq x)
@@ -984,7 +989,7 @@ private theorem delta2_hornToDelta2_relQ : delta2OrderIso (hornToDelta2 relQ) = 
 
 /-- Restricting `delta2ExampleInstance` along `hornToDelta2` recovers `hornInstance` up to
 canonical isomorphism (`I ≅ J[f]`, Section 2.2.1 Item 3). -/
-def substDelta2ExampleIsoHorn :
+@[expose] def substDelta2ExampleIsoHorn :
     substInstance hornToDelta2 delta2ExampleInstance ≅ hornInstance :=
   RelCat.isoMk <| NatIso.ofComponents
     (fun x ↦ FintypeCat.equivEquivIso (hornDelta2FaceEquiv x))

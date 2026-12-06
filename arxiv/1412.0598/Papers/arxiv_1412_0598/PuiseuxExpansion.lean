@@ -147,8 +147,8 @@ private lemma summable_singular_of_tau_bd {τ : ℕ → ℝ} {M_τ R x : ℝ} (h
 
 /-! ### Inner Morse-ball Puiseux expansion (Eq. (2.20)) -/
 
-/-- Inner Morse-ball Puiseux expansion (Eq. (2.20)): near any `p : Torus3` where $w_p(\cdot)$
-has a unique non-degenerate global maximum, there exists a Morse neighborhood
+/-- Inner Morse-ball Puiseux expansion (Eq. (2.20), label: `22`): near any `p : Torus3` where
+$w_p(\cdot)$ has a unique non-degenerate global maximum, there exists a Morse neighborhood
 $U \subseteq \mathbb{T}^3$ of $\mathbf{q}_0(p)$, a radius $\eta > 0$, Pizzetti coefficients
 $\tau_n$, singular coefficients $\tilde{c}_n = (-1)^{n+1} \pi \tau_n / 2$, and functions
 $\tilde{F}, \Omega_2$ real-analytic at $M(p)$ such that for every $z \in (M(p), M(p) + \eta)$ the
@@ -317,10 +317,11 @@ theorem omegaInner_puiseux_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 �
 
 /-! ### Lemma 2.8 / Eq. (2.19) -/
 
-/-- Pointwise Puiseux series expansion (Lemma 2.8, Eq. (2.19)) at any
-point `p : Torus3` where $w_p(\cdot)$ has a unique non-degenerate global maximum. The threshold
-radius $\eta > 0$, leading coefficient $\tau_0$, and Puiseux coefficients $c_n$ are independent
-of $\mu$ and $z$, with explicit even/odd Taylor and Pizzetti formulas. -/
+/-- Pointwise Puiseux series expansion (**Lemma 2.8** label: `representation`,
+Eq. (2.19) label: `30`) at any point `p : Torus3` where $w_p(\cdot)$ has a unique non-degenerate
+global maximum. The threshold radius $\eta > 0$, leading coefficient $\tau_0$, and Puiseux
+coefficients $c_n$ are independent of $\mu$ and $z$, with explicit even/odd Taylor and Pizzetti
+formulas. -/
 theorem puiseux_representation_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
     (hmax_p : ∀ q : Torus3, q ≠ canonicalMaxPoint w p → w (p, q) < w (p, canonicalMaxPoint w p))
@@ -492,10 +493,10 @@ theorem puiseux_representation_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus
   rw [fredholmDetReal_def, (homega_part z hz).2.2]
   ring
 
-/-- **Lemma 2.8 (Eq. (2.19))** on any local non-degenerate maximum branch
-neighborhood $U_\delta(p_0)$: for every $p \in U_\delta(p_0)$, the Fredholm determinant
-$\Delta(\mu, p; z)$ admits a convergent Puiseux expansion in $(z - M(p))^{1/2}$ with coefficients
-independent of $\mu$ and $z$. -/
+/-- **Lemma 2.8** (label: `representation`, Eq. (2.19) label: `30`) on any local
+non-degenerate maximum branch neighborhood $U_\delta(p_0)$: for every $p \in U_\delta(p_0)$, the
+Fredholm determinant $\Delta(\mu, p; z)$ admits a convergent Puiseux expansion in
+$(z - M(p))^{1/2}$ with coefficients independent of $\mu$ and $z$. -/
 theorem lemma_representation_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {δ : ℝ}
     (hbranch : ∀ p ∈ Metric.ball p₀ δ,
@@ -540,12 +541,12 @@ theorem lemma_representation_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Toru
                 μ * ∑' n : ℕ, c (n + 2) * (Real.sqrt (z - spectralMax w p)) ^ (n + 2)) :=
   fun p hp ↦ puiseux_representation_of_max hH (hbranch p hp).1 (hbranch p hp).2
 
-/-- **Lemma 2.8 (Eq. (2.19))** combined with Lemma 2.1 and Lemma 2.4:
-under `Hypothesis1 φ w p₀ q₀`, there exists $\delta > 0$ such that
-on $U_\delta(p_0)$, $\mathbf{q}_0(p)$, $M(p)$, $\Omega(p)$, and $\mu(p)$ are real-analytic and
+/-- **Lemma 2.8** (label: `representation`, Eq. (2.19) label: `30`) combined with Lemma 2.1
+and Lemma 2.4: under `Hypothesis1 φ w p₀ q₀`, there exists $\delta > 0$ such that on
+$U_\delta(p_0)$, $\mathbf{q}_0(p)$, $M(p)$, $\Omega(p)$, and $\mu(p)$ are real-analytic and
 positive, and at every $p \in U_\delta(p_0)$, $\Delta(\mu, p; z)$ admits the convergent Puiseux
-expansion Eq. (2.19) in powers of $(z - M(p))^{1/2}$ with coefficients independent of $\mu$ and
-$z$. -/
+expansion Eq. (2.19) (label: `30`) in powers of $(z - M(p))^{1/2}$ with coefficients
+independent of $\mu$ and $z$. -/
 theorem lemma_representation {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) :
     ∃ δ > 0,

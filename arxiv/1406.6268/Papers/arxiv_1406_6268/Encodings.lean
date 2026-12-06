@@ -34,7 +34,7 @@ coherence (`SC`, `RC`, `RO`, `TC`, `SL`, `TL`), encoded constructors (`dSE`, `eS
   `reflTC`, `recIdTC`, `inlTC`, `inrTC`, `recSumTC`, `recZeroTC`, `starTC`, `recOneTC`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268.TypeTheory
 
@@ -68,7 +68,7 @@ theorem sEncInj {X : SimplicialSchema.{0}} (e : SEnc X) {x₁ x₂ : X} (h₁ : 
   congrArg Subtype.val (e.inj h)
 
 /-- Predicate stating that a schema morphism preserves canonical attribute codes. -/
-def PresS {X Y : SimplicialSchema.{0}} (eX : SEnc X) (eY : SEnc Y) (f : X ⟶ Y) : Prop :=
+@[expose] def PresS {X Y : SimplicialSchema.{0}} (eX : SEnc X) (eY : SEnc Y) (f : X ⟶ Y) : Prop :=
   ∀ (A : X) (hA : IsAttr X A), eY.enc ⟨f A, f.map_isAttr hA⟩ = eX.enc ⟨A, hA⟩
 
 /-- Schema morphisms inducing equal `SEnc` attribute codes on `Y` are equal. -/
@@ -83,8 +83,8 @@ theorem presSExt {X Y : SimplicialSchema.{0}} {eX : SEnc X} {eY : SEnc Y} {f g :
   extAttrEnc eY fun A hA ↦ (hf A hA).trans (hg A hA).symm
 
 /-- Identity schema morphism preserves any attribute encoding. -/
-theorem presSId {X : SimplicialSchema.{0}} (eX : SEnc X) : PresS eX eX (𝟙 X) :=
-  fun _ _ ↦ rfl
+theorem presSId {X : SimplicialSchema.{0}} (eX : SEnc X) : PresS eX eX (𝟙 X) := by
+  let _ := eX.enc; exact fun _ _ ↦ rfl
 
 /-- Composition of code-preserving schema morphisms preserves attribute codes. -/
 theorem presSCmp {X Y Z : SimplicialSchema.{0}} {eX : SEnc X} {eY : SEnc Y} {eZ : SEnc Z}
@@ -99,11 +99,11 @@ theorem presSInv {X Y : SimplicialSchema.{0}} {eX : SEnc X} {eY : SEnc Y} (e : X
   congr 1; exact Subtype.ext (DFunLike.congr_fun e.inv_hom_id B)
 
 /-- Existence of a code-preserving isomorphism between two encoded schemas. -/
-def SC {X Y : SimplicialSchema.{0}} (eX : SEnc X) (eY : SEnc Y) : Prop :=
+@[expose] def SC {X Y : SimplicialSchema.{0}} (eX : SEnc X) (eY : SEnc Y) : Prop :=
   ∃ e : X ≅ Y, PresS eX eY e.hom
 
 /-- Chosen code-preserving schema isomorphism witnessing `SC eX eY`. -/
-noncomputable def sIso {X Y : SimplicialSchema.{0}} {eX : SEnc X} {eY : SEnc Y}
+@[expose] noncomputable def sIso {X Y : SimplicialSchema.{0}} {eX : SEnc X} {eY : SEnc Y}
     (h : SC eX eY) : X ≅ Y := Classical.choose h
 
 /-- The chosen isomorphism `sIso h` preserves attribute codes. -/
@@ -153,7 +153,8 @@ structure REnc {X : SimplicialSchema.{0}} (J : RelCat X) where
 codes. -/
 theorem reEq {X : SimplicialSchema.{0}} {K : RelCat X} (eK : REnc K) {a b : X}
     (ha : IsAttr X a) (hb : IsAttr X b) (hab : a = b) {u : K.obj.obj a} {v : K.obj.obj b}
-    (huv : HEq u v) : eK.enc ha u = eK.enc hb v := by subst hab; cases huv; rfl
+    (huv : HEq u v) : eK.enc ha u = eK.enc hb v := by
+  let _ := eK.enc ha u; subst hab; cases huv; rfl
 
 private theorem reMEq {X : Sch} {K : RelCat X} (eK : REnc K) {a b : X} (hab : a = b)
     (ha : IsAttr X a) (hb : IsAttr X b) (u : K.obj.obj a) :
@@ -161,12 +162,12 @@ private theorem reMEq {X : Sch} {K : RelCat X} (eK : REnc K) {a b : X} (hab : a 
   subst hab; rw [rel_map_eqToHom_self]
 
 /-- Pullback of a relational-instance fiber encoding along a schema morphism `f : X ⟶ Y`. -/
-def subE {X Y : SimplicialSchema.{0}} (f : X ⟶ Y) {J : RelCat Y} (eJ : REnc J) :
+@[expose] def subE {X Y : SimplicialSchema.{0}} (f : X ⟶ Y) {J : RelCat Y} (eJ : REnc J) :
     REnc (substInstance f J) :=
   ⟨fun hA v ↦ eJ.enc (f.map_isAttr hA) v, fun hA ↦ eJ.inj (f.map_isAttr hA)⟩
 
 /-- Predicate stating that a morphism of relational instances preserves fiber codes. -/
-def PresR {X : SimplicialSchema.{0}} {J₁ J₂ : RelCat X} (e₁ : REnc J₁) (e₂ : REnc J₂)
+@[expose] def PresR {X : SimplicialSchema.{0}} {J₁ J₂ : RelCat X} (e₁ : REnc J₁) (e₂ : REnc J₂)
     (α : J₁ ⟶ J₂) : Prop :=
   ∀ {A : X} (hA : IsAttr X A) (v : J₁.obj.obj A), e₂.enc hA (α.hom.app A v) = e₁.enc hA v
 
@@ -178,7 +179,7 @@ theorem presRExt {X : SimplicialSchema.{0}} {J₁ J₂ : RelCat X} {e₁ : REnc 
 
 /-- Identity morphism in `RelCat X` preserves any fiber encoding. -/
 theorem presRId {X : SimplicialSchema.{0}} {J : RelCat X} (eJ : REnc J) :
-    PresR eJ eJ (𝟙 J) := fun _ _ ↦ rfl
+    PresR eJ eJ (𝟙 J) := by intro _ hA v; let _ := eJ.enc hA v; rfl
 
 /-- Composition of code-preserving morphisms in `RelCat X` preserves fiber codes. -/
 theorem presRCmp {X : SimplicialSchema.{0}} {J₁ J₂ J₃ : RelCat X} {e₁ : REnc J₁}
@@ -196,11 +197,12 @@ theorem presRInv {X : SimplicialSchema.{0}} {J₁ J₂ : RelCat X} {e₁ : REnc 
     rw [h2] at h1; exact h1.symm
 
 /-- Existence of a fiber-code-preserving isomorphism in `RelCat X`. -/
+@[expose]
 def RC {X : SimplicialSchema.{0}} {J₁ J₂ : RelCat X} (e₁ : REnc J₁) (e₂ : REnc J₂) : Prop :=
   ∃ e : J₁ ≅ J₂, PresR e₁ e₂ e.hom
 
 /-- Chosen fiber-code-preserving isomorphism witnessing `RC e₁ e₂`. -/
-noncomputable def rIso {X : SimplicialSchema.{0}} {J₁ J₂ : RelCat X} {e₁ : REnc J₁}
+@[expose] noncomputable def rIso {X : SimplicialSchema.{0}} {J₁ J₂ : RelCat X} {e₁ : REnc J₁}
     {e₂ : REnc J₂} (h : RC e₁ e₂) : J₁ ≅ J₂ := Classical.choose h
 
 /-- The chosen isomorphism `rIso h` preserves fiber codes. -/
@@ -230,11 +232,11 @@ theorem rIso_rcRf {X : SimplicialSchema.{0}} {J : RelCat X} (eJ : REnc J) :
     (rIso (rcRf eJ)).hom = 𝟙 J := (rUniq (rcRf eJ) (presRId eJ)).symm
 
 /-- Relative fiber-code equivalence `RO f e₁ e₂` meaning `RC e₁ (subE f e₂)`. -/
-def RO {X Y : SimplicialSchema.{0}} (f : X ⟶ Y) {J₁ : RelCat X} {J₂ : RelCat Y}
+@[expose] def RO {X Y : SimplicialSchema.{0}} (f : X ⟶ Y) {J₁ : RelCat X} {J₂ : RelCat Y}
     (e₁ : REnc J₁) (e₂ : REnc J₂) : Prop := RC e₁ (subE f e₂)
 
 /-- Chosen relative isomorphism `J₁ ≅ substInstance f J₂` witnessing `RO f e₁ e₂`. -/
-noncomputable def roIso {X Y : SimplicialSchema.{0}} {f : X ⟶ Y} {J₁ : RelCat X}
+@[expose] noncomputable def roIso {X Y : SimplicialSchema.{0}} {f : X ⟶ Y} {J₁ : RelCat X}
     {J₂ : RelCat Y} {e₁ : REnc J₁} {e₂ : REnc J₂} (h : RO f e₁ e₂) :
     J₁ ≅ substInstance f J₂ := rIso h
 
@@ -300,7 +302,7 @@ theorem rcSTOn {X Y : SimplicialSchema.{0}} {f : X ⟶ Y} {J₁ J₂ : RelCat X}
 /-- Reflexivity of `RO` over the canonical identity schema equivalence `scRf eX`. -/
 theorem ro_refl {X : SimplicialSchema.{0}} (eX : SEnc X) {J : RelCat X} (eJ : REnc J) :
     RO (sIso (scRf eX)).hom eJ eJ := by
-  rw [sIso_scRf]; exact rcSy (rcSId eJ)
+  rw [sIso_scRf eX]; exact rcSy (rcSId eJ)
 
 /-- Convert `RC e₁ e₂` into `RO (sIso (scRf eX)).hom e₁ e₂`. -/
 theorem ro_id_of_rc {X : SimplicialSchema.{0}} (eX : SEnc X) {J₁ J₂ : RelCat X}
@@ -476,7 +478,7 @@ end Papers.arxiv_1406_6268.TypeTheory
 
 end
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268.TypeTheory
 
@@ -756,7 +758,7 @@ theorem termSubPres {X Y : SimplicialSchema.{0}} (f : X ⟶ Y) : RO f (tmR X) (t
 
 /-- Coherence relation `TC hS hJ t₁ t₂` equating full tuples `t₁ : Trm J₁` and `t₂ : Trm J₂`
 across `sIso hS` and `roIso hJ`. -/
-def TC {X Y : SimplicialSchema.{0}} {eX : SEnc X} {eY : SEnc Y} (hS : SC eX eY)
+@[expose] def TC {X Y : SimplicialSchema.{0}} {eX : SEnc X} {eY : SEnc Y} (hS : SC eX eY)
     {J₁ : RelCat X} {J₂ : RelCat Y} {e₁ : REnc J₁} {e₂ : REnc J₂}
     (hJ : RO (sIso hS).hom e₁ e₂) (t₁ : Trm J₁) (t₂ : Trm J₂) : Prop :=
   t₁ ≫ (roIso hJ).hom = substTrm (sIso hS).hom t₂
@@ -831,7 +833,7 @@ theorem tcEx {X₁ X₂ : SimplicialSchema.{0}} {eX₁ : SEnc X₁} {eX₂ : SEn
   rw [Category.assoc, (roIso hJ).inv_hom_id, Category.comp_id]
 
 /-- Schema-morphism lift relation `SL eX eY f eX₀ eY₀ f₀` up to code-preserving isomorphisms. -/
-def SL {X Y : SimplicialSchema.{0}} (eX : SEnc X) (eY : SEnc Y) (f : X ⟶ Y)
+@[expose] def SL {X Y : SimplicialSchema.{0}} (eX : SEnc X) (eY : SEnc Y) (f : X ⟶ Y)
     {X₀ Y₀ : SimplicialSchema.{0}} (eX₀ : SEnc X₀) (eY₀ : SEnc Y₀) (f₀ : X₀ ⟶ Y₀) : Prop :=
   ∃ (hX : SC eX eX₀) (hY : SC eY₀ eY), f = (sIso hX).hom ≫ f₀ ≫ (sIso hY).hom
 
@@ -867,7 +869,7 @@ theorem slU {X₁ Y₁ X₂ Y₂ X₀₁ Y₀₁ X₀₂ Y₀₂ : SimplicialSch
     ← Category.assoc, ← heX, Category.assoc]
 
 /-- Full-tuple lift relation `TL eX eJ tm eX₀ eJ₀ tm₀` up to coherent isomorphisms. -/
-def TL {X : SimplicialSchema.{0}} (eX : SEnc X) {J : RelCat X} (eJ : REnc J) (tm : Trm J)
+@[expose] def TL {X : SimplicialSchema.{0}} (eX : SEnc X) {J : RelCat X} (eJ : REnc J) (tm : Trm J)
     {X₀ : SimplicialSchema.{0}} (eX₀ : SEnc X₀) {J₀ : RelCat X₀} (eJ₀ : REnc J₀)
     (tm₀ : Trm J₀) : Prop :=
   ∃ (hX : SC eX eX₀) (hJ : RO (sIso hX).hom eJ eJ₀), TC hX hJ tm tm₀
@@ -1398,7 +1400,7 @@ theorem liftElCoh {X Y : SimplicialSchema.{0}} {eX : SEnc X} {eY : SEnc Y} (hX :
   have hid : (roIso hIc).hom = 𝟙 (subI f I) := (rUniq hIc (presRId _)).symm
   have hc : (elementsIso (roIso hIc)).hom ≫ (liftIso (sIso hX) I).hom = liftHom f I := by
     ext e; simp [elementsIso_hom, hid, liftIso_hom]; rfl
-  rw [← hl, hc]; exact rcRf _
+  rw [← hl, hc]; exact rcRf (subE (liftHom (sIso hX).hom I) eG)
 
 /-- Substitution of `piProd` along a display morphism preserves fiber codes. -/
 theorem piSubPres_ro {X Y : SimplicialSchema.{0}} {f : X ⟶ Y} (hf : IsDisplay f) {J : RelCat Y}

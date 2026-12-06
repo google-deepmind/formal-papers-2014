@@ -73,32 +73,33 @@ Systems* (`arXiv:1406.6167v1`), proved under standard Lean axioms:
 ## Source correspondence
 
 Corresponds to `Consensus_RHC_one_column.tex` (`arXiv:1406.6167v1`):
-- Section 4.2 (`\label{lemma_special_G_i}`): `hermitian_lyap_lqr_sub_eq`,
+- Section 4.2, Lemma 4 (`Consensus_RHC_one_column.tex:421-428`): `hermitian_lyap_lqr_sub_eq`,
   `lemma_special_G_i_posSemidef`, `lemma_special_G_i_posDef`, `closedLoop_lyap_sub_eq`.
-- Section 4.2 (`\label{lemma_delta_auxiliary}`): `euclidOpNormBound`, `rhcDelta_euclid_bound`.
-- Section 4.2 (`\label{col_sufficient_LTI}`): `col_sufficient_LTI_direct`,
+- Section 4.2, Lemma 5 (`Consensus_RHC_one_column.tex:458-464`): `euclidOpNormBound`,
+  `rhcDelta_euclid_bound`.
+- Section 4.2, Theorem 3 (`Consensus_RHC_one_column.tex:406-414`): `col_sufficient_LTI_direct`,
   `col_sufficient_LTI_norm`.
-- Section 4.3 (`\label{cor_consensus_1D}`): `riccati1D`, `delta1D`, `riccati1D_eq_riccatiIter`,
-  `delta1D_eq_rhcDelta`, `theta1D`, `cor_consensus_1D`, `cor_consensus_1D_of_ne_zero`,
-  `finOne_closedLoop_charpoly_isRoot_iff`.
+- Section 4.3, Corollary 1 (`Consensus_RHC_one_column.tex:515-525`): `riccati1D`, `delta1D`,
+  `riccati1D_eq_riccatiIter`, `delta1D_eq_rhcDelta`, `theta1D`, `cor_consensus_1D`,
+  `cor_consensus_1D_of_ne_zero`, `finOne_closedLoop_charpoly_isRoot_iff`.
 
 ## Formalization notes
 
 Several statements in Sections 4.2–4.3 of `Consensus_RHC_one_column.tex` require repairs recorded
-here and in `Papers/arxiv-1406.6167/README.md` (`## Formalization Notes`):
-- `\label{lemma_special_G_i}`: strict definiteness fails on `‖μ - 1‖ = 1` (`lambdaBar μ = 0`,
+here and in `README.md` (`## Formalization Notes`):
+- Lemma 4: strict definiteness fails on `‖μ - 1‖ = 1` (`lambdaBar μ = 0`,
   `exists_boundary_lemma_special_G_i_witness`), and `(QN - riccatiIter A B Q R QN 1).PosDef` does
   not force `(P₁ - P₀).PosDef` when `A = 0`; the repaired lemmas use `P - riccatiStep A B Q R P`.
-- `\label{lemma_delta_auxiliary}`: `rhcDelta` is generally non-symmetric, spectral radius does not
+- Lemma 5: `rhcDelta` is generally non-symmetric, spectral radius does not
   bound one-step norms, and the sum omits `l = 0`; `rhcDelta_euclid_bound` gives the sound bound.
-- `\label{col_sufficient_LTI}`: mixes matrix quadratic forms with operator norms and omits `l = 0`;
+- Theorem 3: mixes matrix quadratic forms with operator norms and omits `l = 0`;
   `col_sufficient_LTI_direct` and `col_sufficient_LTI_norm` give sound sufficient conditions.
-- `\label{cor_consensus_1D}`: `θ_i` and eq. (22) omit `l = 0` and
+- Corollary 1: `θ_i` and eq. (22) omit `l = 0` and
   `b^2 / (r + b^2 p₁)`, misplace `a_{ci}^2`, omit `μ = 1` / `b = 0` guards, and flip the sign of
   `(1 - μ) b^2 δ₁`; `cor_consensus_1D` and `finOne_closedLoop_charpoly_isRoot_iff` repair these.
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix ComplexOrder
 
@@ -118,11 +119,11 @@ private lemma isSymm_transpose_mul_mul {n m : Type*} [Fintype m] (M : Matrix m n
   rw [Matrix.IsSymm, Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose,
     hS.eq, Matrix.mul_assoc]
 
-private lemma posSemidef_transpose_mul_mul {n m : Type*} [Finite n] [Fintype m]
+private lemma posSemidef_transpose_mul_mul {n m : Type*} [Fintype m]
     (M : Matrix m n ℝ) {S : Matrix m m ℝ} (hS : S.PosSemidef) : (Mᵀ * S * M).PosSemidef := by
   rw [← Matrix.conjTranspose_eq_transpose_of_trivial]; exact hS.conjTranspose_mul_mul_same M
 
-private lemma posSemidef_mul_mul_transpose {n m : Type*} [Finite n] [Fintype m]
+private lemma posSemidef_mul_mul_transpose {n m : Type*} [Fintype m]
     (M : Matrix n m ℝ) {S : Matrix m m ℝ} (hS : S.PosSemidef) : (M * S * Mᵀ).PosSemidef := by
   rw [← Matrix.conjTranspose_eq_transpose_of_trivial]; exact hS.mul_mul_conjTranspose_same M
 
@@ -309,7 +310,7 @@ end PrivateHelpers
 section HermitianLQR
 
 /-- Real auxiliary scalar `lambdaBar μ = 2 * μ.re - ‖μ‖ ^ 2 = 1 - ‖μ - 1‖ ^ 2`. -/
-noncomputable def lambdaBar (μ : ℂ) : ℝ := 2 * μ.re - ‖μ‖ ^ 2
+@[expose] noncomputable def lambdaBar (μ : ℂ) : ℝ := 2 * μ.re - ‖μ‖ ^ 2
 
 /-- Definitional formula for `lambdaBar`. -/
 theorem lambdaBar_def (μ : ℂ) : lambdaBar μ = 2 * μ.re - ‖μ‖ ^ 2 := rfl
@@ -335,9 +336,9 @@ theorem lambdaBar_pos_iff (μ : ℂ) : 0 < lambdaBar μ ↔ ‖μ - 1‖ < 1 := 
   have h := one_sub_lambdaBar_eq_norm_sq μ
   refine ⟨fun hlb ↦ ?_, fun hlt ↦ ?_⟩ <;> nlinarith [norm_nonneg (μ - 1)]
 
-/-- Exact complex Hermitian LQR Lyapunov identity decomposing
-`P.map ofReal - Aμᴴ * P.map ofReal * Aμ` in terms of `Q`, `P - riccatiStep A B Q R P`, and
-`Kᵀ * R * K`. -/
+/-- Lemma 4 (eq. (18), `Consensus_RHC_one_column.tex:421-428`):
+complex Hermitian LQR Lyapunov identity decomposing `P.map ofReal - Aμᴴ * P.map ofReal * Aμ`
+in terms of `Q`, `P - riccatiStep A B Q R P`, and `Kᵀ * R * K`. -/
 theorem hermitian_lyap_lqr_sub_eq {n m : Type*} [Fintype n] [Fintype m] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n n ℝ)
     {R : Matrix m m ℝ} {P : Matrix n n ℝ} (hP : P.PosSemidef) (hR : R.PosDef) (μ : ℂ) :
@@ -400,8 +401,8 @@ private lemma lemma_special_G_i_residual_eq {n m : Type*} [Fintype n] [Fintype m
   intro K lbar Aμ; have hid := hermitian_lyap_lqr_sub_eq A B Q hP hR μ
   dsimp only at hid; rw [hid]; abel
 
-/-- Repaired semidefinite form of the complex Hermitian LQR Lyapunov inequality: when
-`‖μ - 1‖ ≤ 1` and `(P - Matrix.riccatiStep A B Q R P).PosSemidef`, the residual matrix is
+/-- Lemma 4 (`Consensus_RHC_one_column.tex:421-428`), semidefinite:
+when `‖μ - 1‖ ≤ 1` and `(P - Matrix.riccatiStep A B Q R P).PosSemidef`, the residual matrix is
 positive semidefinite. -/
 theorem lemma_special_G_i_posSemidef {n m : Type*} [Fintype n] [Fintype m] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n n ℝ)
@@ -418,9 +419,9 @@ theorem lemma_special_G_i_posSemidef {n m : Type*} [Fintype n] [Fintype m] [Deci
     (posSemidef_map_ofReal hmono)).add (posSemidef_smul_real_complex (sq_nonneg _)
     (posSemidef_map_ofReal (posSemidef_transpose_mul_mul K hR.posSemidef)))
 
-/-- Repaired strict positive-definite form of the complex Hermitian LQR Lyapunov inequality: when
-`‖μ - 1‖ < 1` and `(P - Matrix.riccatiStep A B Q R P).PosDef`, the residual matrix is positive
-definite. -/
+/-- Lemma 4 (`Consensus_RHC_one_column.tex:421-428`), strict form:
+when `‖μ - 1‖ < 1` and `(P - Matrix.riccatiStep A B Q R P).PosDef`, the residual matrix is
+positive definite. -/
 theorem lemma_special_G_i_posDef {n m : Type*} [Fintype n] [Fintype m] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q : Matrix n n ℝ)
     {R : Matrix m m ℝ} {P : Matrix n n ℝ} (hP : P.PosSemidef) (hR : R.PosDef)
@@ -461,7 +462,7 @@ section DeltaAuxiliary
 
 /-- A real square matrix `M` satisfies a Euclidean `ℓ₂` operator-norm bound `c` if
 `‖WithLp.toLp 2 (M *ᵥ x)‖ ≤ c * ‖WithLp.toLp 2 x‖` for every `x : n → ℝ`. -/
-def euclidOpNormBound {n : Type*} [Fintype n] (M : Matrix n n ℝ) (c : ℝ) : Prop :=
+@[expose] def euclidOpNormBound {n : Type*} [Fintype n] (M : Matrix n n ℝ) (c : ℝ) : Prop :=
   ∀ x : n → ℝ, ‖WithLp.toLp 2 (M *ᵥ x)‖ ≤ c * ‖WithLp.toLp 2 x‖
 
 /-- Definitional formula for `euclidOpNormBound`. -/
@@ -495,8 +496,8 @@ theorem dotProduct_mulVec_le_of_euclidOpNormBound {n : Type*} [Fintype n]
     _ = c * (‖u‖ ^ 2) := by ring
     _ = c * (x ⬝ᵥ x) := by rw [norm_toLp_two_sq]
 
-/-- Repaired Euclidean `ℓ₂` operator-norm bound on the auxiliary backward sequence
-`rhcDelta A B Q QN R 1 s` over the full geometric range `0 .. s - 1`. -/
+/-- Lemma 5 (`Consensus_RHC_one_column.tex:458-464`, repaired):
+Euclidean `ℓ₂` operator-norm bound on `rhcDelta A B Q QN R 1 s` over `0 .. s - 1`. -/
 theorem rhcDelta_euclid_bound {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q QN : Matrix n n ℝ) (R : Matrix m m ℝ)
     (s : ℕ) {ρbar nQ nQN : ℝ} (hρ_nn : 0 ≤ ρbar)
@@ -537,10 +538,8 @@ end DeltaAuxiliary
 
 section GeneralLTISufficient
 
-/-- Backward Loewner monotonicity propagation: if `Q.PosSemidef`, `QN.PosSemidef`, `R.PosDef`, and
-`(QN - Matrix.riccatiIter A B Q R QN 1).PosSemidef`, then
-`(Matrix.riccatiIter A B Q R QN k - Matrix.riccatiIter A B Q R QN (k + 1)).PosSemidef` for all `k`.
--/
+/-- Lemma 3 (`Consensus_RHC_one_column.tex:417-419`):
+backward Loewner monotonicity propagation for `Matrix.riccatiIter A B Q R QN`. -/
 theorem posSemidef_riccatiIter_sub_succ {n m : Type*} [Fintype n] [Fintype m] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) {Q QN : Matrix n n ℝ} {R : Matrix m m ℝ}
     (hQ : Q.PosSemidef) (hQN : QN.PosSemidef) (hR : R.PosDef)
@@ -572,7 +571,7 @@ theorem posDef_riccatiIter_of_posDef {n m : Type*} [Fintype n] [Fintype m] [Deci
 for graph-Laplacian eigenvalue parameter `μ` in general LTI distributed RHC, where
 `P₁ = Matrix.riccatiIter A B Q R QN (N - 1)`, `Δ₁ = rhcDelta A B Q QN R 1 (N - 1)`,
 `K = Matrix.lqrGain A B R P₁`, and `S = Matrix.lqrControlHessian B R P₁`. -/
-noncomputable def rhcClosedLoopMode {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n]
+@[expose] noncomputable def rhcClosedLoopMode {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n]
     [DecidableEq m] (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q QN : Matrix n n ℝ)
     (R : Matrix m m ℝ) (N : ℕ) (μ : ℂ) : Matrix n n ℂ :=
   let P₁ := Matrix.riccatiIter A B Q R QN (N - 1)
@@ -605,8 +604,9 @@ lemma rhcClosedLoopMode_apply {n m : Type*} [Fintype n] [Fintype m] [DecidableEq
           (Matrix.riccatiIter A B Q R QN (N - 1)))⁻¹ *
           Bᵀ * rhcDelta A B Q QN R 1 (N - 1)))).map Complex.ofRealHom := rfl
 
-/-- Repaired direct matrix-quadratic sufficient condition for Schur stability of the closed-loop
-mode matrix `M_μ = rhcClosedLoopMode A B Q QN R N μ` for general LTI systems. -/
+/-- Theorem 3 (`Consensus_RHC_one_column.tex:406-414`), direct form:
+matrix-quadratic sufficient condition for Schur stability of
+`M_μ = rhcClosedLoopMode A B Q QN R N μ` for general LTI systems. -/
 theorem col_sufficient_LTI_direct {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n]
     [DecidableEq m] (A : Matrix n n ℝ) (B : Matrix n m ℝ) {Q QN : Matrix n n ℝ} {R : Matrix m m ℝ}
     (hQ : Q.PosDef) (hQN : QN.PosSemidef) (hR : R.PosDef) {N : ℕ} (hN : 0 < N)
@@ -732,8 +732,8 @@ theorem col_sufficient_LTI_direct {n m : Type*} [Fintype n] [Fintype m] [Decidab
       (posSemidef_smul_real_complex (sq_nonneg _) (posSemidef_map_ofReal hRem_psd))
   exact ⟨hLyap_pos, fun ζ hζ ↦ norm_lt_one_of_posDef_stein (posDef_map_ofReal hP₁_pos) hLyap_pos hζ⟩
 
-/-- Repaired Euclidean-norm sufficient condition for Schur stability of the closed-loop mode
-matrix `M_μ` using `rhcDelta_euclid_bound` and quadratic operator bounds `nSinv`, `nXi`. -/
+/-- Theorem 3 (`Consensus_RHC_one_column.tex:406-414`), norm form:
+Euclidean-norm sufficient condition for Schur stability of `M_μ` using `rhcDelta_euclid_bound`. -/
 theorem col_sufficient_LTI_norm {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n]
     [DecidableEq m] [Nonempty n] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
     {Q QN : Matrix n n ℝ} {R : Matrix m m ℝ}
@@ -811,8 +811,9 @@ theorem col_sufficient_LTI_norm {n m : Type*} [Fintype n] [Fintype m] [Decidable
           (2 * ‖μ - 1‖ ^ 2) • M₁ - M₂) by abel]
   exact hcond.add_posSemidef hgap_psd
 
-/-- Variant of `col_sufficient_LTI_norm` accepting `euclidOpNormBound` hypotheses directly for
-`B * S⁻¹ * Bᵀ` and `Abarᵀ * P₁ * B * S⁻¹ * Bᵀ * P₁ * Abar`. -/
+/-- Theorem 3 (`Consensus_RHC_one_column.tex:406-414`), operator-norm
+variant accepting `euclidOpNormBound` for `B * S⁻¹ * Bᵀ` and
+`Abarᵀ * P₁ * B * S⁻¹ * Bᵀ * P₁ * Abar`. -/
 theorem col_sufficient_LTI_norm_of_euclidOpNormBound {n m : Type*} [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m] [Nonempty n] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
     {Q QN : Matrix n n ℝ} {R : Matrix m m ℝ}
@@ -852,7 +853,7 @@ section OneDimensionalSufficient
 
 /-- Scalar backward Riccati recurrence for one-dimensional agent dynamics
 `x(k + 1) = a x(k) + b u(k)`. -/
-noncomputable def riccati1D (a b q qN r : ℝ) : ℕ → ℝ
+@[expose] noncomputable def riccati1D (a b q qN r : ℝ) : ℕ → ℝ
   | 0 => qN
   | s + 1 => a ^ 2 * r * riccati1D a b q qN r s / (r + b ^ 2 * riccati1D a b q qN r s) + q
 
@@ -875,7 +876,7 @@ lemma riccati1D_succ (a b q qN r : ℝ) (s : ℕ) :
       a ^ 2 * r * riccati1D a b q qN r s / (r + b ^ 2 * riccati1D a b q qN r s) + q := rfl
 
 /-- Scalar backward auxiliary recurrence `delta1D` for one-dimensional agent dynamics. -/
-noncomputable def delta1D (a b q qN r : ℝ) : ℕ → ℝ
+@[expose] noncomputable def delta1D (a b q qN r : ℝ) : ℕ → ℝ
   | 0 => -qN
   | s + 1 => a * r * delta1D a b q qN r s / (r + b ^ 2 * riccati1D a b q qN r s) - q
 
@@ -1065,7 +1066,7 @@ theorem abs_delta1D_le {a b q qN r : ℝ} (hq : 0 ≤ q) (hqN : 0 ≤ qN) (hr : 
 /-- One-dimensional consensus margin threshold
 `theta1D ac μ = (√((1 - ac ^ 2) * μ.im ^ 2 + (1 - μ.re) ^ 2) - |1 - μ.re| * |ac|) / ‖1 - μ‖ ^ 2`.
 -/
-noncomputable def theta1D (ac : ℝ) (μ : ℂ) : ℝ :=
+@[expose] noncomputable def theta1D (ac : ℝ) (μ : ℂ) : ℝ :=
   (Real.sqrt ((1 - ac ^ 2) * μ.im ^ 2 + (1 - μ.re) ^ 2) - |1 - μ.re| * |ac|) / ‖1 - μ‖ ^ 2
 
 /-- Definitional formula for `theta1D`. -/
@@ -1180,10 +1181,9 @@ private lemma cor_consensus_1D_signed {a b q qN r : ℝ} (hq : 0 < q) (hqN : 0 <
       field_simp [(by exact_mod_cast hden.ne' : ((r : ℂ) + (b : ℂ) ^ 2 * (p₁ : ℂ)) ≠ 0)]
     rwa [heq]
 
-/-- Repaired one-dimensional sufficient consensus criterion: for `0 < q`, `0 < qN`, `0 < r`,
-`0 < N`, and `riccati1D a b q qN r 1 < qN`, every complex graph-Laplacian parameter `μ` satisfying
-either `μ = 1` or `b ^ 2 * D / (r + b ^ 2 * p₁) < theta1D ac μ` yields closed-loop scalar
-eigenvalue strictly inside the open unit disc. -/
+/-- Corollary 1 (`Consensus_RHC_one_column.tex:515-525`), repaired:
+for `0 < q`, `0 < qN`, `0 < r`, `0 < N`, and `riccati1D a b q qN r 1 < qN`, every `μ` with
+`μ = 1` or `b ^ 2 * D / (r + b ^ 2 * p₁) < theta1D ac μ` gives closed-loop modulus `< 1`. -/
 theorem cor_consensus_1D {a b q qN r : ℝ} (hq : 0 < q) (hqN : 0 < qN) (hr : 0 < r)
     {N : ℕ} (hN : 0 < N) (hmono : riccati1D a b q qN r 1 < qN) (μ : ℂ)
     (hcond :
@@ -1200,8 +1200,8 @@ theorem cor_consensus_1D {a b q qN r : ℝ} (hq : 0 < q) (hqN : 0 < qN) (hr : 0 
   simpa only [Complex.ofReal_neg, Complex.ofReal_one, neg_one_mul, neg_mul, one_mul,
     ← sub_eq_add_neg] using h
 
-/-- Positive-sign counterpart of `cor_consensus_1D` for
-`((a * r : ℂ) + (1 - μ) * b ^ 2 * δ₁) / (r + b ^ 2 * p₁)`. -/
+/-- Corollary 1 (`Consensus_RHC_one_column.tex:515-525`) positive-sign
+counterpart for `((a * r : ℂ) + (1 - μ) * b ^ 2 * δ₁) / (r + b ^ 2 * p₁)`. -/
 theorem cor_consensus_1D_add {a b q qN r : ℝ} (hq : 0 < q) (hqN : 0 < qN) (hr : 0 < r)
     {N : ℕ} (hN : 0 < N) (hmono : riccati1D a b q qN r 1 < qN) (μ : ℂ)
     (hcond :
@@ -1215,8 +1215,8 @@ theorem cor_consensus_1D_add {a b q qN r : ℝ} (hq : 0 < q) (hqN : 0 < qN) (hr 
         ((r : ℂ) + (b : ℂ) ^ 2 * (p₁ : ℂ))‖ < 1 := by
   simpa using cor_consensus_1D_signed hq hqN hr hN hmono μ hcond 1 (Or.inl rfl)
 
-/-- Cleared-denominator `b ≠ 0` form of `cor_consensus_1D`: when `b ≠ 0`, the bound
-`|ac| ^ (N - 1) * qN + ∑ l ∈ Finset.range (N - 1), |ac| ^ l * q < ((r + b ^ 2 * p₁) / b ^ 2) *
+/-- Corollary 1 (`Consensus_RHC_one_column.tex:515-525`), `b ≠ 0` form:
+when `b ≠ 0`, `|ac| ^ (N - 1) * qN + ∑ l < N - 1, |ac| ^ l * q < ((r + b ^ 2 * p₁) / b ^ 2) *
 theta1D ac μ` guarantees the open-unit-disc root bound. -/
 theorem cor_consensus_1D_of_ne_zero {a b q qN r : ℝ} (hb : b ≠ 0) (hq : 0 < q) (hqN : 0 < qN)
     (hr : 0 < r) {N : ℕ} (hN : 0 < N) (hmono : riccati1D a b q qN r 1 < qN) {μ : ℂ}
@@ -1279,8 +1279,8 @@ theorem finOne_closedLoop_charpoly_isRoot_iff (a b : ℝ) {q qN r : ℝ} (hq : 0
   change (Matrix.scalar (Fin 1) ζ - M_μ) 0 0 = 0 ↔ _
   simp only [Matrix.sub_apply, Matrix.scalar_apply, Matrix.diagonal_apply_eq, sub_eq_zero, hM00]
 
-/-- Combined `Fin 1 × Fin 1` root-modulus theorem combining `finOne_closedLoop_charpoly_isRoot_iff`
-and `cor_consensus_1D`. -/
+/-- Corollary 1 (`Consensus_RHC_one_column.tex:515-525`) root-modulus
+theorem combining `finOne_closedLoop_charpoly_isRoot_iff` and `cor_consensus_1D`. -/
 theorem finOne_closedLoop_isRoot_norm_lt_one (a b : ℝ) {q qN r : ℝ} (hq : 0 < q) (hqN : 0 < qN)
     (hr : 0 < r) {N : ℕ} (hN : 0 < N) (hmono : riccati1D a b q qN r 1 < qN) (μ : ℂ)
     (hcond :

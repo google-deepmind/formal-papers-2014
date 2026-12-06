@@ -785,7 +785,8 @@ theorem isSign_iff (ε : ℝ) : IsSign ε ↔ ε = -1 ∨ ε = 0 ∨ ε = 1 := b
 @[simp] theorem isSign_zero : IsSign 0 := Or.inr (Or.inl rfl)
 @[simp] theorem isSign_one : IsSign 1 := Or.inr (Or.inr rfl)
 
-/-- The exact 8-family list stated in the paper's one-dimensional optimal system theorem. -/
+/-- The exact 8-family list stated in Theorem 3.1 (Eq. (7), `main.tex:132-142`) of the
+paper's one-dimensional optimal system. -/
 def paperOptimalSet : Set RicciFlowLieAlgebra :=
   { X | ∃ a b : ℝ, a ≠ 0 ∧ b ≠ 0 ∧ X = genX 3 + a • genX 4 + b • genX 5 } ∪
   { X | ∃ ε a : ℝ, IsSign ε ∧ a ≠ 0 ∧ X = ε • genX 1 + genX 3 + a • genX 4 } ∪
@@ -808,8 +809,9 @@ theorem paperOptimalSet_def :
       { X | ∃ ε c ε' : ℝ, IsSign ε ∧ IsSign ε' ∧
         X = ε • genX 0 + c • genX 1 + ε' • genX 2 } := by rfl
 
-/-- The sharp repaired one-dimensional optimal system, retaining Families (1)–(7) verbatim and
-replacing Family (8) with the 13 irredundant representatives `(8a)`, `(8b)`, `(8c)`. -/
+/-- The sharp repaired one-dimensional optimal system for Theorem 3.1 (Eq. (7), `main.tex:132-142`),
+retaining Families (1)–(7) verbatim and replacing Family (8) with the 13 irredundant
+representatives `(8a)`, `(8b)`, `(8c)`. -/
 def repairedOptimalSet : Set RicciFlowLieAlgebra :=
   { X | ∃ a b : ℝ, a ≠ 0 ∧ b ≠ 0 ∧ X = genX 3 + a • genX 4 + b • genX 5 } ∪
   { X | ∃ ε a : ℝ, IsSign ε ∧ a ≠ 0 ∧ X = ε • genX 1 + genX 3 + a • genX 4 } ∪
@@ -1296,8 +1298,8 @@ private lemma repairedOptimalSet_distinct {X Y : RicciFlowLieAlgebra}
     | 4 => rw [hx4, hy4]
     | 5 => rw [hx5, hy5]
 
-/-- Repaired one-dimensional optimal system theorem for the symmetry Lie algebra of the
-two-dimensional Ricci flow equation. -/
+/-- Theorem 3.1 (repaired, Eq. (7), `main.tex:132-142`): one-dimensional optimal system theorem
+for the symmetry Lie algebra of the two-dimensional Ricci flow equation. -/
 theorem isOptimalOneDimSystem_repairedOptimalSet :
     IsOptimalOneDimSystem adjointAutGroup repairedOptimalSet := by
   rw [isOptimalOneDimSystem_def]
@@ -1305,7 +1307,8 @@ theorem isOptimalOneDimSystem_repairedOptimalSet :
   rintro X hX Y hY ⟨g, hg, c, hc, hXY⟩
   exact repairedOptimalSet_distinct hX hY hg hc hXY
 
-/-- Subalgebra-level formulation of the repaired one-dimensional optimal system theorem. -/
+/-- Theorem 3.1 (repaired, subalgebra formulation, Eq. (7), `main.tex:132-142`):
+one-dimensional optimal subalgebra system theorem for `RicciFlowLieAlgebra`. -/
 theorem isOptimalSubalgebraSystem_repairedOptimalSet :
     IsOptimalSubalgebraSystem adjointAutGroup
       (oneDimSubalgebras ℝ RicciFlowLieAlgebra)
@@ -1315,8 +1318,9 @@ theorem isOptimalSubalgebraSystem_repairedOptimalSet :
 
 /-! ### Completeness and Formalization Note 1 Disproofs for the Paper's Listed Optimal System -/
 
-/-- Every nonzero element of `RicciFlowLieAlgebra` is conjugate (up to nonzero scalar multiple)
-to an element of `paperOptimalSet`. -/
+/-- Theorem 3.1 (completeness of the paper's 8-family list `paperOptimalSet`, Eq. (7),
+`main.tex:132-142`): every nonzero element of `RicciFlowLieAlgebra` is conjugate (up to nonzero
+scalar multiple) to an element of `paperOptimalSet`. -/
 theorem forall_ne_zero_exists_mem_paperOptimalSet (X : RicciFlowLieAlgebra) (hX : X ≠ 0) :
     ∃ Y ∈ paperOptimalSet, ∃ g ∈ adjointAutGroup, ∃ c : ℝ, c ≠ 0 ∧ g X = c • Y := by
   obtain ⟨Y, hY, g, hg, c, hc, hEq⟩ := repairedOptimalSet_complete X hX

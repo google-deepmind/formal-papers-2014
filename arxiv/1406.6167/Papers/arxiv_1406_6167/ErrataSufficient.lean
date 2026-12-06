@@ -25,12 +25,12 @@ General Linear Multi-agent Systems* (`arXiv:1406.6167v1`), demonstrating the nec
 Theorem 3 and Corollary 1 repairs recorded in `Papers/arxiv-1406.6167/README.md`
 (`## Formalization Notes`):
 
-1. `erratum_thm3_counterexample` (`\label{col_sufficient_LTI}`): under the literal matrix-quadratic
-   and operator-norm readings of eq. (17) omitting `l = 0`, consensus can still fail on a
-   controllable 2D system over a 2-agent spanning-tree graph.
-2. `erratum_cor1_counterexample` (`\label{cor_consensus_1D}`): the 1D threshold `θ_i` and `l ≥ 1`
-   bound eq. (22) are satisfied by a controllable 1D system over a 2-agent spanning-tree graph that
-   fails to reach consensus.
+1. `erratum_thm3_counterexample` (Theorem 3, `Consensus_RHC_one_column.tex:406-414`): under the
+   literal matrix-quadratic and operator-norm readings of eq. (17) omitting `l = 0`, consensus can
+   still fail on a controllable 2D system over a 2-agent spanning-tree graph.
+2. `erratum_cor1_counterexample` (Corollary 1, `Consensus_RHC_one_column.tex:515-525`): the 1D
+   threshold `θ_i` and `l ≥ 1` bound eq. (22) are satisfied by a controllable 1D system over a
+   2-agent spanning-tree graph that fails to reach consensus.
 
 ## Main declarations
 
@@ -40,7 +40,8 @@ Theorem 3 and Corollary 1 repairs recorded in `Papers/arxiv-1406.6167/README.md`
 ## Source correspondence
 
 - `Consensus_RHC_one_column.tex` (`arXiv:1406.6167v1`):
-  - Section 4.2 (`\label{col_sufficient_LTI}`), Section 4.3 (`\label{cor_consensus_1D}`).
+  - Section 4.2 Theorem 3 (`Consensus_RHC_one_column.tex:406-414`), Section 4.3 Corollary 1
+    (`Consensus_RHC_one_column.tex:515-525`).
 -/
 
 public section

@@ -619,7 +619,7 @@ theorem norm_seriesRemR_le {a : ℝ} (ha : 0 < a) {q : ℝ → ℝ}
     rw [hz, tsum_zero, norm_zero, one_mul]
     exact div_nonneg (rhoOsc_nonneg a q N.natAbs) (Nat.cast_nonneg _)
 
-/-- **Lemma 4 (Eq. (3.16), Eq. (3.16), `main.tex:397–402`)**: for all sufficiently large `m`
+/-- **Lemma 4 (Eq. (3.16), `main.tex:397–402`)**: for all sufficiently large `m`
 and any normalized periodic eigenpair `(y, y')` at `λ ∈ {λ_{2m+1}, λ_{2m+2}}`, both `R(m)`
 (`seriesRemR` at `2m+2`) and repaired `R'(m)` (`seriesRemR` at `-(2m+2)`) satisfy `O(ρ(m) m⁻¹)`. -/
 theorem norm_seriesRemR_periodic_le {a : ℝ} (ha : 0 < a) {q : ℝ → ℝ}

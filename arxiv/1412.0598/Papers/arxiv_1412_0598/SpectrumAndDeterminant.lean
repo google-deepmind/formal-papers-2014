@@ -423,7 +423,8 @@ theorem friedrichsOperator_eq_smul_imp_zero_of_lt_spectralMin {φ : Torus3 → �
     exact sq_eq_zero_iff.mp this
   exact norm_eq_zero.mp hnorm0
 
-/-- Remark 1.7: for $\mu \ge 0$, $H_\mu(p)$ has no eigenvalue below $m(p)$. -/
+/-- **Remark 1.7** (label: `positivity`): for $\mu \ge 0$, $H_\mu(p)$ has no eigenvalue below
+$m(p)$. -/
 theorem no_eigenvalue_below_spectralMin {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {μ : ℝ} {p : Torus3} (hw : Continuous (dispersionSlice w p)) (hμ : 0 ≤ μ)
     {x : ℝ} (hx : x < spectralMin w p) :
@@ -618,8 +619,8 @@ theorem eigenfunctionProfile_is_eigenfunction {φ : Torus3 → ℝ} {w : Torus3 
       simp [ht0]
     exact hPhi.symm.trans hzero
 
-/-- **Lemma 2.2**: a number $z \notin \sigma_{\mathrm{ess}}(H_\mu(p))$ is an
-eigenvalue of $H_\mu(p)$ if and only if $\Delta(\mu, p; z) = 0$. -/
+/-- **Lemma 2.2** (label: `eigenvalue`): a number $z \notin \sigma_{\mathrm{ess}}(H_\mu(p))$ is
+an eigenvalue of $H_\mu(p)$ if and only if $\Delta(\mu, p; z) = 0$. -/
 theorem hasEigenvalue_iff_fredholmDet_eq_zero {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {μ : ℝ} {p : Torus3} (hφ : Continuous φ) (hw : Continuous (dispersionSlice w p))
     {z : ℂ} (hz : z ∉ ContinuousLinearMap.essentialSpectrum ℂ (friedrichsOperator φ w μ p)) :
@@ -778,7 +779,7 @@ theorem fredholmDetReal_strictMonoOn_Ioi {φ : Torus3 → ℝ} {w : Torus3 × To
   have hanti := omegaReal_strictAntiOn_Ioi hφ hw hφ_ne hx hy hxy
   nlinarith
 
-/-- As $x \to +\infty$, $\Delta(\mu, p; x) \to 1$. -/
+/-- As $x \to +\infty$, $\Delta(\mu, p; x) \to 1$ (Eq. (2.21), label: `lim`). -/
 theorem tendsto_fredholmDetReal_atTop {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     (μ : ℝ) {p : Torus3} (hφ : Continuous φ) (hw : Continuous (dispersionSlice w p)) :
     Tendsto (fredholmDetReal φ w μ p) atTop (𝓝 1) := by

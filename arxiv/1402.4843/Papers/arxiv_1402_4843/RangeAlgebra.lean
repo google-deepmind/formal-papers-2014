@@ -36,9 +36,10 @@ rules".
 
 ## Main results
 
-- Exact cardinality formula `IntRange.card_toFinset_of_le` unifying all four comparator pairs
-  via the `+1/2` / `-1/2` mnemonic penalty (`IntRange.adjustment_eq_half_sum`).
-- Promotion and reduction rules (`IntRange.toFinset_promoteRight`, `IntRange.toFinset_reduceLeft`)
+- Exact cardinality formula `IntRange.card_toFinset` / `IntRange.card_toFinset_of_nonneg` unifying
+  all four comparator pairs via the `+1/2` / `-1/2` mnemonic penalty
+  (`IntRange.adjustment_eq_half_sum`).
+- Promotion and reduction rules (`IntRange.promote_right_co`, `IntRange.reduce_left_co`)
   and canonical equivalence (`IntRange.toFinset_toCanonical`).
 - All ten common array-length rules, prefix/suffix exclusions, and `k`-element neighborhood rules
   around a position `p`.
@@ -201,7 +202,7 @@ theorem IntRange.card_toFinset (r : IntRange) :
 theorem IntRange.card_toFinset_of_nonneg (r : IntRange)
     (h : 0 ≤ r.rightBound - r.leftBound + r.adjustment) :
     (r.toFinset.card : ℤ) = r.rightBound - r.leftBound + r.adjustment := by
-  rw [IntRange.card_toFinset, Int.toNat_of_nonneg h]
+  rw [IntRange.card_toFinset r, Int.toNat_of_nonneg h]
 
 /-- Left reduction: switching left `≤` to `<` removes the left endpoint `u` from `u ≤ i < w`. -/
 theorem IntRange.reduce_left_co (u w : ℤ) :

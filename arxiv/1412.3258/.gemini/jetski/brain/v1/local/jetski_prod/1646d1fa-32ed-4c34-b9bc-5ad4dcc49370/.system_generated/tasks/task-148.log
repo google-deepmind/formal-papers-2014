@@ -1,0 +1,69 @@
+✔ [8990/8995] Built Papers.arxiv_1412_3258.Defs (6.3s)
+✔ [8992/8995] Built Papers.arxiv_1412_3258.TwoDivisibility (6.7s)
+✖ [8994/8995] Building Papers.arxiv_1412_3258.QuadraticTwist (6.7s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1412_3258/QuadraticTwist.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1412_3258/QuadraticTwist.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1412_3258/QuadraticTwist.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1412_3258/QuadraticTwist.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1412_3258/QuadraticTwist.setup.json --json
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:425:6: unexpected token 'noncomputable'; expected '[', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_dsimproc', 'builtin_simproc', 'cbv_simproc', 'def_eval_config_item', 'dsimproc', 'elab', 'elab_rules', 'infix', 'infixl', 'infixr', 'instance', 'macro', 'macro_rules', 'notation', 'notation3', 'postfix', 'prefix', 'simproc', 'syntax' or 'unif_hint'
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:427:16: unexpected token '{'; expected ':=', 'where' or '|'
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:452:6: failed to synthesize instance of type class
+  OfNat { P // (galoisPointEquiv E σ) P = -P } 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  { P // (galoisPointEquiv E σ) P = -P }
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:463:6: failed to synthesize instance of type class
+  HAdd { P // (galoisPointEquiv E σ) P = -P } { P // (galoisPointEquiv E σ) P = -P } ?m.54
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:474:6: failed to synthesize instance of type class
+  Neg { P // (galoisPointEquiv E σ) P = -P }
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:485:6: failed to synthesize instance of type class
+  HSub { P // (galoisPointEquiv E σ) P = -P } { P // (galoisPointEquiv E σ) P = -P } ?m.54
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:496:6: failed to synthesize instance of type class
+  HSMul ℕ { P // (galoisPointEquiv E σ) P = -P } ?m.41
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:507:6: failed to synthesize instance of type class
+  HSMul ℤ { P // (galoisPointEquiv E σ) P = -P } ?m.41
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:695:4: failed to synthesize instance of type class
+  Add { P // (galoisPointEquiv E σ) P = -P }
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:698:6: failed to synthesize instance of type class
+  Add { P // (galoisPointEquiv E σ) P = -P }
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:715:14: declaration uses `sorry`
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:729:8: declaration uses `sorry`
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:742:8: declaration uses `sorry`
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:830:6: failed to synthesize instance of type class
+  AddZero { P // (galoisPointEquiv E σ) P = -P }
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:924:4: failed to synthesize instance of type class
+  AddZero { R // (galoisPointEquiv E σ) R = -R }
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:938:26: declaration uses `sorry`
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:955:4: typeclass instance problem is stuck
+  AddMonoid ?m.28
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:982:6: declaration uses `sorry`
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:973:14: declaration uses `sorry`
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:1016:8: Unknown identifier `isOfFinAddOrder_antiFixedPointAddEquiv_sub`
+
+Note: It is not possible to treat `isOfFinAddOrder_antiFixedPointAddEquiv_sub` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:1021:8: declaration uses `sorry`
+error: Papers/arxiv_1412_3258/QuadraticTwist.lean:1053:9: failed to infer `have` declaration type
+Some required targets logged failures:
+- Papers.arxiv_1412_3258.QuadraticTwist
+error: build failed

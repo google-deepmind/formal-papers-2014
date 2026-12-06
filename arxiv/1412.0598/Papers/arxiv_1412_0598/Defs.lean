@@ -174,7 +174,7 @@ theorem dispersionSymbol_coeFn_of_continuous {w : Torus3 × Torus3 → ℝ} {p :
   exact hm.coeFn_toLp
 
 /-- The unperturbed multiplication operator $H_0(p) : L^2(\mathbb{T}^3) \to L^2(\mathbb{T}^3)$
-acting by $(H_0(p) f)(q) = w_p(q) f(q)$. -/
+acting by $(H_0(p) f)(q) = w_p(q) f(q)$ (Eq. (1.1), label: `h0`). -/
 def freeOperator (w : Torus3 × Torus3 → ℝ) (p : Torus3) : TorusL2 →L[ℂ] TorusL2 :=
   Lp.multiplicationOperator (dispersionSymbol w p)
 
@@ -182,7 +182,8 @@ theorem freeOperator_def (w : Torus3 × Torus3 → ℝ) (p : Torus3) :
     freeOperator w p = Lp.multiplicationOperator (dispersionSymbol w p) := by
   rfl
 
-/-- Almost-everywhere evaluation of $(H_0(p) f)(q) = w(p, q) f(q)$ for continuous $w_p$. -/
+/-- Almost-everywhere evaluation of $(H_0(p) f)(q) = w(p, q) f(q)$ for continuous $w_p$
+(Eq. (1.1), label: `h0`). -/
 theorem freeOperator_ae_of_continuous {w : Torus3 × Torus3 → ℝ} {p : Torus3}
     (hw : Continuous (dispersionSlice w p)) (f : TorusL2) :
     (freeOperator w p f : Torus3 → ℂ) =ᵐ[volume] fun q ↦ (w (p, q) : ℂ) * f q := by
@@ -417,7 +418,7 @@ theorem torusL2ToL1_friedrichsOperator_of_continuous {φ : Torus3 → ℝ} {w : 
     torusL2ToL1_coeFn f] with q h1 h2 h3 h4
   rw [h1, h2, h3, h4, hint]
 
-/-- **Hypothesis 1.1**:
+/-- **Hypothesis 1.1** (label: `Hyp1`):
 (i) $\varphi$ is a nontrivial real-analytic function on $\mathbb{T}^3$;
 (ii) $w$ is a real-analytic function on $\mathbb{T}^3 \times \mathbb{T}^3$ having a unique
 non-degenerate global maximum at $(p_0, q_0) \in \mathbb{T}^3 \times \mathbb{T}^3$. -/
@@ -478,7 +479,8 @@ theorem spectralMin_le_and_le_spectralMax_of_continuous {w : Torus3 × Torus3 �
   exact ⟨csInf_le hK.bddBelow ⟨q, rfl⟩, le_csSup hK.bddAbove ⟨q, rfl⟩⟩
 
 /-- Complex resolvent integral
-$\Omega(p; z) = \int_{\mathbb{T}^3} \frac{\varphi^2(s)}{z - w_p(s)} \, ds$. -/
+$\Omega(p; z) = \int_{\mathbb{T}^3} \frac{\varphi^2(s)}{z - w_p(s)} \, ds$
+(Eq. (2.2), label: `eq3.1`). -/
 def omegaComplex (φ : Torus3 → ℝ) (w : Torus3 × Torus3 → ℝ) (p : Torus3) (z : ℂ) : ℂ :=
   ∫ s : Torus3, ((φ s : ℂ) ^ 2) / (z - (w (p, s) : ℂ))
 
@@ -505,7 +507,8 @@ theorem ofReal_omegaReal (φ : Torus3 → ℝ) (w : Torus3 × Torus3 → ℝ) (p
   push_cast
   rfl
 
-/-- Fredholm determinant $\Delta(\mu, p; z) = 1 - \mu \Omega(p; z)$ (Eq. (2.1)). -/
+/-- Fredholm determinant $\Delta(\mu, p; z) = 1 - \mu \Omega(p; z)$
+(Eq. (2.1), label: `Det.H.lamb`). -/
 def fredholmDet (φ : Torus3 → ℝ) (w : Torus3 × Torus3 → ℝ) (μ : ℝ) (p : Torus3) (z : ℂ) : ℂ :=
   1 - (μ : ℂ) * omegaComplex φ w p z
 
@@ -569,7 +572,7 @@ theorem couplingThreshold_def (φ : Torus3 → ℝ) (w : Torus3 × Torus3 → �
     couplingThreshold φ w p = (thresholdOmega φ w p)⁻¹ := by
   rfl
 
-/-- Literal $L^2$ threshold triviality predicate from Definition 1.2:
+/-- Literal $L^2$ threshold triviality predicate from **Definition 1.2** (label: `defregular`):
 every $f \in L^2(\mathbb{T}^3)$ satisfying $H_\mu(p) f = M(p) f$ is zero. -/
 def IsL2RegularThreshold (φ : Torus3 → ℝ) (w : Torus3 × Torus3 → ℝ) (μ : ℝ) (p : Torus3) :
     Prop :=
@@ -582,8 +585,9 @@ theorem isL2RegularThreshold_iff {φ : Torus3 → ℝ} {w : Torus3 × Torus3 →
       ∀ f : TorusL2, friedrichsOperator φ w μ p f = (spectralMax w p : ℂ) • f → f = 0 := by
   rfl
 
-/-- Threshold regularity predicate in $L^1(\mathbb{T}^3)$ (neither threshold eigenvalue nor
-threshold resonance): every $f \in L^1(\mathbb{T}^3)$ satisfying $H_\mu(p) f = M(p) f$ is zero. -/
+/-- Threshold regularity predicate in $L^1(\mathbb{T}^3)$ (repaired **Definition 1.2**,
+label: `defregular`, excluding both threshold eigenvalues and threshold resonances): every
+$f \in L^1(\mathbb{T}^3)$ satisfying $H_\mu(p) f = M(p) f$ is zero. -/
 def IsRegularThreshold (φ : Torus3 → ℝ) (w : Torus3 × Torus3 → ℝ) (μ : ℝ) (p : Torus3) :
     Prop :=
   ∀ f : TorusL1, friedrichsActionL1 φ w μ p f = (spectralMax w p : ℂ) • f → f = 0
@@ -596,7 +600,7 @@ theorem isRegularThreshold_iff {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → �
   rfl
 
 /-- Predicate that $f \in L^1(\mathbb{T}^3) \setminus L^2(\mathbb{T}^3)$ is a resonance state of
-$H_\mu(p)$ at the threshold $z = M(p)$ (Definition 1.3). -/
+$H_\mu(p)$ at the threshold $z = M(p)$ (**Definition 1.3**, label: `defvirtual`). -/
 def IsResonanceState (φ : Torus3 → ℝ) (w : Torus3 × Torus3 → ℝ) (μ : ℝ) (p : Torus3)
     (f : TorusL1) : Prop :=
   f ≠ 0 ∧ ¬ MemLp f 2 (volume : Measure Torus3) ∧
@@ -611,7 +615,7 @@ theorem isResonanceState_iff {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ
   rfl
 
 /-- Predicate that the threshold $z = M(p)$ is an $M(p)$ energy resonance (virtual level) of
-$H_\mu(p)$ (Definition 1.3). -/
+$H_\mu(p)$ (**Definition 1.3**, label: `defvirtual`). -/
 def IsEnergyResonance (φ : Torus3 → ℝ) (w : Torus3 × Torus3 → ℝ) (μ : ℝ) (p : Torus3) :
     Prop :=
   ∃ f : TorusL1, IsResonanceState φ w μ p f
@@ -623,7 +627,7 @@ theorem isEnergyResonance_iff {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → �
   rfl
 
 /-- Explicit eigenfunction profile $\Psi(\mu; p, q, z) = \frac{C \mu \varphi(q)}{z - w_p(q)}$
-outside the essential spectrum (Eq. (2.3)). -/
+outside the essential spectrum (Eq. (2.3), label: `f`). -/
 def eigenfunctionProfile (φ : Torus3 → ℝ) (w : Torus3 × Torus3 → ℝ) (μ : ℝ) (p : Torus3)
     (z C : ℂ) (q : Torus3) : ℂ :=
   (C * (μ : ℂ) * (φ q : ℂ)) / (z - (w (p, q) : ℂ))
@@ -641,7 +645,8 @@ theorem eigenfunctionProfile_apply (φ : Torus3 → ℝ) (w : Torus3 × Torus3 �
   rfl
 
 /-- Explicit threshold state profile $f(q) = \frac{C \mu(p) \varphi(q)}{M(p) - w_p(q)}$ at
-$z = M(p)$ (Eq. (1.2), Eq. (2.12), Eq. (2.17)). -/
+$z = M(p)$ (Eq. (1.2) label: `kkk`, Eq. (2.12) label: `ressolution`,
+Eq. (2.17) label: `eigsolution`). -/
 def thresholdStateProfile (φ : Torus3 → ℝ) (w : Torus3 × Torus3 → ℝ) (p : Torus3) (C : ℂ)
     (q : Torus3) : ℂ :=
   (C * (couplingThreshold φ w p : ℂ) * (φ q : ℂ)) /

@@ -1,0 +1,40 @@
+✔ [37/72] Built Batteries.Tactic.Lint:c.o (228ms)
+✔ [40/72] Built Batteries.Lean.TagAttribute:c.o (276ms)
+✔ [47/72] Built Batteries.Util.LibraryNote:c.o (500ms)
+✔ [48/72] Built Batteries.Tactic.Unreachable:c.o (350ms)
+✔ [49/72] Built Batteries.Linter:c.o (115ms)
+✔ [52/72] Built Batteries.Lean.AttributeExtra:c.o (506ms)
+✔ [53/72] Built Batteries.Tactic.Basic:c.o (103ms)
+✔ [54/72] Built Batteries.Classes.Order:c.o (112ms)
+✔ [55/72] Built Batteries.Data.UInt:c.o (92ms)
+✔ [56/72] Built Batteries.Tactic.Lint.TypeClass:c.o (732ms)
+✔ [57/72] Built Batteries.Tactic.Init:c.o (717ms)
+✔ [58/72] Built Batteries.Tactic.SeqFocus:c.o (746ms)
+✔ [59/72] Built Batteries.Tactic.Lint.Misc:c.o (955ms)
+✔ [60/72] Built Batteries.CodeAction.Deprecated:c.o (897ms)
+✔ [61/72] Built Batteries.Linter.UnnecessarySeqFocus:c.o (972ms)
+✔ [62/72] Built Batteries.Tactic.Lint.Basic:c.o (1.4s)
+✔ [63/72] Built Batteries.Linter.UnreachableTactic:c.o (1.3s)
+✔ [64/72] Built Batteries.Data.Array.Basic:c.o (993ms)
+✔ [65/72] Built Batteries.Tactic.Lint.Simp:c.o (1.9s)
+✔ [66/72] Built Batteries.Tactic.Lint.Frontend:c.o (3.5s)
+✔ [67/72] Built Batteries.Tactic.Alias:c.o (3.5s)
+✔ [68/72] Built runLinter (3.2s)
+✔ [70/72] Built Batteries.Util.ProofWanted:c.o (4.5s)
+✔ [71/72] Built runLinter:c.o (3.2s)
+✔ [72/72] Built runLinter:exe (2.1s)
+[«arxiv-1408-2812»/Papers_arxiv_1408_2812:default] Axiom audit: 8913 declarations checked; axioms used: [Quot.sound, Classical.choice, _private.PaperLib.Combinatorics.StructuralDecomposition.StringGraph.0.SimpleGraph.schaeferSedgwickStefankovic_inNP.megatheoremAx, propext]
+-- Found 1 error in 4686 declarations (plus 4227 automatically generated ones) in «arxiv-1408-2812»/Papers_arxiv_1408_2812:default with 15 linters
+
+/- The `simpNF` linter reports:
+SOME SIMP LEMMAS ARE NOT IN SIMP-NORMAL FORM.
+Please change the lemma to make sure their left-hand sides are in simp normal form.
+To learn about simp normal forms, see
+https://leanprover-community.github.io/extras/simp.html#simp-normal-form
+and https://lean-lang.org/doc/reference/latest/The-Simplifier/Simp-Normal-Forms/.
+This linter can be disabled with `@[nolint simpNF]`. -/
+-- PaperLib.CategoryTheory.Equivalence.OuterAut
+/paperlib/PaperLib/CategoryTheory/Equivalence/OuterAut.lean:885:1: error: CategoryTheory.SingleObj.outAut_mk_conj_swap_perm_fin_three simp can prove this:
+  by simp only [*, @MulAut.outAut_mk_conj]
+One of the lemmas above could be a duplicate.
+If that's not the case try reordering lemmas or adding @[priority].

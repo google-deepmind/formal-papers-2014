@@ -35,7 +35,8 @@ Lean axioms.
 - `Papers.«arxiv-1406.6167».rhcCost`, `rhcCost_def`, `rhcCost_zero`, `rhcCost_succ`,
   `rhcCost_succ_shift`, `rhcCost_congr`: local finite-horizon RHC objective functional.
 - `Papers.«arxiv-1406.6167».neighborAvg`, `neighborAvg_def`, `neighborAvg_apply`,
-  `sum_adj_quad_sub_eq_neighborAvg`: neighbor state average and exact quadratic-form identity.
+  `sum_adj_one_eq_outDegree`, `sum_adj_quad_sub_eq_neighborAvg`: neighbor state average and exact
+  quadratic-form identity.
 - `Papers.«arxiv-1406.6167».rhcP`, `rhcDelta`, `rhcGainK`, `rhcGainG`: backward Riccati and
   auxiliary difference equations and optimal feedback gains, together with positive
   semidefiniteness (`posSemidef_rhcP`), invertibility (`isUnit_one_add_smul_rhcP_mul`),
@@ -50,15 +51,14 @@ Lean axioms.
 
 ## Source correspondence
 
-Corresponds to `Consensus_RHC_one_column.tex`, Section 3
-(`\label{Sec_consensus_protocol}`):
+Corresponds to `Consensus_RHC_one_column.tex`, Section 3 (`Consensus_RHC_one_column.tex:220-324`):
 - Problem 1: `rhcCost`, `rhcCost_def`, `rhcCost_zero`, `rhcCost_succ`.
 - Remark 1: `neighborAvg`, `sum_adj_quad_sub_eq_neighborAvg`. Note that Remark 1 states that the
   consensus stage sum can be rewritten as `|\mathcal{N}_i| \| \hat{x}_i - ave(x_{-i}) \|_{Q_i}^2`,
   omitting the constant neighbor-dispersion sum `\sum_j a_{ij} \| x_j - ave(x_{-i}) \|_{Q_i}^2`;
   since that dispersion term does not depend on the control sequence, the optimization problems have
   the same minimizers, and `sum_adj_quad_sub_eq_neighborAvg` states the exact identity.
-- Theorem 1 (`\label{thm_consensus_law}`, eqs. (3)–(5)):
+- Theorem 1 (eqs. (3)–(5), `Consensus_RHC_one_column.tex:250-267`):
   `rhcP`, `rhcDelta`, `rhcGainK`, `rhcGainG`, `rhcOptTraj`, `rhcOptControl`,
   `rhcCost_rhcOptControl_le`, `rhcCost_eq_opt_iff`, `rhcFeedbackLaw`.
 - Decoupled RDE eqs. (12)–(14):
@@ -72,7 +72,7 @@ to additive constants; `sum_adj_quad_sub_eq_neighborAvg` formalizes the exact qu
 See `Papers/arxiv-1406.6167/README.md` (`## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 
@@ -100,12 +100,12 @@ private lemma posSemidef_smul {n : Type*} {c : ℝ} (hc : 0 ≤ c)
     {S : Matrix n n ℝ} (hS : S.PosSemidef) : (c • S).PosSemidef := by
   simpa using hS.smul hc
 
-private lemma posSemidef_transpose_mul_mul {n m : Type*} [Finite n] [Fintype m]
+private lemma posSemidef_transpose_mul_mul {n m : Type*} [Fintype m]
     (M : Matrix m n ℝ) {S : Matrix m m ℝ} (hS : S.PosSemidef) : (Mᵀ * S * M).PosSemidef := by
   rw [← Matrix.conjTranspose_eq_transpose_of_trivial]
   exact hS.conjTranspose_mul_mul_same M
 
-private lemma posSemidef_mul_mul_transpose {n m : Type*} [Finite n] [Fintype m]
+private lemma posSemidef_mul_mul_transpose {n m : Type*} [Fintype m]
     (M : Matrix n m ℝ) {S : Matrix m m ℝ} (hS : S.PosSemidef) : (M * S * Mᵀ).PosSemidef := by
   rw [← Matrix.conjTranspose_eq_transpose_of_trivial]
   exact hS.mul_mul_conjTranspose_same M
@@ -241,10 +241,11 @@ end PrivateHelpers
 
 section CostFunctional
 
-/-- Local finite-horizon receding horizon control (RHC) cost functional for agent `i` in digraph
+/-- Problem 1 (eq. (2), `Consensus_RHC_one_column.tex:224-240`):
+local finite-horizon receding horizon control (RHC) cost functional for agent `i` in digraph
 `G`, with system dynamics `(A, B)`, consensus state weights `(Q, QN)`, input weight `Ri`,
 prediction horizon `N`, initial state `xi`, neighbor states `x`, and control sequence `u`. -/
-def rhcCost {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
+@[expose] def rhcCost {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
     (G : Digraph V) [DecidableRel G.Adj] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
     (Q QN : Matrix n n ℝ) (Ri : Matrix m m ℝ) (N : ℕ)
     (i : V) (xi : n → ℝ) (x : V → n → ℝ) (u : ℕ → m → ℝ) : ℝ :=
@@ -348,6 +349,7 @@ end CostFunctional
 section NeighborAverage
 
 /-- The uniform average of out-neighbor states of agent `i` in digraph `G`. -/
+@[expose]
 noncomputable def neighborAvg {V n : Type*} [Fintype V] (G : Digraph V) [DecidableRel G.Adj]
     (x : V → n → ℝ) (i : V) : n → ℝ :=
   (G.outDegree i : ℝ)⁻¹ • ∑ j : V, (if G.Adj i j then (1 : ℝ) else 0) • x j
@@ -400,7 +402,8 @@ theorem sum_adj_quad_sub_expand {V n : Type*} [Fintype V] [Fintype n]
   simp_rw [h1, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul,
     sum_adj_one_eq_outDegree, ← Finset.mul_sum, ← dotProduct_sum, ← Matrix.mulVec_sum]
 
-/-- Exact quadratic-form decomposition around `neighborAvg G x i`, showing that the consensus stage
+/-- Remark 1 (`Consensus_RHC_one_column.tex:243-245`):
+exact quadratic-form decomposition around `neighborAvg G x i`, showing that the consensus stage
 term decomposes into `G.outDegree i` times the quadratic deviation from the neighbor average plus
 the control-independent neighbor dispersion term. -/
 theorem sum_adj_quad_sub_eq_neighborAvg {V n : Type*} [Fintype V] [Fintype n]
@@ -436,6 +439,7 @@ section RiccatiRecurrences
 
 /-- Coupled backward Riccati matrix sequence `rhcP`, indexed backward from terminal time `s = 0`
 where `rhcP ... 0 = QN`. -/
+@[expose]
 noncomputable def rhcP {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q QN : Matrix n n ℝ) (R : Matrix m m ℝ)
     (d : ℝ) : ℕ → Matrix n n ℝ
@@ -475,6 +479,7 @@ lemma rhcP_succ {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [Decidable
 
 /-- Coupled backward auxiliary matrix sequence `rhcDelta`, indexed backward from terminal time
 `s = 0` where `rhcDelta ... 0 = -QN`. -/
+@[expose]
 noncomputable def rhcDelta {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q QN : Matrix n n ℝ) (R : Matrix m m ℝ)
     (d : ℝ) : ℕ → Matrix n n ℝ
@@ -515,6 +520,7 @@ lemma rhcDelta_succ {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [Decid
         rhcDelta A B Q QN R d s - Q := rfl
 
 /-- State feedback gain matrix `rhcGainK` at remaining horizon `s`. -/
+@[expose]
 noncomputable def rhcGainK {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q QN : Matrix n n ℝ) (R : Matrix m m ℝ)
     (d : ℝ) (s : ℕ) : Matrix m n ℝ :=
@@ -538,6 +544,7 @@ lemma rhcGainK_apply {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [Deci
         rhcP A B Q QN R d s * A) : Matrix m n ℝ)) a b := rfl
 
 /-- Neighbor-tracking feedback gain matrix `rhcGainG` at remaining horizon `s`. -/
+@[expose]
 noncomputable def rhcGainG {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q QN : Matrix n n ℝ) (R : Matrix m m ℝ)
     (d : ℝ) (s : ℕ) : Matrix m n ℝ :=
@@ -723,7 +730,7 @@ section OptimalControl
 
 /-- Optimal finite-horizon RHC closed-loop state trajectory `rhcOptTraj` for agent `i` under
 initial state `xi` and neighbor states `x`. -/
-noncomputable def rhcOptTraj {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
+@[expose] noncomputable def rhcOptTraj {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m]
     (G : Digraph V) [DecidableRel G.Adj] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
     (Q QN : Matrix n n ℝ) (Ri : Matrix m m ℝ) (N : ℕ)
@@ -797,7 +804,7 @@ lemma rhcOptTraj_succ {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
 /-- Optimal finite-horizon open-loop RHC control sequence `rhcOptControl` for agent `i`, given by
 `∑ j, a_{ij} • (rhcGainK ... (N - 1 - t) *ᵥ x*(t) + rhcGainG ... (N - 1 - t) *ᵥ x j)` for `t < N`
 and `0` for `t ≥ N`. -/
-noncomputable def rhcOptControl {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
+@[expose] noncomputable def rhcOptControl {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m]
     (G : Digraph V) [DecidableRel G.Adj] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
     (Q QN : Matrix n n ℝ) (Ri : Matrix m m ℝ) (N : ℕ)
@@ -1135,10 +1142,10 @@ private lemma rhcCost_rhcOptControl_eq_rhcValue {V n m : Type*} [Fintype V] [Fin
 
 end DynamicProgrammingProofs
 
-/-- **Finite-horizon distributed RHC completion-of-squares identity**: for any horizon `N`,
-initial state `xi`, neighbor states `x`, and control sequence `u`, `rhcCost ... u` equals the
-optimal cost `rhcCost ... (rhcOptControl ...)` plus the sum of positive-definite control-deviation
-penalties over `0 ≤ t < N`. -/
+/-- Theorem 1 (`Consensus_RHC_one_column.tex:250-267`)
+completion-of-squares identity: for any horizon `N`, initial state `xi`, neighbor states `x`, and
+control sequence `u`, `rhcCost ... u` equals `rhcCost ... (rhcOptControl ...)` plus the sum of
+positive-definite control-deviation penalties over `0 ≤ t < N`. -/
 theorem rhcCost_eq_completion_of_squares {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m]
     (G : Digraph V) [DecidableRel G.Adj] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
@@ -1159,7 +1166,8 @@ theorem rhcCost_eq_completion_of_squares {V n m : Type*} [Fintype V] [Fintype n]
   rw [rhcCost_rhcOptControl_eq_rhcValue G A B hQ hQN hRi N i xi x]
   exact rhcCost_eq_value_add_sum G A B hQ hQN hRi N i xi x u
 
-/-- **Global optimality of the RHC feedback control sequence**: for every control sequence `u`,
+/-- Theorem 1 (`Consensus_RHC_one_column.tex:250-267`)
+global optimality of the RHC feedback control sequence: for every control sequence `u`,
 `rhcCost ... (rhcOptControl ...) ≤ rhcCost ... u`. -/
 theorem rhcCost_rhcOptControl_le {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m]
@@ -1176,8 +1184,9 @@ theorem rhcCost_rhcOptControl_le {V n m : Type*} [Fintype V] [Fintype n] [Fintyp
       (posSemidef_smul (Nat.cast_nonneg _)
         (posSemidef_rhcP A B (Nat.cast_nonneg _) hQ hQN hRi (N - 1 - t)))).posSemidef _
 
-/-- **Uniqueness of the optimal RHC control sequence**: `rhcCost ... u = rhcCost ... uOpt` if and
-only if `u t = uOpt t` for all `t < N`. -/
+/-- Theorem 1 (`Consensus_RHC_one_column.tex:250-267`)
+uniqueness of the optimal RHC control sequence: `rhcCost ... u = rhcCost ... uOpt` if and only
+if `u t = uOpt t` for all `t < N`. -/
 theorem rhcCost_eq_opt_iff {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m]
     (G : Digraph V) [DecidableRel G.Adj] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
@@ -1232,9 +1241,10 @@ theorem rhcCost_eq_opt_iff {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
       rhcOptControl_of_lt G A B Q QN Ri N i xi x ht']
     exact sub_self _
 
-/-- Closed-loop distributed RHC feedback law `u_i(k) = u_i^*(k | k)` for agent `i` at global state
+/-- Theorem 1 (eq. (5), `Consensus_RHC_one_column.tex:250-267`)
+closed-loop distributed RHC feedback law `u_i(k) = u_i^*(k | k)` for agent `i` at global state
 `x : V → n → ℝ`. -/
-noncomputable def rhcFeedbackLaw {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
+@[expose] noncomputable def rhcFeedbackLaw {V n m : Type*} [Fintype V] [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m]
     (G : Digraph V) [DecidableRel G.Adj] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
     (Q QN : Matrix n n ℝ) (Ri : Matrix m m ℝ) (N : ℕ)

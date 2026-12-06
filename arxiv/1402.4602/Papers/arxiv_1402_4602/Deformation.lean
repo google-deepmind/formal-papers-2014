@@ -43,27 +43,27 @@ standard Lean axioms:
 
 ## Main declarations
 
-- `Papers.«arxiv-1402.4602».quantitative_deformation_lemma`
-- `Papers.«arxiv-1402.4602».mountain_pass_type_theorem`
-- `Papers.«arxiv-1402.4602».isPalaisSmaleAt_iff_def`
-- `Papers.«arxiv-1402.4602».new_quantitative_deformation_lemma`
-- `Papers.«arxiv-1402.4602».new_quantitative_deformation_lemma_level`
+- `Papers.arxiv_1402_4602.quantitative_deformation_lemma`
+- `Papers.arxiv_1402_4602.mountain_pass_type_theorem`
+- `Papers.arxiv_1402_4602.isPalaisSmaleAt_iff_def`
+- `Papers.arxiv_1402_4602.new_quantitative_deformation_lemma`
+- `Papers.arxiv_1402_4602.new_quantitative_deformation_lemma_level`
 
 ## Source correspondence
 
 Corresponds to `main.tex`:
-- Section 2, Lemma 2.1: `quantitative_deformation_lemma`
-- Section 2, Theorem 2.1: `mountain_pass_type_theorem`
-- Section 2, Definition 2.1: `isPalaisSmaleAt_iff_def`
-- Section 3, Theorem 3.1 (repaired) and Remark 3.1:
+- Section 2, Lemma 2.1 (`main.tex:116–130`): `quantitative_deformation_lemma`
+- Section 2, Theorem 2.1 (`main.tex:133–152`): `mountain_pass_type_theorem`
+- Section 2, Definition 2.1 (`main.tex:154–161`): `isPalaisSmaleAt_iff_def`
+- Section 3, Theorem 3.1 (`main.tex:166–184`, repaired) and Remark 3.1 (`main.tex:256–261`):
   `new_quantitative_deformation_lemma`, `new_quantitative_deformation_lemma_level`
 
-In Section 3 (Theorem 3.1), the unguarded inclusion `D ⊆ φ⁻¹([c - 0.5ε, c + ε])` overlaps
-`[c + 0.6ε, c + ε]`, which prevents `η` from fixing `D` while lowering `φ⁻¹([c + 0.6ε, c + ε])`
-below `c - ε`, and zeroing the vector field on `D` creates equilibrium obstructions for
-`D = φ⁻¹({c})`. Here `D` is restricted to `φ⁻¹([c - 0.5ε, c + 0.5ε])` (which covers the intended
-level set `D = φ⁻¹({c})`) and the deformation is realized via a time-reparameterized flow. See
-`README.md#formalization-notes`.
+In Section 3 (Theorem 3.1, `main.tex:166–184`), the unguarded inclusion
+`D ⊆ φ⁻¹([c - 0.5ε, c + ε])` overlaps `[c + 0.6ε, c + ε]`, which prevents `η` from fixing `D`
+while lowering `φ⁻¹([c + 0.6ε, c + ε])` below `c - ε`, and zeroing the vector field on `D`
+creates equilibrium obstructions for `D = φ⁻¹({c})`. Here `D` is restricted to
+`φ⁻¹([c - 0.5ε, c + 0.5ε])` (which covers the intended level set `D = φ⁻¹({c})`) and the
+deformation is realized via a time-reparameterized flow. See `README.md#formalization-notes`.
 -/
 
 public section
@@ -476,10 +476,10 @@ private theorem exists_upwardDeformationFlow {X : Type*} [NormedAddCommGroup X]
 
 /-! ### Section 2: Quantitative Deformation Lemma, Mountain Pass Type Theorem, and (PS)_c -/
 
-/-- Quantitative deformation lemma on a real Hilbert space: if `‖fderiv ℝ φ u‖ ≥ 2 * ε` on
-`φ ⁻¹' [c - 2 * ε, c + 2 * ε]`, then there is a continuous deformation `η : C(X, X)` fixing the
-complement of `φ ⁻¹' [c - 2 * ε, c + 2 * ε]` and mapping `φ ⁻¹' (-∞, c + ε]` into
-`φ ⁻¹' (-∞, c - ε]`. -/
+/-- Quantitative deformation lemma (Section 2, Lemma 2.1, `main.tex:116–130`) on a real Hilbert
+space: if `‖fderiv ℝ φ u‖ ≥ 2 * ε` on `φ ⁻¹' [c - 2 * ε, c + 2 * ε]`, then there is a continuous
+deformation `η : C(X, X)` fixing the complement of `φ ⁻¹' [c - 2 * ε, c + 2 * ε]` and mapping
+`φ ⁻¹' (-∞, c + ε]` into `φ ⁻¹' (-∞, c - ε]`. -/
 theorem quantitative_deformation_lemma {X : Type*} [NormedAddCommGroup X]
     [InnerProductSpace ℝ X] [CompleteSpace X] {φ : X → ℝ} (hφ : ContDiff ℝ 2 φ)
     {c ε : ℝ} (hε : 0 < ε)
@@ -493,9 +493,10 @@ theorem quantitative_deformation_lemma {X : Type*} [NormedAddCommGroup X]
   rintro _ ⟨u, hu, rfl⟩
   exact hΦ_down u hu
 
-/-- Mountain pass type theorem on a real Hilbert space: if `φ` is `C^2`, `0 < r < ‖e‖`,
-`φ '' {u | ‖u‖ = r}` is bounded below with infimum strictly above `φ 0`, and `φ e ≤ φ 0`, then
-for every `ε > 0` there exists `u : X` within `2 * ε` of the minimax level
+/-- Mountain pass type theorem (Section 2, Theorem 2.1, `main.tex:133–152`) on a real Hilbert
+space: if `φ` is `C^2`, `0 < r < ‖e‖`, `φ '' {u | ‖u‖ = r}` is bounded below (guarding
+`Real.sInf` on non-compact spheres) with infimum strictly above `φ 0`, and `φ e ≤ φ 0`, then for
+every `ε > 0` there exists `u : X` within `2 * ε` of the minimax level
 `TauCeti.originMountainPassLevel φ e` satisfying `‖fderiv ℝ φ u‖ < 2 * ε`. -/
 theorem mountain_pass_type_theorem {X : Type*} [NormedAddCommGroup X]
     [InnerProductSpace ℝ X] [CompleteSpace X] {φ : X → ℝ} (hφ : ContDiff ℝ 2 φ)
@@ -559,7 +560,8 @@ theorem mountain_pass_type_theorem {X : Type*} [NormedAddCommGroup X]
   linarith
 
 /-- Bridge between `TauCeti.IsPalaisSmaleAt φ c` and the classical Palais--Smale sequence
-convergence phrasing on real normed spaces (in particular Banach spaces with `C^1` functionals). -/
+convergence phrasing (Section 2, Definition 2.1, `main.tex:154–161`) on real normed spaces (in
+particular Banach spaces with `C^1` functionals). -/
 theorem isPalaisSmaleAt_iff_def {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {φ : X → ℝ} {c : ℝ} :
     TauCeti.IsPalaisSmaleAt φ c ↔
@@ -580,10 +582,11 @@ theorem isPalaisSmaleAt_iff_def {X : Type*} [NormedAddCommGroup X] [NormedSpace 
 
 /-! ### Section 3: Repaired New Quantitative Deformation Lemma -/
 
-/-- Repaired new quantitative deformation lemma avoiding an exceptional subset
-`D ⊆ φ ⁻¹' [c - (1 / 2) * ε, c + (1 / 2) * ε]`: there exists `η : C(X, X)` fixing the complement
-of `φ ⁻¹' [c - 2 * ε, c + 2 * ε] \ D`, pushing `φ ⁻¹' [c - ε, c - (3 / 5) * ε]` into
-`φ ⁻¹' [c + ε, ∞)`, and pushing `φ ⁻¹' [c + (3 / 5) * ε, c + ε]` into `φ ⁻¹' (-∞, c - ε]`. -/
+/-- Repaired new quantitative deformation lemma (Section 3, Theorem 3.1, `main.tex:166–184`)
+avoiding an exceptional subset `D ⊆ φ ⁻¹' [c - (1 / 2) * ε, c + (1 / 2) * ε]`: there exists
+`η : C(X, X)` fixing the complement of `φ ⁻¹' [c - 2 * ε, c + 2 * ε] \ D`, pushing
+`φ ⁻¹' [c - ε, c - (3 / 5) * ε]` into `φ ⁻¹' [c + ε, ∞)`, and pushing
+`φ ⁻¹' [c + (3 / 5) * ε, c + ε]` into `φ ⁻¹' (-∞, c - ε]`. -/
 theorem new_quantitative_deformation_lemma {X : Type*} [NormedAddCommGroup X]
     [InnerProductSpace ℝ X] [CompleteSpace X] {φ : X → ℝ} (hφ : ContDiff ℝ 2 φ)
     {c ε : ℝ} (hε : 0 < ε)
@@ -619,7 +622,8 @@ theorem new_quantitative_deformation_lemma {X : Type*} [NormedAddCommGroup X]
     rw [hh]
     exact hΦ_down u hu.2
 
-/-- Level-set specialization of `new_quantitative_deformation_lemma` for `D = φ ⁻¹' {c}`. -/
+/-- Level-set specialization of `new_quantitative_deformation_lemma` for `D = φ ⁻¹' {c}`
+(Section 3, Theorem 3.1 and Remark 3.1, `main.tex:166–184, 256–261`). -/
 theorem new_quantitative_deformation_lemma_level {X : Type*} [NormedAddCommGroup X]
     [InnerProductSpace ℝ X] [CompleteSpace X] {φ : X → ℝ} (hφ : ContDiff ℝ 2 φ)
     {c ε : ℝ} (hε : 0 < ε)

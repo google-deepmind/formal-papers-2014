@@ -317,7 +317,7 @@ private theorem exists_analytic_max_lift_near {w : Torus3 × Torus3 → ℝ}
       exact ContinuousLinearMap.isInvertible_of_pos fun y hy ↦ by simpa [H2] using hneg_u y hy
     exact ⟨hcanon, hmax_strict, hGu, hneg_u, hnd_u⟩
 
-/-- **Lemma 2.1**:
+/-- **Lemma 2.1** (label: `non degenerate`):
 Under `Hypothesis1 φ w p₀ q₀`, there exists a radius $\delta > 0$ around $p_0 \in \mathbb{T}^3$
 such that `canonicalMaxPoint w` and `spectralMax w` are real-analytic on $U_\delta(p_0)$,
 $\mathbf{q}_0(p_0) = q_0$, and for every $p \in U_\delta(p_0)$, $\mathbf{q}_0(p)$ is the unique

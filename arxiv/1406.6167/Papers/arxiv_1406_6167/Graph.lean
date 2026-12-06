@@ -73,12 +73,12 @@ Systems" (`arXiv:1406.6167v1`):
 ## Source correspondence
 
 - `Consensus_RHC_one_column.tex` (`arXiv:1406.6167v1`):
-  - `\label{Sec_problem_formulation}`: `adjMatrix`, `laplacianMatrix`, and
-    `\label{lem_spanning_tree}` (`charpoly_laplacianMatrix_coeff_zero_eq_zero`,
-    `isRoot_zero_charpoly_laplacianMatrix`, `lem_spanning_tree`,
-    `laplacianMatrix_mulVec_eq_zero_iff_const`), plus Definition 1 (`AchievesConsensus`,
-    `achievesConsensus_def`, `achievesConsensus_iff`, `achievesConsensus_iff_norm`).
-  - `\label{sec_consensus_analysis}`, `\label{lemma_new_graph}`: `normAdjMatrix`,
+  - Section 2 (`Consensus_RHC_one_column.tex:177-218`): `adjMatrix`, `laplacianMatrix`, and Lemma 1
+    (`charpoly_laplacianMatrix_coeff_zero_eq_zero`, `isRoot_zero_charpoly_laplacianMatrix`,
+    `lem_spanning_tree`, `laplacianMatrix_mulVec_eq_zero_iff_const`), plus Definition 1
+    (`AchievesConsensus`, `achievesConsensus_def`, `achievesConsensus_iff`,
+    `achievesConsensus_iff_norm`).
+  - Section 4.1, Lemma 2 (`Consensus_RHC_one_column.tex:338-340`): `normAdjMatrix`,
     `normLaplacianMatrix`, `normLaplacianMatrix_eq_outLaplacian`, `normAdjMatrix_row_sum`,
     `normLaplacianMatrix_mulVec_one`, `normLaplacianMatrix_rootMultiplicity_zero_eq_one_iff`,
     `normLaplacianMatrix_eigenvalue_dist_one_le`, `lemma_new_graph`.
@@ -89,7 +89,7 @@ See `Papers/arxiv-1406.6167/README.md` (`## Formalization Notes`) for the explic
 out-degree guard `∀ i, 0 < G.outDegree i` used in graph normalization (`lemma_new_graph`).
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 
@@ -104,7 +104,7 @@ variable {V : Type*}
 /-- The `(0, 1)`-valued adjacency matrix of a communication digraph `G`, where
 `adjMatrix G i j = 1` when `G.Adj i j` (agent `i` receives state information from `j`) and `0`
 otherwise. -/
-def adjMatrix (G : Digraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=
+@[expose] def adjMatrix (G : Digraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=
   Matrix.of fun i j ↦ if G.Adj i j then 1 else 0
 
 /-- Definitional expansion of `adjMatrix`. -/
@@ -127,7 +127,7 @@ theorem adjMatrix_nonneg (G : Digraph V) [DecidableRel G.Adj] (i j : V) :
   simp only [adjMatrix_apply, Finset.sum_boole]
 
 /-- The unnormalized graph Laplacian `(adjMatrix G).outLaplacian` of a finite digraph `G`. -/
-noncomputable def laplacianMatrix [Fintype V] [DecidableEq V] (G : Digraph V)
+@[expose] noncomputable def laplacianMatrix [Fintype V] [DecidableEq V] (G : Digraph V)
     [DecidableRel G.Adj] : Matrix V V ℝ :=
   (adjMatrix G).outLaplacian
 
@@ -156,6 +156,7 @@ theorem laplacianMatrix_mulVec_const [Fintype V] [DecidableEq V] (G : Digraph V)
 
 /-- The row-normalized adjacency matrix of `G`, scaling row `i` of `adjMatrix G` by
 `(G.outDegree i : ℝ)⁻¹`. -/
+@[expose]
 noncomputable def normAdjMatrix [Fintype V] (G : Digraph V) [DecidableRel G.Adj] : Matrix V V ℝ :=
   Matrix.of fun i j ↦ adjMatrix G i j / (G.outDegree i : ℝ)
 
@@ -190,7 +191,7 @@ theorem outWeight_normAdjMatrix [Fintype V] (G : Digraph V) [DecidableRel G.Adj]
 
 /-- The row-normalized Laplacian matrix
 `Matrix.diagonal (fun i ↦ (G.outDegree i : ℝ)⁻¹) * laplacianMatrix G` of `G`. -/
-noncomputable def normLaplacianMatrix [Fintype V] [DecidableEq V] (G : Digraph V)
+@[expose] noncomputable def normLaplacianMatrix [Fintype V] [DecidableEq V] (G : Digraph V)
     [DecidableRel G.Adj] : Matrix V V ℝ :=
   Matrix.diagonal (fun i ↦ (G.outDegree i : ℝ)⁻¹) * laplacianMatrix G
 
@@ -242,6 +243,7 @@ variable {V : Type*}
 
 /-- The directed multigraph associated with `G : Digraph V`, whose edges are subtype pairs
 `{e : V × V // G.Adj e.1 e.2}` with source `e.1.1` and target `e.1.2`. -/
+@[expose]
 def toDirectedMultigraph (G : Digraph V) : DirectedMultigraph V {e : V × V // G.Adj e.1 e.2} where
   src e := e.1.1
   tgt e := e.1.2
@@ -493,9 +495,10 @@ theorem isRoot_zero_charpoly_laplacianMatrix [Fintype V] [DecidableEq V] [Nonemp
   rw [Polynomial.IsRoot.def, ← Polynomial.coeff_zero_eq_eval_zero]
   exact charpoly_laplacianMatrix_coeff_zero_eq_zero G
 
-/-- **Spanning-tree spectral characterization**: on a nonempty finite vertex type, `0` is a
-simple eigenvalue of `laplacianMatrix G` if and only if `G.reverse.IsQuasiStronglyConnected`
-(equivalently, some root vertex `r` is reachable from every vertex along `G.Adj`). -/
+/-- Lemma 1 (`Consensus_RHC_one_column.tex:194-197`):
+on a nonempty finite vertex type, `0` is a simple eigenvalue of `laplacianMatrix G` if and only
+if `G.reverse.IsQuasiStronglyConnected` (equivalently, some root vertex `r` is reachable from
+every vertex along `G.Adj`). -/
 theorem lem_spanning_tree [Fintype V] [DecidableEq V] [Nonempty V] (G : Digraph V)
     [DecidableRel G.Adj] :
     (laplacianMatrix G).charpoly.rootMultiplicity 0 = 1 ↔
@@ -544,8 +547,9 @@ theorem eq_const_of_laplacianMatrix_mulVec_eq_zero [Fintype V] [DecidableEq V] (
   · have hle : (-x) v ≤ (-x) r := (Finset.le_sup' (-x) (Finset.mem_univ v)).trans_eq hsup_neg.symm
     exact neg_le_neg_iff.mp hle
 
-/-- Under `G.reverse.IsQuasiStronglyConnected`, the right kernel of `laplacianMatrix G` consists
-precisely of constant vectors. -/
+/-- Lemma 1 (`Consensus_RHC_one_column.tex:194-197`) right-kernel
+characterization: under `G.reverse.IsQuasiStronglyConnected`, the right kernel of
+`laplacianMatrix G` consists precisely of constant vectors. -/
 theorem laplacianMatrix_mulVec_eq_zero_iff_const [Fintype V] [DecidableEq V] (G : Digraph V)
     [DecidableRel G.Adj] (hconn : G.reverse.IsQuasiStronglyConnected) {x : V → ℝ} :
     laplacianMatrix G *ᵥ x = 0 ↔ ∃ c : ℝ, x = fun _ ↦ c :=
@@ -636,10 +640,11 @@ theorem normLaplacianMatrix_eigenvalue_dist_one_le [Fintype V] [DecidableEq V] (
     rw [hMii, hoff] at hi
     linarith
 
-/-- Combined normalized-graph characterization: on a nonempty finite digraph with positive
-out-degrees, `normAdjMatrix G` is row-stochastic, `normLaplacianMatrix G *ᵥ 1 = 0`, `0` is a
-simple eigenvalue of `normLaplacianMatrix G` if and only if `G.reverse.IsQuasiStronglyConnected`,
-and every complex eigenvalue of `normLaplacianMatrix G` satisfies `‖μ - 1‖ ≤ 1`. -/
+/-- Lemma 2 (`Consensus_RHC_one_column.tex:338-340`):
+on a nonempty finite digraph with positive out-degrees, `normAdjMatrix G` is row-stochastic,
+`normLaplacianMatrix G *ᵥ 1 = 0`, `0` is a simple eigenvalue of `normLaplacianMatrix G` if and
+only if `G.reverse.IsQuasiStronglyConnected`, and every complex eigenvalue of
+`normLaplacianMatrix G` satisfies `‖μ - 1‖ ≤ 1`. -/
 theorem lemma_new_graph [Fintype V] [DecidableEq V] [Nonempty V] (G : Digraph V)
     [DecidableRel G.Adj] (hdeg : ∀ i, 0 < G.outDegree i) :
     (∀ i : V, ∑ j : V, normAdjMatrix G i j = 1) ∧
@@ -658,10 +663,11 @@ end NormalizedLaplacian
 
 section Consensus
 
-/-- A multi-agent trajectory map `traj : (V → n → ℝ) → ℕ → V → n → ℝ` achieves consensus if for
-every initial state `x₀` and every pair of agents `i, j : V`, the pairwise state difference
+/-- Definition 1 (`Consensus_RHC_one_column.tex:209-216`):
+a multi-agent trajectory map `traj : (V → n → ℝ) → ℕ → V → n → ℝ` achieves consensus if for every
+initial state `x₀` and every pair of agents `i, j : V`, the pairwise state difference
 `traj x₀ k i - traj x₀ k j` converges to `0` as `k → ∞`. -/
-def AchievesConsensus {V n : Type*} (traj : (V → n → ℝ) → ℕ → V → n → ℝ) : Prop :=
+@[expose] def AchievesConsensus {V n : Type*} (traj : (V → n → ℝ) → ℕ → V → n → ℝ) : Prop :=
   ∀ x₀ : V → n → ℝ, ∀ i j : V,
     Filter.Tendsto (fun k ↦ traj x₀ k i - traj x₀ k j) Filter.atTop (nhds 0)
 
@@ -678,9 +684,10 @@ lemma achievesConsensus_def {V n : Type*} (traj : (V → n → ℝ) → ℕ → 
         Filter.Tendsto (fun k ↦ traj x₀ k i - traj x₀ k j) Filter.atTop (nhds 0) :=
   Iff.rfl
 
-/-- When the state space dimension `n` is finite, `AchievesConsensus traj` holds if and only if
-the Euclidean (`ℓ₂`) norm `‖WithLp.toLp 2 (traj x₀ k i - traj x₀ k j)‖` converges to `0` for every
-initial state `x₀` and pair of agents `i, j : V`. -/
+/-- Definition 1 (`Consensus_RHC_one_column.tex:209-216`) in Euclidean (`ℓ₂`) norm:
+when the state space dimension `n` is finite, `AchievesConsensus traj` holds if and only if
+`‖WithLp.toLp 2 (traj x₀ k i - traj x₀ k j)‖` converges to `0` for every initial state `x₀` and
+pair of agents `i, j : V`. -/
 theorem achievesConsensus_iff_norm {V n : Type*} [Fintype n]
     (traj : (V → n → ℝ) → ℕ → V → n → ℝ) :
     AchievesConsensus traj ↔
@@ -707,7 +714,7 @@ section Witnesses
 
 /-- Three-agent communication digraph with arcs `(0, 1)`, `(0, 2)`, `(1, 2)`, `(2, 0)`, and
 `(2, 1)`: loopless, positive out-degrees everywhere, and quasi-strongly connected converse. -/
-def threeAgentBenchmarkDigraph : Digraph (Fin 3) where
+@[expose] def threeAgentBenchmarkDigraph : Digraph (Fin 3) where
   Adj u v := (u = 0 ∧ v = 1) ∨ (u = 0 ∧ v = 2) ∨ (u = 1 ∧ v = 2) ∨
     (u = 2 ∧ v = 0) ∨ (u = 2 ∧ v = 1)
 
@@ -730,7 +737,7 @@ lemma threeAgentBenchmarkDigraph_def :
         (u = 2 ∧ v = 0) ∨ (u = 2 ∧ v = 1) := Iff.rfl
 
 /-- Decidable directed out-star on `Fin 3` with arcs `(0, 1)` and `(0, 2)`. -/
-def threeAgentOutStar : Digraph (Fin 3) where
+@[expose] def threeAgentOutStar : Digraph (Fin 3) where
   Adj u v := (u = 0 ∧ v = 1) ∨ (u = 0 ∧ v = 2)
 
 /-- Decidable adjacency for `threeAgentOutStar`. -/

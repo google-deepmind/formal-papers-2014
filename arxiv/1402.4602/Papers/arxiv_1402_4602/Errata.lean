@@ -57,26 +57,27 @@ Fode Zhang, and Shiqing Zhang, *New Quantitative Deformation Lemma and New Mount
 
 ## Main declarations
 
-- `Papers.«arxiv-1402.4602».erratum_thm3_1_unguarded_D`
-- `Papers.«arxiv-1402.4602».erratum_thm3_1_ode_equilibrium_obstruction`
-- `Papers.«arxiv-1402.4602».remark31Counterexample`,
-  `Papers.«arxiv-1402.4602».remark31Counterexample_def`,
-  `Papers.«arxiv-1402.4602».contDiff_remark31Counterexample`,
-  `Papers.«arxiv-1402.4602».isPalaisSmale_remark31Counterexample`,
-  `Papers.«arxiv-1402.4602».erratum_remark3_1_level_set_not_all_critical`
-- `Papers.«arxiv-1402.4602».erratum_sec4_linear_counterexample`
-- `Papers.«arxiv-1402.4602».erratum_sec4_quadratic_barrier_counterexample`
-- `Papers.«arxiv-1402.4602».erratum_sec4_deformation_obstruction`
+- `Papers.arxiv_1402_4602.erratum_thm3_1_unguarded_D`
+- `Papers.arxiv_1402_4602.erratum_thm3_1_ode_equilibrium_obstruction`
+- `Papers.arxiv_1402_4602.remark31Counterexample`,
+  `Papers.arxiv_1402_4602.remark31Counterexample_def`,
+  `Papers.arxiv_1402_4602.contDiff_remark31Counterexample`,
+  `Papers.arxiv_1402_4602.isPalaisSmale_remark31Counterexample`,
+  `Papers.arxiv_1402_4602.erratum_remark3_1_level_set_not_all_critical`
+- `Papers.arxiv_1402_4602.erratum_sec4_linear_counterexample`
+- `Papers.arxiv_1402_4602.erratum_sec4_quadratic_barrier_counterexample`
+- `Papers.arxiv_1402_4602.erratum_sec4_deformation_obstruction`
 
 ## Source correspondence
 
 Corresponds to `main.tex`:
-- Section 3, Theorem 3.1: `erratum_thm3_1_unguarded_D`,
+- Section 3, Theorem 3.1 (`main.tex:166–255`): `erratum_thm3_1_unguarded_D`,
   `erratum_thm3_1_ode_equilibrium_obstruction`
-- Section 3, Remark 3.1: `remark31Counterexample`,
+- Section 3, Remark 3.1 (`main.tex:256–261`): `remark31Counterexample`,
   `erratum_remark3_1_level_set_not_all_critical`
-- Section 4 and Remark 4.4: `erratum_sec4_linear_counterexample`,
-  `erratum_sec4_quadratic_barrier_counterexample`, `erratum_sec4_deformation_obstruction`
+- Section 4 (`main.tex:269–297, 339–498`) and Remark 4.4 (`main.tex:555–559`):
+  `erratum_sec4_linear_counterexample`, `erratum_sec4_quadratic_barrier_counterexample`,
+  `erratum_sec4_deformation_obstruction`
 
 This module contains the Lean counterexamples and obstruction lemmas accompanying
 `README.md#formalization-notes`.

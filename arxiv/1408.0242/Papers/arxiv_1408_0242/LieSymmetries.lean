@@ -589,7 +589,8 @@ theorem ricciFlow2DOp_actG6 (s : ℝ) {f : ℝ → ℝ → ℝ → ℝ} {x y t :
   rw [hexp, one_mul, one_mul, add_zero, add_zero, add_zero, mul_comm (Real.exp (-s)) y] at h
   exact h
 
-/-- Symmetry preservation of 2D Ricci flow solutions under `actG1` on an arbitrary open domain. -/
+/-- Theorem 2.1 (`main.tex:92-100`): symmetry preservation of 2D Ricci flow solutions (Eq. (2))
+under `actG1` on an arbitrary open domain. -/
 theorem theorem_2_1_g1 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ → ℝ → ℝ}
     (hf : IsRicciFlow2DSolution U f) :
     IsRicciFlow2DSolution ((fun p : ℝ × ℝ × ℝ ↦ (p.1 - s, p.2.1, p.2.2)) ⁻¹' U) (actG1 s f) := by
@@ -607,7 +608,8 @@ theorem theorem_2_1_g1 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ 
   · rw [ricciFlow2DOp_actG1 s (hcd _ hp)]
     exact hpde _ hp
 
-/-- Symmetry preservation of 2D Ricci flow solutions under `actG2` on an arbitrary open domain. -/
+/-- Theorem 2.1 (`main.tex:92-100`): symmetry preservation of 2D Ricci flow solutions (Eq. (2))
+under `actG2` on an arbitrary open domain. -/
 theorem theorem_2_1_g2 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ → ℝ → ℝ}
     (hf : IsRicciFlow2DSolution U f) :
     IsRicciFlow2DSolution ((fun p : ℝ × ℝ × ℝ ↦ (p.1, p.2.1 - s, p.2.2)) ⁻¹' U) (actG2 s f) := by
@@ -626,7 +628,8 @@ theorem theorem_2_1_g2 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ 
   · rw [ricciFlow2DOp_actG2 s (hcd _ hp)]
     exact hpde _ hp
 
-/-- Symmetry preservation of 2D Ricci flow solutions under `actG3` on an arbitrary open domain. -/
+/-- Theorem 2.1 (`main.tex:92-100`): symmetry preservation of 2D Ricci flow solutions (Eq. (2))
+under `actG3` on an arbitrary open domain. -/
 theorem theorem_2_1_g3 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ → ℝ → ℝ}
     (hf : IsRicciFlow2DSolution U f) :
     IsRicciFlow2DSolution ((fun p : ℝ × ℝ × ℝ ↦ (p.1, p.2.1, p.2.2 - s)) ⁻¹' U) (actG3 s f) := by
@@ -645,7 +648,8 @@ theorem theorem_2_1_g3 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ 
   · rw [ricciFlow2DOp_actG3 s (hcd _ hp)]
     exact hpde _ hp
 
-/-- Symmetry preservation of 2D Ricci flow solutions under `actG4` on an arbitrary open domain. -/
+/-- Theorem 2.1 (`main.tex:92-100`): symmetry preservation of 2D Ricci flow solutions (Eq. (2))
+under `actG4` on an arbitrary open domain. -/
 theorem theorem_2_1_g4 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ → ℝ → ℝ}
     (hf : IsRicciFlow2DSolution U f) :
     IsRicciFlow2DSolution
@@ -665,7 +669,8 @@ theorem theorem_2_1_g4 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ 
     simpa only [one_mul, add_zero, mul_comm (Real.exp (-s)) p.2.2] using hcd _ hp
   · rw [ricciFlow2DOp_actG4 s (hcd _ hp), hpde _ hp, mul_zero]
 
-/-- Symmetry preservation of 2D Ricci flow solutions under `actG5` on an arbitrary open domain. -/
+/-- Theorem 2.1 (`main.tex:92-100`): symmetry preservation of 2D Ricci flow solutions (Eq. (2))
+under `actG5` on an arbitrary open domain. -/
 theorem theorem_2_1_g5 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ → ℝ → ℝ}
     (hf : IsRicciFlow2DSolution U f) :
     IsRicciFlow2DSolution
@@ -684,7 +689,8 @@ theorem theorem_2_1_g5 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ 
     simpa only [one_mul, add_zero, mul_comm (Real.exp (-s)) p.1] using hcd _ hp
   · rw [ricciFlow2DOp_actG5 s (hcd _ hp), hpde _ hp, mul_zero]
 
-/-- Symmetry preservation of 2D Ricci flow solutions under `actG6` on an arbitrary open domain. -/
+/-- Theorem 2.1 (`main.tex:92-100`): symmetry preservation of 2D Ricci flow solutions (Eq. (2))
+under `actG6` on an arbitrary open domain. -/
 theorem theorem_2_1_g6 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ → ℝ → ℝ}
     (hf : IsRicciFlow2DSolution U f) :
     IsRicciFlow2DSolution
@@ -704,8 +710,8 @@ theorem theorem_2_1_g6 (s : ℝ) {U : Set (ℝ × ℝ × ℝ)} {f : ℝ → ℝ 
     simpa only [one_mul, add_zero, mul_comm (Real.exp (-s)) p.2.1] using hcd _ hp
   · rw [ricciFlow2DOp_actG6 s (hcd _ hp), hpde _ hp, mul_zero]
 
-/-- All six one-parameter symmetry actions preserve global `C²` solutions of the 2D Ricci flow
-equation on `Set.univ`. -/
+/-- Theorem 2.1 (`main.tex:92-100`): all six one-parameter symmetry actions preserve global `C²`
+solutions of the 2D Ricci flow equation (Eq. (2)) on `Set.univ`. -/
 theorem theorem_2_1_univ (s : ℝ) {f : ℝ → ℝ → ℝ → ℝ}
     (hf : IsRicciFlow2DSolution Set.univ f) :
     IsRicciFlow2DSolution Set.univ (actG1 s f) ∧

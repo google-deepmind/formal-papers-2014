@@ -31,20 +31,19 @@ Theorem 2 and Lemma 3–5 repairs recorded in `Papers/arxiv-1406.6167/README.md`
 (`## Formalization Notes`, with Theorem 3 and Corollary 1 counterexamples in
 `Papers/arxiv-1406.6167/ErrataSufficient.lean`):
 
-1. `erratum_thm2_gain_sign_counterexample` (`\label{thm_iff}`): signed `K_i, G_i` vs unsigned gains
+1. `erratum_thm2_gain_sign_counterexample` (Theorem 2): signed `K_i, G_i` vs unsigned gains
    `rhcGainKPos, rhcGainGPos` in `A - B K_i + (λ_i - 1) B G_i`.
-2. `erratum_thm2_nonuniform_weights_counterexample` (`\label{thm_iff}`): non-uniform `(Q_i, Q_{iN})`
+2. `erratum_thm2_nonuniform_weights_counterexample` (Theorem 2): non-uniform `(Q_i, Q_{iN})`
    weights fail to preserve consensus even when every agent-wise closed-loop mode is Schur stable.
-3. `erratum_thm2_necessity_counterexample` (`\label{thm_iff}`): spanning-tree necessity fails on
-   a disconnected 4-agent graph when `1 ∉ spectrum ℝ A` and `A - B K - B G` is Schur stable.
-4. `erratum_lemma3_strict_posDef_counterexample` (`\label{lemma_RDE}`): `Q_N - P(N - 1) ≻ 0` does
-   not force strict definiteness `P(N - 1) - P(N - 2) ≻ 0` when `A` is singular.
-5. `erratum_lemma4_counterexample` (`\label{lemma_special_G_i}`): strict definiteness in the
-   complex Hermitian LQR Lyapunov inequality fails on the boundary `‖μ - 1‖ = 1` (`μ = 2`) even
-   for controllable systems with invertible `A` and `Q_N - P(N - 1) ≻ 0`.
-6. `erratum_lemma5_norm_counterexample` (`\label{lemma_delta_auxiliary}`): omitting the `l = 0` term
-   underestimates `‖Δ(1)‖` in 1D, and in 2D `Δ(1)` need not be symmetric nor bounded via spectral
-   radius.
+3. `erratum_thm2_necessity_counterexample` (Theorem 2): spanning-tree necessity fails on a
+   disconnected 4-agent graph when `1 ∉ spectrum ℝ A` and `A - B K - B G` is Schur stable.
+4. `erratum_lemma3_strict_posDef_counterexample` (Lemma 3): `Q_N - P(N - 1) ≻ 0` does not
+   force strict definiteness `P(N - 1) - P(N - 2) ≻ 0` when `A` is singular.
+5. `erratum_lemma4_counterexample` (Lemma 4): strict definiteness in the complex Hermitian LQR
+   Lyapunov inequality fails on the boundary `‖μ - 1‖ = 1` (`μ = 2`) even for controllable systems
+   with invertible `A` and `Q_N - P(N - 1) ≻ 0`.
+6. `erratum_lemma5_norm_counterexample` (Lemma 5): omitting the `l = 0` term underestimates
+   `‖Δ(1)‖` in 1D, and in 2D `Δ(1)` need not be symmetric nor bounded via spectral radius.
 
 ## Main declarations
 
@@ -60,11 +59,12 @@ Theorem 2 and Lemma 3–5 repairs recorded in `Papers/arxiv-1406.6167/README.md`
 ## Source correspondence
 
 - `Consensus_RHC_one_column.tex` (`arXiv:1406.6167v1`):
-  - Section 4.1 (`\label{thm_iff}`), Section 4.2 (`\label{lemma_RDE}`, `\label{lemma_special_G_i}`,
-    `\label{lemma_delta_auxiliary}`).
+  - Section 4.1 Theorem 2 (`Consensus_RHC_one_column.tex:329-335`), Section 4.2 Lemma 3
+    (`Consensus_RHC_one_column.tex:417-419`), Lemma 4 (`Consensus_RHC_one_column.tex:421-428`),
+    and Lemma 5 (`Consensus_RHC_one_column.tex:458-464`).
 -/
 
-@[expose] public section
+public section
 
 open Filter
 open scoped Matrix ComplexOrder Matrix.Norms.L2Operator
@@ -76,7 +76,7 @@ namespace Papers.arxiv_1406_6167
 section GraphsAndHelpers
 
 /-- Two-agent bidirectional cycle digraph `0 ↔ 1` on `Fin 2`. -/
-def errataTwoCycleDigraph : Digraph (Fin 2) where
+@[expose] def errataTwoCycleDigraph : Digraph (Fin 2) where
   Adj u v := u ≠ v
 
 /-- Decidable adjacency instance for `errataTwoCycleDigraph`. -/
@@ -92,7 +92,7 @@ lemma errataTwoCycleDigraph_def : errataTwoCycleDigraph = ⟨fun u v ↦ u ≠ v
 
 /-- Disconnected four-agent digraph on `Fin 4` consisting of two disjoint 2-cycles `0 ↔ 1` and
 `2 ↔ 3`. -/
-def errataDisconnectedPairsDigraph : Digraph (Fin 4) where
+@[expose] def errataDisconnectedPairsDigraph : Digraph (Fin 4) where
   Adj u v :=
     (u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 0) ∨ (u = 2 ∧ v = 3) ∨ (u = 3 ∧ v = 2)
 
@@ -292,7 +292,7 @@ lemma not_isComplexSchurStable_of_eval_neg_one_lt_zero (M : Matrix (Fin 2) (Fin 
 
 end GraphsAndHelpers
 
-/-! ### 2. Theorem 2 (`\label{thm_iff}`) Counterexamples -/
+/-! ### 2. Theorem 2 (`Consensus_RHC_one_column.tex:329-335`) Counterexamples -/
 
 section Theorem2Counterexamples
 

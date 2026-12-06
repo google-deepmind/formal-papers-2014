@@ -77,18 +77,18 @@ Lean axioms:
 ## Source correspondence
 
 - `Consensus_RHC_one_column.tex` (`arXiv:1406.6167v1`):
-  - Section 4.2: `\label{lemma_RDE}` (Lemma 3), `\label{lemma_special_G_i}` (Lemma 4),
-    `\label{lemma_delta_auxiliary}` (Lemma 5), and `\label{col_sufficient_LTI}` (Theorem 3).
-  - Section 4.3: `\label{cor_consensus_1D}` (Corollary 1).
+  - Section 4.2: Lemma 3 (`Consensus_RHC_one_column.tex:417-419`), Lemma 4
+    (`Consensus_RHC_one_column.tex:421-428`), Lemma 5 (`Consensus_RHC_one_column.tex:458-464`),
+    and Theorem 3 (`Consensus_RHC_one_column.tex:406-414`).
+  - Section 4.3: Corollary 1 (`Consensus_RHC_one_column.tex:515-525`).
 
 ## Formalization notes
 
-See `Papers/arxiv-1406.6167/README.md` (`## Formalization Notes`) for Sections 4.2–4.3
-(`\label{lemma_RDE}`, `\label{lemma_special_G_i}`, `\label{lemma_delta_auxiliary}`,
-`\label{col_sufficient_LTI}`, and `\label{cor_consensus_1D}`).
+See `README.md` (`## Formalization Notes`) for Sections 4.2–4.3 (Lemma 3, Lemma 4, Lemma 5,
+Theorem 3, and Corollary 1).
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix ComplexOrder Matrix.Norms.L2Operator
 
@@ -227,7 +227,8 @@ end Helpers
 
 section Lemma3Riccati
 
-/-- Multi-step Riccati monotonicity: for `s₁ ≤ s₂`,
+/-- Lemma 3 (`Consensus_RHC_one_column.tex:417-419`), nonstrict form:
+for `s₁ ≤ s₂`,
 `(Matrix.riccatiIter A B Q R QN s₁ - Matrix.riccatiIter A B Q R QN s₂).PosSemidef`. -/
 theorem posSemidef_riccatiIter_sub_of_le {n m : Type*} [Fintype n] [Fintype m] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) {Q QN : Matrix n n ℝ} {R : Matrix m m ℝ}
@@ -280,8 +281,8 @@ theorem isUnit_lqrClosedLoop_of_isUnit {n m : Type*} [Fintype n] [Fintype m]
     isUnit_of_mul_isUnit_right (hdet.symm ▸ hA_det)
   exact (Matrix.isUnit_iff_isUnit_det _).mpr hAK_det
 
-/-- Strict backward Riccati monotonicity (`P(s) - P(s + 1) ≻ 0`): when
-`Q.PosSemidef`, `QN.PosSemidef`, `R.PosDef`, `IsUnit A`, and
+/-- Lemma 3 (`Consensus_RHC_one_column.tex:417-419`), strict monotonicity:
+when `Q.PosSemidef`, `QN.PosSemidef`, `R.PosDef`, `IsUnit A`, and
 `(QN - Matrix.riccatiStep A B Q R QN).PosDef`, every step satisfies
 `(Matrix.riccatiIter A B Q R QN s - Matrix.riccatiIter A B Q R QN (s + 1)).PosDef`. -/
 theorem posDef_riccatiIter_sub_succ_of_isUnit {n m : Type*} [Fintype n] [Fintype m]
@@ -334,8 +335,8 @@ theorem posDef_riccatiIter_sub_succ_of_isUnit {n m : Type*} [Fintype n] [Fintype
         (K₂ - K₁)
     exact hmain_pos.add_posSemidef hcorr_psd
 
-/-- Closed-loop Schur stability of LQR (`A - B * K` is Schur stable): when
-`Q.PosDef`, `QN.PosSemidef`, `R.PosDef`, and `(QN - Matrix.riccatiStep A B Q R QN).PosSemidef`,
+/-- Lemma 3 (`Consensus_RHC_one_column.tex:417-419`), closed-loop stability:
+when `Q.PosDef`, `QN.PosSemidef`, `R.PosDef`, and `(QN - Matrix.riccatiStep A B Q R QN).PosSemidef`,
 every iterate yields a Schur-stable matrix `A - B * Matrix.lqrGain A B R (riccatiIter ... s)`. -/
 theorem isSchurStable_lqrClosedLoop_of_riccatiIter_sub {n m : Type*} [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m]
@@ -383,7 +384,8 @@ end Lemma3Riccati
 
 section Lemma4Hermitian
 
-/-- Exact complex Hermitian LQR identity expressed using `rhcGainKPos`. -/
+/-- Lemma 4 (eq. (18), `Consensus_RHC_one_column.tex:421-428`):
+complex Hermitian LQR identity expressed using `rhcGainKPos`. -/
 theorem lemma_special_G_i_identity {n m : Type*} [Fintype n] [Fintype m] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) {Q QN : Matrix n n ℝ} {R : Matrix m m ℝ}
     (hQ : Q.PosSemidef) (hQN : QN.PosSemidef) (hR : R.PosDef) (N : ℕ) (lam : ℂ) :
@@ -425,8 +427,8 @@ theorem lemma_special_G_i_identity {n m : Type*} [Fintype n] [Fintype m] [Decida
   rw [hbar, hBK, hAPA, hKRK, hPdiff] at hid
   simpa only [P₁ℂ, P₀ℂ, Aℂ, Bℂ, Kℂ, Qℂ, Rℂ, complex_coe_smul_matrix] using hid
 
-/-- Positive definiteness consequence of the complex Hermitian LQR identity when
-`0 < 1 - ‖lam - 1‖ ^ 2`, `IsUnit A`, and `(QN - Matrix.riccatiStep A B Q R QN).PosDef`. -/
+/-- Lemma 4 (`Consensus_RHC_one_column.tex:421-428`), strict form:
+when `0 < 1 - ‖lam - 1‖ ^ 2`, `IsUnit A`, and `(QN - Matrix.riccatiStep A B Q R QN).PosDef`. -/
 theorem lemma_special_G_i_posDef_of_isUnit {n m : Type*} [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m]
     {A : Matrix n n ℝ} (B : Matrix n m ℝ) {Q QN : Matrix n n ℝ} {R : Matrix m m ℝ}
@@ -477,7 +479,7 @@ section Lemma5NormBound
 
 /-- Step propagation matrix `M(s) = Aᵀ (1 + P(s) B R⁻¹ Bᵀ)⁻¹` appearing in the `rhcDelta`
 recurrence. -/
-noncomputable def rhcDeltaStepMatrix {n m : Type*} [Fintype n] [Fintype m]
+@[expose] noncomputable def rhcDeltaStepMatrix {n m : Type*} [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) (Q QN : Matrix n n ℝ) (R : Matrix m m ℝ)
     (s : ℕ) : Matrix n n ℝ :=
@@ -504,10 +506,8 @@ theorem rhcDelta_succ_eq_stepMatrix {n m : Type*} [Fintype n] [Fintype m]
       smul_rhcP_eq_riccatiIter A B (zero_le_one : (0 : ℝ) ≤ 1) hQ hQN hR s
   rw [rhcDelta_succ, hPs, one_smul, rhcDeltaStepMatrix_def]
 
-/-- Operator-norm bound on `rhcDelta A B Q QN R 1 s`: if `Q.PosSemidef`, `QN.PosSemidef`,
-`R.PosDef`, and every step matrix satisfies `‖rhcDeltaStepMatrix A B Q QN R k‖ ≤ ρ` for
-`k < s`, then in the `L²` operator norm:
-`‖rhcDelta A B Q QN R 1 s‖ ≤ ρ ^ s * ‖QN‖ + (∑ l ∈ Finset.range s, ρ ^ l) * ‖Q‖`. -/
+/-- Lemma 5 (`Consensus_RHC_one_column.tex:458-464`, repaired):
+`L²` operator-norm bound `‖rhcDelta A B Q QN R 1 s‖ ≤ ρ ^ s * ‖QN‖ + (∑ l < s, ρ ^ l) * ‖Q‖`. -/
 theorem norm_rhcDelta_le_repaired {n m : Type*} [Fintype n] [Fintype m]
     [DecidableEq n] [DecidableEq m]
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) {Q QN : Matrix n n ℝ} {R : Matrix m m ℝ}
@@ -557,8 +557,8 @@ theorem rhcClosedLoopMode_eq_consensusMode {n m : Type*} [Fintype n] [Fintype m]
     Complex.ofRealHom_eq_coe, Complex.ofReal_neg, smul_eq_mul]
   ring
 
-/-- Multi-agent consensus lifted from `SufficientConditions.col_sufficient_LTI_direct` via
-`thm_iff_sufficient`. -/
+/-- Theorem 3 (`Consensus_RHC_one_column.tex:406-414`), direct
+multi-agent consensus lifted from `SufficientConditions.col_sufficient_LTI_direct`. -/
 theorem col_sufficient_LTI_direct_consensus {V n m : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
     [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     (G : Digraph V) [DecidableRel G.Adj] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
@@ -582,8 +582,8 @@ theorem col_sufficient_LTI_direct_consensus {V n m : Type*} [Fintype V] [Decidab
   exact (col_sufficient_LTI_direct A B hQ hQN hR hN hmono μ (hcond μ hμ hμ0)).2 ν
     (Matrix.mem_spectrum_iff_isRoot_charpoly.mp hν)
 
-/-- Multi-agent consensus lifted from `SufficientConditions.col_sufficient_LTI_norm` via
-`thm_iff_sufficient`. -/
+/-- Theorem 3 (`Consensus_RHC_one_column.tex:406-414`), norm
+multi-agent consensus lifted from `SufficientConditions.col_sufficient_LTI_norm`. -/
 theorem col_sufficient_LTI_norm_consensus {V n m : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
     [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] [Nonempty n]
     (G : Digraph V) [DecidableRel G.Adj] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
@@ -616,15 +616,12 @@ theorem col_sufficient_LTI_norm_consensus {V n m : Type*} [Fintype V] [Decidable
   exact (col_sufficient_LTI_norm A B hQ hQN hR hN hmono hρ_nn hρ hnQ hnQN hnSinv hnXi μ
     (hcond μ hμ hμ0)).2 ν (Matrix.mem_spectrum_iff_isRoot_charpoly.mp hν)
 
-/-- Matrix-Loewner Stein sufficient consensus condition: let
-`P₁ = riccatiIter A B Q R QN (N - 1)`, `K = rhcGainKPos A B Q QN R N`,
-`Δ₁ = rhcDelta A B Q QN R 1 (N - 1)`, `S = lqrControlHessian B R P₁`, `Abar = A - B * K`,
-`Z = B * S⁻¹ * Bᵀ * P₁ * Abar`, and `PiMat = 1 + B * S⁻¹ * Bᵀ`.
-If `Q.PosSemidef`, `QN.PosSemidef`, `R.PosDef`, `(QN - riccatiStep A B Q R QN).PosSemidef`,
-`0 < N`, `hdeg : ∀ i, 0 < G.outDegree i`, `G.reverse.IsQuasiStronglyConnected`, and for every
-nonzero eigenvalue `μ` of `(normLaplacianMatrix G).map Complex.ofRealHom`,
-`(Q - Zᵀ * Z - (‖μ - 1‖ ^ 2) • (Δ₁ᵀ * PiMat * Δ₁)).PosDef`,
-then the closed-loop multi-agent system achieves consensus. -/
+/-- Theorem 3 (`Consensus_RHC_one_column.tex:406-414`, repaired
+matrix-Loewner Stein form): let `P₁ = riccatiIter A B Q R QN (N - 1)`,
+`K = rhcGainKPos A B Q QN R N`, `Δ₁ = rhcDelta A B Q QN R 1 (N - 1)`,
+`S = lqrControlHessian B R P₁`, `Abar = A - B * K`, `Z = B * S⁻¹ * Bᵀ * P₁ * Abar`, and
+`PiMat = 1 + B * S⁻¹ * Bᵀ`. If `(Q - Zᵀ * Z - (‖μ - 1‖ ^ 2) • (Δ₁ᵀ * PiMat * Δ₁)).PosDef` for
+every nonzero eigenvalue `μ` of `(normLaplacianMatrix G).map Complex.ofRealHom`, consensus holds. -/
 theorem sufficient_matrix_LTI_repaired {V n m : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
     [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     (G : Digraph V) [DecidableRel G.Adj] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
@@ -887,8 +884,9 @@ theorem sufficient_matrix_LTI_repaired {V n m : Type*} [Fintype V] [DecidableEq 
   rw [hM_eq] at hstein
   exact isComplexSchurStable_of_exists_posDef_complexStein hP₁ℂ_pos hstein
 
-/-- Operator-norm form of the Stein consensus criterion: combining the matrix-Loewner Stein
-condition with the operator-norm bound `‖Δ₁‖ ≤ δ_bound`. -/
+/-- Theorem 3 (`Consensus_RHC_one_column.tex:406-414`, operator-norm
+Stein form): combining the matrix-Loewner Stein condition with the operator-norm bound
+`‖Δ₁‖ ≤ δ_bound`. -/
 theorem col_sufficient_LTI_norm_repaired {V n m : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
     [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
     (G : Digraph V) [DecidableRel G.Adj] (A : Matrix n n ℝ) (B : Matrix n m ℝ)
@@ -1034,12 +1032,10 @@ private lemma lqr1D_acl_eq (a b q qN r : ℝ) (hq : 0 ≤ q) (hqN : 0 ≤ qN) (h
   field_simp [hdenℂ]
   ring
 
-/-- **One-dimensional consensus condition (modulus inequality)**: for 1D dynamics `A = a • 1`,
-`B = b • 1`, `Q = q • 1`, `QN = qN • 1`, `R = r • 1` with `q > 0`, `qN > 0`, `r > 0`, `0 < N`,
-and `riccati1D a b q qN r 1 ≤ qN`, if `G.reverse.IsQuasiStronglyConnected` and for every
-nonzero eigenvalue `μ` of `(normLaplacianMatrix G).map Complex.ofRealHom`,
-`‖μ - 1‖ * b^2 * tilde_delta < r + b^2 * riccati1D a b q qN r (N - 1) - |a * r|`
-(where `tilde_delta = |α|^(N-1) * qN + ∑ l < N - 1, |α|^l * q`), then consensus holds. -/
+/-- Corollary 1 (`Consensus_RHC_one_column.tex:515-525`), modulus
+inequality: for 1D dynamics with `q > 0`, `qN > 0`, `r > 0`, `0 < N`, and
+`riccati1D a b q qN r 1 ≤ qN`, consensus holds if
+`‖μ - 1‖ * b^2 * tilde_delta < r + b^2 * p1 - |a * r|`. -/
 theorem cor_consensus_1D_repaired {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
     (G : Digraph V) [DecidableRel G.Adj] (a b q qN r : ℝ)
     (hq : 0 < q) (hqN : 0 < qN) (hr : 0 < r)
@@ -1097,9 +1093,9 @@ theorem cor_consensus_1D_repaired {V : Type*} [Fintype V] [DecidableEq V] [Nonem
           rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos hden_pos]
     _ < 1 := (div_lt_one hden_pos).mpr hnorm_num
 
-/-- **One-dimensional consensus condition (split real/imaginary quadratic form)**: quadratic
-modulus criterion keeping the `|a r|` offset inside the squared real part and the full
-`tilde_delta` bound. -/
+/-- Corollary 1 (`Consensus_RHC_one_column.tex:515-525`), split
+real/imaginary quadratic form keeping the `|a r|` offset inside the squared real part and the
+full `tilde_delta` bound. -/
 theorem cor_consensus_1D_quadratic_repaired {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
     (G : Digraph V) [DecidableRel G.Adj] (a b q qN r : ℝ)
     (hq : 0 < q) (hqN : 0 < qN) (hr : 0 < r)
@@ -1190,9 +1186,8 @@ theorem cor_consensus_1D_quadratic_repaired {V : Type*} [Fintype V] [DecidableEq
           rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos hden_pos]
     _ < 1 := (div_lt_one hden_pos).mpr hnum_lt
 
-/-- **One-dimensional consensus condition (`theta1D` threshold form)**: lifts
-`SufficientConditions.finOne_closedLoop_isRoot_norm_lt_one` directly to full multi-agent
-`AchievesConsensus` via `thm_iff_sufficient`. -/
+/-- Corollary 1 (`Consensus_RHC_one_column.tex:515-525`), `theta1D`
+threshold form: lifts `SufficientConditions.finOne_closedLoop_isRoot_norm_lt_one` to consensus. -/
 theorem cor_consensus_1D_theta_repaired {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
     (G : Digraph V) [DecidableRel G.Adj] (a b q qN r : ℝ)
     (hq : 0 < q) (hqN : 0 < qN) (hr : 0 < r)

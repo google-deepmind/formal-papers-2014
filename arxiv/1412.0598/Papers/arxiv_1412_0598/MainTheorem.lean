@@ -222,7 +222,8 @@ theorem omegaReal_lt_thresholdOmega_of_max {φ : Torus3 → ℝ} {w : Torus3 × 
   have h2 : omegaReal φ w p m ≤ thresholdOmega φ w p := ge_of_tendsto hlim hev
   exact h1.trans_le h2
 
-/-- For $\mu > 0$ and $E > M(p)$, $\Delta(\mu, p; M(p)) < \Delta(\mu, p; E)$. -/
+/-- For $\mu > 0$ and $E > M(p)$, $\Delta(\mu, p; M(p)) < \Delta(\mu, p; E)$
+(Eq. (2.22), label: `determinant`). -/
 theorem thresholdFredholmDet_lt_fredholmDetReal_of_max {φ : Torus3 → ℝ}
     {w : Torus3 × Torus3 → ℝ} {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
     (hmax_p : ∀ q : Torus3, q ≠ canonicalMaxPoint w p → w (p, q) < w (p, canonicalMaxPoint w p))
@@ -1001,7 +1002,7 @@ theorem contMDiffOn_eigenfunctionLp_momentum_of_branch {φ : Torus3 → ℝ}
 
 /-! ### Absence of eigenvalues above $M(p)$ and Remark 1.5 -/
 
-/-- **Theorem 1.6(ii) (sharp half-open range)**: for $\mu > 0$, $H_\mu(p)$
+/-- **Theorem 1.6(ii) (sharp half-open range)** (label: `main theorem`): for $\mu > 0$, $H_\mu(p)$
 has no eigenvalue in $(M(p), +\infty)$ if and only if $\mu \le \mu(p)$. -/
 theorem no_eigenvalue_gt_spectralMax_iff_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
@@ -1062,7 +1063,7 @@ theorem no_eigenvalue_ge_spectralMax_of_lt_of_max {φ : Torus3 → ℝ} {w : Tor
     exact hμ_lt.ne (hiff.mp heig).2
   · exact (no_eigenvalue_gt_spectralMax_iff_of_max hH hmax_p hhess_p μ).mpr hμ_lt.le ⟨E, hGt, heig⟩
 
-/-- **Remark 1.5** at a local non-degenerate maximum `p : Torus3`:
+/-- **Remark 1.5** (label: `regular point`) at a local non-degenerate maximum `p : Torus3`:
 the number of eigenvalues of $H_\mu(p)$ above $M(p)$ is locally constant on the regular coupling
 set $\mathbb{G} = (0, +\infty) \setminus \{\mu(p)\}$ (equal to $0$ on $(0, \mu(p))$ and $1$ on
 $(\mu(p), +\infty)$). -/
@@ -1135,7 +1136,7 @@ theorem remark_regular_point_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 
     rw [hG_eq]
     exact ⟨hμ_pos, hμ_gt.ne'⟩
 
-/-- **Remark 1.5** combined with Lemma 2.1:
+/-- **Remark 1.5** (label: `regular point`) combined with Lemma 2.1:
 under `Hypothesis1 φ w p₀ q₀`, on $U_\delta(p_0)$ the eigenvalue count above $M(p)$ is locally
 constant on $\mathbb{G} = (0, +\infty) \setminus \{\mu(p)\}$. -/
 theorem remark_regular_point {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
@@ -1157,7 +1158,7 @@ theorem remark_regular_point {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ
 
 /-! ### Main Theorem (Theorem 1.6) -/
 
-/-- **Theorem 1.6 (parts (i)–(v))** on any Lemma 2.1 branch neighborhood
+/-- **Theorem 1.6 (parts (i)–(v))** (label: `main theorem`) on any Lemma 2.1 branch neighborhood
 $U_\delta(p_0)$. -/
 theorem main_theorem_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {δ : ℝ} (hδ : 0 < δ)
@@ -1283,7 +1284,7 @@ theorem main_theorem_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → �
       (contMDiffOn_upperEigenvalue_momentum_of_branch hH hbranch μ).mono hsub_ball,
       fun C ↦ (contMDiffOn_eigenfunctionLp_momentum_of_branch hH hbranch μ C).mono hsub_ball⟩
 
-/-- **Theorem 1.6 (parts (i)–(v))** under `Hypothesis1 φ w p₀ q₀`:
+/-- **Theorem 1.6 (parts (i)–(v))** (label: `main theorem`) under `Hypothesis1 φ w p₀ q₀`:
 there exists a neighborhood $U_\delta(p_0)$ of $p_0$ on which the unique global maximum branch
 $\mathbf{q}_0(p)$, $M(p)$, $\Omega(p)$, and $\mu(p)$ are real-analytic and all threshold spectral
 dichotomies (i)–(v) hold. -/

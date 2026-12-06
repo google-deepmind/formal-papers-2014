@@ -293,8 +293,9 @@ private theorem threshold_ball_integral_eq {φ : Torus3 → ℝ} {w : Torus3 × 
 
 /-! ### Main Pizzetti and regular-part bundle around any local nondegenerate max -/
 
-/-- Local Pizzetti series, fixed-boundary outer resolvent, and joint real-analytic regular sum
-around a point `uBase : E3` covering a local non-degenerate global maximum of $w$. -/
+/-- Local Pizzetti series (Eq. (2.10), label: `x`), fixed-boundary outer resolvent
+(Eq. (2.6), label: `Omega`), and joint real-analytic regular sum around a point `uBase : E3`
+covering a local non-degenerate global maximum of $w$. -/
 theorem exists_pizzetti_resolvent_data {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {δ : ℝ} {uBase : E3}
     (hp_mem : torusCoverE uBase ∈ Metric.ball p₀ δ)
@@ -688,7 +689,7 @@ theorem couplingThreshold_pos_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3
   exact inv_pos.mpr (thresholdOmega_pos_of_max hH hmax_p hhess_p)
 
 /-- Right-hand threshold limit $\lim_{z \to M(p)^+} \Omega(p; z) = \Omega(p)$
-(Eq. (2.11)). -/
+(Eq. (2.11), label: `Omega_1`). -/
 theorem tendsto_omegaReal_spectralMax_right_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
     (hmax_p : ∀ q : Torus3, q ≠ canonicalMaxPoint w p → w (p, q) < w (p, canonicalMaxPoint w p))
@@ -771,7 +772,7 @@ theorem tendsto_omegaReal_spectralMax_right_of_max {φ : Torus3 → ℝ} {w : To
   exact (h1.add h2).congr' hev.symm
 
 /-- Local real-analyticity of $\Omega(p)$ at any `p : Torus3` where $w_p(\cdot)$ has a unique
-non-degenerate global maximum (Lemma 2.4). -/
+non-degenerate global maximum (**Lemma 2.4**, label: `integral`). -/
 theorem contMDiffAt_thresholdOmega_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
     (hmax_p : ∀ q : Torus3, q ≠ canonicalMaxPoint w p → w (p, q) < w (p, canonicalMaxPoint w p))
@@ -830,7 +831,7 @@ theorem contMDiffAt_couplingThreshold_of_max {φ : Torus3 → ℝ} {w : Torus3 �
   exact contMDiffAt_comp_torusCoverE_iff.mp
     ((contMDiffAt_comp_torusCoverE_iff.mpr hcm).inv hpos.ne')
 
-/-- **Lemma 2.4 on any Lemma 2.1 branch neighborhood $U_\delta(p_0)$**:
+/-- **Lemma 2.4** (label: `integral`) on any Lemma 2.1 branch neighborhood $U_\delta(p_0)$:
 if $U_\delta(p_0)$ carries the unique non-degenerate maximum branch $\mathbf{q}_0(p)$ of Lemma 2.1,
 then on all of $U_\delta(p_0)$ the threshold integral $\Omega(p)$ exists, is strictly positive,
 equals $\lim_{z \to M(p)^+} \Omega(p; z)$, and both $\Omega$ and $\mu$ are real-analytic on
@@ -857,7 +858,7 @@ theorem lemma_integral_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Torus3 →
       couplingThreshold_pos_of_max hH (hbranch p hp).1 (hbranch p hp).2,
       tendsto_omegaReal_spectralMax_right_of_max hH (hbranch p hp).1 (hbranch p hp).2⟩⟩
 
-/-- **Lemma 2.4** combined with Lemma 2.1:
+/-- **Lemma 2.4** (label: `integral`) combined with Lemma 2.1:
 under `Hypothesis1 φ w p₀ q₀`, there exists $\delta > 0$ such that on $U_\delta(p_0)$,
 $\mathbf{q}_0(p)$ is the unique non-degenerate maximum, $\Omega(p)$ exists, is positive,
 equals $\lim_{z \to M(p)^+} \Omega(p; z)$, and $\Omega$ and $\mu$ are real-analytic. -/

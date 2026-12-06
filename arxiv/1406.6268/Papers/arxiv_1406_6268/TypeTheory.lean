@@ -46,8 +46,7 @@ Forssell, Gylterud, and Spivak, *Type theoretical databases* (`arXiv:1406.6268v1
 
 ## Source correspondence
 
-Corresponds to `database-model.tex` Section 3
-(`\label{Section: The type theory}`, `\label{simplicia-identity}`) and Appendix Part 2
+Corresponds to `database-model.tex` Section 3 (lines 677–1208) and Appendix Part 2
 (with `\showelim` set to `true`):
 
 - Raw syntax and eight judgements (§3.1): `CtxExpr`, `SubExpr`, `TyExpr`, `TmExpr`, `CtxWf`,
@@ -85,7 +84,7 @@ repaired in the formalized rules:
     corrected to `d_j^{n+1} ∘ d_i^n ≡ d_i^{n+1} ∘ d_{j-1}^n` for `i.castSucc < j`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268.TypeTheory
 

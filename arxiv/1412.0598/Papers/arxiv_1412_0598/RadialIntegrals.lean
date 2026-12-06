@@ -365,7 +365,7 @@ theorem radialIntegral_eq_of_neg_of_abs_lt {γ : ℝ} (hγ : 0 < γ) (n : ℕ) {
       ζ ^ n * ∑' k : ℕ, ζ ^ k / (((2 * k + 1 : ℕ) : ℝ) * γ ^ (2 * k + 1)))
   ring
 
-/-- **Proposition 2.3**: for all $\zeta < 0$ and $n \in \mathbb{N}$,
+/-- **Proposition 2.3** (label: `proposition`): for all $\zeta < 0$ and $n \in \mathbb{N}$,
 $$I_n(\zeta) = \frac{\pi}{2} \frac{\zeta^n}{\sqrt{-\zeta}} + \tilde{I}_n(\zeta).$$ -/
 theorem proposition_radialIntegral_eq {γ : ℝ} (hγ : 0 < γ) (n : ℕ) {ζ : ℝ} (hζ : ζ < 0) :
     radialIntegral γ n ζ =

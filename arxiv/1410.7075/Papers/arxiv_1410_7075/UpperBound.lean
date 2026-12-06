@@ -10,7 +10,7 @@ module
 -/
 
 public import PaperLib.Analysis.Fourier.VilenkinSystem.AtomicDecomposition
-public import Papers.arxiv_1410_7075.Sharpness
+import Papers.arxiv_1410_7075.Sharpness
 
 /-!
 # Upper Bound for Vilenkin--Fourier Coefficients in $H_p(G_m)$
@@ -36,49 +36,62 @@ together with concrete instantiations on `PaperLib.VilenkinSystem.walshSeq` and
 
 ## Main declarations
 
-* `Papers.«arxiv-1410.7075».tildeVilenkinMaximal`,
-  `Papers.«arxiv-1410.7075».measurable_tildeVilenkinMaximal`,
-  `Papers.«arxiv-1410.7075».tildeVilenkinMaximal_add_le`,
-  `Papers.«arxiv-1410.7075».tildeVilenkinMaximal_smul`,
-  `Papers.«arxiv-1410.7075».tildeVilenkinMaximal_le_liminf`: Tephnadze's scaled partial-sum
-  maximal operator $\widetilde{S_p^*}$ and its sublinearity and Fatou properties.
-* `Papers.«arxiv-1410.7075».tildeVilenkinMaximalLinfConst`,
-  `Papers.«arxiv-1410.7075».eLpNorm_tildeVilenkinMaximal_top_le`: $L^\infty(G_m) \to L^\infty(G_m)$
+* `Papers.arxiv_1410_7075.tildeVilenkinMaximal`,
+  `Papers.arxiv_1410_7075.measurable_tildeVilenkinMaximal`,
+  `Papers.arxiv_1410_7075.tildeVilenkinMaximal_add_le`,
+  `Papers.arxiv_1410_7075.tildeVilenkinMaximal_smul`,
+  `Papers.arxiv_1410_7075.tildeVilenkinMaximal_le_liminf`: Tephnadze's scaled partial-sum
+  maximal operator $\widetilde{S_p^*}$ (`main.tex:335-337`) and its sublinearity and Fatou
+  properties.
+* `Papers.arxiv_1410_7075.tildeVilenkinMaximalLinfConst`,
+  `Papers.arxiv_1410_7075.eLpNorm_tildeVilenkinMaximal_top_le`: $L^\infty(G_m) \to L^\infty(G_m)$
   boundedness of $\widetilde{S_p^*}$ for $0 < p < 1$.
-* `Papers.«arxiv-1410.7075».norm_vilenkinPartialSum_atom_div_rpow_le`,
-  `Papers.«arxiv-1410.7075».tildeVilenkinMaximalAtomConst`,
-  `Papers.«arxiv-1410.7075».lintegral_tildeVilenkinMaximal_rpow_compl_le`: uniform off-support
+* `Papers.arxiv_1410_7075.norm_vilenkinPartialSum_atom_div_rpow_le`,
+  `Papers.arxiv_1410_7075.tildeVilenkinMaximalAtomConst`,
+  `Papers.arxiv_1410_7075.lintegral_tildeVilenkinMaximal_rpow_compl_le`: uniform off-support
   $L^p$ bound on zero-mean simple $p$-atoms.
-* `Papers.«arxiv-1410.7075».tildeVilenkinMaximalOpConst`,
-  `Papers.«arxiv-1410.7075».eLpNorm_tildeVilenkinMaximal_le`: boundedness of
+* `Papers.arxiv_1410_7075.tildeVilenkinMaximalOpConst`,
+  `Papers.arxiv_1410_7075.eLpNorm_tildeVilenkinMaximal_le`: boundedness of
   $\widetilde{S_p^*} : H_p(G_m) \to L^p(G_m)$ for $0 < p < 1$.
-* `Papers.«arxiv-1410.7075».tephnadzeUpperSuccConst`,
-  `Papers.«arxiv-1410.7075».tephnadzeUpperConst`,
-  `Papers.«arxiv-1410.7075».norm_vilenkinMartingaleFourierCoeff_le_succ_rpow`,
-  `Papers.«arxiv-1410.7075».norm_vilenkinMartingaleFourierCoeff_le_rpow`: Theorem 1(a) in both
-  $(n + 1)^{1/p - 1}$ ($n \in \mathbb{N}$) and $n^{1/p - 1}$ ($n \ge 1$) forms.
-* `Papers.«arxiv-1410.7075».norm_vilenkinMartingaleFourierCoeff_walshSeq_half_le`,
-  `Papers.«arxiv-1410.7075».norm_vilenkinMartingaleFourierCoeff_mixedVilenkinSeq_half_le`,
-  `Papers.«arxiv-1410.7075».exists_walshSeq_half_upperBound_witness`,
-  `Papers.«arxiv-1410.7075».exists_mixedVilenkinSeq_half_upperBound_witness`: concrete
+* `Papers.arxiv_1410_7075.tephnadzeUpperSuccConst`,
+  `Papers.arxiv_1410_7075.tephnadzeUpperConst`,
+  `Papers.arxiv_1410_7075.norm_vilenkinMartingaleFourierCoeff_le_succ_rpow`,
+  `Papers.arxiv_1410_7075.norm_vilenkinMartingaleFourierCoeff_le_rpow`: Theorem 1(a)
+  (`main.tex:310-318`) in both $(n + 1)^{1/p - 1}$ ($n \in \mathbb{N}$) and $n^{1/p - 1}$
+  ($n \ge 1$) forms.
+* `Papers.arxiv_1410_7075.exists_memMartingaleHp_const_one_not_le_rpow_zero`,
+  `Papers.arxiv_1410_7075.not_forall_norm_vilenkinMartingaleFourierCoeff_le_rpow`,
+  `Papers.arxiv_1410_7075.not_exists_const_indep_of_boundedVilenkinSeq_half`: genuine-carrier
+  counterexamples showing the necessity of $1 \le n$ and of $m$-dependence across varying bounded
+  Vilenkin sequences.
+* `Papers.arxiv_1410_7075.norm_vilenkinMartingaleFourierCoeff_walshSeq_half_le`,
+  `Papers.arxiv_1410_7075.norm_vilenkinMartingaleFourierCoeff_mixedVilenkinSeq_half_le`,
+  `Papers.arxiv_1410_7075.exists_walshSeq_half_upperBound_witness`,
+  `Papers.arxiv_1410_7075.exists_mixedVilenkinSeq_half_upperBound_witness`: concrete
   non-vacuity instantiations on `PaperLib.VilenkinSystem.walshSeq` and
   `PaperLib.VilenkinSystem.mixedVilenkinSeq` at $p = 1/2$.
 
 ## Source correspondence
 
-Reference: `main.tex` (`arXiv:1410.7075v1`, Theorem 1(a) and
-compiled equations `(8)`, `(9)`, `(10)`, `(11)`).
+Reference: `main.tex` (`arXiv:1410.7075v1`, Theorem 1(a) at `main.tex:310-318` and
+compiled equations `(8)`–`(11)`).
 
-* Definition of $\widetilde{S_p^*}$ — `Papers.«arxiv-1410.7075».tildeVilenkinMaximal`.
-* Equations `(8)` and `(9)` —
-  `Papers.«arxiv-1410.7075».norm_vilenkinDirichletKernel_sub_le`,
-  `Papers.«arxiv-1410.7075».setIntegral_norm_vilenkinDirichletKernel_sub_le`.
-* Equation `(10)` — `Papers.«arxiv-1410.7075».norm_vilenkinPartialSum_atom_div_rpow_le`,
-  `Papers.«arxiv-1410.7075».lintegral_tildeVilenkinMaximal_rpow_compl_le`.
-* Equation `(11)` — `Papers.«arxiv-1410.7075».ofReal_norm_vilenkinMartingaleFourierCoeff_div_le`,
-  `Papers.«arxiv-1410.7075».norm_vilenkinMartingaleFourierCoeff_div_le`.
-* Theorem 1(a) — `Papers.«arxiv-1410.7075».norm_vilenkinMartingaleFourierCoeff_le_succ_rpow`,
-  `Papers.«arxiv-1410.7075».norm_vilenkinMartingaleFourierCoeff_le_rpow`.
+* Definition of $\widetilde{S_p^*}$ (`main.tex:335-337`) —
+  `Papers.arxiv_1410_7075.tildeVilenkinMaximal`.
+* Equation `(8)` (`main.tex:357`) and Equation `(9)` (`main.tex:371`) —
+  `Papers.arxiv_1410_7075.norm_vilenkinDirichletKernel_sub_le`,
+  `Papers.arxiv_1410_7075.setIntegral_norm_vilenkinDirichletKernel_sub_le`.
+* Equation `(10)` (`main.tex:378`) —
+  `Papers.arxiv_1410_7075.norm_vilenkinPartialSum_atom_div_rpow_le`,
+  `Papers.arxiv_1410_7075.lintegral_tildeVilenkinMaximal_rpow_compl_le`.
+* Equation `(11)` (`main.tex:410`) —
+  `Papers.arxiv_1410_7075.ofReal_norm_vilenkinMartingaleFourierCoeff_div_le`,
+  `Papers.arxiv_1410_7075.norm_vilenkinMartingaleFourierCoeff_div_le`.
+* Theorem 1(a) (`main.tex:310-318`) —
+  `Papers.arxiv_1410_7075.norm_vilenkinMartingaleFourierCoeff_le_succ_rpow`,
+  `Papers.arxiv_1410_7075.norm_vilenkinMartingaleFourierCoeff_le_rpow`,
+  `Papers.arxiv_1410_7075.exists_memMartingaleHp_const_one_not_le_rpow_zero`,
+  `Papers.arxiv_1410_7075.not_exists_const_indep_of_boundedVilenkinSeq_half`.
 -/
 
 namespace Papers.arxiv_1410_7075
@@ -837,7 +850,8 @@ theorem tephnadzeUpperSuccConst_pos {m : ℕ → ℕ} [IsBoundedVilenkinSeq m] {
   mul_pos (by positivity) (tildeVilenkinMaximalOpConst_pos hp0 hp1)
 
 /-- Vilenkin--Fourier coefficient upper bound with $(n + 1)^{1/p - 1}$ valid for all
-$n \in \mathbb{N}$ ($0 < p < 1$, including $n = 0$):
+$n \in \mathbb{N}$ ($0 < p < 1$, including $n = 0$, sharpened version of Theorem 1(a),
+`main.tex:310-318`):
 $\|\widehat{f}(n)\| \le c_p(m)\, (n + 1)^{1/p - 1}\, \|f\|_{H_p(G_m)}$. -/
 theorem norm_vilenkinMartingaleFourierCoeff_le_succ_rpow {m : ℕ → ℕ} [IsBoundedVilenkinSeq m]
     {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) {f : VilenkinMartingale m} (hf : MemMartingaleHp m f p)
@@ -905,7 +919,7 @@ theorem norm_vilenkinMartingaleFourierCoeff_le_succ_rpow {m : ℕ → ℕ} [IsBo
           vilenkinHardyNorm m p f := by ring
 
 /-- Explicit constant $c_p'(m) := 2^{1/p - 1}\, c_p(m)$ for Tephnadze's Theorem 1(a)
-Vilenkin--Fourier coefficient upper bound for all $n \ge 1$ ($0 < p < 1$). -/
+(`main.tex:310-318`) Vilenkin--Fourier coefficient upper bound for all $n \ge 1$ ($0 < p < 1$). -/
 @[expose] noncomputable def tephnadzeUpperConst (m : ℕ → ℕ) (p : ℝ) : ℝ :=
   (2 : ℝ) ^ (1 / p - 1) * tephnadzeUpperSuccConst m p
 
@@ -918,8 +932,9 @@ theorem tephnadzeUpperConst_pos {m : ℕ → ℕ} [IsBoundedVilenkinSeq m] {p : 
     (hp1 : p < 1) : 0 < tephnadzeUpperConst m p :=
   mul_pos (Real.rpow_pos_of_pos (by norm_num) _) (tephnadzeUpperSuccConst_pos hp0 hp1)
 
-/-- **Theorem 1(a) (Tephnadze, 2013)**: for every bounded Vilenkin system $m$, every $0 < p < 1$,
-and every martingale $f \in H_p(G_m)$, all Vilenkin--Fourier coefficients with $n \ge 1$ satisfy
+/-- **Theorem 1(a) (Tephnadze, 2013, `main.tex:310-318`)**: for every bounded Vilenkin system $m$,
+every $0 < p < 1$, and every martingale $f \in H_p(G_m)$, all Vilenkin--Fourier coefficients with
+$n \ge 1$ satisfy
 $$\|\widehat{f}(n)\| \le c_p'(m)\, n^{1/p - 1}\, \|f\|_{H_p(G_m)},$$
 where $c_p'(m) = \mathrm{tephnadzeUpperConst}(m, p) > 0$ depends only on $m$ and $p$. -/
 theorem norm_vilenkinMartingaleFourierCoeff_le_rpow {m : ℕ → ℕ} [IsBoundedVilenkinSeq m] {p : ℝ}
@@ -1034,6 +1049,216 @@ theorem exists_mixedVilenkinSeq_half_upperBound_witness :
     tephnadzeUpperConst_pos (m := mixedVilenkinSeq) (p := 1 / 2) (by norm_num) (by norm_num),
     hardyNorm_pos_of_frequently_pos_coeff (by norm_num) (by norm_num) hmem hfreq,
     fun _ hn ↦ norm_vilenkinMartingaleFourierCoeff_mixedVilenkinSeq_half_le hmem hn⟩
+
+/-! ### Boundary and Uniform-Constant Counterexamples for Theorem 1(a) -/
+
+/-- Counterexample showing that the literal boundary index $n = 0$ fails in Theorem 1(a)
+(`main.tex:310-318`) whenever $0 < p < 1$: the constant martingale $f \equiv 1$ satisfies
+$f \in H_p(G_m)$, $\|f\|_{H_p(G_m)} = 1$, and
+$\|\widehat{f}(0)\| = 1 > 0 = C \cdot 0^{1/p - 1} \cdot \|f\|_{H_p(G_m)}$ for every
+$C : \mathbb{R}$. -/
+theorem exists_memMartingaleHp_const_one_not_le_rpow_zero {m : ℕ → ℕ} [IsBoundedVilenkinSeq m]
+    {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
+    ∃ f : VilenkinMartingale m, MemMartingaleHp m f p ∧ f.IsRealValued ∧
+      vilenkinHardyNorm m p f = 1 ∧
+      ∀ C : ℝ, C * ((0 : ℕ) : ℝ) ^ (1 / p - 1) * vilenkinHardyNorm m p f <
+        ‖vilenkinMartingaleFourierCoeff m f 0‖ := by
+  let f : VilenkinMartingale m := VilenkinMartingale.const m 1
+  have hmax : ∀ x : VilenkinGroup m, vilenkinMaximal m f x = 1 := fun x ↦ by
+    rw [vilenkinMaximal_def]
+    refine le_antisymm (iSup_le fun n ↦ by simp [f]) ?_
+    exact le_iSup_of_le 0 (by simp [f])
+  have henorm : vilenkinHardyENorm m p f = 1 := by
+    rw [vilenkinHardyENorm_eq_lintegral_rpow hp0]
+    simp [hmax]
+  have hnorm : vilenkinHardyNorm m p f = 1 := by
+    rw [vilenkinHardyNorm_def, henorm, ENNReal.toReal_one]
+  have hmem : MemMartingaleHp m f p := memMartingaleHp_iff.2 ⟨hp0, henorm ▸ ENNReal.one_lt_top⟩
+  have hreal : f.IsRealValued := VilenkinMartingale.isRealValued_iff.2 fun _ _ ↦ by simp [f]
+  have hfc0 : vilenkinMartingaleFourierCoeff m f 0 = 1 := by
+    have h0lt : (0 : ℕ) < vilenkinModulus m 0 := vilenkinModulus_pos 0
+    rw [vilenkinMartingaleFourierCoeff_eq_of_lt f h0lt, vilenkinFourierCoeff_def]
+    simp [f]
+  refine ⟨f, hmem, hreal, hnorm, fun C ↦ ?_⟩
+  have hexp_ne : 1 / p - 1 ≠ 0 := (sub_pos.2 (one_lt_one_div hp0 hp1)).ne'
+  rw [Nat.cast_zero, Real.zero_rpow hexp_ne, mul_zero, zero_mul, hfc0, norm_one]
+  exact zero_lt_one
+
+/-- Negation of the unguarded $n \in \mathbb{N}$ literal inequality of Theorem 1(a)
+(`main.tex:310-318`) on every bounded Vilenkin group $G_m$ and every $0 < p < 1$. -/
+theorem not_forall_norm_vilenkinMartingaleFourierCoeff_le_rpow {m : ℕ → ℕ}
+    [IsBoundedVilenkinSeq m] {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
+    ¬ ∃ C : ℝ, ∀ f : VilenkinMartingale m, MemMartingaleHp m f p → ∀ n : ℕ,
+      ‖vilenkinMartingaleFourierCoeff m f n‖ ≤
+        C * (n : ℝ) ^ (1 / p - 1) * vilenkinHardyNorm m p f := by
+  rintro ⟨C, hC⟩
+  obtain ⟨f, hf, _, _, hlt⟩ := exists_memMartingaleHp_const_one_not_le_rpow_zero (m := m) hp0 hp1
+  exact (hlt C).not_ge (hC f hf 0)
+
+/-- Counterexample showing that no constant independent of the bounded Vilenkin sequence $m$ can
+suffice in Theorem 1(a) (`main.tex:310-318`): for $p = 1/2$, $n = 1$, and any $C : \mathbb{R}$,
+on $m = \mathrm{constVilenkinSeq}(2k)$ ($k \ge 2$ large) the real-valued zero-mean martingale
+generated by $\mathbf{1}_{I_1(0)} - \mathbf{1}_{I_1(z)}$ ($z_0 = k \bmod 2k$) satisfies
+$\|g\|_{H_{1/2}(G_m)} = k^{-2}$ and $\|\widehat{g}(1)\| = k^{-1}$, so
+$\|\widehat{g}(1)\| > C \cdot 1^{1/p - 1} \cdot \|g\|_{H_{1/2}(G_m)}$. -/
+theorem not_exists_const_indep_of_boundedVilenkinSeq_half :
+    ¬ ∃ C : ℝ, ∀ (m : ℕ → ℕ) [IsBoundedVilenkinSeq m] (f : VilenkinMartingale m),
+      MemMartingaleHp m f (1 / 2) → f.IsRealValued → f.IsZeroMean →
+        ‖vilenkinMartingaleFourierCoeff m f 1‖ ≤
+          C * ((1 : ℕ) : ℝ) ^ (1 / (1 / 2 : ℝ) - 1) * vilenkinHardyNorm m (1 / 2) f := by
+  rintro ⟨C, hC⟩
+  let k : ℕ := max 2 (Nat.ceil C + 1)
+  have hk2 : 2 ≤ k := le_max_left 2 _
+  have hk_pos : 0 < k := by omega
+  have hC_lt_k : C < (k : ℝ) := by
+    have hle : C ≤ (Nat.ceil C : ℝ) := Nat.le_ceil C
+    have hnat : Nat.ceil C + 1 ≤ k := le_max_right 2 _
+    have hreal : (Nat.ceil C : ℝ) + 1 ≤ (k : ℝ) := by exact_mod_cast hnat
+    linarith
+  let m : ℕ → ℕ := constVilenkinSeq (2 * k)
+  have hm0 : m 0 = 2 * k := constVilenkinSeq_apply (2 * k) 0
+  have : IsBoundedVilenkinSeq m := isBoundedVilenkinSeq_constVilenkinSeq.2 (by omega)
+  let z : VilenkinGroup m := fun j ↦ if j = 0 then (k : ZMod (m j)) else 0
+  have hz0 : z 0 = (k : ZMod (m 0)) := rfl
+  have hz0_ne : z 0 ≠ 0 := by
+    intro h
+    have hval := congrArg ZMod.val h
+    rw [hz0, ZMod.val_natCast, ZMod.val_zero, hm0, Nat.mod_eq_of_lt (by omega)] at hval
+    omega
+  let I₀ : Set (VilenkinGroup m) := vilenkinZeroInterval m 1
+  let I₁ : Set (VilenkinGroup m) := vilenkinInterval m 1 z
+  have hI₀_filt : MeasurableSet[vilenkinFiltration m 1] I₀ :=
+    measurableSet_vilenkinZeroInterval_filtration 1
+  have hI₁_filt : MeasurableSet[vilenkinFiltration m 1] I₁ :=
+    measurableSet_vilenkinInterval_filtration 1 z
+  have hI₀_meas : MeasurableSet I₀ := vilenkinFiltration_le m 1 I₀ hI₀_filt
+  have hI₁_meas : MeasurableSet I₁ := vilenkinFiltration_le m 1 I₁ hI₁_filt
+  have hdisj : Disjoint I₀ I₁ := by
+    rw [Set.disjoint_left]
+    intro x hx0 hx1
+    have h0 : x 0 = 0 := mem_vilenkinZeroInterval.1 hx0 0 Nat.zero_lt_one
+    have h1 : x 0 = z 0 := mem_vilenkinInterval.1 hx1 0 Nat.zero_lt_one
+    exact hz0_ne (h1.symm.trans h0)
+  have hM1 : vilenkinModulus m 1 = 2 * k := by
+    simp [m, vilenkinModulus_succ, vilenkinModulus_zero, constVilenkinSeq_apply]
+  have hμ₀ : vilenkinMeasure m I₀ = ((2 * k : ℕ) : ℝ≥0∞)⁻¹ := by
+    rw [show I₀ = vilenkinZeroInterval m 1 from rfl, vilenkinZeroInterval_def,
+      vilenkinMeasure_vilenkinInterval, hM1]
+  have hμ₁ : vilenkinMeasure m I₁ = ((2 * k : ℕ) : ℝ≥0∞)⁻¹ := by
+    rw [show I₁ = vilenkinInterval m 1 z from rfl, vilenkinMeasure_vilenkinInterval, hM1]
+  have hμ_union : vilenkinMeasure m (I₀ ∪ I₁) = (k : ℝ≥0∞)⁻¹ := by
+    rw [measure_union hdisj hI₁_meas, hμ₀, hμ₁, ← two_mul]
+    rw [Nat.cast_mul, Nat.cast_ofNat, ENNReal.mul_inv (Or.inl (by norm_num))
+      (Or.inl (by norm_num)), ← mul_assoc, ENNReal.mul_inv_cancel (by norm_num) (by norm_num),
+      one_mul]
+  let g : VilenkinGroup m → ℂ :=
+    I₀.indicator (fun _ ↦ (1 : ℂ)) - I₁.indicator (fun _ ↦ (1 : ℂ))
+  have hg_filt : Measurable[vilenkinFiltration m 1] g :=
+    (measurable_const.indicator hI₀_filt).sub (measurable_const.indicator hI₁_filt)
+  have hg_int : Integrable g (vilenkinMeasure m) :=
+    integrable_of_measurable_vilenkinFiltration hg_filt
+  let f : VilenkinMartingale m := VilenkinMartingale.ofIntegrable m g hg_int
+  have hg_int_zero : ∫ t, g t ∂vilenkinMeasure m = 0 := by
+    have hint₀ : Integrable (I₀.indicator (fun _ : VilenkinGroup m ↦ (1 : ℂ)))
+        (vilenkinMeasure m) := (integrable_const (1 : ℂ)).indicator hI₀_meas
+    have hint₁ : Integrable (I₁.indicator (fun _ : VilenkinGroup m ↦ (1 : ℂ)))
+        (vilenkinMeasure m) := (integrable_const (1 : ℂ)).indicator hI₁_meas
+    change ∫ t, (I₀.indicator (fun _ ↦ (1 : ℂ)) t - I₁.indicator (fun _ ↦ (1 : ℂ)) t)
+      ∂vilenkinMeasure m = 0
+    rw [integral_sub hint₀ hint₁, integral_indicator_const (1 : ℂ) hI₀_meas,
+      integral_indicator_const (1 : ℂ) hI₁_meas, Measure.real_def, Measure.real_def, hμ₀, hμ₁,
+      sub_self]
+  have hf_zero : f 0 = 0 := by
+    ext x
+    rw [VilenkinMartingale.ofIntegrable_apply, vilenkinCondExp_zero_level, hg_int_zero,
+      Pi.zero_apply]
+  have hf_ge : ∀ n : ℕ, 1 ≤ n → f n = g := fun n hn ↦ by
+    have hgn : Measurable[vilenkinFiltration m n] g :=
+      hg_filt.mono (vilenkinFiltration_mono hn) le_rfl
+    have hfun : f n = vilenkinCondExp m n g :=
+      funext fun x ↦ VilenkinMartingale.ofIntegrable_apply g hg_int n x
+    rw [hfun, vilenkinCondExp_eq_self_of_measurable hgn]
+  have hf_real : f.IsRealValued := VilenkinMartingale.isRealValued_iff.2 fun n x ↦ by
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp [hf_zero]
+    · rw [hf_ge n hn]
+      simp only [g, Pi.sub_apply, Complex.sub_im]
+      by_cases hx0 : x ∈ I₀ <;> by_cases hx1 : x ∈ I₁ <;> simp [hx0, hx1]
+  have hf_zm : f.IsZeroMean := VilenkinMartingale.isZeroMean_iff.2 fun x ↦ by simp [hf_zero]
+  have hg_enorm : ∀ x : VilenkinGroup m, ‖g x‖ₑ = (I₀ ∪ I₁).indicator (fun _ ↦ 1) x := by
+    intro x
+    by_cases hx0 : x ∈ I₀
+    · have hx1 : x ∉ I₁ := Set.disjoint_left.1 hdisj hx0
+      simp [g, hx0, hx1]
+    · by_cases hx1 : x ∈ I₁
+      · simp [g, hx0, hx1]
+      · simp [g, hx0, hx1]
+  have hmax : ∀ x : VilenkinGroup m, vilenkinMaximal m f x = (I₀ ∪ I₁).indicator (fun _ ↦ 1) x :=
+    fun x ↦ by
+      rw [vilenkinMaximal_def]
+      refine le_antisymm (iSup_le fun n ↦ ?_) ?_
+      · rcases Nat.eq_zero_or_pos n with rfl | hn
+        · simp [hf_zero]
+        · rw [hf_ge n hn, hg_enorm]
+      · refine le_iSup_of_le 1 ?_
+        rw [hf_ge 1 le_rfl, hg_enorm]
+  have hp0 : (0 : ℝ) < 1 / 2 := by norm_num
+  have henorm : vilenkinHardyENorm m (1 / 2) f = (k : ℝ≥0∞)⁻¹ ^ 2 := by
+    rw [vilenkinHardyENorm_eq_lintegral_rpow hp0]
+    have hind_rpow : (fun x : VilenkinGroup m ↦ vilenkinMaximal m f x ^ (1 / 2 : ℝ)) =
+        (I₀ ∪ I₁).indicator (fun _ ↦ (1 : ℝ≥0∞)) := by
+      ext x
+      rw [hmax x]
+      by_cases hx : x ∈ I₀ ∪ I₁ <;> simp [hx]
+    rw [hind_rpow, lintegral_indicator (hI₀_meas.union hI₁_meas), setLIntegral_const, one_mul,
+      hμ_union]
+    norm_num
+  have hmem : MemMartingaleHp m f (1 / 2) := by
+    have hinv_lt : (k : ℝ≥0∞)⁻¹ < ⊤ :=
+      lt_top_iff_ne_top.2 (ENNReal.inv_ne_top.2 (Nat.cast_ne_zero.2 hk_pos.ne'))
+    exact memMartingaleHp_iff.2 ⟨hp0, henorm ▸ ENNReal.pow_lt_top hinv_lt⟩
+  have hnorm_val : vilenkinHardyNorm m (1 / 2) f = ((k : ℝ) ^ 2)⁻¹ := by
+    rw [vilenkinHardyNorm_def, henorm, ENNReal.toReal_pow, ENNReal.toReal_inv,
+      ENNReal.toReal_natCast, inv_pow]
+  have hfc1 : vilenkinMartingaleFourierCoeff m f 1 = ((k : ℝ)⁻¹ : ℂ) := by
+    rw [vilenkinMartingaleFourierCoeff_ofIntegrable hg_int 1, vilenkinFourierCoeff_def]
+    have hprod_eq : (fun x : VilenkinGroup m ↦ g x * star (vilenkinChar m 1 x)) =
+        (I₀ ∪ I₁).indicator (fun _ ↦ (1 : ℂ)) := by
+      ext x
+      have hchar1 : vilenkinChar m 1 x = vilenkinRademacher m 0 x := by
+        simpa [vilenkinModulus_zero] using vilenkinChar_vilenkinModulus (m := m) 0 x
+      rw [hchar1]
+      by_cases hx0 : x ∈ I₀
+      · have hx1 : x ∉ I₁ := Set.disjoint_left.1 hdisj hx0
+        have hx0_val : x 0 = 0 := mem_vilenkinZeroInterval.1 hx0 0 Nat.zero_lt_one
+        have hrad : vilenkinRademacher m 0 x = 1 :=
+          (vilenkinRademacher_eq_one_iff (m := m) 0 x).2 hx0_val
+        simp [g, hx0, hx1, hrad]
+      · by_cases hx1 : x ∈ I₁
+        · have hx1_val : x 0 = z 0 := mem_vilenkinInterval.1 hx1 0 Nat.zero_lt_one
+          have hrad : vilenkinRademacher m 0 x = -1 := by
+            rw [vilenkinRademacher_def, hx1_val, hz0, ZMod.val_natCast, hm0,
+              Nat.mod_eq_of_lt (by omega)]
+            have hk_ne : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hk_pos.ne'
+            have harg : (2 : ℂ) * ↑Real.pi * Complex.I * (k : ℂ) / ((2 * k : ℕ) : ℂ) =
+                ↑Real.pi * Complex.I := by
+              push_cast; field_simp [hk_ne]
+            rw [harg, Complex.exp_pi_mul_I]
+          simp [g, hx0, hx1, hrad]
+        · simp [g, hx0, hx1]
+    rw [hprod_eq, integral_indicator_const (1 : ℂ) (hI₀_meas.union hI₁_meas), Complex.real_smul,
+      mul_one, Measure.real_def, hμ_union, ENNReal.toReal_inv, ENNReal.toReal_natCast,
+      Complex.ofReal_inv, Complex.ofReal_natCast]
+  have hbound := hC m f hmem hf_real hf_zm
+  rw [hfc1, norm_inv, Complex.norm_real, Real.norm_natCast, hnorm_val, Nat.cast_one, Real.one_rpow,
+    mul_one] at hbound
+  have hk_real_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.2 hk_pos
+  have hk_le_C : (k : ℝ) ≤ C := by
+    have hmul := mul_le_mul_of_nonneg_right hbound (by positivity : 0 ≤ (k : ℝ) ^ 2)
+    have heq1 : (k : ℝ)⁻¹ * (k : ℝ) ^ 2 = (k : ℝ) := by field_simp [hk_real_pos.ne']
+    have heq2 : C * ((k : ℝ) ^ 2)⁻¹ * (k : ℝ) ^ 2 = C := by field_simp [hk_real_pos.ne']
+    linarith
+  linarith
 
 end
 

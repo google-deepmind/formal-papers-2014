@@ -102,42 +102,11 @@ theorem exists_primitiveRoot_of_dvd_natCard_sub_one {F : Type*} [Field F] [Finit
   · rw [← pow_mul, orderOf_dvd_iff_pow_eq_one.symm, hord_g, hk] at hl
     exact Nat.dvd_of_mul_dvd_mul_right (Nat.pos_of_ne_zero hk_ne) (mul_comm k l ▸ hl)
 
-private lemma knill_laflamme_of_finrank_eq_one {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℂ H] (Q : Submodule ℂ H) (hQ : Module.finrank ℂ Q = 1)
-    (T : H →ₗ[ℂ] H) :
-    ∃ c : ℂ, ∀ ψ₁ ∈ Q, ∀ ψ₂ ∈ Q, inner ℂ ψ₁ (T ψ₂) = c * inner ℂ ψ₁ ψ₂ := by
-  have hne : Q ≠ ⊥ := by
-    intro hbot
-    rw [hbot, finrank_bot] at hQ
-    omega
-  obtain ⟨ψ₀, hψ₀, hψ₀_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
-  have hfinQ : FiniteDimensional ℂ Q := Module.finite_of_finrank_pos (by omega)
-  have hspan : Submodule.span ℂ ({⟨ψ₀, hψ₀⟩} : Set Q) = ⊤ := by
-    refine Submodule.eq_of_le_of_finrank_eq le_top ?_
-    rw [finrank_top, finrank_span_singleton (Subtype.coe_ne_coe.mp hψ₀_ne), hQ]
-  have hmem_span : ∀ ψ ∈ Q, ∃ a : ℂ, ψ = a • ψ₀ := by
-    intro ψ hψ
-    have hmem : (⟨ψ, hψ⟩ : Q) ∈ Submodule.span ℂ ({⟨ψ₀, hψ₀⟩} : Set Q) := by
-      rw [hspan]
-      exact Submodule.mem_top
-    obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hmem
-    exact ⟨a, (congrArg Subtype.val ha).symm⟩
-  have hinner0 : inner ℂ ψ₀ ψ₀ ≠ 0 := inner_self_ne_zero.mpr hψ₀_ne
-  refine ⟨inner ℂ ψ₀ (T ψ₀) / inner ℂ ψ₀ ψ₀, fun ψ₁ hψ₁ ψ₂ hψ₂ ↦ ?_⟩
-  obtain ⟨a₁, rfl⟩ := hmem_span ψ₁ hψ₁
-  obtain ⟨a₂, rfl⟩ := hmem_span ψ₂ hψ₂
-  rw [map_smul, inner_smul_left, inner_smul_right, inner_smul_left, inner_smul_right]
-  calc starRingEnd ℂ a₁ * (a₂ * inner ℂ ψ₀ (T ψ₀))
-      = starRingEnd ℂ a₁ * (a₂ * ((inner ℂ ψ₀ (T ψ₀) / inner ℂ ψ₀ ψ₀) * inner ℂ ψ₀ ψ₀)) := by
-          rw [div_mul_cancel₀ _ hinner0]
-    _ = inner ℂ ψ₀ (T ψ₀) / inner ℂ ψ₀ ψ₀ * (starRingEnd ℂ a₁ * (a₂ * inner ℂ ψ₀ ψ₀)) := by
-          ring
-
 /-- **MDS-pair Hermitian CSS existence (`Theorems 3.2–3.3`, `main.tex:164, 168`)**:
 if `C₁, C₂ : LinearCode F (Fin n)` are classical `[n, n - s, s + 1]_{q^2}` and
 `[n, n - t, t + 1]_{q^2}` MDS codes with `Submodule.hermitianDual q hq C₁ ≤ C₂` and `s + t ≤ n`,
 then there exists an optimal `[[n, n - s - t, (s + 1)/(t + 1)]]_{q^2}` asymmetric quantum code
-(covering both `Submodule.hermitianDual q hq C₁ < C₂` and the `k = 0` boundary
+(covering both `Submodule.hermitianDual q hq C₁ < C₂` and the `k = 0` pure-stabilizer boundary
 `Submodule.hermitianDual q hq C₁ = C₂`). -/
 theorem hermitianCSS_mds_code_of_le {p : ℕ} [Fact p.Prime] {F I : Type*} [Field F] [Finite F]
     [DecidableEq F] [Algebra (ZMod p) F] [Fintype I] [DecidableEq I]
@@ -154,40 +123,21 @@ theorem hermitianCSS_mds_code_of_le {p : ℕ} [Fact p.Prime] {F I : Type*} [Fiel
   have hopt : IsOptimalAsymmetricQuantumCode n (n - s - t) (s + 1) (t + 1) := by
     rw [isOptimalAsymmetricQuantumCode_def]
     omega
-  have hle_swap : Submodule.hermitianDual q hq C₂ ≤ C₁ := by
-    have h := Submodule.hermitianDual_antitone hq hle
-    rwa [Submodule.hermitianDual_hermitianDual] at h
-  by_cases hlt_sum : s + t < n
-  · refine ⟨hermitianCSSCodeSubspace α β q hq C₂ C₁, ?_, hopt⟩
-    have hlt : Submodule.hermitianDual q hq C₂ < C₁ :=
-      (hermitianDual_lt_iff_finrank q hq hle_swap).mpr (by omega)
-    have hd₁' : Set.hammingMinDist (C₁ : Set (Fin n → F)) = n - Module.finrank F C₁ + 1 := by
-      omega
-    have hd₂' : Set.hammingMinDist (C₂ : Set (Fin n → F)) = n - Module.finrank F C₂ + 1 := by
-      omega
-    have hmds := hermitianCSS_mds_exact_parameters q hq hlt hd₂' hd₁'
-    have hcode := hermitianCSS_isAsymmetricQuantumCode hαβ hq hlt
-    have hdz_eq : asymDistZ q hq C₂ C₁ = s + 1 := by omega
-    have hdx_eq : asymDistX q hq C₂ C₁ = t + 1 := by omega
-    convert hcode using 1
-    · omega
-    · exact hdz_eq.symm
-    · exact hdx_eq.symm
-  · refine ⟨cssCodeSubspace α β (frobTwistCode q hq C₂) C₁, ?_, hopt⟩
-    have hsum_eq : s + t = n := by omega
-    have hk0 : n - s - t = 0 := by omega
-    let _ := Fintype.ofFinite F
-    have hsub : C₁.euclideanDual ≤ frobTwistCode q hq C₂ :=
-      (hermitianDual_le_iff_euclideanDual_le_frobTwistCode q hq).mp hle_swap
-    have hfr1 : Module.finrank ℂ (cssCodeSubspace α β (frobTwistCode q hq C₂) C₁) = 1 := by
-      rw [finrank_cssCodeSubspace hαβ hsub, finrank_frobTwistCode, Fintype.card_fin]
-      have hexp0 : Module.finrank F C₂ + Module.finrank F C₁ - n = 0 := by omega
-      rw [hexp0, pow_zero]
-    rw [hk0, isAsymmetricQuantumCode_def]
-    refine ⟨by omega, by omega, ?_, fun a b _ _ ↦ ?_⟩
-    · rw [hfr1, pow_zero]
-    · exact knill_laflamme_of_finrank_eq_one _ hfr1
-        (Matrix.toEuclideanLin (Matrix.quditPauli α β a b))
+  have hle_swap : Submodule.hermitianDual q hq C₂ ≤ C₁ :=
+    hermitianDual_swap_le q hq hle
+  refine ⟨hermitianCSSCodeSubspace α β q hq C₂ C₁, ?_, hopt⟩
+  have hd₁' : Set.hammingMinDist (C₁ : Set (Fin n → F)) = n - Module.finrank F C₁ + 1 := by
+    omega
+  have hd₂' : Set.hammingMinDist (C₂ : Set (Fin n → F)) = n - Module.finrank F C₂ + 1 := by
+    omega
+  have hmds := hermitianCSS_mds_exact_parameters q hq hle_swap hd₂' hd₁'
+  have hcode := hermitianCSS_isAsymmetricQuantumCode hαβ hq hle_swap
+  have hdz_eq : asymDistZ q hq C₂ C₁ = s + 1 := by omega
+  have hdx_eq : asymDistX q hq C₂ C₁ = t + 1 := by omega
+  convert hcode using 1
+  · omega
+  · exact hdz_eq.symm
+  · exact hdx_eq.symm
 
 end SharedHelpers
 

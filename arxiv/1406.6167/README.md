@@ -139,7 +139,6 @@ in [`Errata.lean`](Papers/arxiv_1406_6167/Errata.lean), [`ErrataSufficient.lean`
 
 ## Module Overview
 
-- [`Papers/arxiv-1406.6167.lean`](Papers/arxiv_1406_6167/): Top-level entry module exporting all submodules.
 - [`Graph.lean`](Papers/arxiv_1406_6167/Graph.lean): Adjacency, Laplacian, row-normalized adjacency/Laplacian matrices, spanning-tree spectral characterization via Tutte's directed matrix-tree theorem, unit-disc eigenvalue containment, consensus definition, and benchmark digraphs.
 - [`RHC.lean`](Papers/arxiv_1406_6167/RHC.lean): Local finite-horizon RHC objective, neighbor-average identity, coupled and decoupled Riccati/auxiliary recurrences, dynamic-programming completion of squares, global optimality, and closed-loop feedback law.
 - [`Consensus.lean`](Papers/arxiv_1406_6167/Consensus.lean): Closed-loop multi-agent dynamics, reduced Laplacian similarity transform, Kronecker complex Schur triangularization, and the repaired necessary and sufficient consensus criteria.

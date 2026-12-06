@@ -14,10 +14,9 @@ public import Papers.arxiv_1406_6268.Interpretation
 /-!
 # Soundness of the Simplicial Database Model
 
-Formalization of Theorem 1 (`\label{theorem:soundness}`) and the model consistency corollaries
-for Forssell, Gylterud, and Spivak, *Type theoretical databases* (`arXiv:1406.6268v1`,
-`database-model.tex`, Section 3, `\label{theorem:soundness}`,
-line 1104).
+Formalization of Theorem 1 (Section 3.7, lines 1104–1107) and the model consistency
+corollaries for Forssell, Gylterud, and Spivak, *Type theoretical databases* (`arXiv:1406.6268v1`,
+`database-model.tex`).
 
 Every well-formed context, substitution, type, and term admits a semantic interpretation in
 simplicial schemas, display maps, relational instances, and full tuples, and every judgemental
@@ -31,19 +30,19 @@ isomorphism (`SC`, `RO`, `TC`).
 * **Chosen semantic interpretation functions**: `interpCtx`, `interpCtxEnc`, `interpSub`,
   `interpTy`, `interpTyEnc`, `interpTm`, together with `interpCtx_sound`, `interpSub_sound`,
   `interpTy_sound`, `interpTm_sound`.
-* **Soundness theorem (`\label{theorem:soundness}`)**: `ctxEq_interp_sound`, `subEq_interp_sound`,
+* **Soundness theorem (Theorem 1)**: `ctxEq_interp_sound`, `subEq_interp_sound`,
   `tyEq_interp_sound`, `tmEq_interp_sound`, `typeTheory_soundness`.
 * **Consistency corollaries**: `empty_type_uninhabited_in_delta`,
   `true_and_false_distinct_in_delta`, `empty_type_not_eq_unit_in_delta`.
 
 ## Source correspondence
 
-* Section 3, `\label{theorem:soundness}` (`database-model.tex`, line 1104):
+* Section 3.7, Theorem 1 (`database-model.tex`, lines 1104–1107):
   `typeTheory_soundness` (covering all 8 judgement forms `CtxWf`, `SubWf`, `TyWf`, `TmWf`,
   `CtxEq`, `SubEq`, `TyEq`, `TmEq`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268.TypeTheory
 
@@ -1072,8 +1071,8 @@ end
 /-- Soundness for context well-formedness: every `CtxWf Γ` admits a simplicial schema and
 canonical attribute encoding satisfying `ICtx Γ`. -/
 theorem ctxWf_sound {Γ : CtxExpr} (hΓ : CtxWf Γ) :
-    ∃ (X : SimplicialSchema.{0}) (eX : SEnc X), ICtx Γ X eX :=
-  ctxWf_core hΓ
+    ∃ (X : SimplicialSchema.{0}) (eX : SEnc X), ICtx Γ X eX := by
+  obtain ⟨X, eX, hX⟩ := ctxWf_core hΓ; exact ⟨X, eX, hX⟩
 
 /-- Soundness for substitution well-formedness: every `SubWf Δ Γ σ` admits a display-compatible
 schema morphism satisfying `ISub σ` relative to any interpretations of `Δ` and `Γ`. -/
@@ -1086,8 +1085,8 @@ theorem subWf_sound {Δ Γ : CtxExpr} {σ : SubExpr} (hσ : SubWf Δ Γ σ)
 encoding satisfying `ITy A` over any interpretation of `Γ`. -/
 theorem tyWf_sound {Γ : CtxExpr} {A : TyExpr} (hA : TyWf Γ A)
     {X : SimplicialSchema.{0}} {eX : SEnc X} (hX : ICtx Γ X eX) :
-    ∃ (J : RelCat X) (eJ : REnc J), ITy A eX J eJ :=
-  (tyWf_core hA).2 hX
+    ∃ (J : RelCat X) (eJ : REnc J), ITy A eX J eJ := by
+  obtain ⟨J, eJ, hJ⟩ := (tyWf_core hA).2 hX; exact ⟨J, eJ, hJ⟩
 
 /-- Soundness for term well-formedness: every `TmWf Γ A t` admits a full tuple satisfying `ITm t`
 relative to any interpretations of `Γ` and `A`. -/
@@ -1132,14 +1131,14 @@ theorem tmEq_sound {Γ : CtxExpr} {A : TyExpr} {t u : TmExpr} (h : TmEq Γ A t u
     (hX : SC eX₁ eX₂) (hJ : RO (sIso hX).hom eJ₁ eJ₂) : TC hX hJ tm₁ tm₂ :=
   (tmEq_core h).2.2.2.2 hΓ₁ hΓ₂ hJ₁ hJ₂ ht₁ ht₂ hX hJ
 
-/-! ### 2. Public interpretation API, Theorem 1 (`\label{theorem:soundness}`), and consistency -/
+/-! ### 2. Public interpretation API, Theorem 1, and consistency -/
 
 /-- Chosen semantic interpretation of a well-formed context `Γ` as a simplicial schema. -/
-noncomputable def interpCtx {Γ : CtxExpr} (hΓ : CtxWf Γ) : SimplicialSchema.{0} :=
+@[expose] noncomputable def interpCtx {Γ : CtxExpr} (hΓ : CtxWf Γ) : SimplicialSchema.{0} :=
   (ctxWf_sound hΓ).choose
 
 /-- Chosen canonical attribute encoding on `interpCtx hΓ`. -/
-noncomputable def interpCtxEnc {Γ : CtxExpr} (hΓ : CtxWf Γ) : SEnc (interpCtx hΓ) :=
+@[expose] noncomputable def interpCtxEnc {Γ : CtxExpr} (hΓ : CtxWf Γ) : SEnc (interpCtx hΓ) :=
   (ctxWf_sound hΓ).choose_spec.choose
 
 /-- The chosen schema `interpCtx hΓ` satisfies `ICtx Γ`. -/
@@ -1149,7 +1148,7 @@ theorem interpCtx_sound {Γ : CtxExpr} (hΓ : CtxWf Γ) :
 
 /-- Chosen semantic interpretation of a well-formed substitution `σ : Δ → Γ` as a display map
 `interpCtx hΔ ⟶ interpCtx hΓ`. -/
-noncomputable def interpSub {Δ Γ : CtxExpr} {σ : SubExpr} (hσ : SubWf Δ Γ σ) :
+@[expose] noncomputable def interpSub {Δ Γ : CtxExpr} {σ : SubExpr} (hσ : SubWf Δ Γ σ) :
     interpCtx (subWf_presup hσ).1 ⟶ interpCtx (subWf_presup hσ).2 :=
   (subWf_sound hσ (interpCtx_sound (subWf_presup hσ).1)
     (interpCtx_sound (subWf_presup hσ).2)).choose
@@ -1164,12 +1163,12 @@ theorem interpSub_sound {Δ Γ : CtxExpr} {σ : SubExpr} (hσ : SubWf Δ Γ σ) 
 
 /-- Chosen semantic interpretation of a well-formed type `A` in `Γ` as a relational instance
 over `interpCtx (tyWf_presup hA)`. -/
-noncomputable def interpTy {Γ : CtxExpr} {A : TyExpr} (hA : TyWf Γ A) :
+@[expose] noncomputable def interpTy {Γ : CtxExpr} {A : TyExpr} (hA : TyWf Γ A) :
     RelCat (interpCtx (tyWf_presup hA)) :=
   (tyWf_sound hA (interpCtx_sound (tyWf_presup hA))).choose
 
 /-- Chosen canonical fiber encoding on `interpTy hA`. -/
-noncomputable def interpTyEnc {Γ : CtxExpr} {A : TyExpr} (hA : TyWf Γ A) :
+@[expose] noncomputable def interpTyEnc {Γ : CtxExpr} {A : TyExpr} (hA : TyWf Γ A) :
     REnc (interpTy hA) :=
   (tyWf_sound hA (interpCtx_sound (tyWf_presup hA))).choose_spec.choose
 
@@ -1180,7 +1179,7 @@ theorem interpTy_sound {Γ : CtxExpr} {A : TyExpr} (hA : TyWf Γ A) :
 
 /-- Chosen semantic interpretation of a well-formed term `Γ ⊢ t : A` as a full tuple of
 `interpTy (tmWf_presup ht).2`. -/
-noncomputable def interpTm {Γ : CtxExpr} {A : TyExpr} {t : TmExpr} (ht : TmWf Γ A t) :
+@[expose] noncomputable def interpTm {Γ : CtxExpr} {A : TyExpr} {t : TmExpr} (ht : TmWf Γ A t) :
     Trm (interpTy (tmWf_presup ht).2) :=
   (tmWf_sound ht (interpCtx_sound (tyWf_presup (tmWf_presup ht).2))
     (interpTy_sound (tmWf_presup ht).2)).choose
@@ -1229,7 +1228,7 @@ theorem tmEq_interp_sound {Γ : CtxExpr} {A : TyExpr} {t u : TmExpr} (h : TmEq �
   exact tmEq_sound h (interpCtx_sound _) (interpCtx_sound _) (interpTy_sound _)
     (interpTy_sound _) (interpTm_sound _) (interpTm_sound _) hS hR
 
-/-- **Theorem 1** (`\label{theorem:soundness}`, `database-model.tex`, Section 3, line 1104):
+/-- **Theorem 1** (`database-model.tex`, Section 3.7, lines 1104–1107):
 The simplicial database semantics is sound with respect to all eight judgement forms of
 `Papers.«arxiv-1406.6268».TypeTheory`: well-formed contexts interpret as simplicial schemas,
 substitutions as display maps, types as relational instances, terms as full tuples, and

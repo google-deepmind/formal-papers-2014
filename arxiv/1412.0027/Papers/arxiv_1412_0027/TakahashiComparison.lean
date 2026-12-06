@@ -60,7 +60,7 @@ obstruction witnesses.
   `Papers.arxiv_1412_0027.sarasonGram_eq_map_conj_takahashiGamma`,
   `Papers.arxiv_1412_0027.sarasonGramDiff_eq_map_conj_takahashiMatrix`,
   `Papers.arxiv_1412_0027.posSemidef_sarasonGramDiff_iff_posSemidef_takahashiMatrix`.
-* `main.tex`, Section 2 (Théorème 3, *Condition de S. Takahashi*,
+* `main.tex:146-150`, Section 2 (Théorème 3, *Condition de S. Takahashi*,
   Eq. (2)): `Papers.arxiv_1412_0027.takahashi_closedDisk_interpolation_iff`,
   `Papers.arxiv_1412_0027.takahashi_disk_interpolation_iff`,
   `Papers.arxiv_1412_0027.takahashi_witness_multiPoint`,
@@ -180,10 +180,11 @@ end Comparison
 
 section MainTheorems
 
-/-- **Condition of S. Takahashi (closed-disk target).** For distinct nodes `α i ∈ B(0, 1)` with
-multiplicities `n i`, a holomorphic interpolant `φ : B(0, 1) → \overline{B(0, 1)}` matching the
-Taylor coefficients `c i j` exists if and only if the Hermitian Takahashi matrix
-`Papers.arxiv_1412_0027.takahashiMatrix α c` is positive semidefinite. -/
+/-- **Théorème 3 (*Condition de S. Takahashi*, `main.tex:146-150`, closed-disk target).**
+For distinct nodes `α i ∈ B(0, 1)` with multiplicities `n i`, a holomorphic interpolant
+`φ : B(0, 1) → \overline{B(0, 1)}` matching the Taylor coefficients `c i j` exists if and only if
+the Hermitian Takahashi matrix `Papers.arxiv_1412_0027.takahashiMatrix α c` is positive
+semidefinite. -/
 theorem takahashi_closedDisk_interpolation_iff {N : ℕ} {α : Fin N → ℂ}
     (hα_ball : ∀ i, α i ∈ Metric.ball (0 : ℂ) 1) (hα_inj : Function.Injective α)
     {n : Fin N → ℕ} (c : ∀ i : Fin N, Fin (n i) → ℂ) :
@@ -191,10 +192,11 @@ theorem takahashi_closedDisk_interpolation_iff {N : ℕ} {α : Fin N → ℂ}
   (exists_hasClosedDiskInterpolation_iff_posSemidef_sarasonGramDiff hα_ball hα_inj c).trans
     (posSemidef_sarasonGramDiff_iff_posSemidef_takahashiMatrix hα_ball c)
 
-/-- **Condition of S. Takahashi (open-disk target).** For distinct nodes `α i ∈ B(0, 1)` with
-multiplicities `n i`, a holomorphic interpolant `φ : B(0, 1) → B(0, 1)` matching the Taylor
-coefficients `c i j` exists if and only if `Papers.arxiv_1412_0027.takahashiMatrix α c` is
-positive semidefinite and `‖c i ⟨0, hi⟩‖ < 1` at every node of positive multiplicity. -/
+/-- **Théorème 3 (*Condition de S. Takahashi*, `main.tex:146-150`, open-disk target).**
+For distinct nodes `α i ∈ B(0, 1)` with multiplicities `n i`, a holomorphic interpolant
+`φ : B(0, 1) → B(0, 1)` matching the Taylor coefficients `c i j` exists if and only if
+`Papers.arxiv_1412_0027.takahashiMatrix α c` is positive semidefinite and `‖c i ⟨0, hi⟩‖ < 1` at
+every node of positive multiplicity. -/
 theorem takahashi_disk_interpolation_iff {N : ℕ} {α : Fin N → ℂ}
     (hα_ball : ∀ i, α i ∈ Metric.ball (0 : ℂ) 1) (hα_inj : Function.Injective α)
     {n : Fin N → ℕ} (c : ∀ i : Fin N, Fin (n i) → ℂ) :

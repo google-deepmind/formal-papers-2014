@@ -31,8 +31,8 @@ named propositions from Aleksandar Perisic, *"Range Algebra for Safe Array Split
 
 ## Main results
 
-- `three_part_partition`: pairwise disjointness, union, and cardinality laws of the three-part
-  decomposition.
+- `three_part_disjoint`, `three_part_union`, `card_leftHalf_and_rightHalf`: pairwise
+  disjointness, union, and cardinality laws of the three-part decomposition.
 - `canonicalSplit_disjoint`, `canonicalSplit_subset`, `canonicalSplit_natural_spec`,
   `canonicalSplit_leftPlus_spec`, `canonicalSplit_rightPlus_spec`, `canonicalSplit_leftCut_spec`,
   `canonicalSplit_rightCut_spec`: exact semantic specifications for all five modes, valid for all

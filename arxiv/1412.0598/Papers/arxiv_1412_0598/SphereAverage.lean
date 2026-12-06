@@ -70,7 +70,7 @@ open scoped ContDiff Manifold ENNReal NNReal InnerProductSpace
 /-! ### Unit sphere measure, antipodal symmetry, and spherical average -/
 
 /-- Spherical surface integral over the unit sphere $S^2 \subset \mathbb{R}^3$ appearing in
-Eq. (2.9):
+Eq. (2.9) (label: `iii`):
 $\int_{S^2} \varphi^2(\mathrm{torusCoverE}(\psi_{\mathrm{Lift}}(u, r\nu)))
 \det D_y\psi_{\mathrm{Lift}}(u, r\nu) \, d\sigma(\nu)$. -/
 def sphereAvg (φ : Torus3 → ℝ) (ψLift : E3 × E3 → E3) (u : E3) (r : ℝ) : ℝ :=
@@ -716,8 +716,9 @@ private theorem analyticAt_re_comp_ofRealProd {fC : (Fin 3 → ℂ) × ℂ → �
   exact (Complex.reCLM.analyticAt _).comp_of_eq
     ((hfC.restrictScalars (𝕜 := ℝ)).comp_of_eq (emb.analyticAt (u, ζ)) rfl) rfl
 
-/-- Local real-analytic Pizzetti expansion Eq. (2.9) of `sphereAvg φ ψLift u r` and joint
-real-analyticity of the regular sum $F_{\mathrm{reg}}(u, \zeta)$ around `uBase : E3`. -/
+/-- Local real-analytic Pizzetti expansion Eq. (2.9) (label: `iii`, used in Eq. (2.10)
+label: `x`) of `sphereAvg φ ψLift u r` and joint real-analyticity of the regular sum
+$F_{\mathrm{reg}}(u, \zeta)$ around `uBase : E3`. -/
 theorem exists_pizzetti_series_data {φ : Torus3 → ℝ}
     (hφ_an : ContMDiff torusModel 𝓘(ℝ) ω φ) {w : Torus3 × Torus3 → ℝ} {uBase : E3}
     {r_m γ_m : ℝ} (hr_m : 0 < r_m) (hγ_m : 0 < γ_m) {ψLift : E3 × E3 → E3}

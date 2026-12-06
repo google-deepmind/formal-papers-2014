@@ -20,22 +20,21 @@ import Mathlib.Basic.Finite.Sigma
 /-!
 # Relational Instances, Categories of Elements, and the Indexed Category `Rel(-)`
 
-Formalization of Section 2.2 (`\label{subsection: relational instances}`,
-`\label{Subsection: simplicial databases}` opening and substitution on instances) and Appendix
+Formalization of Section 2.2 (lines 246–280), Section 2.3 (lines 421–444), and Appendix
 Part 1 (Lemma 6, restating Lemma 1) of Forssell, Gylterud, and Spivak, *Type theoretical databases*
 (`arXiv:1406.6268v1`, `database-model.tex`, lines 246–280,
 421–444, and 1228–1235).
 
 ## Main declarations
 
-* **Relational instances (`\label{Definition: Relational instances}`)**:
+* **Relational instances (Definition 2, lines 251–253)**:
   - `Papers.«arxiv-1406.6268».IsRelationalInstance`,
     `Papers.«arxiv-1406.6268».isRelationalInstance_def`,
     `Papers.«arxiv-1406.6268».isRelationalInstance_iff`, `IsRelationalInstance.of_iso`,
     `IsRelationalInstance.of_subsingleton_obj`, `IsRelationalInstance.comp`.
   - `Papers.«arxiv-1406.6268».relObjectProperty`, `Papers.«arxiv-1406.6268».RelCat`, `RelCat.mk`,
     `RelCat.hom_ext`, `RelCat.ext_on_attr`, `RelCat.id_app`, `RelCat.comp_app`, `RelCat.isoMk`.
-* **Category of elements and Lemma 1 (`\label{Lemma: relational instances are based posets}`)**:
+* **Category of elements and Lemma 1 / Lemma 6 (lines 260–262, 1228–1234)**:
   - `Papers.«arxiv-1406.6268».SchemaElem`: poset wrapper around `(F ⋙ FintypeCat.incl).Elements`
     avoiding any category diamond with `Functor.Elements.category`, equipped with
     `SchemaElem.mk'`, `SchemaElem.obj`, `SchemaElem.val`, `SchemaElem.ext'`, `PartialOrder`,
@@ -48,8 +47,7 @@ Part 1 (Lemma 6, restating Lemma 1) of Forssell, Gylterud, and Spivak, *Type the
     `Papers.«arxiv-1406.6268».isAttr_elementsSchema_iff`,
     `Papers.«arxiv-1406.6268».attrs_elementsSchema`,
     `Papers.«arxiv-1406.6268».dimLevel_elementsSchema`.
-* **Terminal instance, full tuples, and sections
-  (`\label{Definition: Can inst, full tuple, induced schema}`)**:
+* **Terminal instance, full tuples, and sections (Definition 3, lines 264–278)**:
   - `Papers.«arxiv-1406.6268».terminalInstance`,
     `Papers.«arxiv-1406.6268».terminalInstanceIsoSingleton`.
   - `Papers.«arxiv-1406.6268».Trm`, `Trm.app`, `Trm.mk`, `Trm.app_mk`, `Trm.naturality`, `Trm.ext`,
@@ -69,11 +67,11 @@ Part 1 (Lemma 6, restating Lemma 1) of Forssell, Gylterud, and Spivak, *Type the
 
 ## Source correspondence
 
-* `\label{Definition: Relational instances}` (lines 251–253): `IsRelationalInstance`, `RelCat`.
-* `\label{Lemma: relational instances are based posets}` (lines 260–262, 1228–1234):
+* Definition 2 (lines 251–253): `IsRelationalInstance`, `RelCat`.
+* Lemma 1 / Lemma 6 (lines 260–262, 1228–1234):
   `isSimplicialComplex_dual_elements_iff`, `elements_isSimplicialSchema_and_display_iff`,
   `elementsSchema`, `elementsProj`, `isDisplay_elementsProj`.
-* `\label{Definition: Can inst, full tuple, induced schema}` (lines 264–278): `terminalInstance`,
+* Definition 3(1)–(4) (lines 264–278): `terminalInstance`,
   `Trm`, `elementsSchema`, `elementsProj`, `sectionHom`, `isDisplay_sectionHom`.
 * Section 2.2 opening and Substitution item 1 (lines 425–433): `substInstance`,
   `substInstanceFunctor`, `relIndexedCat`, `substInstance_comp`.
@@ -92,7 +90,7 @@ Part 1 (Lemma 6, restating Lemma 1) of Forssell, Gylterud, and Spivak, *Type the
    `terminalInstance`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268
 
@@ -102,10 +100,11 @@ universe u
 
 /-! ### 1. Relational instances and the category `RelCat X` -/
 
-/-- A functor `F : X ⥤ FintypeCat` on a simplicial schema `X` is a *relational instance* if
-elements of `F.obj x` are jointly separated by the projections `F.map (homOfLE h)` to all
-attributes `A` with `x ≤ A`. -/
-def IsRelationalInstance {X : SimplicialSchema.{u}} (F : X ⥤ FintypeCat.{u}) : Prop :=
+/-- **Definition 2** (`database-model.tex`, Section 2.2,
+lines 251–253): a functor `F : X ⥤ FintypeCat` on a simplicial schema `X` is a *relational
+instance* if elements of `F.obj x` are jointly separated by the projections `F.map (homOfLE h)` to
+all attributes `A` with `x ≤ A`. -/
+@[expose] def IsRelationalInstance {X : SimplicialSchema.{u}} (F : X ⥤ FintypeCat.{u}) : Prop :=
   ∀ (x : X) (a b : F.obj x),
     (∀ A : X, IsAttr X A → ∀ h : x ≤ A, F.map (homOfLE h) a = F.map (homOfLE h) b) → a = b
 
@@ -176,7 +175,7 @@ theorem comp {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) {J : Y ⥤ FintypeCat.{u
 end IsRelationalInstance
 
 /-- The object property of `X ⥤ FintypeCat` selecting relational instances. -/
-def relObjectProperty (X : SimplicialSchema.{u}) : ObjectProperty (X ⥤ FintypeCat.{u}) :=
+@[expose] def relObjectProperty (X : SimplicialSchema.{u}) : ObjectProperty (X ⥤ FintypeCat.{u}) :=
   IsRelationalInstance
 
 /-- Definitional equation for `relObjectProperty`. -/
@@ -191,7 +190,7 @@ namespace RelCat
 
 /-- Construct an object of `RelCat X` from a functor `X ⥤ FintypeCat` and a proof that it is a
 relational instance. -/
-def mk {X : SimplicialSchema.{u}} (obj : X ⥤ FintypeCat.{u})
+@[expose] def mk {X : SimplicialSchema.{u}} (obj : X ⥤ FintypeCat.{u})
     (property : IsRelationalInstance obj) : RelCat X :=
   ⟨obj, property⟩
 
@@ -226,7 +225,7 @@ theorem comp_app {X : SimplicialSchema.{u}} {F G H : RelCat X} (α : F ⟶ G) (�
     (α ≫ β).hom.app x = α.hom.app x ≫ β.hom.app x := rfl
 
 /-- Construct an isomorphism in `RelCat X` from a natural isomorphism of underlying functors. -/
-def isoMk {X : SimplicialSchema.{u}} {F G : RelCat X} (e : F.obj ≅ G.obj) : F ≅ G :=
+@[expose] def isoMk {X : SimplicialSchema.{u}} {F G : RelCat X} (e : F.obj ≅ G.obj) : F ≅ G :=
   ObjectProperty.isoMk (relObjectProperty X) e
 
 /-- Forward component of `RelCat.isoMk`. -/
@@ -257,13 +256,13 @@ section Basic
 variable {X : SimplicialSchema.{u}} {F : X ⥤ FintypeCat.{u}}
 
 /-- The underlying schema object `x : X` of an element `⟨x, a⟩` of `F`. -/
-def obj (e : SchemaElem F) : X := e.toElements.obj
+@[expose] def obj (e : SchemaElem F) : X := e.toElements.obj
 
 /-- The underlying value `a : F.obj e.obj` of an element `⟨x, a⟩` of `F`. -/
-def val (e : SchemaElem F) : F.obj e.obj := e.toElements.val
+@[expose] def val (e : SchemaElem F) : F.obj e.obj := e.toElements.val
 
 /-- Construct an element of `SchemaElem F` from `x : X` and `a : F.obj x`. -/
-def mk' (x : X) (a : F.obj x) : SchemaElem F :=
+@[expose] def mk' (x : X) (a : F.obj x) : SchemaElem F :=
   ⟨Functor.elementsMk (F ⋙ FintypeCat.incl) x a⟩
 
 /-- The underlying `Functor.Elements` of `SchemaElem.mk' x a`. -/
@@ -330,7 +329,7 @@ instance instFinite (F : X ⥤ FintypeCat.{u}) : Finite (SchemaElem F) :=
               rfl
 
 /-- Canonical bijection between `SchemaElem F` and `(F ⋙ FintypeCat.incl).Elements`. -/
-def equivElements (F : X ⥤ FintypeCat.{u}) :
+@[expose] def equivElements (F : X ⥤ FintypeCat.{u}) :
     SchemaElem F ≃ (F ⋙ FintypeCat.incl).Elements where
   toFun := SchemaElem.toElements
   invFun := SchemaElem.mk
@@ -350,7 +349,7 @@ theorem equivElements_symm_apply (F : X ⥤ FintypeCat.{u})
 
 /-- Equivalence of categories between the preorder category `SchemaElem F` and Mathlib's
 category of elements `(F ⋙ FintypeCat.incl).Elements`. -/
-def catEquivalence (F : X ⥤ FintypeCat.{u}) :
+@[expose] def catEquivalence (F : X ⥤ FintypeCat.{u}) :
     SchemaElem F ≌ (F ⋙ FintypeCat.incl).Elements where
   functor :=
     { obj := fun e ↦ e.toElements
@@ -378,7 +377,7 @@ theorem catEquivalence_inverse_obj (F : X ⥤ FintypeCat.{u})
     (catEquivalence F).inverse.obj e = ⟨e⟩ := rfl
 
 /-- The projection order homomorphism `SchemaElem F →o X` sending `⟨x, a⟩` to `x`. -/
-def proj (F : X ⥤ FintypeCat.{u}) : SchemaElem F →o X where
+@[expose] def proj (F : X ⥤ FintypeCat.{u}) : SchemaElem F →o X where
   toFun e := e.obj
   monotone' _ _ h := h.1
 
@@ -535,8 +534,10 @@ private theorem isAttr_schemaElem_schema_iff {X : SimplicialSchema.{u}}
   rw [isAttr_iff_isMax (X := ⟨SchemaElem F, h⟩)]
   exact isMax_schemaElem_iff F e
 
-/-- The induced simplicial schema $\int_X F$ associated to a relational instance `F : RelCat X`. -/
-@[reducible]
+/-- **Definition 3(3)** (`database-model.tex`, Section 2.2, lines 270–271): the induced
+simplicial schema $\int_X F$
+associated to a relational instance `F : RelCat X`. -/
+@[expose, reducible]
 def elementsSchema {X : SimplicialSchema.{u}} (F : RelCat X) : SimplicialSchema.{u} where
   carrier := SchemaElem F.obj
   partialOrder := inferInstance
@@ -550,9 +551,10 @@ theorem isAttr_elementsSchema_iff {X : SimplicialSchema.{u}} {F : RelCat X}
     IsAttr (elementsSchema F) e ↔ IsAttr X e.obj :=
   isAttr_schemaElem_schema_iff F.obj (elementsSchema F).isSimplicialComplex_dual e
 
-/-- The canonical projection morphism $p : \int_X F \to X$ from the induced schema of a
-relational instance `F : RelCat X` to `X`. -/
-def elementsProj {X : SimplicialSchema.{u}} (F : RelCat X) : elementsSchema F ⟶ X where
+/-- **Definition 3(3)** (`database-model.tex`, Section 2.2, lines 270–271): the canonical
+projection morphism
+$p : \int_X F \to X$ from the induced schema of a relational instance `F : RelCat X` to `X`. -/
+@[expose] def elementsProj {X : SimplicialSchema.{u}} (F : RelCat X) : elementsSchema F ⟶ X where
   toFun e := e.obj
   monotone' _ _ hle := hle.1
   map_attrs' e := by
@@ -586,9 +588,11 @@ theorem isDisplay_elementsProj {X : SimplicialSchema.{u}} (F : RelCat X) :
   have hcomp : homOfLE h₁ ≫ eqToHom hobj = homOfLE h₂ := Subsingleton.elim _ _
   rw [← hv₁, ← FintypeCat.comp_apply, ← Functor.map_comp, hcomp, hv₂]
 
-/-- **Lemma 1 (full statement with display projection)**: For any functor `F : X ⥤ FintypeCat`,
-`(SchemaElem F)ᵒᵈ` is a simplicial complex and the canonical projection `e ↦ e.obj` is a display
-morphism of simplicial schemas if and only if `F` is a relational instance. -/
+/-- **Lemma 1** (`database-model.tex`,
+Section 2.2, lines 260–262; restated in Appendix Part 1 as **Lemma 6**, lines 1228–1234): for any
+functor `F : X ⥤ FintypeCat`, `(SchemaElem F)ᵒᵈ` is a simplicial complex and the canonical
+projection `e ↦ e.obj` is a display morphism of simplicial schemas if and only if `F` is a
+relational instance. -/
 theorem elements_isSimplicialSchema_and_display_iff {X : SimplicialSchema.{u}}
     (F : X ⥤ FintypeCat.{u}) :
     (∃ (h : IsSimplicialComplex (SchemaElem F)ᵒᵈ),
@@ -618,8 +622,10 @@ theorem dimLevel_elementsSchema {X : SimplicialSchema.{u}} (F : RelCat X) (n : �
 
 /-! ### 3. Terminal instance, full tuples `Trm`, and induced sections -/
 
-/-- The terminal instance $1_X$ on a simplicial schema `X`, mapping every object to `PUnit`. -/
-def terminalInstance (X : SimplicialSchema.{u}) : RelCat X :=
+/-- **Definition 3(1)** (`database-model.tex`, Section 2.2, lines 264–266): the terminal instance
+$1_X$ on a simplicial schema `X`, mapping every object to `PUnit` (canonically isomorphic to
+`x ↦ {x}` via `terminalInstanceIsoSingleton`). -/
+@[expose] def terminalInstance (X : SimplicialSchema.{u}) : RelCat X :=
   RelCat.mk
     { obj := fun _ ↦ FintypeCat.of PUnit.{u + 1}
       map := fun _ ↦ 𝟙 _ }
@@ -646,7 +652,7 @@ instance instUniqueHomTerminalInstance (X : SimplicialSchema.{u}) (I : RelCat X)
 
 /-- Canonical isomorphism between `terminalInstance X` and the singleton-fiber functor
 `x ↦ {y : X // y = x}`. -/
-def terminalInstanceIsoSingleton (X : SimplicialSchema.{u}) :
+@[expose] def terminalInstanceIsoSingleton (X : SimplicialSchema.{u}) :
     terminalInstance X ≅
       RelCat.mk
         { obj := fun x ↦ FintypeCat.of {y : X // y = x}
@@ -674,9 +680,10 @@ theorem terminalInstanceIsoSingleton_inv_app_apply (X : SimplicialSchema.{u}) (x
     (y : {y : X // y = x}) :
     (terminalInstanceIsoSingleton X).inv.hom.app x y = PUnit.unit := rfl
 
-/-- The type `Trm I` of full tuples of a relational instance `I : RelCat X`, i.e., natural
-transformations `terminalInstance X ⟶ I`. -/
-def Trm {X : SimplicialSchema.{u}} (I : RelCat X) : Type u :=
+/-- **Definition 3(2)** (`database-model.tex`, Section 2.2, lines 268–269): the type `Trm I` of
+full tuples of a relational instance `I : RelCat X`, i.e., natural transformations
+`terminalInstance X ⟶ I`. -/
+@[expose] def Trm {X : SimplicialSchema.{u}} (I : RelCat X) : Type u :=
   (terminalInstance X ⟶ I)
 
 namespace Trm
@@ -686,12 +693,12 @@ section Basic
 variable {X : SimplicialSchema.{u}} {I : RelCat X}
 
 /-- Evaluate a full tuple `t : Trm I` at `x : X` to obtain an element of `I.obj.obj x`. -/
-def app (t : Trm I) (x : X) : I.obj.obj x :=
+@[expose] def app (t : Trm I) (x : X) : I.obj.obj x :=
   t.hom.app x PUnit.unit
 
 /-- Construct a full tuple `t : Trm I` from a family of elements `val x : I.obj.obj x`
 compatible with all schema projections `x ≤ y`. -/
-def mk (val : ∀ x : X, I.obj.obj x)
+@[expose] def mk (val : ∀ x : X, I.obj.obj x)
     (nat : ∀ {x y : X} (h : x ≤ y), I.obj.map (homOfLE h) (val x) = val y) : Trm I :=
   ObjectProperty.homMk
     { app := fun x ↦ FintypeCat.homMk fun _ ↦ val x
@@ -725,7 +732,7 @@ theorem ext_on_attr {t₁ t₂ : Trm I} (h : ∀ A : X, IsAttr X A → t₁.app 
   exact h A hA
 
 /-- Equivalence between `Trm I` and morphisms `terminalInstance X ⟶ I` in `RelCat X`. -/
-def equivHom (I : RelCat X) : Trm I ≃ (terminalInstance X ⟶ I) where
+@[expose] def equivHom (I : RelCat X) : Trm I ≃ (terminalInstance X ⟶ I) where
   toFun t := t
   invFun f := f
   left_inv _ := rfl
@@ -744,8 +751,10 @@ end Basic
 
 end Trm
 
-/-- The induced section $\hat{t} : X \to \int_X I$ of a full tuple `t : Trm I`, mapping `x` to
+/-- **Definition 3(4)** (`database-model.tex`, Section 2.2, lines 272–273): the induced section
+$\hat{t} : X \to \int_X I$ of a full tuple `t : Trm I`, mapping `x` to
 `SchemaElem.mk' x (t.app x)`. -/
+@[expose]
 def sectionHom {X : SimplicialSchema.{u}} {I : RelCat X} (t : Trm I) : X ⟶ elementsSchema I where
   toFun x := SchemaElem.mk' x (t.app x)
   monotone' _ _ h := ⟨h, t.naturality h⟩
@@ -777,8 +786,9 @@ theorem isDisplay_sectionHom {X : SimplicialSchema.{u}} {I : RelCat X} (t : Trm 
     congrArg SchemaElem.obj heq
   simpa only [sectionHom_apply, SchemaElem.mk'_obj] using hobj
 
-/-- The induced section `sectionHom t` is a section of the canonical projection
-`elementsProj I`. -/
+/-- **Lemma 2(1a)** (`database-model.tex`,
+Section 2.3, line 451; restated in Appendix Part 1 as **Lemma 7(1)**, line 1239):
+the induced section `sectionHom t` is a section of `elementsProj I` (`p ∘ t↑ = id_X`). -/
 @[simp]
 theorem sectionHom_comp_elementsProj {X : SimplicialSchema.{u}} {I : RelCat X} (t : Trm I) :
     sectionHom t ≫ elementsProj I = 𝟙 X := by
@@ -787,9 +797,10 @@ theorem sectionHom_comp_elementsProj {X : SimplicialSchema.{u}} {I : RelCat X} (
 
 /-! ### 4. Indexed category `Rel(-) : Sᵒᵖ ⥤ Cat` -/
 
-/-- Substitution (pullback) of a relational instance `J : RelCat Y` along a schema morphism
-`f : X ⟶ Y`, written `J[f]` in the source. -/
-def substInstance {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) (J : RelCat Y) : RelCat X :=
+/-- **Definition 4(1)** (`database-model.tex`, Section 2.3, line 433): substitution (pullback) of
+a relational instance `J : RelCat Y` along a schema morphism `f : X ⟶ Y`, written `J[f]` in the
+source. -/
+@[expose] def substInstance {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) (J : RelCat Y) : RelCat X :=
   RelCat.mk (f.toFunctor ⋙ J.obj) (IsRelationalInstance.comp f J.property)
 
 /-- Underlying functor of `substInstance f J`. -/
@@ -815,6 +826,7 @@ theorem substInstance_comp {X Y Z : SimplicialSchema.{u}} (f : X ⟶ Y) (g : Y �
 
 /-- The pullback functor `Rel(f) : RelCat Y ⥤ RelCat X` induced by a schema morphism
 `f : X ⟶ Y`. -/
+@[expose]
 def substInstanceFunctor {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) : RelCat Y ⥤ RelCat X where
   obj J := substInstance f J
   map α := ObjectProperty.homMk (Functor.whiskerLeft f.toFunctor α.hom)
@@ -852,7 +864,7 @@ theorem substInstanceFunctor_comp {X Y Z : SimplicialSchema.{u}} (f : X ⟶ Y) (
 
 /-- The strict contravariant indexed category $\mathrm{Rel}(-) : \mathbb{S}^{\mathrm{op}} \to
 \mathbf{Cat}$ sending each simplicial schema `X` to `RelCat X`. -/
-def relIndexedCat : SimplicialSchema.{u}ᵒᵖ ⥤ Cat.{u, u + 1} where
+@[expose] def relIndexedCat : SimplicialSchema.{u}ᵒᵖ ⥤ Cat.{u, u + 1} where
   obj X := Cat.of (RelCat X.unop)
   map f := (substInstanceFunctor f.unop).toCatHom
   map_id X := by

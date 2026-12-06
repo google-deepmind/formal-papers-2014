@@ -308,8 +308,8 @@ theorem formFactor_morse_taylor_asymptotic {φ : Torus3 → ℝ} {w : Torus3 × 
     exact hdiff_bd.trans (h4C.trans (mul_le_mul_of_nonneg_right
       ((le_max_right _ _).trans (le_max_left _ _)) (norm_nonneg y)))
 
-/-- Explicit first-order Morse Taylor expansion Eq. (2.15) around $r = 0$ in radial
-coordinates $y = r\nu$. -/
+/-- Explicit first-order Morse Taylor expansion Eq. (2.15) (label: `asymptotics2`) around
+$r = 0$ in radial coordinates $y = r\nu$. -/
 theorem formFactor_morse_taylor_expansion {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     (hφ : ContMDiff torusModel 𝓘(ℝ) ω φ) {u : E3} {γ : ℝ} (hγ : 0 < γ)
     {ψLift : E3 × E3 → E3}
@@ -432,8 +432,8 @@ private theorem enorm_div_real_sq (a b : ℝ) :
     ‖a / b‖ₑ ^ 2 = ENNReal.ofReal (a ^ 2 / b ^ 2) := by
   rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs, div_pow]
 
-/-- Polar-coordinate representation Eq. (2.14) of the local $L^2$-norm of
-$\varphi(s) / (M(p) - w(p, s))$ on a Morse ball
+/-- Polar-coordinate representation Eq. (2.14) (label: `asymptotics1`) of the local $L^2$-norm
+of $\varphi(s) / (M(p) - w(p, s))$ on a Morse ball
 $U = \mathrm{torusCoverE}(\psi_{\mathrm{Lift}}(u, B(0, \gamma)))$. -/
 theorem lintegral_morseBall_inv_norm_pow_four_eq_sphereAvg {φ : Torus3 → ℝ}
     {w : Torus3 × Torus3 → ℝ} (hφ : Continuous φ) {u : E3} {γ : ℝ}
@@ -568,8 +568,9 @@ theorem lintegral_morseBall_inv_norm_pow_four_eq_sphereAvg {φ : Torus3 → ℝ}
     MeasureTheory.lintegral_indicator measurableSet_Ioo,
     Measure.restrict_restrict_of_subset Set.Ioo_subset_Ioi_self]
 
-/-- Divergence in Eq. (2.14): if $\varphi(\mathbf{q}_0(p)) \neq 0$, then the local
-$L^2$-norm integral of $\varphi(s)/(M(p)-w(p,s))$ over the Morse ball $U$ equals $\top$. -/
+/-- Divergence in Eq. (2.14) (label: `asymptotics1`): if $\varphi(\mathbf{q}_0(p)) \neq 0$, then
+the local $L^2$-norm integral of $\varphi(s)/(M(p)-w(p,s))$ over the Morse ball $U$ equals
+$\top$. -/
 theorem lintegral_morseBall_inv_norm_pow_four_eq_top {φ : Torus3 → ℝ}
     {w : Torus3 × Torus3 → ℝ} (hφ : ContMDiff torusModel 𝓘(ℝ) ω φ) {u : E3} {γ : ℝ}
     (hγ : 0 < γ) {ψLift : E3 × E3 → E3}
@@ -636,8 +637,9 @@ theorem lintegral_morseBall_inv_norm_pow_four_eq_top {φ : Torus3 → ℝ}
       ⟨hr.1.le, (hr.2.trans_le (min_le_right _ _)).le⟩⟩
   exact ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right (hδ_sub hr_mem) (sq_nonneg r))
 
-/-- Finiteness in Eq. (2.14): if $\varphi(\mathbf{q}_0(p)) = 0$, then the local
-$L^2$-norm integral of $\varphi(s)/(M(p)-w(p,s))$ over the Morse ball $U$ is finite (`< ⊤`). -/
+/-- Finiteness in Eq. (2.14) (label: `asymptotics1`): if $\varphi(\mathbf{q}_0(p)) = 0$, then
+the local $L^2$-norm integral of $\varphi(s)/(M(p)-w(p,s))$ over the Morse ball $U$ is finite
+(`< ⊤`). -/
 theorem lintegral_morseBall_inv_norm_pow_four_lt_top {φ : Torus3 → ℝ}
     {w : Torus3 × Torus3 → ℝ} (hφ : ContMDiff torusModel 𝓘(ℝ) ω φ) {u : E3} {γ : ℝ}
     (hγ : 0 < γ) {ψLift : E3 × E3 → E3}
@@ -1130,7 +1132,7 @@ theorem thresholdStateProfile_solves_L1_of_max {φ : Torus3 → ℝ} {w : Torus3
 /-! ### Threshold resonances (Lemma 2.5) & eigenvalues (Lemma 2.6) -/
 
 /-- Characterization of any resonance state $f \in L^1(\mathbb{T}^3) \setminus L^2(\mathbb{T}^3)$
-of $H_\mu(p)$ at $z = M(p)$ (Eq. (2.12)). -/
+of $H_\mu(p)$ at $z = M(p)$ (Eq. (2.12), label: `ressolution`). -/
 theorem isResonanceState_ae_eq_profile_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
     (hmax_p : ∀ q : Torus3, q ≠ canonicalMaxPoint w p → w (p, q) < w (p, canonicalMaxPoint w p))
@@ -1152,7 +1154,7 @@ theorem isResonanceState_ae_eq_profile_of_max {φ : Torus3 → ℝ} {w : Torus3 
   exact ⟨hC_ne, hae, hφ_ne, hdet, hμ_eq⟩
 
 /-- Full equivalence characterizing when $f \in L^1(\mathbb{T}^3)$ is a resonance state of
-$H_\mu(p)$ at $M(p)$ (Eq. (2.12)). -/
+$H_\mu(p)$ at $M(p)$ (Eq. (2.12), label: `ressolution`). -/
 theorem isResonanceState_iff_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
     (hmax_p : ∀ q : Torus3, q ≠ canonicalMaxPoint w p → w (p, q) < w (p, canonicalMaxPoint w p))
@@ -1175,7 +1177,8 @@ theorem isResonanceState_iff_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 
     refine ⟨hne_iff.mpr hC_ne, fun hl2 ↦ ?_, heq⟩
     rcases hl2_iff.mp hl2 with rfl | hφ0 <;> exact (by contradiction)
 
-/-- **Lemma 2.5** at any local non-degenerate global maximum `p : Torus3`. -/
+/-- **Lemma 2.5** (label: `lresonance`) at any local non-degenerate global maximum
+`p : Torus3`. -/
 theorem lemma_lresonance_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
     (hmax_p : ∀ q : Torus3, q ≠ canonicalMaxPoint w p → w (p, q) < w (p, canonicalMaxPoint w p))
@@ -1200,7 +1203,7 @@ theorem lemma_lresonance_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → 
         ⟨1, one_ne_zero, hmem.coeFn_toLp, hφ_ne, hμ⟩⟩
   tfae_finish
 
-/-- **Lemma 2.5** on any branch neighborhood `Metric.ball p₀ δ`. -/
+/-- **Lemma 2.5** (label: `lresonance`) on any branch neighborhood `Metric.ball p₀ δ`. -/
 theorem lemma_lresonance_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {δ : ℝ}
     (hbranch : ∀ p ∈ Metric.ball p₀ δ,
@@ -1218,9 +1221,9 @@ theorem lemma_lresonance_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Torus3 �
   fun p hp μ ↦ ⟨lemma_lresonance_of_max hH (hbranch p hp).1 (hbranch p hp).2 μ,
     isResonanceState_iff_of_max hH (hbranch p hp).1 (hbranch p hp).2 μ⟩
 
-/-- **Lemma 2.5** combined with Lemma 2.1:
+/-- **Lemma 2.5** (label: `lresonance`) combined with Lemma 2.1:
 there exists $\delta > 0$ such that on $U_\delta(p_0)$, the threshold resonance equivalences and
-resonance profile Eq. (2.12) hold. -/
+resonance profile Eq. (2.12) (label: `ressolution`) hold. -/
 theorem lemma_lresonance {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) :
     ∃ δ > 0, canonicalMaxPoint w p₀ = q₀ ∧
@@ -1237,7 +1240,7 @@ theorem lemma_lresonance {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     lemma_lresonance_of_branch hH fun p hp ↦ ⟨(hbranch p hp).2.1, (hbranch p hp).2.2.2⟩⟩
 
 /-- Characterization of any threshold eigenvector $f \in L^2(\mathbb{T}^3)$ of $H_\mu(p)$ at
-$z = M(p)$ (Eq. (2.17), Eq. (1.2)). -/
+$z = M(p)$ (Eq. (2.17) label: `eigsolution`, Eq. (1.2) label: `kkk`). -/
 theorem isThresholdEigenvector_ae_eq_profile_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
     (hmax_p : ∀ q : Torus3, q ≠ canonicalMaxPoint w p → w (p, q) < w (p, canonicalMaxPoint w p))
@@ -1275,7 +1278,7 @@ theorem isThresholdEigenvector_ae_eq_profile_of_max {φ : Torus3 → ℝ} {w : T
   exact ⟨hC_ne, hae, hφ0, hdet, hμ_eq⟩
 
 /-- Full equivalence characterizing threshold eigenvectors $f \in L^2(\mathbb{T}^3)$ of $H_\mu(p)$
-at $z = M(p)$ (Eq. (2.17), Eq. (1.2)). -/
+at $z = M(p)$ (Eq. (2.17) label: `eigsolution`, Eq. (1.2) label: `kkk`). -/
 theorem isThresholdEigenvector_iff_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
     (hmax_p : ∀ q : Torus3, q ≠ canonicalMaxPoint w p → w (p, q) < w (p, canonicalMaxPoint w p))
@@ -1304,7 +1307,7 @@ theorem isThresholdEigenvector_iff_of_max {φ : Torus3 → ℝ} {w : Torus3 × T
     rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff]
     exact ⟨hf_eq, hf_ne⟩
 
-/-- **Lemma 2.6** at a local non-degenerate max `p : Torus3`. -/
+/-- **Lemma 2.6** (label: `leigenvalue`) at a local non-degenerate max `p : Torus3`. -/
 theorem lemma_leigenvalue_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {p : Torus3}
     (hmax_p : ∀ q : Torus3, q ≠ canonicalMaxPoint w p → w (p, q) < w (p, canonicalMaxPoint w p))
@@ -1334,7 +1337,7 @@ theorem lemma_leigenvalue_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 →
     exact ⟨_, hf.1, hf.2⟩
   tfae_finish
 
-/-- **Lemma 2.6** on any branch neighborhood `Metric.ball p₀ δ`. -/
+/-- **Lemma 2.6** (label: `leigenvalue`) on any branch neighborhood `Metric.ball p₀ δ`. -/
 theorem lemma_leigenvalue_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {δ : ℝ}
     (hbranch : ∀ p ∈ Metric.ball p₀ δ,
@@ -1354,9 +1357,9 @@ theorem lemma_leigenvalue_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Torus3 
   fun p hp μ ↦ ⟨lemma_leigenvalue_of_max hH (hbranch p hp).1 (hbranch p hp).2 μ,
     isThresholdEigenvector_iff_of_max hH (hbranch p hp).1 (hbranch p hp).2 μ⟩
 
-/-- **Lemma 2.6** combined with Lemma 2.1:
+/-- **Lemma 2.6** (label: `leigenvalue`) combined with Lemma 2.1:
 there exists $\delta > 0$ such that on $U_\delta(p_0)$, the threshold eigenvalue equivalences and
-eigenvector profile Eq. (2.17) hold. -/
+eigenvector profile Eq. (2.17) (label: `eigsolution`) hold. -/
 theorem lemma_leigenvalue {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) :
     ∃ δ > 0, canonicalMaxPoint w p₀ = q₀ ∧
@@ -1376,7 +1379,7 @@ theorem lemma_leigenvalue {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
 
 /-! ### Threshold regularity (Corollary 2.7 and Remark 1.4) -/
 
-/-- **Corollary 2.7** in $L^1(\mathbb{T}^3)$ at a local non-degenerate global
+/-- **Corollary 2.7** (label: `trivial`) in $L^1(\mathbb{T}^3)$ at a local non-degenerate global
 maximum `p : Torus3`: $M(p)$ is a regular threshold point (`IsRegularThreshold φ w μ p`) if and
 only if $\mu \neq \mu(p)$. -/
 theorem corollary_trivial_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
@@ -1393,7 +1396,7 @@ theorem corollary_trivial_of_max {φ : Torus3 → ℝ} {w : Torus3 × Torus3 →
   rw [← hμ_eq] at heq
   exact (hne_iff.mpr one_ne_zero) (hreg _ heq)
 
-/-- Literal $L^2(\mathbb{T}^3)$ threshold regularity from Definition 1.2:
+/-- Literal $L^2(\mathbb{T}^3)$ threshold regularity from **Definition 1.2** (label: `defregular`):
 $H_\mu(p) f = M(p) f$ has only the trivial $L^2$ solution iff $\mu \neq \mu(p)$ or
 $\varphi(\mathbf{q}_0(p)) \neq 0$ (where at $\mu = \mu(p)$ it is an $L^1 \setminus L^2$
 resonance). -/
@@ -1442,7 +1445,7 @@ theorem isOpen_regularThresholdSet_of_max {φ : Torus3 → ℝ} {w : Torus3 × T
   rw [regularThresholdSet_eq_Ioi_sdiff_of_max hH hmax_p hhess_p]
   exact isOpen_Ioi.sdiff isClosed_singleton
 
-/-- **Corollary 2.7** and Remark 1.4 on any branch neighborhood
+/-- **Corollary 2.7** (label: `trivial`) and Remark 1.4 on any branch neighborhood
 `Metric.ball p₀ δ`. -/
 theorem corollary_trivial_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}
     {p₀ q₀ : Torus3} (hH : Hypothesis1 φ w p₀ q₀) {δ : ℝ}
@@ -1463,7 +1466,7 @@ theorem corollary_trivial_of_branch {φ : Torus3 → ℝ} {w : Torus3 × Torus3 
       regularThresholdSet_eq_Ioi_sdiff_of_max hH (hbranch p hp).1 (hbranch p hp).2,
       isOpen_regularThresholdSet_of_max hH (hbranch p hp).1 (hbranch p hp).2⟩
 
-/-- **Corollary 2.7** and Remark 1.4 combined with Lemma 2.1:
+/-- **Corollary 2.7** (label: `trivial`) and Remark 1.4 combined with Lemma 2.1:
 on $U_\delta(p_0)$, threshold regularity holds iff $\mu \neq \mu(p)$,
 and $\mathbb{G} = (0, +\infty) \setminus \{\mu(p)\}$ is open. -/
 theorem corollary_trivial {φ : Torus3 → ℝ} {w : Torus3 × Torus3 → ℝ}

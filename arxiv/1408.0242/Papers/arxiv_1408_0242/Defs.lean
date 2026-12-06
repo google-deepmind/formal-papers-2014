@@ -131,7 +131,7 @@ theorem partialWZ_def (f : ℝ → ℝ → ℝ) (z w : ℝ) :
 theorem partialWW_def (f : ℝ → ℝ → ℝ) (z w : ℝ) :
     partialWW f z w = deriv (fun w' ↦ partialW f z w') w := by rfl
 
-/-- The two-dimensional Ricci flow differential operator (Eq. (2), `main.tex:57`):
+/-- The two-dimensional Ricci flow differential operator (Eq. (2), `main.tex:56-58`):
 `u² u_t + u_y u_x - u u_{xy}`. -/
 noncomputable def ricciFlow2DOp (u : ℝ → ℝ → ℝ → ℝ) (x y t : ℝ) : ℝ :=
   (u x y t) ^ 2 * partialT u x y t + partialY u x y t * partialX u x y t -
@@ -142,8 +142,9 @@ theorem ricciFlow2DOp_def (u : ℝ → ℝ → ℝ → ℝ) (x y t : ℝ) :
       (u x y t) ^ 2 * partialT u x y t + partialY u x y t * partialX u x y t -
         u x y t * partialXY u x y t := by rfl
 
-/-- A `C²` classical solution of the two-dimensional Ricci flow PDE (Eq. (2)) on an open domain
-`U ⊆ ℝ³`. Requiring `ContDiffAt ℝ 2` at every point of `U` rules out totalized junk derivatives. -/
+/-- A `C²` classical solution of the two-dimensional Ricci flow PDE (Eq. (2), `main.tex:56-58`)
+on an open domain `U ⊆ ℝ³`. Requiring `ContDiffAt ℝ 2` at every point of `U` rules out totalized
+junk derivatives. -/
 def IsRicciFlow2DSolution (U : Set (ℝ × ℝ × ℝ)) (u : ℝ → ℝ → ℝ → ℝ) : Prop :=
   IsOpen U ∧ (∀ p ∈ U, ContDiffAt ℝ 2 (uncurry3 u) p) ∧
     ∀ p ∈ U, ricciFlow2DOp u p.1 p.2.1 p.2.2 = 0
@@ -177,7 +178,7 @@ theorem isReducedODESolution_iff (op : (ℝ → ℝ) → ℝ → ℝ) (I : Set �
 /-! ### The 6-Dimensional Symmetry Lie Algebra `𝔤`, Vector Fields, and 1-Parameter Groups -/
 
 /-- The six basis generators `X₁, ..., X₆` of `RicciFlowLieAlgebra` (Eq. (3) and Table 1,
-`main.tex:61-84`), indexed by `Fin 6` (0-based: `0 ↦ X₁`, ..., `5 ↦ X₆`).
+`main.tex:60-84`), indexed by `Fin 6` (0-based: `0 ↦ X₁`, ..., `5 ↦ X₆`).
 The commuting affine pairs are `(X₁, X₅)`, `(X₂, X₆)`, and `(X₃, X₄)`, satisfying
 `[X₁, X₅] = X₁`, `[X₂, X₆] = X₂`, and `[X₃, X₄] = X₃`. -/
 def genX (i : Fin 6) : RicciFlowLieAlgebra :=
@@ -260,7 +261,7 @@ theorem finrank_ricciFlowLieAlgebra : Module.finrank ℝ RicciFlowLieAlgebra = 6
   rw [Module.finrank_eq_card_basis ricciFlowBasis, Fintype.card_fin]
 
 /-- Concrete infinitesimal generator vector fields `X₁, ..., X₆` on `ℝ⁴` with coordinates
-`(x, y, t, u)` (Eq. (3), `main.tex:61-64`):
+`(x, y, t, u)` (Eq. (3), `main.tex:60-65`):
 `X₁ = ∂_x`, `X₂ = ∂_y`, `X₃ = ∂_t`, `X₄ = t ∂_t + u ∂_u`, `X₅ = x ∂_x - u ∂_u`,
 `X₆ = y ∂_y - u ∂_u`. -/
 def vfX (i : Fin 6) (p : ℝ × ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ × ℝ :=

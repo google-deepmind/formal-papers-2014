@@ -25,8 +25,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 Formalizes the first four rows of Table 4 (subalgebras `A^1_1` through `A^2_4`) in Section 5 of
 Nadjafikhah–Jafari:
-- All 11 ODE operators (`ode_A1_1` through `ode_A2_4`), plus the literal published operator
-  `ode_A2_4_paper` for `A^2_4`;
+- All 11 ODE operators (`odeA11` through `odeA24`), plus the literal published operator
+  `odeA24Paper` for `A^2_4`;
 - Verification that each optimal-system generator annihilates the corresponding invariants
   `{s, g_inv}` via `vfApply3`;
 - Exact pointwise factored PDE-to-ODE reduction identities and `IsReducedODESolution →
@@ -57,106 +57,106 @@ theorem vfApply3_def (V : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ)
 
 /-- Reduced ODE operator for `A^1_1` (`V₂` on `reducedPDE1`):
 `s (g')² - g g' - s g g''`. -/
-noncomputable def ode_A1_1 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA11 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   s * deriv g s ^ 2 - g s * deriv g s - s * g s * deriv (deriv g) s
 
 theorem ode_A1_1_def (g : ℝ → ℝ) (s : ℝ) :
-    ode_A1_1 g s = s * deriv g s ^ 2 - g s * deriv g s - s * g s * deriv (deriv g) s := by rfl
+    odeA11 g s = s * deriv g s ^ 2 - g s * deriv g s - s * g s * deriv (deriv g) s := by rfl
 
 /-- Reduced ODE operator for `A^2_1` (`V₃` on `reducedPDE1`):
 `g² (g' + 2)`. -/
-noncomputable def ode_A2_1 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA21 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   g s ^ 2 * (deriv g s + 2)
 
 theorem ode_A2_1_def (g : ℝ → ℝ) (s : ℝ) :
-    ode_A2_1 g s = g s ^ 2 * (deriv g s + 2) := by rfl
+    odeA21 g s = g s ^ 2 * (deriv g s + 2) := by rfl
 
 /-- Reduced ODE operator for `A^3_1` (`V₁ + V₃` on `reducedPDE1`):
 `g³ - s² (g')² + s g g' + s² g g''`. -/
-noncomputable def ode_A3_1 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA31 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   g s ^ 3 - s ^ 2 * deriv g s ^ 2 + s * g s * deriv g s + s ^ 2 * g s * deriv (deriv g) s
 
 theorem ode_A3_1_def (g : ℝ → ℝ) (s : ℝ) :
-    ode_A3_1 g s =
+    odeA31 g s =
       g s ^ 3 - s ^ 2 * deriv g s ^ 2 + s * g s * deriv g s +
         s ^ 2 * g s * deriv (deriv g) s := by rfl
 
 /-- Reduced ODE operator for `A^4_1` (`V₂ + V₄` on `reducedPDE1`):
 `g² g' - (g')² + g g''`. -/
-noncomputable def ode_A4_1 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA41 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   g s ^ 2 * deriv g s - deriv g s ^ 2 + g s * deriv (deriv g) s
 
 theorem ode_A4_1_def (g : ℝ → ℝ) (s : ℝ) :
-    ode_A4_1 g s = g s ^ 2 * deriv g s - deriv g s ^ 2 + g s * deriv (deriv g) s := by rfl
+    odeA41 g s = g s ^ 2 * deriv g s - deriv g s ^ 2 + g s * deriv (deriv g) s := by rfl
 
 /-- Reduced ODE operator for `A^1_2` (`V₂` on `reducedPDE2`):
 `g² g'`. -/
-noncomputable def ode_A1_2 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA12 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   g s ^ 2 * deriv g s
 
 theorem ode_A1_2_def (g : ℝ → ℝ) (s : ℝ) :
-    ode_A1_2 g s = g s ^ 2 * deriv g s := by rfl
+    odeA12 g s = g s ^ 2 * deriv g s := by rfl
 
 /-- Reduced ODE operator for `A^2_2` (`V₃` on `reducedPDE2`):
 `g² g'`. -/
-noncomputable def ode_A2_2 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA22 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   g s ^ 2 * deriv g s
 
 theorem ode_A2_2_def (g : ℝ → ℝ) (s : ℝ) :
-    ode_A2_2 g s = g s ^ 2 * deriv g s := by rfl
+    odeA22 g s = g s ^ 2 * deriv g s := by rfl
 
 /-- Reduced ODE operator for `A^1_3` (`V₁` on `reducedPDE3 a`):
 `g g' (g + 2 a s - 1) + a g² + s (a s - 1) (g g'' - (g')²)`. -/
-noncomputable def ode_A1_3 (a : ℝ) (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA13 (a : ℝ) (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   g s * deriv g s * (g s + 2 * a * s - 1) + a * g s ^ 2 +
     s * (a * s - 1) * (g s * deriv (deriv g) s - deriv g s ^ 2)
 
 theorem ode_A1_3_def (a : ℝ) (g : ℝ → ℝ) (s : ℝ) :
-    ode_A1_3 a g s =
+    odeA13 a g s =
       g s * deriv g s * (g s + 2 * a * s - 1) + a * g s ^ 2 +
         s * (a * s - 1) * (g s * deriv (deriv g) s - deriv g s ^ 2) := by rfl
 
 /-- Reduced ODE operator for `A^2_3` (`V₂` on `reducedPDE3 a`):
 `s (g')² - g g' - s g g''`. -/
-noncomputable def ode_A2_3 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA23 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   s * deriv g s ^ 2 - g s * deriv g s - s * g s * deriv (deriv g) s
 
 theorem ode_A2_3_def (g : ℝ → ℝ) (s : ℝ) :
-    ode_A2_3 g s = s * deriv g s ^ 2 - g s * deriv g s - s * g s * deriv (deriv g) s := by rfl
+    odeA23 g s = s * deriv g s ^ 2 - g s * deriv g s - s * g s * deriv (deriv g) s := by rfl
 
 /-- Reduced ODE operator for `A^3_3` (`V₃` on `reducedPDE3 a`):
 `g² g'`. -/
-noncomputable def ode_A3_3 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA33 (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   g s ^ 2 * deriv g s
 
 theorem ode_A3_3_def (g : ℝ → ℝ) (s : ℝ) :
-    ode_A3_3 g s = g s ^ 2 * deriv g s := by rfl
+    odeA33 g s = g s ^ 2 * deriv g s := by rfl
 
 /-- Reduced ODE operator for `A^1_4` (`V₄` on `reducedPDE4 a`):
 `g² (g' + 2 a)`. -/
-noncomputable def ode_A1_4 (a : ℝ) (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA14 (a : ℝ) (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   g s ^ 2 * (deriv g s + 2 * a)
 
 theorem ode_A1_4_def (a : ℝ) (g : ℝ → ℝ) (s : ℝ) :
-    ode_A1_4 a g s = g s ^ 2 * (deriv g s + 2 * a) := by rfl
+    odeA14 a g s = g s ^ 2 * (deriv g s + 2 * a) := by rfl
 
 /-- Literal published ODE operator for `A^2_4` (`V₁ + V₃` on `reducedPDE4 a`):
 `g³ - a (s (g')² + g g' + s g g'')`. This has sign errors relative to the true reduction
-`ode_A2_4` (see `counterexample_table4_A2_4_paper`). -/
-noncomputable def ode_A2_4_paper (a : ℝ) (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+`odeA24` (see `counterexample_table4_A2_4_paper`). -/
+noncomputable def odeA24Paper (a : ℝ) (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   g s ^ 3 - a * (s * deriv g s ^ 2 + g s * deriv g s + s * g s * deriv (deriv g) s)
 
 theorem ode_A2_4_paper_def (a : ℝ) (g : ℝ → ℝ) (s : ℝ) :
-    ode_A2_4_paper a g s =
+    odeA24Paper a g s =
       g s ^ 3 - a * (s * deriv g s ^ 2 + g s * deriv g s + s * g s * deriv (deriv g) s) := by rfl
 
 /-- Repaired ODE operator for `A^2_4` (`V₁ + V₃` on `reducedPDE4 a`):
 `g³ - a (s (g')² - g g' - s g g'')`. -/
-noncomputable def ode_A2_4 (a : ℝ) (g : ℝ → ℝ) (s : ℝ) : ℝ :=
+noncomputable def odeA24 (a : ℝ) (g : ℝ → ℝ) (s : ℝ) : ℝ :=
   g s ^ 3 - a * (s * deriv g s ^ 2 - g s * deriv g s - s * g s * deriv (deriv g) s)
 
 theorem ode_A2_4_def (a : ℝ) (g : ℝ → ℝ) (s : ℝ) :
-    ode_A2_4 a g s =
+    odeA24 a g s =
       g s ^ 3 - a * (s * deriv g s ^ 2 - g s * deriv g s - s * g s * deriv (deriv g) s) := by rfl
 
 /-! ### Private Calculus, Chain-Rule Expansion, and Lifting Helpers -/
@@ -501,9 +501,9 @@ theorem table4_A1_1_invariants (q : ℝ × ℝ × ℝ) :
     simp [coord3f]
 
 /-- Pointwise factored ODE reduction for `A^1_1`: `f(z, w) = g(z)` reduces `reducedPDE1`
-to `-z * ode_A1_1 g z`. -/
+to `-z * odeA11 g z`. -/
 theorem table4_A1_1_reduction {g : ℝ → ℝ} {z w : ℝ} (hg : ContDiffAt ℝ 2 g z) :
-    reducedPDE1 (fun z' _ ↦ g z') z w = -z * ode_A1_1 g z := by
+    reducedPDE1 (fun z' _ ↦ g z') z w = -z * odeA11 g z := by
   have hfun : (fun z' (_ : ℝ) ↦ g z') = fun z' w' ↦ (1 : ℝ) * g z' := by
     funext z' _; ring
   rw [hfun, reducedPDE1_mul_comp1 (cd2_const1 z w) (cd2_z z w) hg, ode_A1_1_def]
@@ -512,12 +512,12 @@ theorem table4_A1_1_reduction {g : ℝ → ℝ} {z w : ℝ} (hg : ContDiffAt ℝ
   rw [hβz, hβw, hβzz, hsz, hsw, hszz]
   ring
 
-/-- Lifting theorem for `A^1_1`: any `C²` solution of `ode_A1_1` lifts to a `C²` solution of
+/-- Lifting theorem for `A^1_1`: any `C²` solution of `odeA11` lifts to a `C²` solution of
 `reducedPDE1` via `f(z, w) = g(z)`. -/
 theorem table4_A1_1_solution {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution ode_A1_1 I g) :
+    (hg : IsReducedODESolution odeA11 I g) :
     IsReducedPDESolution reducedPDE1 { q : ℝ × ℝ | q.1 ∈ I } (fun z _ ↦ g z) := by
-  have hsol := lift_ode_solution (pdeOp := reducedPDE1) (odeOp := ode_A1_1)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE1) (odeOp := odeA11)
     (D := Set.univ) (s := fun z _ ↦ z) (f := fun z _ ↦ g z) (pref := fun z _ ↦ -z)
     isOpen_univ (fun ⟨z, w⟩ _ ↦ cd2_z z w)
     (fun ⟨z, w⟩ _ hgc ↦ contDiffAt_uncurry2_eq (fun _ _ ↦ rfl) (hgc.comp (z, w) contDiffAt_fst))
@@ -570,11 +570,11 @@ private lemma partials2_invLogZSq {z w : ℝ} (hz : 0 < z) (hlz : Real.log z ≠
   ring
 
 /-- Pointwise factored ODE reduction for `A^2_1`: `f(z, w) = g(w) / (ln z)²` reduces
-`reducedPDE1` to `((ln z)⁶)⁻¹ * ode_A2_1 g w` for `z > 0`, `ln z ≠ 0`. -/
+`reducedPDE1` to `((ln z)⁶)⁻¹ * odeA21 g w` for `z > 0`, `ln z ≠ 0`. -/
 theorem table4_A2_1_reduction {g : ℝ → ℝ} {z w : ℝ} (hz : 0 < z) (hlz : Real.log z ≠ 0)
     (hg : ContDiffAt ℝ 2 g w) :
     reducedPDE1 (fun z' w' ↦ g w' / Real.log z' ^ 2) z w =
-      (Real.log z ^ 6)⁻¹ * ode_A2_1 g w := by
+      (Real.log z ^ 6)⁻¹ * odeA21 g w := by
   have hfun : (fun z' w' ↦ g w' / Real.log z' ^ 2) =
       fun z' w' ↦ (Real.log z' ^ 2)⁻¹ * g w' := by
     funext z' w'; rw [div_eq_inv_mul]
@@ -585,14 +585,14 @@ theorem table4_A2_1_reduction {g : ℝ → ℝ} {z w : ℝ} (hz : 0 < z) (hlz : 
   field_simp [hz.ne', hlz]
   ring
 
-/-- Lifting theorem for `A^2_1`: any `C²` solution of `ode_A2_1` lifts to a `C²` solution of
+/-- Lifting theorem for `A^2_1`: any `C²` solution of `odeA21` lifts to a `C²` solution of
 `reducedPDE1` via `f(z, w) = g(w) / (ln z)²`. -/
 theorem table4_A2_1_solution {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution ode_A2_1 I g) :
+    (hg : IsReducedODESolution odeA21 I g) :
     IsReducedPDESolution reducedPDE1
       { q : ℝ × ℝ | 0 < q.1 ∧ Real.log q.1 ≠ 0 ∧ q.2 ∈ I }
       (fun z w ↦ g w / Real.log z ^ 2) := by
-  have hsol := lift_ode_solution (pdeOp := reducedPDE1) (odeOp := ode_A2_1)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE1) (odeOp := odeA21)
     (D := { q : ℝ × ℝ | 0 < q.1 ∧ Real.log q.1 ≠ 0 })
     (s := fun _ w ↦ w) (f := fun z w ↦ g w / Real.log z ^ 2)
     (pref := fun z _ ↦ (Real.log z ^ 6)⁻¹)
@@ -621,21 +621,21 @@ theorem table4_A3_1_invariants {q : ℝ × ℝ × ℝ} (hw : q.2.1 ≠ 0) :
     ring
 
 /-- Pointwise factored ODE reduction for `A^3_1`: `f(z, w) = w * g(z)` reduces `reducedPDE1`
-to `w² * ode_A3_1 g z`. -/
+to `w² * odeA31 g z`. -/
 theorem table4_A3_1_reduction {g : ℝ → ℝ} {z w : ℝ} (hg : ContDiffAt ℝ 2 g z) :
-    reducedPDE1 (fun z' w' ↦ w' * g z') z w = w ^ 2 * ode_A3_1 g z := by
+    reducedPDE1 (fun z' w' ↦ w' * g z') z w = w ^ 2 * odeA31 g z := by
   rw [reducedPDE1_mul_comp1 (cd2_w z w) (cd2_z z w) hg, ode_A3_1_def]
   rcases partials2_w z w with ⟨hβz, hβw, hβzz, _⟩
   rcases partials2_z z w with ⟨hsz, hsw, hszz, _⟩
   rw [hβz, hβw, hβzz, hsz, hsw, hszz]
   ring
 
-/-- Lifting theorem for `A^3_1`: any `C²` solution of `ode_A3_1` lifts to a `C²` solution of
+/-- Lifting theorem for `A^3_1`: any `C²` solution of `odeA31` lifts to a `C²` solution of
 `reducedPDE1` via `f(z, w) = w * g(z)`. -/
 theorem table4_A3_1_solution {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution ode_A3_1 I g) :
+    (hg : IsReducedODESolution odeA31 I g) :
     IsReducedPDESolution reducedPDE1 { q : ℝ × ℝ | q.1 ∈ I } (fun z w ↦ w * g z) := by
-  have hsol := lift_ode_solution (pdeOp := reducedPDE1) (odeOp := ode_A3_1)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE1) (odeOp := odeA31)
     (D := Set.univ) (s := fun z _ ↦ z) (f := fun z w ↦ w * g z) (pref := fun _ w ↦ w ^ 2)
     isOpen_univ (fun ⟨z, w⟩ _ ↦ cd2_z z w)
     (fun ⟨z, w⟩ _ hgc ↦ contDiffAt_uncurry2_eq (fun _ _ ↦ rfl)
@@ -682,10 +682,10 @@ private lemma partials2_wSubLogZ {z w : ℝ} (hz : 0 < z) :
     field_simp [hz.ne']
 
 /-- Pointwise factored ODE reduction for `A^4_1`: `f(z, w) = g(w - ln z)` reduces `reducedPDE1`
-to `ode_A4_1 g (w - ln z)` for `z > 0`. -/
+to `odeA41 g (w - ln z)` for `z > 0`. -/
 theorem table4_A4_1_reduction {g : ℝ → ℝ} {z w : ℝ} (hz : 0 < z)
     (hg : ContDiffAt ℝ 2 g (w - Real.log z)) :
-    reducedPDE1 (fun z' w' ↦ g (w' - Real.log z')) z w = ode_A4_1 g (w - Real.log z) := by
+    reducedPDE1 (fun z' w' ↦ g (w' - Real.log z')) z w = odeA41 g (w - Real.log z) := by
   have hfun : (fun z' w' ↦ g (w' - Real.log z')) =
       fun z' w' ↦ (1 : ℝ) * g (w' - Real.log z') := by
     funext z' w'; ring
@@ -696,15 +696,15 @@ theorem table4_A4_1_reduction {g : ℝ → ℝ} {z w : ℝ} (hz : 0 < z)
   field_simp [hz.ne']
   ring
 
-/-- Lifting theorem for `A^4_1`: any `C²` solution of `ode_A4_1` lifts to a `C²` solution of
+/-- Lifting theorem for `A^4_1`: any `C²` solution of `odeA41` lifts to a `C²` solution of
 `reducedPDE1` via `f(z, w) = g(w - ln z)`. -/
 theorem table4_A4_1_solution {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution ode_A4_1 I g) :
+    (hg : IsReducedODESolution odeA41 I g) :
     IsReducedPDESolution reducedPDE1
       { q : ℝ × ℝ | 0 < q.1 ∧ q.2 - Real.log q.1 ∈ I }
       (fun z w ↦ g (w - Real.log z)) := by
   have hD : IsOpen { q : ℝ × ℝ | 0 < q.1 } := isOpen_lt continuous_const continuous_fst
-  have hsol := lift_ode_solution (pdeOp := reducedPDE1) (odeOp := ode_A4_1)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE1) (odeOp := odeA41)
     (D := { q : ℝ × ℝ | 0 < q.1 }) (s := fun z w ↦ w - Real.log z)
     (f := fun z w ↦ g (w - Real.log z)) (pref := fun _ _ ↦ 1)
     hD (fun ⟨_, _⟩ hz ↦ cd2_wSubLogZ hz)
@@ -729,9 +729,9 @@ theorem table4_A1_2_invariants (q : ℝ × ℝ × ℝ) :
     ring
 
 /-- Pointwise factored ODE reduction for `A^1_2`: `f(z, w) = g(w) / z` reduces `reducedPDE2`
-to `(z³)⁻¹ * ode_A1_2 g w` for `z ≠ 0`. -/
+to `(z³)⁻¹ * odeA12 g w` for `z ≠ 0`. -/
 theorem table4_A1_2_reduction {g : ℝ → ℝ} {z w : ℝ} (hz : z ≠ 0) (hg : ContDiffAt ℝ 2 g w) :
-    reducedPDE2 (fun z' w' ↦ g w' / z') z w = (z ^ 3)⁻¹ * ode_A1_2 g w := by
+    reducedPDE2 (fun z' w' ↦ g w' / z') z w = (z ^ 3)⁻¹ * odeA12 g w := by
   have hfun : (fun z' w' ↦ g w' / z') = fun z' w' ↦ z'⁻¹ * g w' := by
     funext z' w'; rw [div_eq_inv_mul]
   rw [hfun, reducedPDE2_mul_comp1 (cd2_invZ hz) (cd2_w z w) hg, ode_A1_2_def]
@@ -741,13 +741,13 @@ theorem table4_A1_2_reduction {g : ℝ → ℝ} {z w : ℝ} (hz : z ≠ 0) (hg :
   field_simp [hz]
   ring
 
-/-- Lifting theorem for `A^1_2`: any `C²` solution of `ode_A1_2` lifts to a `C²` solution of
+/-- Lifting theorem for `A^1_2`: any `C²` solution of `odeA12` lifts to a `C²` solution of
 `reducedPDE2` via `f(z, w) = g(w) / z`. -/
 theorem table4_A1_2_solution {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution ode_A1_2 I g) :
+    (hg : IsReducedODESolution odeA12 I g) :
     IsReducedPDESolution reducedPDE2 { q : ℝ × ℝ | q.1 ≠ 0 ∧ q.2 ∈ I } (fun z w ↦ g w / z) := by
   have hD : IsOpen { q : ℝ × ℝ | q.1 ≠ 0 } := isOpen_ne.preimage continuous_fst
-  have hsol := lift_ode_solution (pdeOp := reducedPDE2) (odeOp := ode_A1_2)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE2) (odeOp := odeA12)
     (D := { q : ℝ × ℝ | q.1 ≠ 0 }) (s := fun _ w ↦ w) (f := fun z w ↦ g w / z)
     (pref := fun z _ ↦ (z ^ 3)⁻¹)
     hD (fun ⟨z, w⟩ _ ↦ cd2_w z w)
@@ -768,9 +768,9 @@ theorem table4_A2_2_invariants (q : ℝ × ℝ × ℝ) :
     simp [coord3f]
 
 /-- Pointwise factored ODE reduction for `A^2_2`: `f(z, w) = g(w)` reduces `reducedPDE2`
-to `ode_A2_2 g w`. -/
+to `odeA22 g w`. -/
 theorem table4_A2_2_reduction {g : ℝ → ℝ} {z w : ℝ} (hg : ContDiffAt ℝ 2 g w) :
-    reducedPDE2 (fun _ w' ↦ g w') z w = ode_A2_2 g w := by
+    reducedPDE2 (fun _ w' ↦ g w') z w = odeA22 g w := by
   have hfun : (fun (_ : ℝ) w' ↦ g w') = fun _ w' ↦ (1 : ℝ) * g w' := by
     funext _ w'; ring
   rw [hfun, reducedPDE2_mul_comp1 (cd2_const1 z w) (cd2_w z w) hg, ode_A2_2_def]
@@ -779,12 +779,12 @@ theorem table4_A2_2_reduction {g : ℝ → ℝ} {z w : ℝ} (hg : ContDiffAt ℝ
   rw [hβz, hβw, hβzw, hsz, hsw, hszw]
   ring
 
-/-- Lifting theorem for `A^2_2`: any `C²` solution of `ode_A2_2` lifts to a `C²` solution of
+/-- Lifting theorem for `A^2_2`: any `C²` solution of `odeA22` lifts to a `C²` solution of
 `reducedPDE2` via `f(z, w) = g(w)`. -/
 theorem table4_A2_2_solution {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution ode_A2_2 I g) :
+    (hg : IsReducedODESolution odeA22 I g) :
     IsReducedPDESolution reducedPDE2 { q : ℝ × ℝ | q.2 ∈ I } (fun _ w ↦ g w) := by
-  have hsol := lift_ode_solution (pdeOp := reducedPDE2) (odeOp := ode_A2_2)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE2) (odeOp := odeA22)
     (D := Set.univ) (s := fun _ w ↦ w) (f := fun _ w ↦ g w) (pref := fun _ _ ↦ 1)
     isOpen_univ (fun ⟨z, w⟩ _ ↦ cd2_w z w)
     (fun ⟨z, w⟩ _ hgc ↦ contDiffAt_uncurry2_eq (fun _ _ ↦ rfl) (hgc.comp (z, w) contDiffAt_snd))
@@ -883,11 +883,11 @@ private lemma partials2_wDivLogZ {z w : ℝ} (hz : 0 < z) (hlz : Real.log z ≠ 
     field_simp [hz.ne', hlz]
 
 /-- Pointwise factored ODE reduction for `A^1_3`: `f(z, w) = g(w / ln z) / (z ln z)` reduces
-`reducedPDE3 a` to `(z³ (ln z)⁴)⁻¹ * ode_A1_3 a g (w / ln z)` for `z > 0`, `ln z ≠ 0`. -/
+`reducedPDE3 a` to `(z³ (ln z)⁴)⁻¹ * odeA13 a g (w / ln z)` for `z > 0`, `ln z ≠ 0`. -/
 theorem table4_A1_3_reduction (a : ℝ) {g : ℝ → ℝ} {z w : ℝ} (hz : 0 < z) (hlz : Real.log z ≠ 0)
     (hg : ContDiffAt ℝ 2 g (w / Real.log z)) :
     reducedPDE3 a (fun z' w' ↦ g (w' / Real.log z') / (z' * Real.log z')) z w =
-      (z ^ 3 * Real.log z ^ 4)⁻¹ * ode_A1_3 a g (w / Real.log z) := by
+      (z ^ 3 * Real.log z ^ 4)⁻¹ * odeA13 a g (w / Real.log z) := by
   have hfun : (fun z' w' ↦ g (w' / Real.log z') / (z' * Real.log z')) =
       fun z' w' ↦ (z' * Real.log z')⁻¹ * g (w' / Real.log z') := by
     funext z' w'; rw [div_eq_inv_mul]
@@ -898,14 +898,14 @@ theorem table4_A1_3_reduction (a : ℝ) {g : ℝ → ℝ} {z w : ℝ} (hz : 0 < 
   field_simp [hz.ne', hlz]
   ring
 
-/-- Lifting theorem for `A^1_3`: any `C²` solution of `ode_A1_3 a` lifts to a `C²` solution of
+/-- Lifting theorem for `A^1_3`: any `C²` solution of `odeA13 a` lifts to a `C²` solution of
 `reducedPDE3 a` via `f(z, w) = g(w / ln z) / (z ln z)`. -/
 theorem table4_A1_3_solution (a : ℝ) {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution (ode_A1_3 a) I g) :
+    (hg : IsReducedODESolution (odeA13 a) I g) :
     IsReducedPDESolution (reducedPDE3 a)
       { q : ℝ × ℝ | 0 < q.1 ∧ Real.log q.1 ≠ 0 ∧ q.2 / Real.log q.1 ∈ I }
       (fun z w ↦ g (w / Real.log z) / (z * Real.log z)) := by
-  have hsol := lift_ode_solution (pdeOp := reducedPDE3 a) (odeOp := ode_A1_3 a)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE3 a) (odeOp := odeA13 a)
     (D := { q : ℝ × ℝ | 0 < q.1 ∧ Real.log q.1 ≠ 0 })
     (s := fun z w ↦ w / Real.log z)
     (f := fun z w ↦ g (w / Real.log z) / (z * Real.log z))
@@ -924,9 +924,9 @@ theorem table4_A2_3_invariants (q : ℝ × ℝ × ℝ) :
   table4_A1_1_invariants q
 
 /-- Pointwise factored ODE reduction for `A^2_3`: `f(z, w) = g(z)` reduces `reducedPDE3 a`
-to `-a * ode_A2_3 g z`. -/
+to `-a * odeA23 g z`. -/
 theorem table4_A2_3_reduction (a : ℝ) {g : ℝ → ℝ} {z w : ℝ} (hg : ContDiffAt ℝ 2 g z) :
-    reducedPDE3 a (fun z' _ ↦ g z') z w = -a * ode_A2_3 g z := by
+    reducedPDE3 a (fun z' _ ↦ g z') z w = -a * odeA23 g z := by
   have hfun : (fun z' (_ : ℝ) ↦ g z') = fun z' _ ↦ (1 : ℝ) * g z' := by
     funext z' _; ring
   rw [hfun, reducedPDE3_mul_comp1 a (cd2_const1 z w) (cd2_z z w) hg, ode_A2_3_def]
@@ -935,12 +935,12 @@ theorem table4_A2_3_reduction (a : ℝ) {g : ℝ → ℝ} {z w : ℝ} (hg : Cont
   rw [hβz, hβw, hβzz, hβzw, hsz, hsw, hszz, hszw]
   ring
 
-/-- Lifting theorem for `A^2_3`: any `C²` solution of `ode_A2_3` lifts to a `C²` solution of
+/-- Lifting theorem for `A^2_3`: any `C²` solution of `odeA23` lifts to a `C²` solution of
 `reducedPDE3 a` via `f(z, w) = g(z)`. -/
 theorem table4_A2_3_solution (a : ℝ) {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution ode_A2_3 I g) :
+    (hg : IsReducedODESolution odeA23 I g) :
     IsReducedPDESolution (reducedPDE3 a) { q : ℝ × ℝ | q.1 ∈ I } (fun z _ ↦ g z) := by
-  have hsol := lift_ode_solution (pdeOp := reducedPDE3 a) (odeOp := ode_A2_3)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE3 a) (odeOp := odeA23)
     (D := Set.univ) (s := fun z _ ↦ z) (f := fun z _ ↦ g z) (pref := fun _ _ ↦ -a)
     isOpen_univ (fun ⟨z, w⟩ _ ↦ cd2_z z w)
     (fun ⟨z, w⟩ _ hgc ↦ contDiffAt_uncurry2_eq (fun _ _ ↦ rfl) (hgc.comp (z, w) contDiffAt_fst))
@@ -954,10 +954,10 @@ theorem table4_A3_3_invariants (q : ℝ × ℝ × ℝ) :
   table4_A1_2_invariants q
 
 /-- Pointwise factored ODE reduction for `A^3_3`: `f(z, w) = g(w) / z` reduces `reducedPDE3 a`
-to `(z³)⁻¹ * ode_A3_3 g w` for `z ≠ 0`. -/
+to `(z³)⁻¹ * odeA33 g w` for `z ≠ 0`. -/
 theorem table4_A3_3_reduction (a : ℝ) {g : ℝ → ℝ} {z w : ℝ} (hz : z ≠ 0)
     (hg : ContDiffAt ℝ 2 g w) :
-    reducedPDE3 a (fun z' w' ↦ g w' / z') z w = (z ^ 3)⁻¹ * ode_A3_3 g w := by
+    reducedPDE3 a (fun z' w' ↦ g w' / z') z w = (z ^ 3)⁻¹ * odeA33 g w := by
   have hfun : (fun z' w' ↦ g w' / z') = fun z' w' ↦ z'⁻¹ * g w' := by
     funext z' w'; rw [div_eq_inv_mul]
   rw [hfun, reducedPDE3_mul_comp1 a (cd2_invZ hz) (cd2_w z w) hg, ode_A3_3_def]
@@ -967,14 +967,14 @@ theorem table4_A3_3_reduction (a : ℝ) {g : ℝ → ℝ} {z w : ℝ} (hz : z �
   field_simp [hz]
   ring
 
-/-- Lifting theorem for `A^3_3`: any `C²` solution of `ode_A3_3` lifts to a `C²` solution of
+/-- Lifting theorem for `A^3_3`: any `C²` solution of `odeA33` lifts to a `C²` solution of
 `reducedPDE3 a` via `f(z, w) = g(w) / z`. -/
 theorem table4_A3_3_solution (a : ℝ) {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution ode_A3_3 I g) :
+    (hg : IsReducedODESolution odeA33 I g) :
     IsReducedPDESolution (reducedPDE3 a) { q : ℝ × ℝ | q.1 ≠ 0 ∧ q.2 ∈ I }
       (fun z w ↦ g w / z) := by
   have hD : IsOpen { q : ℝ × ℝ | q.1 ≠ 0 } := isOpen_ne.preimage continuous_fst
-  have hsol := lift_ode_solution (pdeOp := reducedPDE3 a) (odeOp := ode_A3_3)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE3 a) (odeOp := odeA33)
     (D := { q : ℝ × ℝ | q.1 ≠ 0 }) (s := fun _ w ↦ w) (f := fun z w ↦ g w / z)
     (pref := fun z _ ↦ (z ^ 3)⁻¹)
     hD (fun ⟨z, w⟩ _ ↦ cd2_w z w)
@@ -1057,11 +1057,11 @@ private lemma partials2_invZQuadLog {z w : ℝ} (hz : 0 < z)
 
 /-- Pointwise factored ODE reduction for `A^1_4`:
 `f(z, w) = g(w) / (z (4 - ln z (4 - ln z)))` reduces `reducedPDE4 a` to
-`(z³ (4 - ln z (4 - ln z))³)⁻¹ * ode_A1_4 a g w` for `z > 0`, `4 - ln z (4 - ln z) ≠ 0`. -/
+`(z³ (4 - ln z (4 - ln z))³)⁻¹ * odeA14 a g w` for `z > 0`, `4 - ln z (4 - ln z) ≠ 0`. -/
 theorem table4_A1_4_reduction (a : ℝ) {g : ℝ → ℝ} {z w : ℝ} (hz : 0 < z)
     (hp : 4 - Real.log z * (4 - Real.log z) ≠ 0) (hg : ContDiffAt ℝ 2 g w) :
     reducedPDE4 a (fun z' w' ↦ g w' / (z' * (4 - Real.log z' * (4 - Real.log z')))) z w =
-      (z ^ 3 * (4 - Real.log z * (4 - Real.log z)) ^ 3)⁻¹ * ode_A1_4 a g w := by
+      (z ^ 3 * (4 - Real.log z * (4 - Real.log z)) ^ 3)⁻¹ * odeA14 a g w := by
   have hfun : (fun z' w' ↦ g w' / (z' * (4 - Real.log z' * (4 - Real.log z')))) =
       fun z' w' ↦ (z' * (4 - Real.log z' * (4 - Real.log z')))⁻¹ * g w' := by
     funext z' w'; rw [div_eq_inv_mul]
@@ -1075,14 +1075,14 @@ theorem table4_A1_4_reduction (a : ℝ) {g : ℝ → ℝ} {z w : ℝ} (hz : 0 < 
   field_simp [hz.ne', hL2]
   ring
 
-/-- Lifting theorem for `A^1_4`: any `C²` solution of `ode_A1_4 a` lifts to a `C²` solution of
+/-- Lifting theorem for `A^1_4`: any `C²` solution of `odeA14 a` lifts to a `C²` solution of
 `reducedPDE4 a` via `f(z, w) = g(w) / (z (4 - ln z (4 - ln z)))`. -/
 theorem table4_A1_4_solution (a : ℝ) {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution (ode_A1_4 a) I g) :
+    (hg : IsReducedODESolution (odeA14 a) I g) :
     IsReducedPDESolution (reducedPDE4 a)
       { q : ℝ × ℝ | 0 < q.1 ∧ 4 - Real.log q.1 * (4 - Real.log q.1) ≠ 0 ∧ q.2 ∈ I }
       (fun z w ↦ g w / (z * (4 - Real.log z * (4 - Real.log z)))) := by
-  have hsol := lift_ode_solution (pdeOp := reducedPDE4 a) (odeOp := ode_A1_4 a)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE4 a) (odeOp := odeA14 a)
     (D := { q : ℝ × ℝ | 0 < q.1 ∧ 4 - Real.log q.1 * (4 - Real.log q.1) ≠ 0 })
     (s := fun _ w ↦ w)
     (f := fun z w ↦ g w / (z * (4 - Real.log z * (4 - Real.log z))))
@@ -1108,21 +1108,21 @@ theorem table4_A2_4_invariants {q : ℝ × ℝ × ℝ} (hw : q.2.1 ≠ 0) :
   table4_A3_1_invariants hw
 
 /-- Pointwise factored ODE reduction for `A^2_4` (repaired): `f(z, w) = w * g(z)` reduces
-`reducedPDE4 a` to `w² * ode_A2_4 a g z`. -/
+`reducedPDE4 a` to `w² * odeA24 a g z`. -/
 theorem table4_A2_4_reduction (a : ℝ) {g : ℝ → ℝ} {z w : ℝ} (hg : ContDiffAt ℝ 2 g z) :
-    reducedPDE4 a (fun z' w' ↦ w' * g z') z w = w ^ 2 * ode_A2_4 a g z := by
+    reducedPDE4 a (fun z' w' ↦ w' * g z') z w = w ^ 2 * odeA24 a g z := by
   rw [reducedPDE4_mul_comp1 a (cd2_w z w) (cd2_z z w) hg, ode_A2_4_def]
   rcases partials2_w z w with ⟨hβz, hβw, hβzz, _⟩
   rcases partials2_z z w with ⟨hsz, hsw, hszz, _⟩
   rw [hβz, hβw, hβzz, hsz, hsw, hszz]
   ring
 
-/-- Lifting theorem for `A^2_4` (repaired): any `C²` solution of `ode_A2_4 a` lifts to a `C²`
+/-- Lifting theorem for `A^2_4` (repaired): any `C²` solution of `odeA24 a` lifts to a `C²`
 solution of `reducedPDE4 a` via `f(z, w) = w * g(z)`. -/
 theorem table4_A2_4_solution (a : ℝ) {I : Set ℝ} {g : ℝ → ℝ}
-    (hg : IsReducedODESolution (ode_A2_4 a) I g) :
+    (hg : IsReducedODESolution (odeA24 a) I g) :
     IsReducedPDESolution (reducedPDE4 a) { q : ℝ × ℝ | q.1 ∈ I } (fun z w ↦ w * g z) := by
-  have hsol := lift_ode_solution (pdeOp := reducedPDE4 a) (odeOp := ode_A2_4 a)
+  have hsol := lift_ode_solution (pdeOp := reducedPDE4 a) (odeOp := odeA24 a)
     (D := Set.univ) (s := fun z _ ↦ z) (f := fun z w ↦ w * g z) (pref := fun _ w ↦ w ^ 2)
     isOpen_univ (fun ⟨z, w⟩ _ ↦ cd2_z z w)
     (fun ⟨z, w⟩ _ hgc ↦ contDiffAt_uncurry2_eq (fun _ _ ↦ rfl)
@@ -1131,11 +1131,11 @@ theorem table4_A2_4_solution (a : ℝ) {I : Set ℝ} {g : ℝ → ℝ}
   simpa only [Set.mem_univ, true_and] using hsol
 
 /-- Disproof of the literal published ODE for `A^2_4`: the smooth function `g(s) = 2 / s` on
-`s > 0` is an exact `C²` solution of `ode_A2_4_paper 1 g s = 0`, yet its similarity lift
+`s > 0` is an exact `C²` solution of `odeA24Paper 1 g s = 0`, yet its similarity lift
 `f(z, w) = w * (2 / z)` evaluates `reducedPDE4 1 f 1 1 = 8 ≠ 0`, hence fails to solve
 `reducedPDE4 1` on `{q : ℝ × ℝ | 0 < q.1}`. -/
 theorem counterexample_table4_A2_4_paper :
-    IsReducedODESolution (ode_A2_4_paper 1) { s : ℝ | 0 < s } (fun s ↦ 2 / s) ∧
+    IsReducedODESolution (odeA24Paper 1) { s : ℝ | 0 < s } (fun s ↦ 2 / s) ∧
     reducedPDE4 1 (fun z w ↦ w * (2 / z)) 1 1 = 8 ∧
     ¬ IsReducedPDESolution (reducedPDE4 1) { q : ℝ × ℝ | 0 < q.1 }
       (fun z w ↦ w * (2 / z)) := by
@@ -1157,7 +1157,7 @@ theorem counterexample_table4_A2_4_paper :
     ring
   have hcd : ∀ s : ℝ, 0 < s → ContDiffAt ℝ 2 (fun t : ℝ ↦ 2 / t) s := fun s hs ↦
     contDiffAt_const.div contDiffAt_id hs.ne'
-  have hode : IsReducedODESolution (ode_A2_4_paper 1) { s : ℝ | 0 < s } (fun s ↦ 2 / s) := by
+  have hode : IsReducedODESolution (odeA24Paper 1) { s : ℝ | 0 < s } (fun s ↦ 2 / s) := by
     rw [isReducedODESolution_iff]
     refine ⟨isOpen_lt continuous_const continuous_id, hcd, fun s hs ↦ ?_⟩
     rw [Set.mem_ofPred_eq] at hs

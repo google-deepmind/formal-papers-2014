@@ -688,7 +688,7 @@ end InnerAndFourier
 section RhoAndConditions
 
 /-- Uniform Fourier oscillation modulus `ρ(N) = sup_{0 ≤ x ≤ a} |∫₀ˣ q(t) e^{-i 2 N π t / a} dt|`
-(Eq. (1.4)). -/
+(Eq. (1.4), `main.tex:145–148`). -/
 noncomputable def rhoOsc (a : ℝ) (q : ℝ → ℝ) (N : ℕ) : ℝ :=
   sSup ((fun x : ℝ ↦ ‖∫ t in (0 : ℝ)..x,
     (q t : ℂ) * star (fourier (N : ℤ) (t : AddCircle a))‖) '' Icc 0 a)

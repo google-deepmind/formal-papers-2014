@@ -33,48 +33,51 @@ Theorem 1(b) together with concrete witnesses on `PaperLib.VilenkinSystem.walshS
 
 ## Main declarations
 
-* `Papers.«arxiv-1410.7075».frequently_pos_rpow_div_vilenkinModulus`,
-  `Papers.«arxiv-1410.7075».exists_strictMono_summable_rpow_vilenkinModulus`: subsequence
+* `Papers.arxiv_1410_7075.frequently_pos_rpow_div_vilenkinModulus`,
+  `Papers.arxiv_1410_7075.exists_strictMono_summable_rpow_vilenkinModulus`: subsequence
   extraction along generalized place-value moduli $M_{\alpha_k}$.
-* `Papers.«arxiv-1410.7075».vilenkinBlockAtom`: Tephnadze's block $p$-atom $a_\alpha$ supported on
+* `Papers.arxiv_1410_7075.vilenkinBlockAtom`: Tephnadze's block $p$-atom $a_\alpha$ supported on
   $I_\alpha(0)$ with exact Fourier coefficients and partial-sum stabilization
-  (`Papers.«arxiv-1410.7075».vilenkinPartialSum_vilenkinModulus_vilenkinBlockAtom`).
-* `Papers.«arxiv-1410.7075».vilenkinBlockMartingale`,
-  `Papers.«arxiv-1410.7075».memMartingaleHp_vilenkinBlockMartingale`,
-  `Papers.«arxiv-1410.7075».vilenkinMartingaleFourierCoeff_vilenkinBlockMartingale`: the block-atom
+  (`Papers.arxiv_1410_7075.vilenkinPartialSum_vilenkinModulus_vilenkinBlockAtom`).
+* `Papers.arxiv_1410_7075.vilenkinBlockMartingale`,
+  `Papers.arxiv_1410_7075.memMartingaleHp_vilenkinBlockMartingale`,
+  `Papers.arxiv_1410_7075.vilenkinMartingaleFourierCoeff_vilenkinBlockMartingale`: the block-atom
   martingale, its $H_p(G_m)$ membership for $0 < p \le 1$, and its block Fourier formula.
-* `Papers.«arxiv-1410.7075».exists_memMartingaleHp_limsup_ennreal_vilenkinFourierCoeff_div_eq_top`,
-  `Papers.«arxiv-1410.7075».exists_memMartingaleHp_limsup_ereal_vilenkinFourierCoeff_div_eq_top`,
-  `Papers.«arxiv-1410.7075».exists_memMartingaleHp_frequently_le_vilenkinFourierCoeff_div`:
-  Theorem 1(b) in `ℝ≥0∞` limsup, `EReal` limsup, and real-ratio `Filter.atTop` forms.
-* `Papers.«arxiv-1410.7075».exists_walshSeq_half_log_martingale`,
-  `Papers.«arxiv-1410.7075».exists_mixedVilenkinSeq_half_log_martingale`,
-  `Papers.«arxiv-1410.7075».exists_mixedVilenkinSeq_half_sqrt_martingale`: concrete non-vacuity
+* `Papers.arxiv_1410_7075.exists_memMartingaleHp_limsup_ennreal_vilenkinFourierCoeff_div_eq_top`,
+  `Papers.arxiv_1410_7075.exists_memMartingaleHp_limsup_ereal_vilenkinFourierCoeff_div_eq_top`,
+  `Papers.arxiv_1410_7075.exists_memMartingaleHp_frequently_le_vilenkinFourierCoeff_div`:
+  Theorem 1(b) (`main.tex:320-331`) in `ℝ≥0∞` limsup, `EReal` limsup, and real-ratio
+  `Filter.atTop` forms.
+* `Papers.arxiv_1410_7075.exists_walshSeq_half_log_martingale`,
+  `Papers.arxiv_1410_7075.exists_mixedVilenkinSeq_half_log_martingale`,
+  `Papers.arxiv_1410_7075.exists_mixedVilenkinSeq_half_sqrt_martingale`: concrete non-vacuity
   witnesses at $p = 1/2$ on `PaperLib.VilenkinSystem.walshSeq` and
   `PaperLib.VilenkinSystem.mixedVilenkinSeq`.
 
 ## Source correspondence
 
-Reference: `main.tex` (`arXiv:1410.7075v1`, Theorem 1(b) and
-compiled equations `(12)`, `(13)`, `(14)`, `(15)`).
+Reference: `main.tex` (`arXiv:1410.7075v1`, Theorem 1(b) at `main.tex:320-331` and
+compiled equations `(12)`–`(15)`).
 
-* Equations `(12)` and `(13)` —
-  `Papers.«arxiv-1410.7075».frequently_pos_rpow_div_vilenkinModulus`,
-  `Papers.«arxiv-1410.7075».exists_strictMono_summable_rpow_vilenkinModulus`.
-* Equation `(14)` — `Papers.«arxiv-1410.7075».vilenkinBlockAtom`,
-  `Papers.«arxiv-1410.7075».support_vilenkinBlockAtom`,
-  `Papers.«arxiv-1410.7075».setIntegral_vilenkinBlockAtom`,
-  `Papers.«arxiv-1410.7075».norm_vilenkinBlockAtom_le`,
-  `Papers.«arxiv-1410.7075».isZeroMeanSimpleAtomOn_vilenkinBlockAtom`,
-  `Papers.«arxiv-1410.7075».vilenkinPartialSum_vilenkinModulus_vilenkinBlockAtom`.
-* Equation `(15)` — `Papers.«arxiv-1410.7075».vilenkinBlockMartingale`,
-  `Papers.«arxiv-1410.7075».memMartingaleHp_vilenkinBlockMartingale`,
-  `Papers.«arxiv-1410.7075».vilenkinMartingaleFourierCoeff_vilenkinBlockMartingale`,
-  `Papers.«arxiv-1410.7075».vilenkinMartingaleFourierCoeff_vilenkinBlockMartingale_tephnadze`.
-* Theorem 1(b) —
-  `Papers.«arxiv-1410.7075».exists_memMartingaleHp_limsup_ennreal_vilenkinFourierCoeff_div_eq_top`,
-  `Papers.«arxiv-1410.7075».exists_memMartingaleHp_limsup_ereal_vilenkinFourierCoeff_div_eq_top`,
-  `Papers.«arxiv-1410.7075».exists_memMartingaleHp_frequently_le_vilenkinFourierCoeff_div`.
+* Equation `(12)` (`main.tex:434`) and Equation `(13)` (`main.tex:442`) —
+  `Papers.arxiv_1410_7075.frequently_pos_rpow_div_vilenkinModulus`,
+  `Papers.arxiv_1410_7075.exists_strictMono_summable_rpow_vilenkinModulus`.
+* Block $p$-atom (`main.tex:459-492`) and Equation `(14)` (`main.tex:469`) —
+  `Papers.arxiv_1410_7075.vilenkinBlockAtom`,
+  `Papers.arxiv_1410_7075.support_vilenkinBlockAtom`,
+  `Papers.arxiv_1410_7075.setIntegral_vilenkinBlockAtom`,
+  `Papers.arxiv_1410_7075.norm_vilenkinBlockAtom_le`,
+  `Papers.arxiv_1410_7075.isZeroMeanSimpleAtomOn_vilenkinBlockAtom`,
+  `Papers.arxiv_1410_7075.vilenkinPartialSum_vilenkinModulus_vilenkinBlockAtom`.
+* Block martingale (`main.tex:447-466`) and Equation `(15)` (`main.tex:496`) —
+  `Papers.arxiv_1410_7075.vilenkinBlockMartingale`,
+  `Papers.arxiv_1410_7075.memMartingaleHp_vilenkinBlockMartingale`,
+  `Papers.arxiv_1410_7075.vilenkinMartingaleFourierCoeff_vilenkinBlockMartingale`,
+  `Papers.arxiv_1410_7075.vilenkinMartingaleFourierCoeff_vilenkinBlockMartingale_tephnadze`.
+* Theorem 1(b) (`main.tex:320-331`) —
+  `Papers.arxiv_1410_7075.exists_memMartingaleHp_limsup_ennreal_vilenkinFourierCoeff_div_eq_top`,
+  `Papers.arxiv_1410_7075.exists_memMartingaleHp_limsup_ereal_vilenkinFourierCoeff_div_eq_top`,
+  `Papers.arxiv_1410_7075.exists_memMartingaleHp_frequently_le_vilenkinFourierCoeff_div`.
 -/
 
 namespace Papers.arxiv_1410_7075
@@ -713,10 +716,10 @@ private lemma exists_memMartingaleHp_frequently_pos_vilenkinFourierCoeff_div
     hΦ_pos k, ?_⟩
   rw [hnorm_eq]; exact hK k (le_max_left K N)
 
-/-- **Theorem 1(b) (`ℝ≥0∞` `Filter.limsup` form)**: for every bounded Vilenkin system $m$,
-$0 < p < 1$, and nondecreasing nonnegative $\Phi : \mathbb{N} \to \mathbb{R}$ satisfying
-$\limsup_{n \to \infty} n^{1/p - 1} / \Phi(n) = \infty$ in $\mathbb{R}_{\ge 0}^\infty$, there
-exists a real-valued zero-mean martingale $f_0 \in H_p(G_m)$ with
+/-- **Theorem 1(b) (`ℝ≥0∞` `Filter.limsup` form, `main.tex:320-331`)**: for every bounded Vilenkin
+system $m$, $0 < p < 1$, and nondecreasing nonnegative $\Phi : \mathbb{N} \to \mathbb{R}$
+satisfying $\limsup_{n \to \infty} n^{1/p - 1} / \Phi(n) = \infty$ in $\mathbb{R}_{\ge 0}^\infty$,
+there exists a real-valued zero-mean martingale $f_0 \in H_p(G_m)$ with
 $\limsup_{n \to \infty} \|\widehat{f_0}(n)\| / \Phi(n) = \infty$. -/
 theorem exists_memMartingaleHp_limsup_ennreal_vilenkinFourierCoeff_div_eq_top
     {m : ℕ → ℕ} [IsBoundedVilenkinSeq m] {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) {Φ : ℕ → ℝ}
@@ -791,10 +794,10 @@ theorem exists_memMartingaleHp_limsup_ennreal_vilenkinFourierCoeff_div_eq_top
     refine ⟨n, (hα.id_le N).trans (lt_vilenkinModulus_self (α N)).le, le_of_eq ?_⟩
     rw [hΦ_zero n, ENNReal.ofReal_zero, ENNReal.div_zero (ENNReal.ofReal_pos.2 hnorm_pos).ne']
 
-/-- **Theorem 1(b) (real-ratio `Filter.atTop` form)**: for every bounded Vilenkin system $m$,
-$0 < p < 1$, and nondecreasing nonnegative $\Phi : \mathbb{N} \to \mathbb{R}$ such that
-$n^{1/p - 1} / \Phi(n)$ is unbounded above along `Filter.atTop`, there exists a real-valued
-zero-mean martingale $f_0 \in H_p(G_m)$ whose Fourier coefficients satisfy
+/-- **Theorem 1(b) (real-ratio `Filter.atTop` form, `main.tex:320-331`)**: for every bounded
+Vilenkin system $m$, $0 < p < 1$, and nondecreasing nonnegative $\Phi : \mathbb{N} \to \mathbb{R}$
+such that $n^{1/p - 1} / \Phi(n)$ is unbounded above along `Filter.atTop`, there exists a
+real-valued zero-mean martingale $f_0 \in H_p(G_m)$ whose Fourier coefficients satisfy
 $\forall C : \mathbb{R},\ \exists^\infty n,\ C \le \|\widehat{f_0}(n)\| / \Phi(n)$. -/
 theorem exists_memMartingaleHp_frequently_le_vilenkinFourierCoeff_div
     {m : ℕ → ℕ} [IsBoundedVilenkinSeq m] {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) {Φ : ℕ → ℝ}
@@ -813,10 +816,10 @@ theorem exists_memMartingaleHp_frequently_le_vilenkinFourierCoeff_div
     exists_memMartingaleHp_frequently_pos_vilenkinFourierCoeff_div (m := m) hp0 hp1 hΦ_mono hfreq
   exact ⟨f₀, hmem, hreal, hzm, fun C ↦ (hf₀ C).mono fun _ h ↦ h.2⟩
 
-/-- **Theorem 1(b) (`EReal` `Filter.limsup` form)**: for every bounded Vilenkin system $m$,
-$0 < p < 1$, and nondecreasing nonnegative $\Phi : \mathbb{N} \to \mathbb{R}$ satisfying
-$\limsup_{n \to \infty} n^{1/p - 1} / \Phi(n) = \infty$ in `EReal`, there exists a real-valued
-zero-mean martingale $f_0 \in H_p(G_m)$ with
+/-- **Theorem 1(b) (`EReal` `Filter.limsup` form, `main.tex:320-331`)**: for every bounded Vilenkin
+system $m$, $0 < p < 1$, and nondecreasing nonnegative $\Phi : \mathbb{N} \to \mathbb{R}$
+satisfying $\limsup_{n \to \infty} n^{1/p - 1} / \Phi(n) = \infty$ in `EReal`, there exists a
+real-valued zero-mean martingale $f_0 \in H_p(G_m)$ with
 $\limsup_{n \to \infty} \|\widehat{f_0}(n)\| / \Phi(n) = \infty$ in `EReal`. -/
 theorem exists_memMartingaleHp_limsup_ereal_vilenkinFourierCoeff_div_eq_top
     {m : ℕ → ℕ} [IsBoundedVilenkinSeq m] {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) {Φ : ℕ → ℝ}

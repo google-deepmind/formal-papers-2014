@@ -41,7 +41,7 @@ public section
 
 /-! ### Reduced PDE Operators (Table 3) -/
 
-/-- Reduced PDE operator for the `X₁ + X₆` similarity reduction:
+/-- Reduced PDE operator for the `X₁ + X₆` similarity reduction (Eq. (12), `main.tex:233-235`):
 `f² f_w - z² f_z² + z f f_z + z² f f_{zz}`. -/
 noncomputable def reducedPDE1 (f : ℝ → ℝ → ℝ) (z w : ℝ) : ℝ :=
   f z w ^ 2 * partialW f z w - z ^ 2 * partialZ f z w ^ 2 +
@@ -584,7 +584,8 @@ theorem workedExample_partialXY {f : ℝ → ℝ → ℝ} {x y t : ℝ} (hy : y 
   field_simp [hy]
   ring
 
-/-- Factored Ricci flow reduction identity for the worked example `u(x, y, t) = f(y e^{-x}, t) / y`:
+/-- Factored Ricci flow reduction identity for the worked example (Eq. (12), `main.tex:233-235`)
+`u(x, y, t) = f(y e^{-x}, t) / y`:
 `u² u_t + u_y u_x - u u_{xy} = y⁻³ (f² f_w - z² f_z² + z f f_z + z² f f_{zz})`. -/
 theorem workedExample_ricciFlow2DOp {f : ℝ → ℝ → ℝ} {x y t : ℝ} (hy : y ≠ 0)
     (hf : ContDiffAt ℝ 2 (uncurry2 f) (y * Real.exp (-x), t)) :

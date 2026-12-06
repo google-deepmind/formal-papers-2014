@@ -15,8 +15,8 @@ public import Papers.arxiv_1406_6268.TypeTheory
 /-!
 # Type-Theoretic Schema, Instance Introduction, and Query Examples
 
-Formalization of Section 3.8 (`\label{subsection:Instance specification as type introduction}`,
-`\label{example:queries}`, lines 1119–1208) of Forssell, Gylterud, and Spivak, *Type theoretical
+Formalization of Section 3.8 (Examples 3–5, lines 1119–1208) of Forssell, Gylterud, and
+Spivak, *Type theoretical
 databases* (`arXiv:1406.6268v1`, `database-model.tex`), building on
 the 2-horn schema `hornSchema`, instance `hornInstance`, and natural join `naturalJoinInstance`
 constructed in `Papers.«arxiv-1406.6268».Examples` and
@@ -54,20 +54,20 @@ constructed in `Papers.«arxiv-1406.6268».Examples` and
    compositions and attribute terms.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268.Examples
 
 open Papers.arxiv_1406_6268 CategoryTheory
 
 /-- Unique object `{0}` of `simplexSchema 0`. -/
-def v0Delta0 : simplexSchema 0 := ⟨{0}, Finset.singleton_nonempty 0⟩
+@[expose] def v0Delta0 : simplexSchema 0 := ⟨{0}, Finset.singleton_nonempty 0⟩
 /-- Attribute `{0}` of `simplexSchema 1`. -/
-def v0Delta1 : simplexSchema 1 := ⟨{0}, Finset.singleton_nonempty 0⟩
+@[expose] def v0Delta1 : simplexSchema 1 := ⟨{0}, Finset.singleton_nonempty 0⟩
 /-- Attribute `{1}` of `simplexSchema 1`. -/
-def v1Delta1 : simplexSchema 1 := ⟨{1}, Finset.singleton_nonempty 1⟩
+@[expose] def v1Delta1 : simplexSchema 1 := ⟨{1}, Finset.singleton_nonempty 1⟩
 /-- Edge `{0, 1}` of `simplexSchema 1`. -/
-def edgeDelta1 : simplexSchema 1 := ⟨{0, 1}, Finset.insert_nonempty 0 {1}⟩
+@[expose] def edgeDelta1 : simplexSchema 1 := ⟨{0, 1}, Finset.insert_nonempty 0 {1}⟩
 
 /-- Every object of `simplexSchema 0` equals `v0Delta0`. -/
 theorem simplex0_eq (s : simplexSchema 0) : s = v0Delta0 := by
@@ -133,31 +133,31 @@ theorem faceMap_00_v0 : faceMap 0 0 v0Delta0 = v1Delta1 := by
   apply Subtype.ext; rw [faceMap_apply]; decide
 
 /-- Canonical unit inhabitant of `hornAsDelta2Instance.obj.obj s` when `s = t`. -/
-def hornDelta2UnitAt {s t : simplexSchema 2} (hst : s = t)
+@[expose] def hornDelta2UnitAt {s t : simplexSchema 2} (hst : s = t)
     (ht : HornDelta2Carrier (delta2OrderIso t) = PUnit) : hornAsDelta2Instance.obj.obj s :=
   cast (by rw [hst, hornAsDelta2Instance_obj_obj]; exact ht.symm) PUnit.unit
 
 /-- Introduction term for attribute `A` in `S[d_2 ∘ d_1]` (§3.8 Example 2). -/
-def introAttrA : Trm (substInstance (faceMap 0 1 ≫ faceMap 1 2) hornAsDelta2Instance) :=
+@[expose] def introAttrA : Trm (substInstance (faceMap 0 1 ≫ faceMap 1 2) hornAsDelta2Instance) :=
   Trm.mk (fun s ↦ hornDelta2UnitAt (faceMap_d21_eq s) hornDelta2Carrier_s0)
     fun _ ↦ @Subsingleton.elim _ (hornAsDelta2_subsingleton _) _ _
 
 /-- Introduction term for attribute `B` in `S[d_2 ∘ d_0]` (§3.8 Example 2). -/
-def introAttrB : Trm (substInstance (faceMap 0 0 ≫ faceMap 1 2) hornAsDelta2Instance) :=
+@[expose] def introAttrB : Trm (substInstance (faceMap 0 0 ≫ faceMap 1 2) hornAsDelta2Instance) :=
   Trm.mk (fun s ↦ hornDelta2UnitAt (faceMap_d20_eq s) hornDelta2Carrier_s1)
     fun _ ↦ @Subsingleton.elim _ (hornAsDelta2_subsingleton _) _ _
 
 /-- Introduction term for attribute `C` in `S[d_0 ∘ d_0]` (§3.8 Example 2, repaired index). -/
-def introAttrC : Trm (substInstance (faceMap 0 0 ≫ faceMap 1 0) hornAsDelta2Instance) :=
+@[expose] def introAttrC : Trm (substInstance (faceMap 0 0 ≫ faceMap 1 0) hornAsDelta2Instance) :=
   Trm.mk (fun s ↦ hornDelta2UnitAt (faceMap_d00_eq s) hornDelta2Carrier_s2)
     fun _ ↦ @Subsingleton.elim _ (hornAsDelta2_subsingleton _) _ _
 
 /-- Decidable equality on `simplexSchema 1`. -/
-def decidableEqSimplex1 (s t : simplexSchema 1) : Decidable (s = t) :=
+@[expose] def decidableEqSimplex1 (s t : simplexSchema 1) : Decidable (s = t) :=
   decidable_of_iff (s.1 = t.1) Subtype.ext_iff.symm
 
 /-- Introduction term for binary relation `R` in `S[d_2]` (§3.8 Example 2). -/
-def introRelR : Trm (substInstance (faceMap 1 2) hornAsDelta2Instance) :=
+@[expose] def introRelR : Trm (substInstance (faceMap 1 2) hornAsDelta2Instance) :=
   Trm.mk
     (fun s ↦
       let _ := decidableEqSimplex1 s v0Delta1
@@ -169,7 +169,7 @@ def introRelR : Trm (substInstance (faceMap 1 2) hornAsDelta2Instance) :=
     fun _ ↦ @Subsingleton.elim _ (hornAsDelta2_subsingleton _) _ _
 
 /-- Introduction term for binary relation `Q` in `S[d_0]` (§3.8 Example 2). -/
-def introRelQ : Trm (substInstance (faceMap 1 0) hornAsDelta2Instance) :=
+@[expose] def introRelQ : Trm (substInstance (faceMap 1 0) hornAsDelta2Instance) :=
   Trm.mk
     (fun s ↦
       let _ := decidableEqSimplex1 s v0Delta1
@@ -209,19 +209,19 @@ theorem introRelQ_face0 :
   Trm.ext fun _ ↦ @Subsingleton.elim _ (hornAsDelta2_subsingleton _) _ _
 
 /-- Context morphism `Δ_0 ⟶ ∫_{Δ_2} S` selecting `A` (`((d_2 ∘ d_1).S) ∘ A↑`). -/
-def hornLiftA : simplexSchema 0 ⟶ elementsSchema hornAsDelta2Instance :=
+@[expose] def hornLiftA : simplexSchema 0 ⟶ elementsSchema hornAsDelta2Instance :=
   sectionHom introAttrA ≫ liftHom (faceMap 0 1 ≫ faceMap 1 2) hornAsDelta2Instance
 /-- Context morphism `Δ_0 ⟶ ∫_{Δ_2} S` selecting `B` (`((d_2 ∘ d_0).S) ∘ B↑`). -/
-def hornLiftB : simplexSchema 0 ⟶ elementsSchema hornAsDelta2Instance :=
+@[expose] def hornLiftB : simplexSchema 0 ⟶ elementsSchema hornAsDelta2Instance :=
   sectionHom introAttrB ≫ liftHom (faceMap 0 0 ≫ faceMap 1 2) hornAsDelta2Instance
 /-- Context morphism `Δ_0 ⟶ ∫_{Δ_2} S` selecting `C` (`((d_0 ∘ d_0).S) ∘ C↑`). -/
-def hornLiftC : simplexSchema 0 ⟶ elementsSchema hornAsDelta2Instance :=
+@[expose] def hornLiftC : simplexSchema 0 ⟶ elementsSchema hornAsDelta2Instance :=
   sectionHom introAttrC ≫ liftHom (faceMap 0 0 ≫ faceMap 1 0) hornAsDelta2Instance
 /-- Context morphism `Δ_1 ⟶ ∫_{Δ_2} S` selecting `R` (`(d_2.S) ∘ R↑`). -/
-def hornLiftR : simplexSchema 1 ⟶ elementsSchema hornAsDelta2Instance :=
+@[expose] def hornLiftR : simplexSchema 1 ⟶ elementsSchema hornAsDelta2Instance :=
   sectionHom introRelR ≫ liftHom (faceMap 1 2) hornAsDelta2Instance
 /-- Context morphism `Δ_1 ⟶ ∫_{Δ_2} S` selecting `Q` (`(d_0.S) ∘ Q↑`). -/
-def hornLiftQ : simplexSchema 1 ⟶ elementsSchema hornAsDelta2Instance :=
+@[expose] def hornLiftQ : simplexSchema 1 ⟶ elementsSchema hornAsDelta2Instance :=
   sectionHom introRelQ ≫ liftHom (faceMap 1 0) hornAsDelta2Instance
 
 @[simp] theorem hornLiftA_apply (s : simplexSchema 0) :
@@ -324,7 +324,7 @@ theorem substTrm_comp_eqToHom_app {Z X Y : SimplicialSchema.{0}} {f : Z ⟶ X} {
   exact (aux _ (substTrm f t)).trans (aux2 (t.app (f z)))
 
 /-- Helper building `hornElemValOn` by matching on `HornObj`. -/
-def hornElimValOnOpt {K : RelCat (elementsSchema hornAsDelta2Instance)}
+@[expose] def hornElimValOnOpt {K : RelCat (elementsSchema hornAsDelta2Instance)}
     (inp : HornElimInput K) (x : hornSchema) :
     (u : HornObj) → hornOrderIsoHornObj x = u → K.obj.obj (hornSchemaIsoElements.hom x)
   | .attrA, hu => K.obj.map (eqToHom (by
@@ -344,7 +344,7 @@ def hornElimValOnOpt {K : RelCat (elementsSchema hornAsDelta2Instance)}
       subst h; exact hornLiftQ_edge)) (inp.valQ.app edgeDelta1)
 
 /-- Fiber value of `HornElimInput` at `hornSchemaIsoElements.hom x`. -/
-noncomputable def hornElimValOn {K : RelCat (elementsSchema hornAsDelta2Instance)}
+@[expose] noncomputable def hornElimValOn {K : RelCat (elementsSchema hornAsDelta2Instance)}
     (inp : HornElimInput K) (x : hornSchema) : K.obj.obj (hornSchemaIsoElements.hom x) :=
   hornElimValOnOpt inp x (hornOrderIsoHornObj x) rfl
 
@@ -450,7 +450,7 @@ theorem hornElimValOn_nat {K : RelCat (elementsSchema hornAsDelta2Instance)}
 
 /-- Eliminator `rec_S` (`S-elim`, line 1145): constructs a full tuple in `Trm K` from any
 `HornElimInput K`. -/
-noncomputable def recHorn {K : RelCat (elementsSchema hornAsDelta2Instance)}
+@[expose] noncomputable def recHorn {K : RelCat (elementsSchema hornAsDelta2Instance)}
     (inp : HornElimInput K) : Trm K :=
   Trm.mk
     (fun e ↦ K.obj.map (eqToHom (DFunLike.congr_fun hornSchemaIsoElements.inv_hom_id e))
@@ -465,7 +465,7 @@ noncomputable def recHorn {K : RelCat (elementsSchema hornAsDelta2Instance)}
         hornElimValOn_nat inp (hornSchemaIsoElements.inv.monotone h)]
 
 /-- Inverse map of `recHorn` extracting `HornElimInput K` from `t : Trm K`. -/
-def recHornInv {K : RelCat (elementsSchema hornAsDelta2Instance)} (t : Trm K) :
+@[expose] def recHornInv {K : RelCat (elementsSchema hornAsDelta2Instance)} (t : Trm K) :
     HornElimInput K where
   valA := substTrm hornLiftA t
   valB := substTrm hornLiftB t
@@ -623,7 +623,7 @@ private theorem horn_attr_elements_cases {e : elementsSchema hornAsDelta2Instanc
     rw [hornLiftC_apply, ← h]; exact (DFunLike.congr_fun hornSchemaIsoElements.inv_hom_id e).symm
 
 /-- Universal property of `S` (§3.8 Example 2, line 1148): `HornElimInput K ≃ Trm K`. -/
-noncomputable def recHornEquiv (K : RelCat (elementsSchema hornAsDelta2Instance)) :
+@[expose] noncomputable def recHornEquiv (K : RelCat (elementsSchema hornAsDelta2Instance)) :
     HornElimInput K ≃ Trm K where
   toFun := recHorn
   invFun := recHornInv
@@ -655,7 +655,7 @@ theorem recHorn_ext {K : RelCat (elementsSchema hornAsDelta2Instance)} {t₁ t�
 
 /-- Element of `(substInstance lift hornFibredInstance).obj.obj s` coerced from
 `HornCarrier (hornOrderIsoHornObj x)`. -/
-noncomputable def hornFibredAtLift {Z : SimplicialSchema.{0}}
+@[expose] noncomputable def hornFibredAtLift {Z : SimplicialSchema.{0}}
     {lift : Z ⟶ elementsSchema hornAsDelta2Instance} {s : Z} {x : hornSchema}
     (hs : lift s = hornSchemaIsoElements.hom x) (v : HornCarrier (hornOrderIsoHornObj x)) :
     ((substInstance lift hornFibredInstance).obj.obj s : Type) :=
@@ -664,6 +664,7 @@ noncomputable def hornFibredAtLift {Z : SimplicialSchema.{0}}
     rw [hs]; exact DFunLike.congr_fun hornSchemaIsoElements.hom_inv_id x) v
 
 /-- Constant attribute term in `Trm (substInstance lift hornFibredInstance)`. -/
+@[expose]
 noncomputable def mkHornAttrVal {lift : simplexSchema 0 ⟶ elementsSchema hornAsDelta2Instance}
     {x : hornSchema} (hlift : ∀ s, lift s = hornSchemaIsoElements.hom x)
     (v : HornCarrier (hornOrderIsoHornObj x)) :
@@ -675,26 +676,26 @@ noncomputable def mkHornAttrVal {lift : simplexSchema 0 ⟶ elementsSchema hornA
     exact ConcreteCategory.congr_hom ((substInstance lift hornFibredInstance).obj.map_id s₁) _
 
 /-- Introduction term `a` of `I` in `I[(d_2 ∘ d_1).S][A↑]`. -/
-noncomputable def introValA : Trm (substInstance hornLiftA hornFibredInstance) :=
+@[expose] noncomputable def introValA : Trm (substInstance hornLiftA hornFibredInstance) :=
   mkHornAttrVal hornLiftA_apply (ValA.a : HornCarrier (hornOrderIsoHornObj attrA))
 /-- Introduction term `a'` of `I` in `I[(d_2 ∘ d_1).S][A↑]`. -/
-noncomputable def introValA' : Trm (substInstance hornLiftA hornFibredInstance) :=
+@[expose] noncomputable def introValA' : Trm (substInstance hornLiftA hornFibredInstance) :=
   mkHornAttrVal hornLiftA_apply (ValA.a' : HornCarrier (hornOrderIsoHornObj attrA))
 /-- Introduction term `b` of `I` in `I[(d_2 ∘ d_0).S][B↑]`. -/
-noncomputable def introValB : Trm (substInstance hornLiftB hornFibredInstance) :=
+@[expose] noncomputable def introValB : Trm (substInstance hornLiftB hornFibredInstance) :=
   mkHornAttrVal hornLiftB_apply (ValB.b : HornCarrier (hornOrderIsoHornObj attrB))
 /-- Introduction term `d` of `I` in `I[(d_2 ∘ d_0).S][B↑]`. -/
-noncomputable def introValD : Trm (substInstance hornLiftB hornFibredInstance) :=
+@[expose] noncomputable def introValD : Trm (substInstance hornLiftB hornFibredInstance) :=
   mkHornAttrVal hornLiftB_apply (ValB.d : HornCarrier (hornOrderIsoHornObj attrB))
 /-- Introduction term `c` of `I` in `I[(d_0 ∘ d_0).S][C↑]`. -/
-noncomputable def introValC : Trm (substInstance hornLiftC hornFibredInstance) :=
+@[expose] noncomputable def introValC : Trm (substInstance hornLiftC hornFibredInstance) :=
   mkHornAttrVal hornLiftC_apply (ValC.c : HornCarrier (hornOrderIsoHornObj attrC))
 /-- Introduction term `e` of `I` in `I[(d_0 ∘ d_0).S][C↑]`. -/
-noncomputable def introValE : Trm (substInstance hornLiftC hornFibredInstance) :=
+@[expose] noncomputable def introValE : Trm (substInstance hornLiftC hornFibredInstance) :=
   mkHornAttrVal hornLiftC_apply (ValC.e : HornCarrier (hornOrderIsoHornObj attrC))
 
 /-- Value of row `r : RowR` over `s : simplexSchema 1` along `hornLiftR`. -/
-noncomputable def hornRelRVal (r : RowR) (s : simplexSchema 1) :
+@[expose] noncomputable def hornRelRVal (r : RowR) (s : simplexSchema 1) :
     ((substInstance hornLiftR hornFibredInstance).obj.obj s : Type) :=
   let _ := decidableEqSimplex1 s v0Delta1
   let _ := decidableEqSimplex1 s v1Delta1
@@ -709,7 +710,7 @@ noncomputable def hornRelRVal (r : RowR) (s : simplexSchema 1) :
       (show HornCarrier (hornOrderIsoHornObj relR) from r)
 
 /-- Value of row `q : RowQ` over `s : simplexSchema 1` along `hornLiftQ`. -/
-noncomputable def hornRelQVal (q : RowQ) (s : simplexSchema 1) :
+@[expose] noncomputable def hornRelQVal (q : RowQ) (s : simplexSchema 1) :
     ((substInstance hornLiftQ hornFibredInstance).obj.obj s : Type) :=
   let _ := decidableEqSimplex1 s v0Delta1
   let _ := decidableEqSimplex1 s v1Delta1
@@ -808,6 +809,7 @@ private theorem hornFibred_lift_map
   exact hornFibred_lift_map_aux (lift.monotone h) hx v₁ v₂ hinv₁ hinv₂ hmap
 
 /-- Construct a `Trm (substInstance hornLiftR hornFibredInstance)` from `r : RowR`. -/
+@[expose]
 noncomputable def mkHornRelR (r : RowR) : Trm (substInstance hornLiftR hornFibredInstance) :=
   Trm.mk (hornRelRVal r) fun {s₁ s₂} h ↦ by
     rcases delta01_face_cases s₁ with rfl | rfl | rfl <;>
@@ -827,6 +829,7 @@ noncomputable def mkHornRelR (r : RowR) : Trm (substInstance hornLiftR hornFibre
     · exact subst_hornFibred_id_map _ h _
 
 /-- Construct a `Trm (substInstance hornLiftQ hornFibredInstance)` from `q : RowQ`. -/
+@[expose]
 noncomputable def mkHornRelQ (q : RowQ) : Trm (substInstance hornLiftQ hornFibredInstance) :=
   Trm.mk (hornRelQVal q) fun {s₁ s₂} h ↦ by
     rcases delta01_face_cases s₁ with rfl | rfl | rfl <;>
@@ -846,16 +849,16 @@ noncomputable def mkHornRelQ (q : RowQ) : Trm (substInstance hornLiftQ hornFibre
     · exact subst_hornFibred_id_map _ h _
 
 /-- Introduction term `r_0` of `I` in `I[d_2.S][R↑]`. -/
-noncomputable def introRowR0 : Trm (substInstance hornLiftR hornFibredInstance) :=
+@[expose] noncomputable def introRowR0 : Trm (substInstance hornLiftR hornFibredInstance) :=
   mkHornRelR RowR.r1
 /-- Introduction term `r_1` of `I` in `I[d_2.S][R↑]`. -/
-noncomputable def introRowR1 : Trm (substInstance hornLiftR hornFibredInstance) :=
+@[expose] noncomputable def introRowR1 : Trm (substInstance hornLiftR hornFibredInstance) :=
   mkHornRelR RowR.r2
 /-- Introduction term `q_0` of `I` in `I[d_0.S][Q↑]`. -/
-noncomputable def introRowQ0 : Trm (substInstance hornLiftQ hornFibredInstance) :=
+@[expose] noncomputable def introRowQ0 : Trm (substInstance hornLiftQ hornFibredInstance) :=
   mkHornRelQ RowQ.q1
 /-- Introduction term `q_1` of `I` in `I[d_0.S][Q↑]`. -/
-noncomputable def introRowQ1 : Trm (substInstance hornLiftQ hornFibredInstance) :=
+@[expose] noncomputable def introRowQ1 : Trm (substInstance hornLiftQ hornFibredInstance) :=
   mkHornRelQ RowQ.q2
 
 private theorem horn_row_face_attr {f : simplexSchema 0 ⟶ simplexSchema 1}
@@ -986,7 +989,7 @@ theorem introRow_q0_face1_eq_r0_face0 :
 /-! #### Example 4: Type-theoretic queries (§3.8, lines 1189–1208) -/
 
 /-- First query input `(a, b, c, r_0, q_0)` (§3.8 Example 4). -/
-noncomputable def queryInput1 : HornElimInput hornFibredInstance where
+@[expose] noncomputable def queryInput1 : HornElimInput hornFibredInstance where
   valA := introValA
   valB := introValB
   valC := introValC
@@ -998,7 +1001,7 @@ noncomputable def queryInput1 : HornElimInput hornFibredInstance where
   faceQC := introRow_q0_face0
 
 /-- Second query input `(a', b, c, r_1, q_0)` (§3.8 Example 4). -/
-noncomputable def queryInput2 : HornElimInput hornFibredInstance where
+@[expose] noncomputable def queryInput2 : HornElimInput hornFibredInstance where
   valA := introValA'
   valB := introValB
   valC := introValC
@@ -1009,10 +1012,11 @@ noncomputable def queryInput2 : HornElimInput hornFibredInstance where
   faceQB := introRow_q0_face1
   faceQC := introRow_q0_face0
 
-/-- First query result `λ (rec_S a b c r_0 q_0)` representing `⟨a, b, c⟩`. -/
-noncomputable def queryResult1 : Trm naturalJoinInstance := lambdaPi (recHorn queryInput1)
+/-- **Example 5** (`database-model.tex`, Section 3.8, lines 1189–1208):
+first query result `λ (rec_S a b c r_0 q_0)` representing `⟨a, b, c⟩`. -/
+@[expose] noncomputable def queryResult1 : Trm naturalJoinInstance := lambdaPi (recHorn queryInput1)
 /-- Second query result `λ (rec_S a' b c r_1 q_0)` representing `⟨a', b, c⟩`. -/
-noncomputable def queryResult2 : Trm naturalJoinInstance := lambdaPi (recHorn queryInput2)
+@[expose] noncomputable def queryResult2 : Trm naturalJoinInstance := lambdaPi (recHorn queryInput2)
 
 /-- The two query results `queryResult1` and `queryResult2` are distinct. -/
 theorem queryResult1_ne_queryResult2 : queryResult1 ≠ queryResult2 := by

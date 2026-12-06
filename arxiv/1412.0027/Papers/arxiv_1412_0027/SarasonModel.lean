@@ -924,8 +924,9 @@ theorem posSemidef_sarasonGramDiff_iff_contraction {N : ℕ} {α : Fin N → ℂ
       simpa using (sarasonModelOp hα_ball hα_inj c).le_of_opNorm_le hTnorm u
     nlinarith [norm_nonneg (sarasonModelOp hα_ball hα_inj c u), norm_nonneg u]
 
-/-- **Sarason positivity criterion (closed-disk target).** For distinct nodes `α` in `B(0, 1)`, a
-closed-disk interpolant exists if and only if `G - Dᵀ G \bar{D} ≥ 0`. -/
+/-- **Sarason positivity criterion (closed-disk target, Eq. (4), `main.tex:237-264`).**
+For distinct nodes `α` in `B(0, 1)`, a closed-disk interpolant exists if and only if
+`G - Dᵀ G \bar{D} ≥ 0`. -/
 theorem exists_hasClosedDiskInterpolation_iff_posSemidef_sarasonGramDiff
     {N : ℕ} {α : Fin N → ℂ} (hα_ball : ∀ i, α i ∈ Metric.ball (0 : ℂ) 1)
     (hα_inj : Function.Injective α) {n : Fin N → ℕ} (c : ∀ i : Fin N, Fin (n i) → ℂ) :
@@ -933,9 +934,9 @@ theorem exists_hasClosedDiskInterpolation_iff_posSemidef_sarasonGramDiff
   (exists_hasClosedDiskInterpolation_iff_contraction hα_ball hα_inj c).trans
     (posSemidef_sarasonGramDiff_iff_contraction hα_ball hα_inj c).symm
 
-/-- **Sarason positivity criterion (open-disk target).** For distinct nodes `α` in `B(0, 1)`, an
-open-disk interpolant exists if and only if `G - Dᵀ G \bar{D} ≥ 0` and `‖c i ⟨0, hi⟩‖ < 1` for
-every node of positive multiplicity. -/
+/-- **Sarason positivity criterion (open-disk target, Eq. (4), `main.tex:237-264`).**
+For distinct nodes `α` in `B(0, 1)`, an open-disk interpolant exists if and only if
+`G - Dᵀ G \bar{D} ≥ 0` and `‖c i ⟨0, hi⟩‖ < 1` for every node of positive multiplicity. -/
 theorem exists_hasDiskInterpolation_iff_posSemidef_sarasonGramDiff
     {N : ℕ} {α : Fin N → ℂ} (hα_ball : ∀ i, α i ∈ Metric.ball (0 : ℂ) 1)
     (hα_inj : Function.Injective α) {n : Fin N → ℕ} (c : ∀ i : Fin N, Fin (n i) → ℂ) :

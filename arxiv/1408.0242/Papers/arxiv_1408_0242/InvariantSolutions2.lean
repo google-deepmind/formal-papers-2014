@@ -30,11 +30,11 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 # Section 5: Group-Invariant Solutions for Table 5, Rows 5–9
 
 Formalizes all 14 ODE solutions and exact two-dimensional Ricci flow group-invariant solutions in
-Table 5, Rows 5–9 (`A^1_5` through `A^2_9`) of Nadjafikhah–Jafari. Each ODE solution `g_A...` is
+Table 5, Rows 5–9 (`A^1_5` through `A^2_9`) of Nadjafikhah–Jafari. Each ODE solution `gA...` is
 verified directly as a `C²` classical solution of its corresponding reduced ODE from
 `ODEReductions2`, then lifted to a `C²` classical solution of the 2D Ricci flow PDE by composing
 the Table 4 and Table 3 lifting theorems and transferring via `IsRicciFlow2DSolution.congr` to the
-exact Table 5 closed-form expression `u_A...`.
+exact Table 5 closed-form expression `uA...`.
 
 All proofs use only standard Lean axioms.
 -/
@@ -218,17 +218,17 @@ private lemma deriv_div_of_eq_on {I : Set ℝ} {g h h1 h2 : ℝ → ℝ} {K : �
 /-! ### Row 5: `A^1_5`, `A^2_5`, `A^3_5` -/
 
 /-- Reduced ODE solution for `A^1_5`. -/
-noncomputable def g_A1_5 (c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA15 (c1 c2 s : ℝ) : ℝ :=
   (c1 * (1 + c1) * s ^ c1) /
     (-(s ^ c1) * (1 + c1 - s) + c1 * c2 * (1 + c1) * (s - 1) ^ (c1 + 1))
 
 theorem g_A1_5_def (c1 c2 s : ℝ) :
-    g_A1_5 c1 c2 s =
+    gA15 c1 c2 s =
       (c1 * (1 + c1) * s ^ c1) /
         (-(s ^ c1) * (1 + c1 - s) + c1 * c2 * (1 + c1) * (s - 1) ^ (c1 + 1)) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^1_5`. -/
-noncomputable def u_A1_5 (c1 c2 x y t : ℝ) : ℝ :=
+noncomputable def uA15 (c1 c2 x y t : ℝ) : ℝ :=
   (c1 * (1 + c1) * ((t - Real.log x) / (y - Real.log x)) ^ c1) /
     (x * (y - Real.log x) *
       (-(((t - Real.log x) / (y - Real.log x)) ^ c1) *
@@ -236,19 +236,19 @@ noncomputable def u_A1_5 (c1 c2 x y t : ℝ) : ℝ :=
         c1 * c2 * (1 + c1) * ((t - y) / (y - Real.log x)) ^ (c1 + 1)))
 
 theorem u_A1_5_def (c1 c2 x y t : ℝ) :
-    u_A1_5 c1 c2 x y t =
+    uA15 c1 c2 x y t =
       (c1 * (1 + c1) * ((t - Real.log x) / (y - Real.log x)) ^ c1) /
         (x * (y - Real.log x) *
           (-(((t - Real.log x) / (y - Real.log x)) ^ c1) *
               (1 + c1 - (t - Real.log x) / (y - Real.log x)) +
             c1 * c2 * (1 + c1) * ((t - y) / (y - Real.log x)) ^ (c1 + 1))) := by rfl
 
-/-- `g_A1_5 c1 c2` is a `C²` solution of `ode_A1_5` on its natural open domain. -/
+/-- `gA15 c1 c2` is a `C²` solution of `odeA15` on its natural open domain. -/
 theorem isReducedODESolution_g_A1_5 (c1 c2 : ℝ) :
-    IsReducedODESolution ode_A1_5
+    IsReducedODESolution odeA15
       { s : ℝ | 0 < s ∧ 1 < s ∧
         -(s ^ c1) * (1 + c1 - s) + c1 * c2 * (1 + c1) * (s - 1) ^ (c1 + 1) ≠ 0 }
-      (g_A1_5 c1 c2) := by
+      (gA15 c1 c2) := by
   set I : Set ℝ :=
     { s : ℝ | 0 < s ∧ 1 < s ∧
       -(s ^ c1) * (1 + c1 - s) + c1 * c2 * (1 + c1) * (s - 1) ^ (c1 + 1) ≠ 0 }
@@ -285,7 +285,7 @@ theorem isReducedODESolution_g_A1_5 (c1 c2 : ℝ) :
     have := hh_mul s hs
     rw [hzero, zero_mul] at this
     exact hs.2.2 this.symm
-  have heq : ∀ s ∈ I, g_A1_5 c1 c2 s = K / h s := fun s hs ↦ by
+  have heq : ∀ s ∈ I, gA15 c1 c2 s = K / h s := fun s hs ↦ by
     have hsc : s ^ c1 ≠ 0 := (Real.rpow_pos_of_pos hs.1 c1).ne'
     rw [g_A1_5_def, ← hh_mul s hs]
     dsimp only [K]
@@ -362,7 +362,7 @@ theorem isReducedODESolution_g_A1_5 (c1 c2 : ℝ) :
     field_simp [hsc, hs0, hs1]
     ring
 
-/-- `u_A1_5 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
+/-- `uA15 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
 theorem isRicciFlow2DSolution_u_A1_5 (c1 c2 : ℝ) :
     IsRicciFlow2DSolution
       { p : ℝ × ℝ × ℝ | 0 < p.1 ∧ p.2.1 - Real.log p.1 ≠ 0 ∧
@@ -370,7 +370,7 @@ theorem isRicciFlow2DSolution_u_A1_5 (c1 c2 : ℝ) :
         -(((p.2.2 - Real.log p.1) / (p.2.1 - Real.log p.1)) ^ c1) *
             (1 + c1 - (p.2.2 - Real.log p.1) / (p.2.1 - Real.log p.1)) +
           c1 * c2 * (1 + c1) * ((p.2.2 - p.2.1) / (p.2.1 - Real.log p.1)) ^ (c1 + 1) ≠ 0 }
-      (u_A1_5 c1 c2) := by
+      (uA15 c1 c2) := by
   have hsol := table3_row5_solution (table4_A1_5_solution (isReducedODESolution_g_A1_5 c1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol ?_ ?_
   · ext ⟨x, y, t⟩
@@ -394,31 +394,31 @@ theorem isRicciFlow2DSolution_u_A1_5 (c1 c2 : ℝ) :
     field_simp [hx.ne', hne]
 
 /-- Reduced ODE solution for `A^2_5`. -/
-noncomputable def g_A2_5 (c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA25 (c1 c2 s : ℝ) : ℝ :=
   c2 * Real.exp (c1 * s)
 
 theorem g_A2_5_def (c1 c2 s : ℝ) :
-    g_A2_5 c1 c2 s = c2 * Real.exp (c1 * s) := by rfl
+    gA25 c1 c2 s = c2 * Real.exp (c1 * s) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^2_5`. -/
-noncomputable def u_A2_5 (c1 c2 x y _ : ℝ) : ℝ :=
+noncomputable def uA25 (c1 c2 x y _ : ℝ) : ℝ :=
   (c2 / x) * Real.exp (c1 * (y - Real.log x))
 
 theorem u_A2_5_def (c1 c2 x y t : ℝ) :
-    u_A2_5 c1 c2 x y t = (c2 / x) * Real.exp (c1 * (y - Real.log x)) := by rfl
+    uA25 c1 c2 x y t = (c2 / x) * Real.exp (c1 * (y - Real.log x)) := by rfl
 
-/-- `g_A2_5 c1 c2` is a `C²` solution of `ode_A2_5` on `ℝ`. -/
+/-- `gA25 c1 c2` is a `C²` solution of `odeA25` on `ℝ`. -/
 theorem isReducedODESolution_g_A2_5 (c1 c2 : ℝ) :
-    IsReducedODESolution ode_A2_5 Set.univ (g_A2_5 c1 c2) := by
+    IsReducedODESolution odeA25 Set.univ (gA25 c1 c2) := by
   rw [isReducedODESolution_iff]
   refine ⟨isOpen_univ, fun s _ ↦ contDiffAt_const_mul_exp c1 c2 s, fun s _ ↦ ?_⟩
-  rw [ode_A2_5_def, show g_A2_5 c1 c2 = fun t ↦ c2 * Real.exp (c1 * t) from rfl,
+  rw [ode_A2_5_def, show gA25 c1 c2 = fun t ↦ c2 * Real.exp (c1 * t) from rfl,
     deriv_const_mul_exp, deriv2_const_mul_exp]
   ring
 
-/-- `u_A2_5 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on `x > 0`. -/
+/-- `uA25 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on `x > 0`. -/
 theorem isRicciFlow2DSolution_u_A2_5 (c1 c2 : ℝ) :
-    IsRicciFlow2DSolution { p : ℝ × ℝ × ℝ | 0 < p.1 } (u_A2_5 c1 c2) := by
+    IsRicciFlow2DSolution { p : ℝ × ℝ × ℝ | 0 < p.1 } (uA25 c1 c2) := by
   have hsol := table3_row5_solution (table4_A2_5_solution (isReducedODESolution_g_A2_5 c1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol (by ext ⟨x, y, t⟩; simp) ?_
   intro ⟨x, y, t⟩ hx
@@ -428,37 +428,37 @@ theorem isRicciFlow2DSolution_u_A2_5 (c1 c2 : ℝ) :
   field_simp [hx.ne']
 
 /-- Reduced ODE solution for `A^3_5`. -/
-noncomputable def g_A3_5 (c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA35 (c1 c2 s : ℝ) : ℝ :=
   (2 * c1 * Real.exp (c1 * (s + c2))) / (-1 + Real.exp (c1 * (s + c2)))
 
 theorem g_A3_5_def (c1 c2 s : ℝ) :
-    g_A3_5 c1 c2 s =
+    gA35 c1 c2 s =
       (2 * c1 * Real.exp (c1 * (s + c2))) / (-1 + Real.exp (c1 * (s + c2))) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^3_5`. -/
-noncomputable def u_A3_5 (c1 c2 x y t : ℝ) : ℝ :=
+noncomputable def uA35 (c1 c2 x y t : ℝ) : ℝ :=
   (2 * c1 * Real.exp (c1 * (t + y - 2 * Real.log x + c2))) /
     (-x + x * Real.exp (c1 * (t + y - 2 * Real.log x + c2)))
 
 theorem u_A3_5_def (c1 c2 x y t : ℝ) :
-    u_A3_5 c1 c2 x y t =
+    uA35 c1 c2 x y t =
       (2 * c1 * Real.exp (c1 * (t + y - 2 * Real.log x + c2))) /
         (-x + x * Real.exp (c1 * (t + y - 2 * Real.log x + c2))) := by rfl
 
-/-- `g_A3_5 c1 c2` is a `C²` solution of the repaired `ode_A3_5` on its open domain. -/
+/-- `gA35 c1 c2` is a `C²` solution of the repaired `odeA35` on its open domain. -/
 theorem isReducedODESolution_g_A3_5 (c1 c2 : ℝ) :
-    IsReducedODESolution ode_A3_5
-      { s : ℝ | -1 + Real.exp (c1 * (s + c2)) ≠ 0 } (g_A3_5 c1 c2) :=
+    IsReducedODESolution odeA35
+      { s : ℝ | -1 + Real.exp (c1 * (s + c2)) ≠ 0 } (gA35 c1 c2) :=
   isReducedODESolution_logisticExp 2 (-1) 1 c1 c2 (by ext s; simp)
     (fun s ↦ by simp only [g_A3_5_def, logisticExp, one_mul])
     (fun s _ hid ↦ by rw [ode_A3_5_def]; linarith)
 
-/-- `u_A3_5 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
+/-- `uA35 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
 theorem isRicciFlow2DSolution_u_A3_5 (c1 c2 : ℝ) :
     IsRicciFlow2DSolution
       { p : ℝ × ℝ × ℝ | 0 < p.1 ∧
         -1 + Real.exp (c1 * (p.2.2 + p.2.1 - 2 * Real.log p.1 + c2)) ≠ 0 }
-      (u_A3_5 c1 c2) := by
+      (uA35 c1 c2) := by
   have hsol := table3_row5_solution (table4_A3_5_solution (isReducedODESolution_g_A3_5 c1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol ?_ ?_
   · ext ⟨x, y, t⟩
@@ -478,34 +478,34 @@ theorem isRicciFlow2DSolution_u_A3_5 (c1 c2 : ℝ) :
 /-! ### Row 6: `A^1_6`, `A^2_6`, `A^3_6` -/
 
 /-- Reduced ODE solution for `A^1_6`. -/
-def g_A1_6 (c1 s : ℝ) : ℝ :=
+def gA16 (c1 s : ℝ) : ℝ :=
   -2 * s + c1
 
 theorem g_A1_6_def (c1 s : ℝ) :
-    g_A1_6 c1 s = -2 * s + c1 := by rfl
+    gA16 c1 s = -2 * s + c1 := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^1_6`. -/
-noncomputable def u_A1_6 (c1 x y t : ℝ) : ℝ :=
+noncomputable def uA16 (c1 x y t : ℝ) : ℝ :=
   (-2 * t + c1) / (x * (y - Real.log x) ^ 2)
 
 theorem u_A1_6_def (c1 x y t : ℝ) :
-    u_A1_6 c1 x y t = (-2 * t + c1) / (x * (y - Real.log x) ^ 2) := by rfl
+    uA16 c1 x y t = (-2 * t + c1) / (x * (y - Real.log x) ^ 2) := by rfl
 
-/-- `g_A1_6 c1` is a `C²` solution of `ode_A1_6` on `ℝ`. -/
+/-- `gA16 c1` is a `C²` solution of `odeA16` on `ℝ`. -/
 theorem isReducedODESolution_g_A1_6 (c1 : ℝ) :
-    IsReducedODESolution ode_A1_6 Set.univ (g_A1_6 c1) := by
+    IsReducedODESolution odeA16 Set.univ (gA16 c1) := by
   rw [isReducedODESolution_iff]
   refine ⟨isOpen_univ, fun s _ ↦ (contDiffAt_const.mul contDiffAt_id).add contDiffAt_const,
     fun s _ ↦ ?_⟩
   have hd : HasDerivAt (fun t : ℝ ↦ -2 * t + c1) (-2) s := by
     simpa only [mul_one] using ((hasDerivAt_id' s).const_mul (-2)).add_const c1
-  rw [ode_A1_6_def, show g_A1_6 c1 = fun t ↦ -2 * t + c1 from rfl, hd.deriv]
+  rw [ode_A1_6_def, show gA16 c1 = fun t ↦ -2 * t + c1 from rfl, hd.deriv]
   ring
 
-/-- `u_A1_6 c1` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
+/-- `uA16 c1` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
 theorem isRicciFlow2DSolution_u_A1_6 (c1 : ℝ) :
     IsRicciFlow2DSolution
-      { p : ℝ × ℝ × ℝ | 0 < p.1 ∧ p.2.1 - Real.log p.1 ≠ 0 } (u_A1_6 c1) := by
+      { p : ℝ × ℝ × ℝ | 0 < p.1 ∧ p.2.1 - Real.log p.1 ≠ 0 } (uA16 c1) := by
   have hsol := table3_row6_solution (table4_A1_6_solution (isReducedODESolution_g_A1_6 c1))
   refine isRicciFlow2DSolution_of_set_eq hsol (by ext ⟨x, y, t⟩; simp) ?_
   intro ⟨x, y, t⟩ ⟨hx, hne⟩
@@ -514,23 +514,23 @@ theorem isRicciFlow2DSolution_u_A1_6 (c1 : ℝ) :
   field_simp [hx.ne', hne]
 
 /-- Reduced ODE solution for `A^2_6`. -/
-noncomputable def g_A2_6 (c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA26 (c1 c2 s : ℝ) : ℝ :=
   (1 / (2 * c1 ^ 2)) * (1 - Real.tanh ((s + c2) / (2 * c1)) ^ 2)
 
 theorem g_A2_6_def (c1 c2 s : ℝ) :
-    g_A2_6 c1 c2 s = (1 / (2 * c1 ^ 2)) * (1 - Real.tanh ((s + c2) / (2 * c1)) ^ 2) := by rfl
+    gA26 c1 c2 s = (1 / (2 * c1 ^ 2)) * (1 - Real.tanh ((s + c2) / (2 * c1)) ^ 2) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^2_6`. -/
-noncomputable def u_A2_6 (c1 c2 x y t : ℝ) : ℝ :=
+noncomputable def uA26 (c1 c2 x y t : ℝ) : ℝ :=
   (t / (2 * c1 ^ 2 * x)) * (1 - Real.tanh ((y - Real.log x + c2) / (2 * c1)) ^ 2)
 
 theorem u_A2_6_def (c1 c2 x y t : ℝ) :
-    u_A2_6 c1 c2 x y t =
+    uA26 c1 c2 x y t =
       (t / (2 * c1 ^ 2 * x)) * (1 - Real.tanh ((y - Real.log x + c2) / (2 * c1)) ^ 2) := by rfl
 
-/-- `g_A2_6 c1 c2` is a `C²` solution of `ode_A2_6` on `ℝ` whenever `c1 ≠ 0`. -/
+/-- `gA26 c1 c2` is a `C²` solution of `odeA26` on `ℝ` whenever `c1 ≠ 0`. -/
 theorem isReducedODESolution_g_A2_6 {c1 : ℝ} (hc1 : c1 ≠ 0) (c2 : ℝ) :
-    IsReducedODESolution ode_A2_6 Set.univ (g_A2_6 c1 c2) := by
+    IsReducedODESolution odeA26 Set.univ (gA26 c1 c2) := by
   let θ : ℝ → ℝ := fun t ↦ (t + c2) / (2 * c1)
   have hθ : ∀ s : ℝ, HasDerivAt θ (1 / (2 * c1)) s := fun s ↦ by
     simpa only [one_div] using ((hasDerivAt_id' s).add_const c2).div_const (2 * c1)
@@ -544,16 +544,16 @@ theorem isReducedODESolution_g_A2_6 {c1 : ℝ} (hc1 : c1 ≠ 0) (c2 : ℝ) :
       convert (hT s).pow 2 using 1
       ring
     simpa only [zero_sub] using (hasDerivAt_const s (1 : ℝ)).fun_sub hp
-  have hd1 : ∀ s : ℝ, deriv (g_A2_6 c1 c2) s =
+  have hd1 : ∀ s : ℝ, deriv (gA26 c1 c2) s =
       -(Real.tanh (θ s) * (1 - Real.tanh (θ s) ^ 2)) / (2 * c1 ^ 3) := fun s ↦ by
     have hg : HasDerivAt (fun t ↦ (1 / (2 * c1 ^ 2)) * (1 - Real.tanh (θ t) ^ 2))
         (-(Real.tanh (θ s) * (1 - Real.tanh (θ s) ^ 2)) / (2 * c1 ^ 3)) s := by
       convert (h1m s).const_mul (1 / (2 * c1 ^ 2)) using 1
       field_simp [hc1]
     exact hg.deriv
-  have hd2 : ∀ s : ℝ, deriv (deriv (g_A2_6 c1 c2)) s =
+  have hd2 : ∀ s : ℝ, deriv (deriv (gA26 c1 c2)) s =
       -((1 - Real.tanh (θ s) ^ 2) * (1 - 3 * Real.tanh (θ s) ^ 2)) / (4 * c1 ^ 4) := fun s ↦ by
-    rw [show deriv (g_A2_6 c1 c2) =
+    rw [show deriv (gA26 c1 c2) =
       fun t ↦ -(Real.tanh (θ t) * (1 - Real.tanh (θ t) ^ 2)) / (2 * c1 ^ 3) from funext hd1]
     have hprod := (((hT s).fun_mul (h1m s)).neg).div_const (2 * c1 ^ 3)
     have hq : HasDerivAt
@@ -575,10 +575,10 @@ theorem isReducedODESolution_g_A2_6 {c1 : ℝ} (hc1 : c1 ≠ 0) (c2 : ℝ) :
     field_simp [hc1]
     ring
 
-/-- `u_A2_6 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on `x > 0`
+/-- `uA26 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on `x > 0`
 whenever `c1 ≠ 0`. -/
 theorem isRicciFlow2DSolution_u_A2_6 {c1 : ℝ} (hc1 : c1 ≠ 0) (c2 : ℝ) :
-    IsRicciFlow2DSolution { p : ℝ × ℝ × ℝ | 0 < p.1 } (u_A2_6 c1 c2) := by
+    IsRicciFlow2DSolution { p : ℝ × ℝ × ℝ | 0 < p.1 } (uA26 c1 c2) := by
   have hsol := table3_row6_solution (table4_A2_6_solution (isReducedODESolution_g_A2_6 hc1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol (by ext ⟨x, y, t⟩; simp) ?_
   intro ⟨x, y, t⟩ hx
@@ -588,37 +588,37 @@ theorem isRicciFlow2DSolution_u_A2_6 {c1 : ℝ} (hc1 : c1 ≠ 0) (c2 : ℝ) :
   field_simp [hx.ne', hc1]
 
 /-- Reduced ODE solution for `A^3_6`. -/
-noncomputable def g_A3_6 (c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA36 (c1 c2 s : ℝ) : ℝ :=
   (c1 * Real.exp (c1 * (s + c2))) / (-1 + Real.exp (c1 * (s + c2)))
 
 theorem g_A3_6_def (c1 c2 s : ℝ) :
-    g_A3_6 c1 c2 s =
+    gA36 c1 c2 s =
       (c1 * Real.exp (c1 * (s + c2))) / (-1 + Real.exp (c1 * (s + c2))) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^3_6`. -/
-noncomputable def u_A3_6 (c1 c2 x y t : ℝ) : ℝ :=
+noncomputable def uA36 (c1 c2 x y t : ℝ) : ℝ :=
   (c1 * Real.exp (c1 * (t - y + Real.log x + c2))) /
     (-x + x * Real.exp (c1 * (t - y + Real.log x + c2)))
 
 theorem u_A3_6_def (c1 c2 x y t : ℝ) :
-    u_A3_6 c1 c2 x y t =
+    uA36 c1 c2 x y t =
       (c1 * Real.exp (c1 * (t - y + Real.log x + c2))) /
         (-x + x * Real.exp (c1 * (t - y + Real.log x + c2))) := by rfl
 
-/-- `g_A3_6 c1 c2` is a `C²` solution of `ode_A3_6` on its open domain. -/
+/-- `gA36 c1 c2` is a `C²` solution of `odeA36` on its open domain. -/
 theorem isReducedODESolution_g_A3_6 (c1 c2 : ℝ) :
-    IsReducedODESolution ode_A3_6
-      { s : ℝ | -1 + Real.exp (c1 * (s + c2)) ≠ 0 } (g_A3_6 c1 c2) :=
+    IsReducedODESolution odeA36
+      { s : ℝ | -1 + Real.exp (c1 * (s + c2)) ≠ 0 } (gA36 c1 c2) :=
   isReducedODESolution_logisticExp 1 (-1) 1 c1 c2 (by ext s; simp)
     (fun s ↦ by simp only [g_A3_6_def, logisticExp, one_mul])
     (fun s _ hid ↦ by rw [ode_A3_6_def]; linarith)
 
-/-- `u_A3_6 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
+/-- `uA36 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
 theorem isRicciFlow2DSolution_u_A3_6 (c1 c2 : ℝ) :
     IsRicciFlow2DSolution
       { p : ℝ × ℝ × ℝ | 0 < p.1 ∧
         -1 + Real.exp (c1 * (p.2.2 - p.2.1 + Real.log p.1 + c2)) ≠ 0 }
-      (u_A3_6 c1 c2) := by
+      (uA36 c1 c2) := by
   have hsol := table3_row6_solution (table4_A3_6_solution (isReducedODESolution_g_A3_6 c1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol ?_ ?_
   · ext ⟨x, y, t⟩
@@ -638,29 +638,29 @@ theorem isRicciFlow2DSolution_u_A3_6 (c1 c2 : ℝ) :
 /-! ### Row 7: `A^1_7`, `A^2_7` -/
 
 /-- Reduced ODE solution for `A^1_7`. -/
-def g_A1_7 (c1 _ : ℝ) : ℝ :=
+def gA17 (c1 _ : ℝ) : ℝ :=
   c1
 
 theorem g_A1_7_def (c1 s : ℝ) :
-    g_A1_7 c1 s = c1 := by rfl
+    gA17 c1 s = c1 := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^1_7`. -/
-noncomputable def u_A1_7 (c1 _ y _ : ℝ) : ℝ :=
+noncomputable def uA17 (c1 _ y _ : ℝ) : ℝ :=
   c1 / y
 
 theorem u_A1_7_def (c1 x y t : ℝ) :
-    u_A1_7 c1 x y t = c1 / y := by rfl
+    uA17 c1 x y t = c1 / y := by rfl
 
-/-- `g_A1_7 c1` is a `C²` solution of `ode_A1_7` on `ℝ`. -/
+/-- `gA17 c1` is a `C²` solution of `odeA17` on `ℝ`. -/
 theorem isReducedODESolution_g_A1_7 (c1 : ℝ) :
-    IsReducedODESolution ode_A1_7 Set.univ (g_A1_7 c1) := by
+    IsReducedODESolution odeA17 Set.univ (gA17 c1) := by
   rw [isReducedODESolution_iff]
   refine ⟨isOpen_univ, fun _ _ ↦ contDiffAt_const, fun s _ ↦ ?_⟩
-  rw [ode_A1_7_def, show g_A1_7 c1 = fun _ ↦ c1 from rfl, deriv_const]
+  rw [ode_A1_7_def, show gA17 c1 = fun _ ↦ c1 from rfl, deriv_const]
 
-/-- `u_A1_7 c1` is a `C²` classical solution of the 2D Ricci flow PDE on `y > 0`. -/
+/-- `uA17 c1` is a `C²` classical solution of the 2D Ricci flow PDE on `y > 0`. -/
 theorem isRicciFlow2DSolution_u_A1_7 (c1 : ℝ) :
-    IsRicciFlow2DSolution { p : ℝ × ℝ × ℝ | 0 < p.2.1 } (u_A1_7 c1) := by
+    IsRicciFlow2DSolution { p : ℝ × ℝ × ℝ | 0 < p.2.1 } (uA17 c1) := by
   have hsol := table3_row7_solution (table4_A1_7_solution (isReducedODESolution_g_A1_7 c1))
   refine isRicciFlow2DSolution_of_set_eq hsol (by ext ⟨x, y, t⟩; simp) ?_
   intro ⟨x, y, t⟩ hy
@@ -670,37 +670,37 @@ theorem isRicciFlow2DSolution_u_A1_7 (c1 : ℝ) :
   field_simp [hy.ne']
 
 /-- Reduced ODE solution for `A^2_7`. -/
-noncomputable def g_A2_7 (c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA27 (c1 c2 s : ℝ) : ℝ :=
   (c1 * Real.exp (c1 * (s + c2))) / (-1 + Real.exp (c1 * (s + c2)))
 
 theorem g_A2_7_def (c1 c2 s : ℝ) :
-    g_A2_7 c1 c2 s =
+    gA27 c1 c2 s =
       (c1 * Real.exp (c1 * (s + c2))) / (-1 + Real.exp (c1 * (s + c2))) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^2_7`. -/
-noncomputable def u_A2_7 (c1 c2 x y t : ℝ) : ℝ :=
+noncomputable def uA27 (c1 c2 x y t : ℝ) : ℝ :=
   (c1 * Real.exp (c1 * (Real.log y - Real.log x + t + c2))) /
     (x * y * (-1 + Real.exp (c1 * (Real.log y - Real.log x + t + c2))))
 
 theorem u_A2_7_def (c1 c2 x y t : ℝ) :
-    u_A2_7 c1 c2 x y t =
+    uA27 c1 c2 x y t =
       (c1 * Real.exp (c1 * (Real.log y - Real.log x + t + c2))) /
         (x * y * (-1 + Real.exp (c1 * (Real.log y - Real.log x + t + c2)))) := by rfl
 
-/-- `g_A2_7 c1 c2` is a `C²` solution of `ode_A2_7` on its open domain. -/
+/-- `gA27 c1 c2` is a `C²` solution of `odeA27` on its open domain. -/
 theorem isReducedODESolution_g_A2_7 (c1 c2 : ℝ) :
-    IsReducedODESolution ode_A2_7
-      { s : ℝ | -1 + Real.exp (c1 * (s + c2)) ≠ 0 } (g_A2_7 c1 c2) :=
+    IsReducedODESolution odeA27
+      { s : ℝ | -1 + Real.exp (c1 * (s + c2)) ≠ 0 } (gA27 c1 c2) :=
   isReducedODESolution_logisticExp 1 (-1) 1 c1 c2 (by ext s; simp)
     (fun s ↦ by simp only [g_A2_7_def, logisticExp, one_mul])
     (fun s _ hid ↦ by rw [ode_A2_7_def]; linarith)
 
-/-- `u_A2_7 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
+/-- `uA27 c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
 theorem isRicciFlow2DSolution_u_A2_7 (c1 c2 : ℝ) :
     IsRicciFlow2DSolution
       { p : ℝ × ℝ × ℝ | 0 < p.1 ∧ 0 < p.2.1 ∧
         -1 + Real.exp (c1 * (Real.log p.2.1 - Real.log p.1 + p.2.2 + c2)) ≠ 0 }
-      (u_A2_7 c1 c2) := by
+      (uA27 c1 c2) := by
   have hsol := table3_row7_solution (table4_A2_7_solution (isReducedODESolution_g_A2_7 c1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol ?_ ?_
   · ext ⟨x, y, t⟩
@@ -716,100 +716,100 @@ theorem isRicciFlow2DSolution_u_A2_7 (c1 c2 : ℝ) :
 /-! ### Row 8: `A^1_8`, `A^2_8`, `A^3_8`, `A^4_8` -/
 
 /-- Reduced ODE solution for `A^1_8`. -/
-noncomputable def g_A1_8 (c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA18 (c1 c2 s : ℝ) : ℝ :=
   c2 * Real.exp (c1 * s)
 
 theorem g_A1_8_def (c1 c2 s : ℝ) :
-    g_A1_8 c1 c2 s = c2 * Real.exp (c1 * s) := by rfl
+    gA18 c1 c2 s = c2 * Real.exp (c1 * s) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^1_8`. -/
-noncomputable def u_A1_8 (a c1 c2 x y _ : ℝ) : ℝ :=
+noncomputable def uA18 (a c1 c2 x y _ : ℝ) : ℝ :=
   c2 * Real.exp (c1 * (y - a * x))
 
 theorem u_A1_8_def (a c1 c2 x y t : ℝ) :
-    u_A1_8 a c1 c2 x y t = c2 * Real.exp (c1 * (y - a * x)) := by rfl
+    uA18 a c1 c2 x y t = c2 * Real.exp (c1 * (y - a * x)) := by rfl
 
-/-- `g_A1_8 c1 c2` is a `C²` solution of `ode_A1_8` on `ℝ`. -/
+/-- `gA18 c1 c2` is a `C²` solution of `odeA18` on `ℝ`. -/
 theorem isReducedODESolution_g_A1_8 (c1 c2 : ℝ) :
-    IsReducedODESolution ode_A1_8 Set.univ (g_A1_8 c1 c2) := by
+    IsReducedODESolution odeA18 Set.univ (gA18 c1 c2) := by
   rw [isReducedODESolution_iff]
   refine ⟨isOpen_univ, fun s _ ↦ contDiffAt_const_mul_exp c1 c2 s, fun s _ ↦ ?_⟩
-  rw [ode_A1_8_def, show g_A1_8 c1 c2 = fun t ↦ c2 * Real.exp (c1 * t) from rfl,
+  rw [ode_A1_8_def, show gA18 c1 c2 = fun t ↦ c2 * Real.exp (c1 * t) from rfl,
     deriv_const_mul_exp, deriv2_const_mul_exp]
   ring
 
-/-- `u_A1_8 a c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on `ℝ³`. -/
+/-- `uA18 a c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on `ℝ³`. -/
 theorem isRicciFlow2DSolution_u_A1_8 (a c1 c2 : ℝ) :
-    IsRicciFlow2DSolution Set.univ (u_A1_8 a c1 c2) := by
+    IsRicciFlow2DSolution Set.univ (uA18 a c1 c2) := by
   have hsol := table3_row8_solution a (table4_A1_8_solution a (isReducedODESolution_g_A1_8 c1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol (by ext ⟨x, y, t⟩; simp) ?_
   intro ⟨x, y, t⟩ _
   rfl
 
 /-- Reduced ODE solution for `A^2_8`. -/
-def g_A2_8 (a c1 s : ℝ) : ℝ :=
+def gA28 (a c1 s : ℝ) : ℝ :=
   -2 * a * s + c1
 
 theorem g_A2_8_def (a c1 s : ℝ) :
-    g_A2_8 a c1 s = -2 * a * s + c1 := by rfl
+    gA28 a c1 s = -2 * a * s + c1 := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^2_8`. -/
-noncomputable def u_A2_8 (a c1 x y t : ℝ) : ℝ :=
+noncomputable def uA28 (a c1 x y t : ℝ) : ℝ :=
   (-2 * a * t + c1) / (y - a * x) ^ 2
 
 theorem u_A2_8_def (a c1 x y t : ℝ) :
-    u_A2_8 a c1 x y t = (-2 * a * t + c1) / (y - a * x) ^ 2 := by rfl
+    uA28 a c1 x y t = (-2 * a * t + c1) / (y - a * x) ^ 2 := by rfl
 
-/-- `g_A2_8 a c1` is a `C²` solution of `ode_A2_8 a` on `ℝ`. -/
+/-- `gA28 a c1` is a `C²` solution of `odeA28 a` on `ℝ`. -/
 theorem isReducedODESolution_g_A2_8 (a c1 : ℝ) :
-    IsReducedODESolution (ode_A2_8 a) Set.univ (g_A2_8 a c1) := by
+    IsReducedODESolution (odeA28 a) Set.univ (gA28 a c1) := by
   rw [isReducedODESolution_iff]
   refine ⟨isOpen_univ, fun s _ ↦ (contDiffAt_const.mul contDiffAt_id).add contDiffAt_const,
     fun s _ ↦ ?_⟩
   have hd : HasDerivAt (fun t : ℝ ↦ -2 * a * t + c1) (-2 * a) s := by
     simpa only [mul_one] using ((hasDerivAt_id' s).const_mul (-2 * a)).add_const c1
-  rw [ode_A2_8_def, show g_A2_8 a c1 = fun t ↦ -2 * a * t + c1 from rfl, hd.deriv]
+  rw [ode_A2_8_def, show gA28 a c1 = fun t ↦ -2 * a * t + c1 from rfl, hd.deriv]
   ring
 
-/-- `u_A2_8 a c1` is a `C²` classical solution of the 2D Ricci flow PDE on `y - a x ≠ 0`. -/
+/-- `uA28 a c1` is a `C²` classical solution of the 2D Ricci flow PDE on `y - a x ≠ 0`. -/
 theorem isRicciFlow2DSolution_u_A2_8 (a c1 : ℝ) :
-    IsRicciFlow2DSolution { p : ℝ × ℝ × ℝ | p.2.1 - a * p.1 ≠ 0 } (u_A2_8 a c1) := by
+    IsRicciFlow2DSolution { p : ℝ × ℝ × ℝ | p.2.1 - a * p.1 ≠ 0 } (uA28 a c1) := by
   have hsol := table3_row8_solution a (table4_A2_8_solution a (isReducedODESolution_g_A2_8 a c1))
   refine isRicciFlow2DSolution_of_set_eq hsol (by ext ⟨x, y, t⟩; simp) ?_
   intro ⟨x, y, t⟩ _
   rfl
 
 /-- Reduced ODE solution for `A^3_8`. -/
-noncomputable def g_A3_8 (a c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA38 (a c1 c2 s : ℝ) : ℝ :=
   (c1 * a * Real.exp (c1 * (s + c2))) / (-1 + Real.exp (c1 * (s + c2)))
 
 theorem g_A3_8_def (a c1 c2 s : ℝ) :
-    g_A3_8 a c1 c2 s =
+    gA38 a c1 c2 s =
       (c1 * a * Real.exp (c1 * (s + c2))) / (-1 + Real.exp (c1 * (s + c2))) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^3_8`. -/
-noncomputable def u_A3_8 (a c1 c2 x y t : ℝ) : ℝ :=
+noncomputable def uA38 (a c1 c2 x y t : ℝ) : ℝ :=
   (c1 * a * Real.exp (c1 * (a * x - y + t + c2))) /
     (-1 + Real.exp (c1 * (a * x - y + t + c2)))
 
 theorem u_A3_8_def (a c1 c2 x y t : ℝ) :
-    u_A3_8 a c1 c2 x y t =
+    uA38 a c1 c2 x y t =
       (c1 * a * Real.exp (c1 * (a * x - y + t + c2))) /
         (-1 + Real.exp (c1 * (a * x - y + t + c2))) := by rfl
 
-/-- `g_A3_8 a c1 c2` is a `C²` solution of `ode_A3_8 a` on its open domain. -/
+/-- `gA38 a c1 c2` is a `C²` solution of `odeA38 a` on its open domain. -/
 theorem isReducedODESolution_g_A3_8 (a c1 c2 : ℝ) :
-    IsReducedODESolution (ode_A3_8 a)
-      { s : ℝ | -1 + Real.exp (c1 * (s + c2)) ≠ 0 } (g_A3_8 a c1 c2) :=
+    IsReducedODESolution (odeA38 a)
+      { s : ℝ | -1 + Real.exp (c1 * (s + c2)) ≠ 0 } (gA38 a c1 c2) :=
   isReducedODESolution_logisticExp a (-1) 1 c1 c2 (by ext s; simp)
     (fun s ↦ by simp only [g_A3_8_def, logisticExp, one_mul]; ring)
     (fun s _ hid ↦ by rw [ode_A3_8_def]; linarith)
 
-/-- `u_A3_8 a c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
+/-- `uA38 a c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
 theorem isRicciFlow2DSolution_u_A3_8 (a c1 c2 : ℝ) :
     IsRicciFlow2DSolution
       { p : ℝ × ℝ × ℝ | -1 + Real.exp (c1 * (a * p.1 - p.2.1 + p.2.2 + c2)) ≠ 0 }
-      (u_A3_8 a c1 c2) := by
+      (uA38 a c1 c2) := by
   have hsol :=
     table3_row8_solution a (table4_A3_8_solution a (isReducedODESolution_g_A3_8 a c1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol ?_ ?_
@@ -822,31 +822,31 @@ theorem isRicciFlow2DSolution_u_A3_8 (a c1 c2 : ℝ) :
     rw [g_A3_8_def, u_A3_8_def, harg]
 
 /-- Reduced ODE solution for `A^4_8`. -/
-noncomputable def g_A4_8 (a c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA48 (a c1 c2 s : ℝ) : ℝ :=
   (-(c1 ^ 2) * a * Real.exp (c1 / s)) /
     (Real.exp (c1 / s) * (c1 - s) - s * a * c1 ^ 2 * c2)
 
 theorem g_A4_8_def (a c1 c2 s : ℝ) :
-    g_A4_8 a c1 c2 s =
+    gA48 a c1 c2 s =
       (-(c1 ^ 2) * a * Real.exp (c1 / s)) /
         (Real.exp (c1 / s) * (c1 - s) - s * a * c1 ^ 2 * c2) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^4_8`. -/
-noncomputable def u_A4_8 (a c1 c2 x y t : ℝ) : ℝ :=
+noncomputable def uA48 (a c1 c2 x y t : ℝ) : ℝ :=
   (-(c1 ^ 2) * a * Real.exp (c1 * (y - a * x) / t)) /
     (Real.exp (c1 * (y - a * x) / t) * (c1 * y - c1 * a * x - t) - c1 ^ 2 * c2 * a * t)
 
 theorem u_A4_8_def (a c1 c2 x y t : ℝ) :
-    u_A4_8 a c1 c2 x y t =
+    uA48 a c1 c2 x y t =
       (-(c1 ^ 2) * a * Real.exp (c1 * (y - a * x) / t)) /
         (Real.exp (c1 * (y - a * x) / t) * (c1 * y - c1 * a * x - t) - c1 ^ 2 * c2 * a * t) := by
   rfl
 
-/-- `g_A4_8 a c1 c2` is a `C²` solution of `ode_A4_8 a` on its open domain. -/
+/-- `gA48 a c1 c2` is a `C²` solution of `odeA48 a` on its open domain. -/
 theorem isReducedODESolution_g_A4_8 (a c1 c2 : ℝ) :
-    IsReducedODESolution (ode_A4_8 a)
+    IsReducedODESolution (odeA48 a)
       { s : ℝ | s ≠ 0 ∧ Real.exp (c1 / s) * (c1 - s) - s * a * c1 ^ 2 * c2 ≠ 0 }
-      (g_A4_8 a c1 c2) := by
+      (gA48 a c1 c2) := by
   set I : Set ℝ :=
     { s : ℝ | s ≠ 0 ∧ Real.exp (c1 / s) * (c1 - s) - s * a * c1 ^ 2 * c2 ≠ 0 }
   let K : ℝ := -(c1 ^ 2) * a
@@ -875,7 +875,7 @@ theorem isReducedODESolution_g_A4_8 (a c1 c2 : ℝ) :
     have := hh_mul s hs
     rw [hzero, zero_mul] at this
     exact hs.2 this.symm
-  have heq : ∀ s ∈ I, g_A4_8 a c1 c2 s = K / h s := fun s hs ↦ by
+  have heq : ∀ s ∈ I, gA48 a c1 c2 s = K / h s := fun s hs ↦ by
     have hexp : Real.exp (c1 / s) ≠ 0 := Real.exp_ne_zero _
     rw [g_A4_8_def, ← hh_mul s hs]
     dsimp only [K]
@@ -927,13 +927,13 @@ theorem isReducedODESolution_g_A4_8 (a c1 c2 : ℝ) :
     field_simp [hs0]
     ring
 
-/-- `u_A4_8 a c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
+/-- `uA48 a c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE on its open domain. -/
 theorem isRicciFlow2DSolution_u_A4_8 (a c1 c2 : ℝ) :
     IsRicciFlow2DSolution
       { p : ℝ × ℝ × ℝ | p.2.1 - a * p.1 ≠ 0 ∧ p.2.2 ≠ 0 ∧
         Real.exp (c1 * (p.2.1 - a * p.1) / p.2.2) * (c1 * p.2.1 - c1 * a * p.1 - p.2.2) -
           c1 ^ 2 * c2 * a * p.2.2 ≠ 0 }
-      (u_A4_8 a c1 c2) := by
+      (uA48 a c1 c2) := by
   have hsol :=
     table3_row8_solution a (table4_A4_8_solution a (isReducedODESolution_g_A4_8 a c1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol ?_ ?_
@@ -988,36 +988,36 @@ theorem isRicciFlow2DSolution_u_A4_8 (a c1 c2 : ℝ) :
 /-! ### Row 9: `A^1_9`, `A^2_9` -/
 
 /-- Reduced ODE solution for `A^1_9`. -/
-noncomputable def g_A1_9 (a c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA19 (a c1 c2 s : ℝ) : ℝ :=
   (c1 * Real.exp (c1 * (s + c2))) / (1 - a * Real.exp (c1 * (s + c2)))
 
 theorem g_A1_9_def (a c1 c2 s : ℝ) :
-    g_A1_9 a c1 c2 s =
+    gA19 a c1 c2 s =
       (c1 * Real.exp (c1 * (s + c2))) / (1 - a * Real.exp (c1 * (s + c2))) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^1_9`. -/
-noncomputable def u_A1_9 (a c1 c2 x y t : ℝ) : ℝ :=
+noncomputable def uA19 (a c1 c2 x y t : ℝ) : ℝ :=
   (c1 * Real.exp (c1 * (t - x - y / a + c2))) /
     (1 - a * Real.exp (c1 * (t - x - y / a + c2)))
 
 theorem u_A1_9_def (a c1 c2 x y t : ℝ) :
-    u_A1_9 a c1 c2 x y t =
+    uA19 a c1 c2 x y t =
       (c1 * Real.exp (c1 * (t - x - y / a + c2))) /
         (1 - a * Real.exp (c1 * (t - x - y / a + c2))) := by rfl
 
-/-- `g_A1_9 a c1 c2` is a `C²` solution of `ode_A1_9 a` on its open domain. -/
+/-- `gA19 a c1 c2` is a `C²` solution of `odeA19 a` on its open domain. -/
 theorem isReducedODESolution_g_A1_9 (a c1 c2 : ℝ) :
-    IsReducedODESolution (ode_A1_9 a)
-      { s : ℝ | 1 - a * Real.exp (c1 * (s + c2)) ≠ 0 } (g_A1_9 a c1 c2) :=
+    IsReducedODESolution (odeA19 a)
+      { s : ℝ | 1 - a * Real.exp (c1 * (s + c2)) ≠ 0 } (gA19 a c1 c2) :=
   isReducedODESolution_logisticExp 1 1 (-a) c1 c2 (by ext s; simp [sub_eq_add_neg])
     (fun s ↦ by simp only [g_A1_9_def, logisticExp, one_mul, neg_mul, ← sub_eq_add_neg])
     (fun s _ hid ↦ by rw [ode_A1_9_def]; linarith)
 
-/-- `u_A1_9 a c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE for `a ≠ 0`. -/
+/-- `uA19 a c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE for `a ≠ 0`. -/
 theorem isRicciFlow2DSolution_u_A1_9 {a : ℝ} (ha : a ≠ 0) (c1 c2 : ℝ) :
     IsRicciFlow2DSolution
       { p : ℝ × ℝ × ℝ | 1 - a * Real.exp (c1 * (p.2.2 - p.1 - p.2.1 / a + c2)) ≠ 0 }
-      (u_A1_9 a c1 c2) := by
+      (uA19 a c1 c2) := by
   have hsol :=
     table3_row9_solution ha (table4_A1_9_solution a (isReducedODESolution_g_A1_9 a c1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol ?_ ?_
@@ -1030,37 +1030,37 @@ theorem isRicciFlow2DSolution_u_A1_9 {a : ℝ} (ha : a ≠ 0) (c1 c2 : ℝ) :
     rw [g_A1_9_def, u_A1_9_def, harg]
 
 /-- Reduced ODE solution for `A^2_9`. -/
-noncomputable def g_A2_9 (a c1 c2 s : ℝ) : ℝ :=
+noncomputable def gA29 (a c1 c2 s : ℝ) : ℝ :=
   (c1 * Real.exp (c1 * (s + c2))) / (1 - a * Real.exp (c1 * (s + c2)))
 
 theorem g_A2_9_def (a c1 c2 s : ℝ) :
-    g_A2_9 a c1 c2 s =
+    gA29 a c1 c2 s =
       (c1 * Real.exp (c1 * (s + c2))) / (1 - a * Real.exp (c1 * (s + c2))) := by rfl
 
 /-- Exact 2D Ricci flow invariant solution for `A^2_9`. -/
-noncomputable def u_A2_9 (a c1 c2 x y t : ℝ) : ℝ :=
+noncomputable def uA29 (a c1 c2 x y t : ℝ) : ℝ :=
   (c1 * Real.exp (c1 * (t - Real.log x - y / a + c2))) /
     (x - a * x * Real.exp (c1 * (t - Real.log x - y / a + c2)))
 
 theorem u_A2_9_def (a c1 c2 x y t : ℝ) :
-    u_A2_9 a c1 c2 x y t =
+    uA29 a c1 c2 x y t =
       (c1 * Real.exp (c1 * (t - Real.log x - y / a + c2))) /
         (x - a * x * Real.exp (c1 * (t - Real.log x - y / a + c2))) := by rfl
 
-/-- `g_A2_9 a c1 c2` is a `C²` solution of `ode_A2_9 a` on its open domain. -/
+/-- `gA29 a c1 c2` is a `C²` solution of `odeA29 a` on its open domain. -/
 theorem isReducedODESolution_g_A2_9 (a c1 c2 : ℝ) :
-    IsReducedODESolution (ode_A2_9 a)
-      { s : ℝ | 1 - a * Real.exp (c1 * (s + c2)) ≠ 0 } (g_A2_9 a c1 c2) :=
+    IsReducedODESolution (odeA29 a)
+      { s : ℝ | 1 - a * Real.exp (c1 * (s + c2)) ≠ 0 } (gA29 a c1 c2) :=
   isReducedODESolution_logisticExp 1 1 (-a) c1 c2 (by ext s; simp [sub_eq_add_neg])
     (fun s ↦ by simp only [g_A2_9_def, logisticExp, one_mul, neg_mul, ← sub_eq_add_neg])
     (fun s _ hid ↦ by rw [ode_A2_9_def]; linarith)
 
-/-- `u_A2_9 a c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE for `a ≠ 0`. -/
+/-- `uA29 a c1 c2` is a `C²` classical solution of the 2D Ricci flow PDE for `a ≠ 0`. -/
 theorem isRicciFlow2DSolution_u_A2_9 {a : ℝ} (ha : a ≠ 0) (c1 c2 : ℝ) :
     IsRicciFlow2DSolution
       { p : ℝ × ℝ × ℝ | 0 < p.1 ∧
         1 - a * Real.exp (c1 * (p.2.2 - Real.log p.1 - p.2.1 / a + c2)) ≠ 0 }
-      (u_A2_9 a c1 c2) := by
+      (uA29 a c1 c2) := by
   have hsol :=
     table3_row9_solution ha (table4_A2_9_solution a (isReducedODESolution_g_A2_9 a c1 c2))
   refine isRicciFlow2DSolution_of_set_eq hsol ?_ ?_

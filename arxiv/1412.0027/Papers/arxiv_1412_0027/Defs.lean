@@ -112,7 +112,7 @@ theorem hasClosedDiskInterpolation_def {N : ℕ} (α : Fin N → ℂ) (n : Fin N
   rfl
 
 /-- Definitional characterization of `Papers.arxiv_1412_0027.HasClosedDiskInterpolation`. -/
-@[simp, grind =]
+@[grind =]
 theorem hasClosedDiskInterpolation_iff {N : ℕ} {α : Fin N → ℂ} {n : Fin N → ℕ}
     {c : ∀ i : Fin N, Fin (n i) → ℂ} {φ : ℂ → ℂ} :
     HasClosedDiskInterpolation α n c φ ↔
@@ -147,7 +147,7 @@ theorem hasDiskInterpolation_def {N : ℕ} (α : Fin N → ℂ) (n : Fin N → �
   rfl
 
 /-- Definitional characterization of `Papers.arxiv_1412_0027.HasDiskInterpolation`. -/
-@[simp, grind =]
+@[grind =]
 theorem hasDiskInterpolation_iff {N : ℕ} {α : Fin N → ℂ} {n : Fin N → ℕ}
     {c : ∀ i : Fin N, Fin (n i) → ℂ} {φ : ℂ → ℂ} :
     HasDiskInterpolation α n c φ ↔

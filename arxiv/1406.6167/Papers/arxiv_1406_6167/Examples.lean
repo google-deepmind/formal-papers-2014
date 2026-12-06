@@ -59,12 +59,12 @@ This module formalizes Section 5 (Simulation Studies) of Huiping Li and Weisheng
 ## Source correspondence & formalization notes
 
 - `Consensus_RHC_one_column.tex` (`arXiv:1406.6167v1`):
-  - Section 5 (`\label{Sec_simulation}`): Section 5.1 and Section 5.2 (see
-    `Papers/arxiv-1406.6167/README.md` `## Formalization Notes` for Section 5.2 eigenvalues
-    `{0, 3 / 2}` vs `1.5 ± j 0.5`).
+  - Section 5 (`Consensus_RHC_one_column.tex:552-645`): Section 5.1 and Section 5.2 (see
+    `README.md` `## Formalization Notes` for Section 5.2 eigenvalues `{0, 3 / 2}` vs
+    `1.5 ± j 0.5`).
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix ComplexOrder Matrix.Norms.L2Operator
 
@@ -156,7 +156,7 @@ section Example51
 
 /-- Benchmark 5-agent directed communication graph with edges `0 → {1, 4}`, `1 → {2}`, `2 → {3}`,
 `3 → {0, 2}`, `4 → {0, 1, 2}`. -/
-def example51Digraph : Digraph (Fin 5) where
+@[expose] def example51Digraph : Digraph (Fin 5) where
   Adj i j :=
     (i = 0 ∧ (j = 1 ∨ j = 4)) ∨
     (i = 1 ∧ j = 2) ∨
@@ -246,8 +246,8 @@ theorem example51_riccati_gap :
     (2 : ℝ) * 1 / (1 + 1 ^ 2 * riccati1D 2 1 2 6 1 2) = 90 / 287 := by
   norm_num [riccati1D_zero, riccati1D_succ]
 
-/-- Five-agent scalar multi-agent system (`x_i(k + 1) = 2 x_i(k) + u_i(k)` on `example51Digraph`,
-`q = 2, qN = 6, r = 1, r_i = d_i • r, N = 3`) achieves asymptotic consensus. -/
+/-- Section 5.1 (`Consensus_RHC_one_column.tex:554-591`): 5-agent 1D system
+(`x_i(k + 1) = 2 x_i(k) + u_i(k)`, `q = 2`, `qN = 6`, `r_i = d_i`, `N = 3`) reaches consensus. -/
 theorem example51_achievesConsensus :
     AchievesConsensus (rhcClosedLoopTraj example51Digraph
         ((2 : ℝ) • (1 : Matrix (Fin 1) (Fin 1) ℝ))
@@ -295,23 +295,23 @@ private lemma mat2Z_apply (a b c d : ℤ) (i j : Fin 2) :
   rfl
 
 /-- Benchmark 2D plant matrix `A = Matrix.of !![2, 0; 6/5, -1]`. -/
-noncomputable def example52A : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] noncomputable def example52A : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of fun i j ↦ if i = 0 then (if j = 0 then 2 else 0) else (if j = 0 then 6 / 5 else -1)
 
 /-- Benchmark 2D input matrix `B = [1; 1]`. -/
-noncomputable def example52B : Matrix (Fin 2) (Fin 1) ℝ :=
+@[expose] noncomputable def example52B : Matrix (Fin 2) (Fin 1) ℝ :=
   Matrix.of fun _ _ ↦ 1
 
 /-- Benchmark 2D stage state cost `Q = diag(2, 2)`. -/
-noncomputable def example52Q : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] noncomputable def example52Q : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of fun i j ↦ if i = j then 2 else 0
 
 /-- Benchmark 2D terminal state cost `QN = diag(15, 20)`. -/
-noncomputable def example52QN : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] noncomputable def example52QN : Matrix (Fin 2) (Fin 2) ℝ :=
   Matrix.of fun i j ↦ if i = 0 then (if j = 0 then 15 else 0) else (if j = 0 then 0 else 20)
 
 /-- Benchmark 2D input cost `R = 1`. -/
-noncomputable def example52R : Matrix (Fin 1) (Fin 1) ℝ := 1
+@[expose] noncomputable def example52R : Matrix (Fin 1) (Fin 1) ℝ := 1
 
 private lemma isControllable_finTwo_col (A : Matrix (Fin 2) (Fin 2) ℝ)
     (B : Matrix (Fin 2) (Fin 1) ℝ)
@@ -1140,10 +1140,9 @@ private lemma dotProduct_transpose_mul_smul_inv {n : Type*} [Fintype n]
   rw [h1, Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_smul, smul_eq_mul]
   simp only [dotProduct, Fin.sum_univ_one, sq]
 
-/-- On the 2D benchmark (`A = [[2, 0], [6/5, -1]]`, `B = [1; 1]`, `Q = 2 • 1`,
-`QN = diag(15, 20)`, `R = 1`, `N = 10`), the matrix-Stein test
-`Q - Zᵀ Z - ‖μ - 1‖² Δ₁ᵀ Π Δ₁ ≻ 0` of `sufficient_matrix_LTI_repaired` fails at `μ = 3 / 2`
-(whereas `col_sufficient_LTI_direct_consensus` succeeds). -/
+/-- Section 5.2 (`Consensus_RHC_one_column.tex:593-645`): for `A = [[2, 0], [6/5, -1]]`,
+`B = [1; 1]`, `Q = 2 • 1`, `QN = diag(15, 20)`, `R = 1`, `N = 10`, the matrix-Stein test
+`Q - Zᵀ Z - ‖μ - 1‖² Δ₁ᵀ Π Δ₁ ≻ 0` of `sufficient_matrix_LTI_repaired` fails at `μ = 3 / 2`. -/
 theorem example52_repaired_thm3_fails_at_three_halves :
     let P₁ := Matrix.riccatiIter example52A example52B example52Q example52R example52QN (10 - 1)
     let S := Matrix.lqrControlHessian example52B example52R P₁
@@ -1270,9 +1269,8 @@ theorem threeAgentBenchmark_normLaplacian_spectrum_mem_iff (μ : ℂ) :
     Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_pow, Polynomial.eval_sub,
     Polynomial.eval_X, Polynomial.eval_C, mul_eq_zero, sq_eq_zero_iff, sub_eq_zero]
 
-/-- Three-agent 2D benchmark system (`A = [[2, 0], [6/5, -1]]`, `B = [1; 1]`, `Q = 2 • 1`,
-`QN = diag(15, 20)`, `R = 1`, `N = 10` on `threeAgentBenchmarkDigraph`) achieves asymptotic
-consensus via `col_sufficient_LTI_direct_consensus` with `R_i = d_i • R`. -/
+/-- Section 5.2 (`Consensus_RHC_one_column.tex:593-645`): 3-agent 2D benchmark system on
+`threeAgentBenchmarkDigraph` achieves consensus via `col_sufficient_LTI_direct_consensus`. -/
 theorem example52_achievesConsensus :
     AchievesConsensus (rhcClosedLoopTraj threeAgentBenchmarkDigraph example52A example52B
         (fun _ ↦ example52Q) (fun _ ↦ example52QN)

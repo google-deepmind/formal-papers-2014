@@ -22,9 +22,9 @@ Gylterud, and Spivak, *Type theoretical databases* (`arXiv:1406.6268v1`, `databa
 
 ## Main declarations
 
-* **Dependent product & right Kan extension (Lemma 4, line 498)**: `XiElem`, `xiProd`, `xiProdVal`,
-  `xiProdCounit`, `isRightKanExtension_xiProd`, `lambdaXi`, `appXi`, `piProd`, `piProdIsoXiProd`,
-  `lambdaPi`, `appPi`, `piProdAttrEquiv`.
+* **Dependent product & right Kan extension (Lemma 4, line 498)**: `XiElem`, `xiProd`,
+  `isRelational_xiProd`, `xiProdVal`, `xiProdCounit`, `isRightKanExtension_xiProd`, `lambdaXi`,
+  `appXi`, `piProd`, `piProdIsoXiProd`, `lambdaPi`, `appPi`, `piProdAttrEquiv`.
 * **Repaired Lemma 5 / Lemma 9 & congruence**: `xiProdSubstIso`, `piProdSubstIso`,
   `xiProdSubstIso_lambdaXi`, `piProdSubstIso_lambdaPi`, `xiProdCong`, `piProdCong`,
   `xiProdCong_lambdaXi`, `xiProdCong_appXi`, `piProdCong_lambdaPi`, `piProdCong_appPi`.
@@ -37,7 +37,7 @@ Part 1 proof of Lemma 9, line 1286 prints `$\Pi_{J[f]}$` for `$\Xi_{J[f]}$` and 
 `$y \le fz$`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268
 
@@ -51,7 +51,8 @@ private theorem trm_app_comp {X : SimplicialSchema.{u}} {K₁ K₂ : RelCat X} (
 /-! ### 1. Dependent product `Ξ_J G` & `Π_J G`, Lemma 4, and Repaired Lemma 5 -/
 
 /-- Elements of the untuplified dependent product `(xiProd J G).obj.obj x`. -/
-@[reducible] def XiElem {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema J))
+@[expose, reducible]
+def XiElem {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema J))
     (x : X) : Type u :=
   {c : (y : {y : X // x ≤ y}) → (a : J.obj.obj y.1) → G.obj.obj (SchemaElem.mk' y.1 a) //
     ∀ {y z : X} (hxy : x ≤ y) (hyz : y ≤ z) (a : J.obj.obj y),
@@ -70,8 +71,10 @@ private theorem xiElem_map_eqToHom {X : SimplicialSchema.{u}} {J : RelCat X}
     G.obj.map (eqToHom (congrArg (SchemaElem.mk' y) hab)) (c.1 ⟨y, hxy⟩ a) = c.1 ⟨y, hxy⟩ b := by
   subst hab; simp
 
-/-- The untuplified dependent product instance `Ξ_J G : RelCat X`. -/
-def xiProd {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema J)) :
+/-- **Lemma 4** (`database-model.tex`, Section 2.3, lines 498–500): the untuplified dependent
+product instance `Ξ_J G : RelCat X`, constructed together with the proof that it is a relational
+instance. -/
+@[expose] def xiProd {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema J)) :
     RelCat X := RelCat.mk
     { obj := fun x ↦ FintypeCat.of (XiElem J G x)
       map := fun {x x'} f ↦ FintypeCat.homMk fun c ↦
@@ -95,8 +98,14 @@ def xiProd {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema
       exact (hmap c₁).trans (((xiElem_map_eqToHom hxb c₁ hval).trans
         (hsub.trans (xiElem_map_eqToHom hxb c₂ hval).symm)).trans (hmap c₂).symm))
 
+/-- **Lemma 4** (`database-model.tex`, Section 2.3, lines 498–500): `(xiProd J G).obj` is a
+relational instance. -/
+theorem isRelational_xiProd {X : SimplicialSchema.{u}} (J : RelCat X)
+    (G : RelCat (elementsSchema J)) : IsRelationalInstance (xiProd J G).obj :=
+  (xiProd J G).property
+
 /-- View an element of `(xiProd J G).obj.obj x` as a `XiElem J G x` and evaluate it. -/
-@[reducible] def xiProdVal {X : SimplicialSchema.{u}} {J : RelCat X}
+@[expose, reducible] def xiProdVal {X : SimplicialSchema.{u}} {J : RelCat X}
     {G : RelCat (elementsSchema J)} {x : X} (c : (xiProd J G).obj.obj x) (y : {y : X // x ≤ y})
     (a : J.obj.obj y.1) : G.obj.obj (SchemaElem.mk' y.1 a) := (show XiElem J G x from c).1 y a
 /-- Extensionality for elements of `(xiProd J G).obj.obj x`. -/
@@ -110,6 +119,7 @@ def xiProd {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema
     xiProdVal ((xiProd J G).obj.map f c) y a = xiProdVal c ⟨y.1, f.le.trans y.2⟩ a := rfl
 
 /-- Counit natural transformation `p* (Ξ_J G) ⟶ G`. -/
+@[expose]
 def xiProdCounit {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema J)) :
     (elementsProj J).toFunctor ⋙ (xiProd J G).obj ⟶ G.obj where
   app e := FintypeCat.homMk fun c ↦ xiProdVal c ⟨e.obj, le_rfl⟩ e.val
@@ -154,7 +164,7 @@ theorem isRightKanExtension_xiProd {X : SimplicialSchema.{u}} (J : RelCat X)
     rw [hnat]; exact hcomm
 
 /-- Dependent product introduction (`λ t : Trm (xiProd J G)`) from `t : Trm G`. -/
-def lambdaXi {X : SimplicialSchema.{u}} {J : RelCat X} {G : RelCat (elementsSchema J)}
+@[expose] def lambdaXi {X : SimplicialSchema.{u}} {J : RelCat X} {G : RelCat (elementsSchema J)}
     (t : Trm G) : Trm (xiProd J G) :=
   Trm.mk (fun _ ↦ (⟨fun y a ↦ t.app (SchemaElem.mk' y.1 a),
     fun _ hyz a ↦ t.naturality (leOfHom (schemaElemHom J hyz a))⟩ : XiElem J G _)) fun _ ↦ rfl
@@ -162,7 +172,7 @@ def lambdaXi {X : SimplicialSchema.{u}} {J : RelCat X} {G : RelCat (elementsSche
     {G : RelCat (elementsSchema J)} (t : Trm G) (x : X) (y : {y : X // x ≤ y})
     (a : J.obj.obj y.1) : xiProdVal ((lambdaXi t).app x) y a = t.app (SchemaElem.mk' y.1 a) := rfl
 /-- Dependent product elimination (`Ap_s : Trm G`) from `s : Trm (xiProd J G)`. -/
-def appXi {X : SimplicialSchema.{u}} {J : RelCat X} {G : RelCat (elementsSchema J)}
+@[expose] def appXi {X : SimplicialSchema.{u}} {J : RelCat X} {G : RelCat (elementsSchema J)}
     (s : Trm (xiProd J G)) : Trm G :=
   Trm.mk (fun e ↦ xiProdVal (s.app e.obj) ⟨e.obj, le_rfl⟩ e.val) fun {e₁ e₂} h ↦ by
     obtain ⟨hobj, hval⟩ := h; let c₁ : XiElem J G e₁.obj := s.app e₁.obj
@@ -180,19 +190,22 @@ def appXi {X : SimplicialSchema.{u}} {J : RelCat X} {G : RelCat (elementsSchema 
     {G : RelCat (elementsSchema J)} (t : Trm G) : appXi (lambdaXi t) = t := Trm.ext fun _ ↦ rfl
 
 /-- The tuplified dependent product instance `Π_J G := tuplify (Ξ_J G)`. -/
+@[expose]
 def piProd {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema J)) : RelCat X :=
   tuplify (xiProd J G)
 /-- Canonical isomorphism `piProd J G ≅ xiProd J G`. -/
-noncomputable def piProdIsoXiProd {X : SimplicialSchema.{u}} (J : RelCat X)
+@[expose] noncomputable def piProdIsoXiProd {X : SimplicialSchema.{u}} (J : RelCat X)
     (G : RelCat (elementsSchema J)) : piProd J G ≅ xiProd J G := (tuplifyIso (xiProd J G)).symm
 /-- Dependent product introduction for `piProd J G`. -/
-noncomputable def lambdaPi {X : SimplicialSchema.{u}} {J : RelCat X}
+@[expose] noncomputable def lambdaPi {X : SimplicialSchema.{u}} {J : RelCat X}
     {G : RelCat (elementsSchema J)} (t : Trm G) : Trm (piProd J G) :=
   lambdaXi t ≫ (piProdIsoXiProd J G).inv
 /-- Dependent product elimination for `piProd J G`. -/
-noncomputable def appPi {X : SimplicialSchema.{u}} {J : RelCat X}
+@[expose] noncomputable def appPi {X : SimplicialSchema.{u}} {J : RelCat X}
     {G : RelCat (elementsSchema J)} (s : Trm (piProd J G)) : Trm G :=
   appXi (s ≫ (piProdIsoXiProd J G).hom)
+/-- **Lemma 5(1)** (`database-model.tex`, Section 2.3, line 512;
+restated in Appendix Part 1 as **Lemma 9(1)**, line 1272): `Ap_{λ t} = t` for `piProd`. -/
 @[simp] theorem appPi_lambdaPi {X : SimplicialSchema.{u}} {J : RelCat X}
     {G : RelCat (elementsSchema J)} (t : Trm G) : appPi (lambdaPi t) = t := by
   have hassoc : ((lambdaXi t : Trm (xiProd J G)) ≫ (piProdIsoXiProd J G).inv : Trm (piProd J G)) ≫
@@ -202,8 +215,10 @@ noncomputable def appPi {X : SimplicialSchema.{u}} {J : RelCat X}
     (piProdIsoXiProd J G).hom) = t
   rw [hassoc, (piProdIsoXiProd J G).inv_hom_id]; exact appXi_lambdaXi t
 
-/-- **Repaired Lemma 5(2) (untuplified)**: canonical isomorphism for `xiProd` under
-substitution. -/
+/-- **Repaired Lemma 5(2) (untuplified)** (`database-model.tex`, Section 2.3, lines 509–536;
+restated in Appendix Part 1 as **Lemma 9(2)**, lines 1269–1295, Eq. (2) at line 1288):
+canonical isomorphism for `xiProd` under display substitution. -/
+@[expose]
 noncomputable def xiProdSubstIso {Z X : SimplicialSchema.{u}} {f : Z ⟶ X} (hf : IsDisplay f)
     (J : RelCat X) (G : RelCat (elementsSchema J)) :
     substInstance f (xiProd J G) ≅ xiProd (substInstance f J) (substInstance (liftHom f J) G) :=
@@ -279,18 +294,24 @@ noncomputable def xiProdSubstIso {Z X : SimplicialSchema.{u}} {f : Z ⟶ X} (hf 
     (a : J.obj.obj (f z'.1)) :
     xiProdVal ((xiProdSubstIso hf J G).hom.hom.app z c) z' a =
       xiProdVal c ⟨f z'.1, f.monotone z'.2⟩ a := rfl
-/-- **Repaired Lemma 5(2)**: canonical isomorphism for `piProd` under display substitution. -/
+/-- **Repaired Lemma 5(2)** (`database-model.tex`, Section 2.3, lines 509–536;
+restated in Appendix Part 1 as **Lemma 9(2)**, lines 1269–1295, Eq. (2) at line 1288):
+canonical isomorphism for `piProd` under display substitution. -/
+@[expose]
 noncomputable def piProdSubstIso {Z X : SimplicialSchema.{u}} {f : Z ⟶ X} (hf : IsDisplay f)
     (J : RelCat X) (G : RelCat (elementsSchema J)) :
     substInstance f (piProd J G) ≅
       piProd (substInstance f J) (substInstance (liftHom f J) G) :=
   substTuplifyIso hf (xiProd J G) ≪≫ tuplifyCong (xiProdSubstIso hf J G)
-/-- **Repaired Lemma 5(3) (untuplified)**: `(λ t)[f] = λ(t[f̃])` along `xiProdSubstIso`. -/
+/-- **Repaired Lemma 5(3) (untuplified)** (`database-model.tex`, lines 514, 1274, Eq. (2)):
+`(λ t)[f] = λ(t[f̃])` along `xiProdSubstIso`. -/
 theorem xiProdSubstIso_lambdaXi {Z X : SimplicialSchema.{u}} {f : Z ⟶ X} (hf : IsDisplay f)
     (J : RelCat X) (G : RelCat (elementsSchema J)) (t : Trm G) :
     substTrm f (lambdaXi t) ≫ (xiProdSubstIso hf J G).hom = lambdaXi (substTrm (liftHom f J) t) :=
   Trm.ext fun _ ↦ xiProd_ext fun _ _ _ ↦ rfl
-/-- **Repaired Lemma 5(3)**: `(λ t)[f] = λ(t[f̃])` along `piProdSubstIso`. -/
+/-- **Repaired Lemma 5(3)** (`database-model.tex`, Section 2.3, line 514;
+restated in Appendix Part 1 as **Lemma 9(3)**, line 1274, Eq. (2) at line 1288):
+`(λ t)[f] = λ(t[f̃])` along `piProdSubstIso`. -/
 theorem piProdSubstIso_lambdaPi {Z X : SimplicialSchema.{u}} {f : Z ⟶ X} (hf : IsDisplay f)
     (J : RelCat X) (G : RelCat (elementsSchema J)) (t : Trm G) :
     substTrm f (lambdaPi t) ≫ (piProdSubstIso hf J G).hom = lambdaPi (substTrm (liftHom f J) t) :=
@@ -298,7 +319,7 @@ theorem piProdSubstIso_lambdaPi {Z X : SimplicialSchema.{u}} {f : Z ⟶ X} (hf :
 
 /-- Equivalence between `(piProd J G).obj.obj A` at an attribute `A` and the dependent function
 space `(a : J.obj.obj A) → G.obj.obj (SchemaElem.mk' A a)`. -/
-noncomputable def piProdAttrEquiv {X : SimplicialSchema.{u}} (J : RelCat X)
+@[expose] noncomputable def piProdAttrEquiv {X : SimplicialSchema.{u}} (J : RelCat X)
     (G : RelCat (elementsSchema J)) {A : X} (hA : IsAttr X A) :
     (piProd J G).obj.obj A ≃ ((a : J.obj.obj A) → G.obj.obj (SchemaElem.mk' A a)) :=
   let mk'_eq : ∀ {w : X} (hw : w = A) (b : J.obj.obj w),
@@ -357,7 +378,7 @@ noncomputable def piProdAttrEquiv {X : SimplicialSchema.{u}} (J : RelCat X)
       xiProdVal ((piProdIsoXiProd J G).hom.hom.app A t) ⟨A, le_rfl⟩ a := rfl
 
 /-- Congruence isomorphism `xiProd J₁ G₁ ≅ xiProd J₂ G₂`. -/
-noncomputable def xiProdCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X}
+@[expose] noncomputable def xiProdCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X}
     {G₁ : RelCat (elementsSchema J₁)} {G₂ : RelCat (elementsSchema J₂)}
     (eJ : J₁ ≅ J₂) (eG : G₁ ≅ substInstance (elementsIso eJ).hom G₂) :
     xiProd J₁ G₁ ≅ xiProd J₂ G₂ := RelCat.isoMk <| NatIso.ofComponents
@@ -437,7 +458,7 @@ noncomputable def xiProdCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X}
         (eG.hom.hom.app (SchemaElem.mk' y.1 (eJ.inv.hom.app y.1 a₂))
           (xiProdVal c₁ y (eJ.inv.hom.app y.1 a₂))) := rfl
 /-- Congruence isomorphism `piProd J₁ G₁ ≅ piProd J₂ G₂`. -/
-noncomputable def piProdCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X}
+@[expose] noncomputable def piProdCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X}
     {G₁ : RelCat (elementsSchema J₁)} {G₂ : RelCat (elementsSchema J₂)}
     (eJ : J₁ ≅ J₂) (eG : G₁ ≅ substInstance (elementsIso eJ).hom G₂) :
     piProd J₁ G₁ ≅ piProd J₂ G₂ := tuplifyCong (xiProdCong eJ eG)

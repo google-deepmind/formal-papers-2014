@@ -1263,7 +1263,7 @@ private lemma exists_optimal_aqecc_III {p : ℕ} [Fact p.Prime] {F I : Type*} [F
   have hd₂_eq : (C₂ : Set (Fin n → F)).hammingMinDist = n - Module.finrank F C₂ + 1 := by
     rw [hd₂, hdim₂]
     omega
-  obtain ⟨hdz, hdx, hopt⟩ := hermitianCSS_mds_exact_parameters q hq hlt hd₂_eq hd₁_eq
+  obtain ⟨hdz, hdx, hopt⟩ := hermitianCSS_mds_exact_parameters q hq hlt.le hd₂_eq hd₁_eq
   have hdz_val : asymDistZ q hq C₂ C₁ = 2 * s + 2 := by
     rw [hdz, hdim₁]
     omega
@@ -1275,7 +1275,7 @@ private lemma exists_optimal_aqecc_III {p : ℕ} [Fact p.Prime] {F I : Type*} [F
     omega
   rw [hdz_val, hdx_val, hk_val] at hopt
   refine ⟨hermitianCSSCodeSubspace α β q hq C₂ C₁, ?_, hopt⟩
-  have hcode := hermitianCSS_isAsymmetricQuantumCode hαβ hq hlt
+  have hcode := hermitianCSS_isAsymmetricQuantumCode hαβ hq hlt.le
   rwa [hdz_val, hdx_val, hk_val] at hcode
 
 /-- **Theorem 4.14 (`main.tex:322`) and Remark (`main.tex:332`)**: for `q = 20 * m + 3` or

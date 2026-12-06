@@ -41,37 +41,39 @@ axioms:
 
 ## Main declarations
 
-- `Papers.«arxiv-1402.4602».quarterIcc`, `Papers.«arxiv-1402.4602».halfIcc`,
-  `Papers.«arxiv-1402.4602».midpointBoundary`, `Papers.«arxiv-1402.4602».midpointStraightLinePath`,
-  `Papers.«arxiv-1402.4602».midpointMountainPassPaths`
-- `Papers.«arxiv-1402.4602».pathInfimum`, `Papers.«arxiv-1402.4602».midpointSupInfLevel`,
-  `Papers.«arxiv-1402.4602».midpointInfMaxLevel`
-- `Papers.«arxiv-1402.4602».exists_approx_critical_midpointInfMaxLevel`,
-  `Papers.«arxiv-1402.4602».exists_approx_critical_midpointSupInfLevel`,
-  `Papers.«arxiv-1402.4602».new_mountain_pass_theorem`,
-  `Papers.«arxiv-1402.4602».new_mountain_pass_critical_points`,
-  `Papers.«arxiv-1402.4602».exists_critical_points_of_double_sphere_barrier`
-- `Papers.«arxiv-1402.4602».doubleBarrierPotential`,
-  `Papers.«arxiv-1402.4602».doubleBarrierEndpoint`,
-  `Papers.«arxiv-1402.4602».exists_critical_points_doubleBarrierPotential`
+- `Papers.arxiv_1402_4602.quarterIcc`, `Papers.arxiv_1402_4602.halfIcc`,
+  `Papers.arxiv_1402_4602.midpointBoundary`, `Papers.arxiv_1402_4602.midpointStraightLinePath`,
+  `Papers.arxiv_1402_4602.midpointMountainPassPaths`
+- `Papers.arxiv_1402_4602.pathInfimum`, `Papers.arxiv_1402_4602.midpointSupInfLevel`,
+  `Papers.arxiv_1402_4602.midpointInfMaxLevel`
+- `Papers.arxiv_1402_4602.exists_approx_critical_midpointInfMaxLevel`,
+  `Papers.arxiv_1402_4602.exists_approx_critical_midpointSupInfLevel`,
+  `Papers.arxiv_1402_4602.new_mountain_pass_theorem`,
+  `Papers.arxiv_1402_4602.new_mountain_pass_critical_points`,
+  `Papers.arxiv_1402_4602.exists_critical_points_of_double_sphere_barrier`
+- `Papers.arxiv_1402_4602.doubleBarrierPotential`,
+  `Papers.arxiv_1402_4602.doubleBarrierEndpoint`,
+  `Papers.arxiv_1402_4602.exists_critical_points_doubleBarrierPotential`
 
 ## Source correspondence
 
 Corresponds to `main.tex`:
-- Section 4 and Remark 4.1: `midpointBoundary`, `midpointMountainPassPaths`, `midpointSupInfLevel`,
-  `midpointInfMaxLevel`
-- Section 4 and Remark 4.2 (repaired): `exists_approx_critical_midpointInfMaxLevel`,
-  `exists_approx_critical_midpointSupInfLevel`, `new_mountain_pass_theorem`
-- Remark 4.4 (repaired): `new_mountain_pass_critical_points`,
+- Section 4 (`main.tex:276–284`) and Remark 4.1 (`main.tex:510–532`): `midpointBoundary`,
+  `midpointMountainPassPaths`, `midpointSupInfLevel`, `midpointInfMaxLevel`
+- Section 4 (`main.tex:269–297`, repaired) and Remark 4.2 (`main.tex:533–545`):
+  `exists_approx_critical_midpointInfMaxLevel`, `exists_approx_critical_midpointSupInfLevel`,
+  `new_mountain_pass_theorem`
+- Section 4, Remark 4.4 (`main.tex:555–559`, repaired): `new_mountain_pass_critical_points`,
   `exists_critical_points_of_double_sphere_barrier`
 
-In Section 4 and Remark 4.2 of `main.tex`, the literal hypotheses `φ(0) = c_1` and `φ(e) = c_2`
-allow `0` and `e` to lie inside the deformation strip around `c_1` or `c_2`, invalidating the
-boundary-fixing step `η(0) = 0`, `η(e) = e`, and are inconsistent with non-criticality of `0` and
-`e`. Here those hypotheses are repaired via strict minimax separation `c_1 < min (φ 0) (φ e)` and
-`c_2 > max (φ 0) (φ e)` (which follow from double-sphere barriers separating `0` and `e`), so `0`
-and `e` remain outside the deformation bands and the critical points attained under `(PS)_{c_1}`
-and `(PS)_{c_2}` are distinct from `0` and `e`. See `README.md#formalization-notes`.
+In Section 4 (`main.tex:269–297`) and Remark 4.2 (`main.tex:533–545`), the literal hypotheses
+`φ(0) = c_1` and `φ(e) = c_2` allow `0` and `e` to lie inside the deformation strip around `c_1`
+or `c_2`, invalidating the boundary-fixing step `η(0) = 0`, `η(e) = e`, and are inconsistent with
+non-criticality of `0` and `e`. Here those hypotheses are repaired via strict minimax separation
+`c_1 < min (φ 0) (φ e)` and `c_2 > max (φ 0) (φ e)` (which follow from double-sphere barriers
+separating `0` and `e`), so `0` and `e` remain outside the deformation bands and the critical points
+attained under `(PS)_{c_1}` and `(PS)_{c_2}` are distinct from `0` and `e`. See
+`README.md#formalization-notes`.
 -/
 
 public section
@@ -523,9 +525,10 @@ theorem exists_approx_critical_midpointSupInfLevel {X : Type*} [NormedAddCommGro
     rw [fderiv_neg, norm_neg]
   exact ⟨u, by linarith, by linarith, hdf_eq ▸ hdf⟩
 
-/-- Repaired New Mountain Pass Theorem: under strict minimax separation
-`midpointSupInfLevel φ e < min (φ 0) (φ e)` and `max (φ 0) (φ e) < midpointInfMaxLevel φ e`,
-for every `ε > 0` there exist approximate critical points `u₁` near `c₁` and `u₂` near `c₂`. -/
+/-- Repaired New Mountain Pass Theorem (Section 4, `main.tex:269–297`, and Remark 4.2,
+`main.tex:533–545`): under strict minimax separation `midpointSupInfLevel φ e < min (φ 0) (φ e)`
+and `max (φ 0) (φ e) < midpointInfMaxLevel φ e`, for every `ε > 0` there exist approximate
+critical points `u₁` near `c₁` and `u₂` near `c₂`. -/
 theorem new_mountain_pass_theorem {X : Type*} [NormedAddCommGroup X]
     [InnerProductSpace ℝ X] [CompleteSpace X] {φ : X → ℝ} (hφ : ContDiff ℝ 2 φ) {e : X}
     (hc₁ : midpointSupInfLevel φ e < min (φ 0) (φ e))
@@ -574,9 +577,9 @@ private lemma exists_critical_point_of_approx {X : Type*} [NormedAddCommGroup X]
     (((hφ1.continuous_fderiv one_ne_zero).norm.tendsto x₀).comp hlim) hsub.tendsto_norm_fderiv
   exact ⟨x₀, hφx, norm_eq_zero.mp hdf_zero⟩
 
-/-- Under strict minimax separation and the Palais--Smale conditions at `c₁` and `c₂`, `φ` attains
-two distinct critical points `u₁` and `u₂` at levels `c₁` and `c₂`, both distinct from `0` and
-`e`. -/
+/-- Under strict minimax separation and the Palais--Smale conditions at `c₁` and `c₂` (repaired
+Section 4, Remark 4.4, `main.tex:555–559`), `φ` attains two distinct critical points `u₁` and `u₂`
+at levels `c₁` and `c₂`, both distinct from `0` and `e`. -/
 theorem new_mountain_pass_critical_points {X : Type*} [NormedAddCommGroup X]
     [InnerProductSpace ℝ X] [CompleteSpace X] {φ : X → ℝ} (hφ : ContDiff ℝ 2 φ) {e : X}
     (hc₁ : midpointSupInfLevel φ e < min (φ 0) (φ e))
@@ -591,13 +594,13 @@ theorem new_mountain_pass_critical_points {X : Type*} [NormedAddCommGroup X]
     (fun hε ↦ exists_approx_critical_midpointSupInfLevel hφ hc₁ hε)
   obtain ⟨u₂, hφ₂, hdf₂⟩ := exists_critical_point_of_approx hφ hps₂
     (fun hε ↦ exists_approx_critical_midpointInfMaxLevel hφ hc₂ hε)
-  have h₁0 : u₁ ≠ 0 := by
+  have h₁₀ : u₁ ≠ 0 := by
     intro h0
     linarith [h0 ▸ hφ₁, min_le_left (φ 0) (φ e)]
   have h₁e : u₁ ≠ e := by
     intro he
     linarith [he ▸ hφ₁, min_le_right (φ 0) (φ e)]
-  have h₂0 : u₂ ≠ 0 := by
+  have h₂₀ : u₂ ≠ 0 := by
     intro h0
     linarith [h0 ▸ hφ₂, le_max_left (φ 0) (φ e)]
   have h₂e : u₂ ≠ e := by
@@ -606,12 +609,13 @@ theorem new_mountain_pass_critical_points {X : Type*} [NormedAddCommGroup X]
   have h₁₂ : u₁ ≠ u₂ := by
     intro h12
     linarith [h12 ▸ hφ₁, hφ₂, min_le_max (a := φ 0) (b := φ e)]
-  exact ⟨u₁, u₂, h₁0, h₁e, hφ₁, hdf₁, h₂0, h₂e, hφ₂, hdf₂, h₁₂⟩
+  exact ⟨u₁, u₂, h₁₀, h₁e, hφ₁, hdf₁, h₂₀, h₂e, hφ₂, hdf₂, h₁₂⟩
 
-/-- Double-sphere barrier criterion: an upper barrier `φ ≤ a < min (φ 0) (φ e)` on `{‖u‖ = r₁}`
-and a lower barrier `max (φ 0) (φ e) < b ≤ φ` on `{‖u‖ = r₂}` (`0 ≤ r₁, r₂ ≤ ‖e‖`) imply strict
-minimax separation `c₁ < min (φ 0) (φ e)` and `max (φ 0) (φ e) < c₂` and yield two distinct
-critical points attaining `c₁` and `c₂` away from `0` and `e`. -/
+/-- Double-sphere barrier criterion (repaired Section 4, Remark 4.4, `main.tex:555–559`): an upper
+barrier `φ ≤ a < min (φ 0) (φ e)` on `{‖u‖ = r₁}` and a lower barrier
+`max (φ 0) (φ e) < b ≤ φ` on `{‖u‖ = r₂}` (`0 ≤ r₁, r₂ ≤ ‖e‖`) imply strict minimax separation
+`c₁ < min (φ 0) (φ e)` and `max (φ 0) (φ e) < c₂` and yield two distinct critical points
+attaining `c₁` and `c₂` away from `0` and `e`. -/
 theorem exists_critical_points_of_double_sphere_barrier {X : Type*} [NormedAddCommGroup X]
     [InnerProductSpace ℝ X] [CompleteSpace X] {φ : X → ℝ} (hφ : ContDiff ℝ 2 φ) {e : X}
     {r₁ r₂ a b : ℝ} (hr₁₀ : 0 ≤ r₁) (hr₁e : r₁ ≤ ‖e‖) (ha : a < min (φ 0) (φ e))

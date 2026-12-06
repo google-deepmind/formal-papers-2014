@@ -20,12 +20,12 @@ sharp repaired theorems, documenting statement discrepancies in Forssell, Gylter
 
 ## Main declarations
 
-* **Simplicial face identity (`\label{simplicia-identity}`)**:
+* **Simplicial face identity (lines 236, 1085–1088, 1678–1681)**:
   `erratum_simplicial_identity_counterexample`, `erratum_simplicial_identity_repaired`.
-* **Display maps and tuple-form pullback (`\label{Lemma: display is tuple preserving}`)**:
+* **Display maps and tuple-form pullback (Lemma 3 / Lemma 8)**:
   `swapDelta1`, `isDisplay_swapDelta1`, `literalSwapInstance`, `erratum_lemma3_swap_counterexample`,
   `simplexAttrNums`, `erratum_lemma3_domain_counterexample`, `erratum_lemma3_repaired`.
-* **Dependent product substitution (`\label{Lemma: Pi regler}`, `\label{theorem:soundness}`)**:
+* **Dependent product substitution (Lemma 5 / Lemma 9 & Theorem 1)**:
   `piWitnessFiber`, `piWitnessTrm`, `piSubstLhsSet`, `piSubstRhsSet`,
   `erratum_pi_subst_strict_eq_counterexample`, `erratum_pi_subst_repaired`.
 * **Empty-subset condition and `0` vs `1` context extension**:
@@ -33,21 +33,21 @@ sharp repaired theorems, documenting statement discrepancies in Forssell, Gylter
 
 ## Source correspondence
 
-* §2.1 line 236, §3.6 lines 1075–1088 (`\label{simplicia-identity}`), Appendix Part 2 lines
+* §2.1 line 236, §3.6 lines 1075–1088, Appendix Part 2 lines
   1668–1681: `erratum_simplicial_identity_counterexample`, `erratum_simplicial_identity_repaired`.
-* §2.3 lines 471–481 (`\label{Lemma: display is tuple preserving}`), Appendix Part 1 lines
+* §2.3 lines 471–481 (Lemma 3), Appendix Part 1 lines
   1261–1266: `swapDelta1`, `isDisplay_swapDelta1`, `literalSwapInstance`,
   `erratum_lemma3_swap_counterexample`, `erratum_lemma3_domain_counterexample`,
   `erratum_lemma3_repaired`.
-* §2.3 lines 488–536 (`\label{Lemma: Pi regler}`), §3.4 lines 920–923, §3.7 lines 1104–1110
-  (`\label{theorem:soundness}`), Appendix Part 1 lines 1269–1296, Appendix Part 2 lines 1513–1516:
+* §2.3 lines 488–536 (Lemma 5), §3.4 lines 920–923, §3.7 lines 1104–1110
+  (Theorem 1), Appendix Part 1 lines 1269–1296 (Lemma 9), Appendix Part 2 lines 1513–1516:
   `piWitnessFiber`, `erratum_pi_subst_strict_eq_counterexample`, `erratum_pi_subst_repaired`.
-* §2.1 line 216 (`\label{Item: simplicial set}`) and §3.5 line 1066 / Appendix Part 2 line 1659
+* §2.1 line 216 (Definition 1(3)) and §3.5 line 1066 / Appendix Part 2 line 1659
   (`1-elimination`): `erratum_empty_subset_simplicial_complex`, `erratum_zero_vs_one_elements_ne`.
 
 ## Formalization Notes
 
-1. **Cosimplicial identity (`\label{simplicia-identity}`)**: $d^{n+1}_i \circ d^n_j =
+1. **Cosimplicial identity (lines 236, 1085–1088, 1678–1681)**: $d^{n+1}_i \circ d^n_j =
    d^{n+1}_{j-1} \circ d^n_i$ fails at $n = 0, i = 0, j = 1$ (`{1} ≠ {2}`); repaired as
    $d^{n+1}_j \circ d^n_i = d^{n+1}_i \circ d^n_{j-1}$.
 2. **Display pullback (Lemma 3 / Appendix Part 1 Lemma 8)**: `swapDelta1` breaks literal
@@ -61,7 +61,7 @@ sharp repaired theorems, documenting statement discrepancies in Forssell, Gylter
    `1-elimination` writes $\Gamma.0$ instead of $\Gamma.1$.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268.Errata
 open Papers.arxiv_1406_6268 CategoryTheory
@@ -96,15 +96,15 @@ theorem erratum_simplicial_identity_repaired {n i j : ℕ} (hij : i < j) (hjn : 
 /-! ### 2. Erratum 2: Display maps and literal tuple-form pullback -/
 
 /-- Attribute `{0}` of `simplexSchema 1`. -/
-def v0Delta1 : simplexSchema 1 := ⟨{0}, Finset.singleton_nonempty 0⟩
+@[expose] def v0Delta1 : simplexSchema 1 := ⟨{0}, Finset.singleton_nonempty 0⟩
 /-- Definitional equation for `v0Delta1`. -/
 theorem v0Delta1_def : v0Delta1 = ⟨{0}, Finset.singleton_nonempty 0⟩ := rfl
 /-- Attribute `{1}` of `simplexSchema 1`. -/
-def v1Delta1 : simplexSchema 1 := ⟨{1}, Finset.singleton_nonempty 1⟩
+@[expose] def v1Delta1 : simplexSchema 1 := ⟨{1}, Finset.singleton_nonempty 1⟩
 /-- Definitional equation for `v1Delta1`. -/
 theorem v1Delta1_def : v1Delta1 = ⟨{1}, Finset.singleton_nonempty 1⟩ := rfl
 /-- Binary relation `{0, 1}` of `simplexSchema 1`. -/
-def edgeDelta1 : simplexSchema 1 := ⟨{0, 1}, Finset.insert_nonempty 0 {1}⟩
+@[expose] def edgeDelta1 : simplexSchema 1 := ⟨{0, 1}, Finset.insert_nonempty 0 {1}⟩
 /-- Definitional equation for `edgeDelta1`. -/
 theorem edgeDelta1_def : edgeDelta1 = ⟨{0, 1}, Finset.insert_nonempty 0 {1}⟩ := rfl
 /-- `v0Delta1` is an attribute of `simplexSchema 1`. -/
@@ -115,14 +115,14 @@ theorem isAttr_v1Delta1 : IsAttr (simplexSchema 1) v1Delta1 := isAttr_simplexSch
 theorem edgeDelta1_le (s : simplexSchema 1) : edgeDelta1 ≤ s := by
   rw [simplexSchema_le_iff]; intro i _; fin_cases i <;> simp [edgeDelta1_def]
 /-- Attribute `{0}` viewed in `attrs (simplexSchema 1) edgeDelta1`. -/
-@[reducible] def v0EdgeAttr : attrs (simplexSchema 1) edgeDelta1 :=
+@[expose, reducible] def v0EdgeAttr : attrs (simplexSchema 1) edgeDelta1 :=
   ⟨v0Delta1, mem_attrs.mpr ⟨isAttr_v0Delta1, edgeDelta1_le v0Delta1⟩⟩
 /-- Attribute `{1}` viewed in `attrs (simplexSchema 1) edgeDelta1`. -/
-@[reducible] def v1EdgeAttr : attrs (simplexSchema 1) edgeDelta1 :=
+@[expose, reducible] def v1EdgeAttr : attrs (simplexSchema 1) edgeDelta1 :=
   ⟨v1Delta1, mem_attrs.mpr ⟨isAttr_v1Delta1, edgeDelta1_le v1Delta1⟩⟩
 
 /-- Automorphism of `simplexSchema 1` swapping `{0} ↔ {1}` while fixing `{0, 1}`. -/
-def swapDelta1 : simplexSchema 1 ⟶ simplexSchema 1 where
+@[expose] def swapDelta1 : simplexSchema 1 ⟶ simplexSchema 1 where
   toFun s := ⟨s.1.image (Equiv.swap (0 : Fin 2) 1), s.2.image _⟩
   monotone' _ _ h := Finset.image_subset_image h
   map_attrs' s := by
@@ -153,7 +153,7 @@ theorem swapDelta1_def (s : simplexSchema 1) :
 @[simp] theorem swapDelta1_edgeDelta1 : swapDelta1 edgeDelta1 = edgeDelta1 := by
   apply Subtype.ext; rw [swapDelta1_apply_val, edgeDelta1_def]; decide
 /-- Bundled automorphism `simplexSchema 1 ≅ simplexSchema 1` induced by `swapDelta1`. -/
-def swapDelta1Iso : simplexSchema 1 ≅ simplexSchema 1 where
+@[expose] def swapDelta1Iso : simplexSchema 1 ≅ simplexSchema 1 where
   hom := swapDelta1; inv := swapDelta1
   hom_inv_id := swapDelta1_comp_swapDelta1; inv_hom_id := swapDelta1_comp_swapDelta1
 /-- The vertex-swapping morphism `swapDelta1` is a display morphism. -/
@@ -183,7 +183,7 @@ theorem eq_of_le_of_card_beq_false {s t : simplexSchema 1} (hst : s ≤ t)
     (hs : (s.1.card == 2) = false) : s = t :=
   le_antisymm hst ((isAttr_iff_isMax.mp (isAttr_of_card_beq_two_false hs)) hst)
 /-- Asymmetric attribute-indexed Boolean function on `attrs (simplexSchema 1) edgeDelta1`. -/
-def asymmetricEdgeRow (A : attrs (simplexSchema 1) edgeDelta1) : Bool :=
+@[expose] def asymmetricEdgeRow (A : attrs (simplexSchema 1) edgeDelta1) : Bool :=
   decide ((1 : Fin 2) ∈ A.1.1)
 /-- Definitional equation for `asymmetricEdgeRow`. -/
 theorem asymmetricEdgeRow_def (A : attrs (simplexSchema 1) edgeDelta1) :
@@ -196,12 +196,12 @@ instance instUniqueAsymmetricRowSubtype :
   default := ⟨asymmetricEdgeRow, rfl⟩; uniq t := Subtype.ext t.2
 
 /-- Carrier family placing `R` at `{0, 1}` (`true`) and `Bool` at attributes (`false`). -/
-@[reducible] def Delta1Carrier (R : Type) : Bool → Type | true => R | false => Bool
+@[expose, reducible] def Delta1Carrier (R : Type) : Bool → Type | true => R | false => Bool
 /-- Finiteness of `Delta1Carrier R b` for every finite `R` and `b : Bool`. -/
 instance instFiniteDelta1Carrier (R : Type) [Finite R] : ∀ b : Bool, Finite (Delta1Carrier R b)
   | true => inferInstance | false => inferInstance
 /-- Projection map on `Delta1Carrier R` determined by attribute projections `proj`. -/
-def delta1CarrierMap {R : Type} (proj : attrs (simplexSchema 1) edgeDelta1 → R → Bool)
+@[expose] def delta1CarrierMap {R : Type} (proj : attrs (simplexSchema 1) edgeDelta1 → R → Bool)
     {s t : simplexSchema 1} (hst : s ≤ t) : ∀ (bs bt : Bool), (s.1.card == 2) = bs →
       (t.1.card == 2) = bt → Delta1Carrier R bs → Delta1Carrier R bt
   | true, true, _, _, r => r
@@ -234,11 +234,11 @@ theorem delta1Carrier_sep {R : Type} [Subsingleton R]
   | true, _, a, b, _ => Subsingleton.elim a b
   | false, hs, _, _, hab => hab (isAttr_of_card_beq_two_false hs)
 /-- Read off the `Bool` value of `Delta1Carrier R b` when `b = false`. -/
-def delta1CarrierToBool : ∀ {R : Type} {b : Bool}, b = false → Delta1Carrier R b → Bool
+@[expose] def delta1CarrierToBool : ∀ {R : Type} {b : Bool}, b = false → Delta1Carrier R b → Bool
   | _, false, _, x => x
 /-- Construct a relational instance on `simplexSchema 1` with `Bool` at attributes and `R` at
 `{0, 1}`. -/
-def mkDelta1Instance (R : Type) [Finite R] [Subsingleton R]
+@[expose] def mkDelta1Instance (R : Type) [Finite R] [Subsingleton R]
     (proj : attrs (simplexSchema 1) edgeDelta1 → R → Bool) : RelCat (simplexSchema 1) :=
   RelCat.mk
     { obj := fun s ↦ FintypeCat.of (Delta1Carrier R (s.1.card == 2))
@@ -251,7 +251,7 @@ def mkDelta1Instance (R : Type) [Finite R] [Subsingleton R]
     (fun s a b hab ↦ delta1Carrier_sep proj (s.1.card == 2) rfl a b fun hs ↦ hab s hs le_rfl)
 
 /-- Relational instance on `simplexSchema 1` literally in attribute-evaluation tuple form. -/
-def literalSwapInstance : RelCat (simplexSchema 1) :=
+@[expose] def literalSwapInstance : RelCat (simplexSchema 1) :=
   mkDelta1Instance {t : (A : attrs (simplexSchema 1) edgeDelta1) → Bool // t = asymmetricEdgeRow}
     fun A r ↦ r.1 A
 
@@ -279,7 +279,7 @@ theorem erratum_lemma3_swap_counterexample :
     exact ⟨⟨asymmetricEdgeRow, rfl⟩, hv, rfl, fun hEq ↦ Bool.noConfusion (hv.symm.trans hEq)⟩
 
 /-- Set of natural-number attribute indices appearing in `attrs (simplexSchema n) s`. -/
-def simplexAttrNums {n : ℕ} (s : simplexSchema n) : Set ℕ :=
+@[expose] def simplexAttrNums {n : ℕ} (s : simplexSchema n) : Set ℕ :=
   {k : ℕ | ∃ A ∈ attrs (simplexSchema n) s, ∃ i : Fin (n + 1), A.1 = {i} ∧ i.val = k}
 /-- Definitional equation for `simplexAttrNums`. -/
 theorem simplexAttrNums_def {n : ℕ} (s : simplexSchema n) :
@@ -330,14 +330,14 @@ theorem erratum_lemma3_repaired {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) :
 
 /-- Relational instance `G` on `elementsSchema (terminalInstance (simplexSchema 1))` with
 `G(⟨{0}, ()⟩) = Bool`, `G(⟨{1}, ()⟩) = Bool`, and `G(⟨{0, 1}, ()⟩) = PUnit`. -/
-def piWitnessFiber : RelCat (elementsSchema (terminalInstance (simplexSchema 1))) :=
+@[expose] def piWitnessFiber : RelCat (elementsSchema (terminalInstance (simplexSchema 1))) :=
   substInstance (elementsProj (terminalInstance (simplexSchema 1)))
     (mkDelta1Instance PUnit fun A _ ↦ asymmetricEdgeRow A)
 /-- Component helper for `piWitnessTrm`. -/
-def piFiberVal (s : simplexSchema 1) : ∀ b : Bool, Delta1Carrier PUnit b
+@[expose] def piFiberVal (s : simplexSchema 1) : ∀ b : Bool, Delta1Carrier PUnit b
   | true => PUnit.unit | false => decide ((1 : Fin 2) ∈ s.1)
 /-- Unique full tuple of `piWitnessFiber` (`()` at `{0, 1}`, `false` at `{0}`, `true` at `{1}`). -/
-def piWitnessTrm : Trm piWitnessFiber :=
+@[expose] def piWitnessTrm : Trm piWitnessFiber :=
   substTrm (elementsProj (terminalInstance (simplexSchema 1))) <|
     Trm.mk (fun s ↦ piFiberVal s (s.1.card == 2)) fun {s₁ s₂} h ↦ by
       have hnat : ∀ (b₁ b₂ : Bool) (h₁ : (s₁.1.card == 2) = b₁) (h₂ : (s₂.1.card == 2) = b₂),
@@ -355,10 +355,11 @@ theorem swapEdge_le_attr (A : attrs (simplexSchema 1) edgeDelta1) :
     swapDelta1.toFunctor.obj edgeDelta1 ≤ A.1 := by
   rw [SimplicialSchemaHom.toFunctor_obj, swapDelta1_edgeDelta1]; exact A.2.2
 /-- Attribute `{0}` viewed in `attrs (simplexSchema 1) (swapDelta1.toFunctor.obj edgeDelta1)`. -/
-@[reducible] def v0SwapEdgeAttr : attrs (simplexSchema 1) (swapDelta1.toFunctor.obj edgeDelta1) :=
+@[expose, reducible]
+def v0SwapEdgeAttr : attrs (simplexSchema 1) (swapDelta1.toFunctor.obj edgeDelta1) :=
   ⟨v0Delta1, mem_attrs.mpr ⟨isAttr_v0Delta1, swapEdge_le_attr v0EdgeAttr⟩⟩
 /-- Literal tuple set of `(substInstance swapDelta1 (piProd J G)).obj.obj edgeDelta1`. -/
-def piSubstLhsSet : Set ((A : attrs (simplexSchema 1) edgeDelta1) → PUnit.{1} → Bool) :=
+@[expose] def piSubstLhsSet : Set ((A : attrs (simplexSchema 1) edgeDelta1) → PUnit.{1} → Bool) :=
   Set.range fun (t : (substInstance swapDelta1
       (piProd (terminalInstance (simplexSchema 1)) piWitnessFiber)).obj.obj edgeDelta1)
     (A : attrs (simplexSchema 1) edgeDelta1) (u : PUnit.{1}) ↦
@@ -366,7 +367,7 @@ def piSubstLhsSet : Set ((A : attrs (simplexSchema 1) edgeDelta1) → PUnit.{1} 
       (xiProdVal (tuplifyCoord t ⟨A.1, mem_attrs.mpr ⟨A.2.1, swapEdge_le_attr A⟩⟩) ⟨A.1, le_rfl⟩ u)
 /-- Literal tuple set of `(piProd (substInstance swapDelta1 J) (substInstance (liftHom swapDelta1 J)
 G)).obj.obj edgeDelta1`. -/
-def piSubstRhsSet : Set ((A : attrs (simplexSchema 1) edgeDelta1) → PUnit.{1} → Bool) :=
+@[expose] def piSubstRhsSet : Set ((A : attrs (simplexSchema 1) edgeDelta1) → PUnit.{1} → Bool) :=
   Set.range fun (s : (piProd (substInstance swapDelta1 (terminalInstance (simplexSchema 1)))
       (substInstance (liftHom swapDelta1 (terminalInstance (simplexSchema 1)))
         piWitnessFiber)).obj.obj edgeDelta1)

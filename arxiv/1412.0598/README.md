@@ -20,7 +20,7 @@ Lean 4 formalization of Saidakhmat N. Lakaev, Maslina Darus, and Said T. Dustov,
 
 ## Module Map
 
-All modules export into `Papers/arxiv_1412_0598.lean` (`Papers.arxiv_1412_0598`):
+All modules live under `Papers/arxiv_1412_0598/` (`namespace Papers.arxiv_1412_0598`):
 
 | Module | Summary & Key Declarations |
 | :--- | :--- |
@@ -44,22 +44,24 @@ All modules export into `Papers/arxiv_1412_0598.lean` (`Papers.arxiv_1412_0598`)
 
 | Source Item (`LDD_JMAA.tex`) | Formalized Declaration(s) in `Papers.arxiv_1412_0598` |
 | :--- | :--- |
-| Operator $H_\mu(p) = H_0(p) + \mu\Phi^*\Phi$, Eq. (1.1) (lines 374–388) | `freeOperator`, `rankOneFunctional`, `rankOneAdjoint`, `friedrichsOperator`, `friedrichsActionL1`, `inner_rankOneFunctional_eq` |
-| Hypothesis 1.1 (lines 390–399) | `Hypothesis1`, `hypothesis1_constFormFactor_trigDispersion`, `hypothesis1_sinFormFactor_trigDispersion` |
+| Operator $H_\mu(p) = H_0(p) + \mu\Phi^*\Phi$, Eq. (1.1) (label: `h0`, lines 374–388) | `freeOperator`, `rankOneFunctional`, `rankOneAdjoint`, `friedrichsOperator`, `friedrichsActionL1`, `inner_rankOneFunctional_eq` |
+| Hypothesis 1.1 (label: `Hyp1`, lines 390–399) | `Hypothesis1`, `hypothesis1_constFormFactor_trigDispersion`, `hypothesis1_sinFormFactor_trigDispersion` |
 | Essential spectrum $\sigma_{\mathrm{ess}}(H_\mu(p)) = [m(p), M(p)]$ (lines 401–410) | `spectralMin`, `spectralMax`, `essentialSpectrum_friedrichsOperator_eq_Icc` |
-| Threshold $\mu(p) > 0$, Definitions 1.2 & 1.3 (lines 420–441) | `couplingThreshold`, `IsRegularThreshold`, `IsL2RegularThreshold`, `IsResonanceState`, `IsEnergyResonance` |
+| Threshold $\mu(p) > 0$ (lines 420–426) | `thresholdOmega`, `couplingThreshold` |
+| Definition 1.2 (label: `defregular`, lines 428–432) | `IsRegularThreshold`, `IsL2RegularThreshold` |
+| Definition 1.3 (label: `defvirtual`, lines 435–441) | `IsResonanceState`, `IsEnergyResonance` |
 | Remark 1.4: $\mathbb{G} = (0, \infty) \setminus \{\mu(p)\}$ open (lines 442–447) | `regularThresholdSet_eq_Ioi_sdiff_of_max`, `isOpen_regularThresholdSet_of_max`, `corollary_trivial` |
-| Remark 1.5 (lines 448–454) | `remark_regular_point_of_max`, `remark_regular_point` |
-| Theorem 1.6(i)–(v) (lines 467–510) | `main_theorem_of_branch`, `main_theorem`, `contMDiffAt_upperEigenvalue_of_max`, `contMDiffAt_eigenfunctionLp_of_max`, `no_eigenvalue_gt_spectralMax_iff_of_max` |
-| Remark 1.7 (lines 512–515) | `no_eigenvalue_below_spectralMin` |
-| Lemma 2.1 (lines 520–550) | `canonicalMaxPoint`, `exists_nondegenerate_max_branch` |
-| Eqs. (2.1)–(2.2), Lemma 2.2, Eq. (2.3) (lines 552–607) | `omegaComplex`, `fredholmDet`, `hasEigenvalue_iff_fredholmDet_eq_zero`, `eigenfunctionProfile_contMDiff` |
-| Proposition 2.3 (lines 610–618) | `radialIntegral`, `radialRegularPart`, `proposition_radialIntegral_eq`, `analyticAt_radialRemainder_zero` |
-| Lemma 2.4, Eqs. (2.6)–(2.11) (lines 621–700) | `exists_analytic_outer_resolvent`, `exists_pizzetti_series_data`, `lemma_integral_of_branch`, `lemma_integral` |
-| Lemma 2.5, Eq. (2.12), Eqs. (2.14)–(2.15) (lines 702–767) | `formFactor_morse_taylor_expansion`, `lintegral_morseBall_inv_norm_pow_four_eq_top`, `lemma_lresonance` |
-| Lemma 2.6, Eq. (2.17) (lines 769–803) | `isThresholdEigenvector_iff_of_max`, `lemma_leigenvalue` |
-| Corollary 2.7 (lines 804–807) | `corollary_trivial_of_max`, `corollary_trivial`, `isL2RegularThreshold_iff_of_max` |
-| Lemma 2.8, Eqs. (2.19)–(2.20) (lines 809–849) | `omegaInner_puiseux_of_max`, `puiseux_representation_of_max`, `lemma_representation` |
+| Remark 1.5 (label: `regular point`, lines 448–454) | `remark_regular_point_of_max`, `remark_regular_point` |
+| Theorem 1.6(i)–(v) (label: `main theorem`, Eq. (1.2) label: `kkk`, lines 467–510) | `main_theorem_of_branch`, `main_theorem`, `contMDiffAt_upperEigenvalue_of_max`, `contMDiffAt_eigenfunctionLp_of_max`, `no_eigenvalue_gt_spectralMax_iff_of_max` |
+| Remark 1.7 (label: `positivity`, lines 512–515) | `no_eigenvalue_below_spectralMin` |
+| Lemma 2.1 (label: `non degenerate`, lines 520–550) | `canonicalMaxPoint`, `exists_nondegenerate_max_branch` |
+| Eqs. (2.1)–(2.2) (label: `Det.H.lamb`, label: `eq3.1`), Lemma 2.2 (label: `eigenvalue`), Eq. (2.3) (label: `f`, lines 552–607) | `omegaComplex`, `fredholmDet`, `hasEigenvalue_iff_fredholmDet_eq_zero`, `eigenfunctionProfile_contMDiff` |
+| Proposition 2.3 (label: `proposition`, lines 610–618) | `radialIntegral`, `radialRegularPart`, `proposition_radialIntegral_eq`, `analyticAt_radialRemainder_zero` |
+| Lemma 2.4 (label: `integral`), Eqs. (2.6)–(2.11) (label: `Omega`, label: `iii`, label: `x`, label: `Omega_1`, lines 621–700) | `exists_analytic_outer_resolvent`, `exists_pizzetti_series_data`, `lemma_integral_of_branch`, `lemma_integral` |
+| Lemma 2.5 (label: `lresonance`), Eq. (2.12) (label: `ressolution`), Eqs. (2.14)–(2.15) (label: `asymptotics1`, label: `asymptotics2`, lines 702–767) | `formFactor_morse_taylor_expansion`, `lintegral_morseBall_inv_norm_pow_four_eq_top`, `lemma_lresonance` |
+| Lemma 2.6 (label: `leigenvalue`), Eq. (2.17) (label: `eigsolution`, lines 769–803) | `isThresholdEigenvector_iff_of_max`, `lemma_leigenvalue` |
+| Corollary 2.7 (label: `trivial`, lines 804–807) | `corollary_trivial_of_max`, `corollary_trivial`, `isL2RegularThreshold_iff_of_max` |
+| Lemma 2.8 (label: `representation`), Eqs. (2.19)–(2.20) (label: `30`, label: `22`, lines 809–849) | `omegaInner_puiseux_of_max`, `puiseux_representation_of_max`, `lemma_representation` |
 
 ## Formalization Notes
 
@@ -98,5 +100,5 @@ The items below record six minor local discrepancies in `LDD_JMAA.tex` (`arXiv:1
 ### 6. Omitted threshold endpoint $\mu = \mu(p)$ in Theorem 1.6(ii) (`LDD_JMAA.tex:488-490`)
 
 - **Compiled statement**: Theorem 1.6(ii) asserts that $H_\mu(p)$ has no eigenvalue in $(M(p), +\infty)$ if and only if $0 < \mu < \mu(p)$.
-- **Discrepancy**: At $\mu = \mu(p)$, $H_{\mu(p)}(p)$ has no eigenvalue in the open interval $(M(p), +\infty)$ either (when $\varphi(\mathbf{q}_0(p)) \neq 0$, $M(p)$ is an $L^1 \setminus L^2$ resonance and there is no eigenvalue in $[M(p), +\infty)$; when $\varphi(\mathbf{q}_0(p)) = 0$, the threshold eigenvalue sits at the endpoint $M(p)$ itself, not in $(M(p), +\infty)$). Thus the sharp condition for having no eigenvalue in $(M(p), +\infty)$ is $0 < \mu \le \mu(p)$, whereas $0 < \mu < \mu(p)$ characterizes having no eigenvalue in $[M(p), +\infty)$.
+- **Discrepancy**: At $\mu = \mu(p)$, $H_{\mu(p)}(p)$ has no eigenvalue in the open interval $(M(p), +\infty)$ either (when $\varphi(\mathbf{q}_0(p)) \neq 0$, $M(p)$ is an $L^1 \setminus L^2$ resonance and there is no eigenvalue in $[M(p), +\infty)$; when $\varphi(\mathbf{q}_0(p)) = 0$, the threshold eigenvalue sits at the endpoint $M(p)$ itself, not in $(M(p), +\infty)$). Thus the sharp condition for having no eigenvalue in $(M(p), +\infty)$ is $0 < \mu \le \mu(p)$, whereas $0 < \mu < \mu(p)$ implies having no eigenvalue in $[M(p), +\infty)$ (and characterizes it when $\varphi(\mathbf{q}_0(p)) = 0$).
 - **Formal refutation & repair**: `Papers.arxiv_1412_0598.erratum_main_theorem_ii_endpoint` witnesses at $\mu = \mu(0) > 0$ that both `(constFormFactor, trigDispersion)` and `(sinFormFactor, trigDispersion)` have no eigenvalue in $(M(0), +\infty)$. Sharp characterizations appear in `Papers.arxiv_1412_0598.no_eigenvalue_gt_spectralMax_iff_of_max` and `Papers.arxiv_1412_0598.no_eigenvalue_ge_spectralMax_of_lt_of_max`.

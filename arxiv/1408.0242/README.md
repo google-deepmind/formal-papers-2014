@@ -44,28 +44,41 @@ proved in `InvariantSolutions1.lean`.)
 
 ## Module Map
 
-- `Papers/arxiv-1408.0242.lean`: Root umbrella re-exporting all modules below.
-- `Papers/arxiv-1408.0242/Defs.lean`: Partial derivative operators, `ricciFlow2DOp`, `C²`
+- `Papers/arxiv_1408_0242/Defs.lean`: Partial derivative operators, `ricciFlow2DOp`, `C²`
   solution predicates (`IsRicciFlow2DSolution`, `IsReducedPDESolution`, `IsReducedODESolution`),
   canonical `RicciFlowLieAlgebra`, basis `genX`/`ricciFlowBasis`, vector fields `vfX`, and
   one-parameter groups `symGroup`.
-- `Papers/arxiv-1408.0242/ChainRules.lean`: Schwarz symmetry (`partialXY_eq_partialYX`,
+- `Papers/arxiv_1408_0242/ChainRules.lean`: Schwarz symmetry (`partialXY_eq_partialYX`,
   `partialZW_eq_partialWZ`), local solution congruence (`IsRicciFlow2DSolution.congr`), and
   general `C²` chain rules for similarity ansätze.
-- `Papers/arxiv-1408.0242/LieSymmetries.lean`: Section 2 (Table 1, Eq. (4), Theorem 2.1, and
+- `Papers/arxiv_1408_0242/LieSymmetries.lean`: Section 2 (Table 1, Eq. (4), Theorem 2.1, and
   non-vacuity).
-- `Papers/arxiv-1408.0242/OptimalSystem.lean`: Section 3 (Table 2, `M₁^s..M₆^s`, Theorem 3.1
+- `Papers/arxiv_1408_0242/OptimalSystem.lean`: Section 3 (Table 2, `M₁^s..M₆^s`, Theorem 3.1
   completeness, Formalization Note 1 disproofs, and repaired optimal system).
-- `Papers/arxiv-1408.0242/SimilarityReductions.lean`: Section 4 (Eq. (10)–(12) and all 9 rows of
+- `Papers/arxiv_1408_0242/SimilarityReductions.lean`: Section 4 (Eq. (10)–(12) and all 9 rows of
   Table 3).
-- `Papers/arxiv-1408.0242/ODEReductions1.lean`: Section 5, Table 4 rows 1–4 (`A^1_1`–`A^2_4`)
+- `Papers/arxiv_1408_0242/ODEReductions1.lean`: Section 5, Table 4 rows 1–4 (`A^1_1`–`A^2_4`)
   and Formalization Note 2 disproof/repair.
-- `Papers/arxiv-1408.0242/ODEReductions2.lean`: Section 5, Table 4 rows 5–9 (`A^1_5`–`A^2_9`)
+- `Papers/arxiv_1408_0242/ODEReductions2.lean`: Section 5, Table 4 rows 5–9 (`A^1_5`–`A^2_9`)
   and Formalization Note 3 disproof/repair.
-- `Papers/arxiv-1408.0242/InvariantSolutions1.lean`: Section 5, Table 5 rows 1–4
+- `Papers/arxiv_1408_0242/InvariantSolutions1.lean`: Section 5, Table 5 rows 1–4
   (`A^1_1`–`A^2_4`) and Formalization Note 4 disproofs/repairs.
-- `Papers/arxiv-1408.0242/InvariantSolutions2.lean`: Section 5, Table 5 rows 5–9
+- `Papers/arxiv_1408_0242/InvariantSolutions2.lean`: Section 5, Table 5 rows 5–9
   (`A^1_5`–`A^2_9`).
+
+## Correspondence Table
+
+| Paper Result | TeX Location | Lean Declaration(s) |
+| :--- | :--- | :--- |
+| Eq. (2): 2D Ricci flow PDE | `main.tex:56-58` | `Papers.arxiv_1408_0242.ricciFlow2DOp`, `IsRicciFlow2DSolution` |
+| Eq. (3) & Table 1: Symmetry Lie algebra | `main.tex:60-84` | `Papers.arxiv_1408_0242.genX`, `vfX`, `lie_genX_table`, `vfApply_vfX_commutator_table` |
+| Eq. (4): One-parameter symmetry groups | `main.tex:87-90` | `Papers.arxiv_1408_0242.symGroup`, `symGroup_zero`, `symGroup_add`, `hasDerivAt_symGroup` |
+| **Theorem 2.1**: Symmetry invariance of solutions | `main.tex:92-100` | `Papers.arxiv_1408_0242.theorem_2_1_univ`, `theorem_2_1_g1`–`theorem_2_1_g6` |
+| Eq. (6) & Table 2: Adjoint representation & matrices | `main.tex:106-130`, `151-180` | `Papers.arxiv_1408_0242.adAut`, `adAut_genX_table`, `adAut_eq_expAd`, `toMatrix_adAut` |
+| **Theorem 3.1** (Eq. (7)): 1D optimal system | `main.tex:132-142` | `Papers.arxiv_1408_0242.isOptimalOneDimSystem_repairedOptimalSet`, `isOptimalSubalgebraSystem_repairedOptimalSet`, `forall_ne_zero_exists_mem_paperOptimalSet`, `not_isOptimalOneDimSystem_paperOptimalSet` |
+| Eq. (10)–(12) & Table 3: Similarity reductions | `main.tex:211-267` | `Papers.arxiv_1408_0242.workedExample_ricciFlow2DOp`, `table3_row1_invariants`–`table3_row9_solution` |
+| Table 4: 25 reduced ODEs | `main.tex:287-334` | `Papers.arxiv_1408_0242.table4_A1_1_reduction`–`table4_A2_9_solution` |
+| Table 5: 25 group-invariant solutions | `main.tex:337-401` | `Papers.arxiv_1408_0242.table5_A1_1_solution`–`table5_A2_4_solution`, `isRicciFlow2DSolution_u_A1_5`–`isRicciFlow2DSolution_u_A2_9` |
 
 ## Source & Attribution
 
@@ -134,7 +147,7 @@ repaired statement and all downstream results.
   identically, whereas $f(z, w) = 2 w / z$ evaluates the Table 3 Row 4 PDE operator to $8 \neq 0$
   at $(z, w) = (1, 1)$.
 - **Formal disproof**: `Papers.arxiv_1408_0242.counterexample_table4_A2_4_paper`
-- **Sharp repair**: `Papers.arxiv_1408_0242.ode_A2_4`
+- **Sharp repair**: `Papers.arxiv_1408_0242.odeA24`
   ($g^3 - a(s g'^2 - g g' - s g g'') = 0$), with exact factored reduction and lifting proved in
   `table4_A2_4_reduction` and `table4_A2_4_solution`. The paper's own Table 5 invariant solution
   for $\mathcal{A}_4^2$ solves this repaired ODE (`isReducedODESolution_g_A2_4`).
@@ -152,7 +165,7 @@ repaired statement and all downstream results.
   on $\{z + w > 0\}$, yet evaluates the printed ODE with $2 s g g''$ to a strictly positive value
   at $s = 2$.
 - **Formal disproof**: `Papers.arxiv_1408_0242.counterexample_table4_A3_5_paper`
-- **Sharp repair**: `Papers.arxiv_1408_0242.ode_A3_5` ($g^2 g' - 2 g'^2 + 2 g g'' = 0$), with
+- **Sharp repair**: `Papers.arxiv_1408_0242.odeA35` ($g^2 g' - 2 g'^2 + 2 g g'' = 0$), with
   exact reduction and lifting proved in `table4_A3_5_reduction` and `table4_A3_5_solution`.
 
 ### 4. Table 5, Column 3 for $\mathcal{A}_3^1$, $\mathcal{A}_4^1$, $\mathcal{A}_4^2$ — Specialized Back-Substitution (`main.tex:359, 365, 367`)

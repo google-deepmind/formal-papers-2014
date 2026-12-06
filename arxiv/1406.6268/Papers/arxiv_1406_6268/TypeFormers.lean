@@ -35,7 +35,7 @@ non-vacuity sanity witness from Section 2.3 (lines 640–676) of Forssell, Gylte
 * **Helper & non-vacuity**: `rec_naturality_of_eq`, `nonempty_piProd_sigmaProd_id_sum_witness`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268
 
@@ -60,13 +60,14 @@ private theorem fintypeCat_of_ulift_plift_eq {P Q : Prop} (h : P ↔ Q) :
 /-! ### 1. Instance operations (`0`, `1`, `Σ`, `Id`, `+`) -/
 
 /-- The initial (empty) relational instance `0_X`. -/
-def zeroInstance (X : SimplicialSchema.{u}) : RelCat X :=
+@[expose] def zeroInstance (X : SimplicialSchema.{u}) : RelCat X :=
   RelCat.mk { obj := fun _ ↦ FintypeCat.of PEmpty.{u + 1}, map := fun _ ↦ 𝟙 _ }
     (IsRelationalInstance.of_subsingleton_obj _ fun _ ↦ inferInstance)
 /-- The induced schema `elementsSchema (zeroInstance X)` is empty. -/
 theorem isEmpty_elementsSchema_zeroInstance (X : SimplicialSchema.{u}) :
     IsEmpty (elementsSchema (zeroInstance X)) := ⟨fun e ↦ PEmpty.elim e.val⟩
 /-- Eliminator `rec_0` for `zeroInstance`. -/
+@[expose]
 def recZero {X : SimplicialSchema.{u}} (C : RelCat (elementsSchema (zeroInstance X))) : Trm C :=
   Trm.mk (fun e ↦ PEmpty.elim e.val) fun {e₁ _} _ ↦ PEmpty.elim e₁.val
 @[simp] theorem zeroInstance_subst {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) :
@@ -75,7 +76,7 @@ def recZero {X : SimplicialSchema.{u}} (C : RelCat (elementsSchema (zeroInstance
     FintypeCat.hom_ext _ _ fun a ↦ PEmpty.elim a
 
 /-- The canonical full tuple `* : Trm (terminalInstance X)`. -/
-def starTrm (X : SimplicialSchema.{u}) : Trm (terminalInstance X) :=
+@[expose] def starTrm (X : SimplicialSchema.{u}) : Trm (terminalInstance X) :=
   Trm.mk (fun _ ↦ PUnit.unit) fun _ ↦ rfl
 @[simp, grind =] theorem starTrm_app (X : SimplicialSchema.{u}) (x : X) :
     (starTrm X).app x = PUnit.unit := rfl
@@ -84,7 +85,7 @@ def starTrm (X : SimplicialSchema.{u}) : Trm (terminalInstance X) :=
   ext1; exact CategoryTheory.Functor.ext (fun _ ↦ rfl) fun _ _ _ ↦
     FintypeCat.hom_ext _ _ fun _ ↦ rfl
 /-- Eliminator `rec_1` for `terminalInstance`. -/
-def recOne {X : SimplicialSchema.{u}} {C : RelCat (elementsSchema (terminalInstance X))}
+@[expose] def recOne {X : SimplicialSchema.{u}} {C : RelCat (elementsSchema (terminalInstance X))}
     (c₀ : Trm (substInstance (sectionHom (starTrm X)) C)) : Trm C :=
   Trm.mk (fun e ↦ C.obj.map (eqToHom (schemaElem_ext_of_heq rfl HEq.rfl :
     sectionHom (starTrm X) e.obj = e)) (c₀.app e.obj))
@@ -95,8 +96,9 @@ def recOne {X : SimplicialSchema.{u}} {C : RelCat (elementsSchema (terminalInsta
     substTrm (sectionHom (starTrm X)) (recOne c₀) = c₀ :=
   Trm.ext fun _ ↦ rel_map_eqToHom_self C.obj _ _
 
-/-- Dependent sum `Σ_J G : RelCat X`. -/
-def sigmaProd {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema J)) :
+/-- Dependent sum `Σ_J G : RelCat X` (`database-model.tex`, Section 2.3,
+lines 648–656). -/
+@[expose] def sigmaProd {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema J)) :
     RelCat X := RelCat.mk
     { obj := fun x ↦ FintypeCat.of (Σ a : J.obj.obj x, G.obj.obj (SchemaElem.mk' x a))
       map := fun {_ _} f ↦ FintypeCat.homMk fun p ↦
@@ -138,16 +140,16 @@ def sigmaProd {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSch
       exact (h1 b₁).trans ((congrArg (G.obj.map (eqToHom _)) hb').trans (h1 b₂).symm))
 
 /-- Constructor for elements of `(sigmaProd J G).obj.obj x`. -/
-@[reducible] def sigmaProdMk {X : SimplicialSchema.{u}} {J : RelCat X}
+@[expose, reducible] def sigmaProdMk {X : SimplicialSchema.{u}} {J : RelCat X}
     {G : RelCat (elementsSchema J)} {x : X} (a : J.obj.obj x)
     (b : G.obj.obj (SchemaElem.mk' x a)) : (sigmaProd J G).obj.obj x :=
   (⟨a, b⟩ : Σ a : J.obj.obj x, G.obj.obj (SchemaElem.mk' x a))
 /-- First projection of an element of `(sigmaProd J G).obj.obj x`. -/
-@[reducible] def sigmaProdFst {X : SimplicialSchema.{u}} {J : RelCat X}
+@[expose, reducible] def sigmaProdFst {X : SimplicialSchema.{u}} {J : RelCat X}
     {G : RelCat (elementsSchema J)} {x : X} (p : (sigmaProd J G).obj.obj x) : J.obj.obj x :=
   (show Σ a : J.obj.obj x, G.obj.obj (SchemaElem.mk' x a) from p).1
 /-- Second projection of an element of `(sigmaProd J G).obj.obj x`. -/
-@[reducible] def sigmaProdSnd {X : SimplicialSchema.{u}} {J : RelCat X}
+@[expose, reducible] def sigmaProdSnd {X : SimplicialSchema.{u}} {J : RelCat X}
     {G : RelCat (elementsSchema J)} {x : X} (p : (sigmaProd J G).obj.obj x) :
     G.obj.obj (SchemaElem.mk' x (sigmaProdFst p)) :=
   (show Σ a : J.obj.obj x, G.obj.obj (SchemaElem.mk' x a) from p).2
@@ -164,7 +166,7 @@ theorem isRelational_sigmaProd {X : SimplicialSchema.{u}} (J : RelCat X)
   change (sigmaProd J G).obj.map _ p = (sigmaProd _ _).obj.map _ p; rfl
 
 /-- Canonical pairing full tuple for `sigmaProd`. -/
-def pairTrm {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema J)) :
+@[expose] def pairTrm {X : SimplicialSchema.{u}} (J : RelCat X) (G : RelCat (elementsSchema J)) :
     Trm (substInstance (elementsProj G) (substInstance (elementsProj J) (sigmaProd J G))) :=
   Trm.mk (fun e ↦ sigmaProdMk e.obj.val e.val) fun {e₁ e₂} h ↦ by
     obtain ⟨⟨hobj, hval₁⟩, hval₂⟩ := h
@@ -218,7 +220,7 @@ theorem sigmaPair_to_of {X : SimplicialSchema.{u}} (J : RelCat X)
   exact mk'_eq_of_heq (congrArg (fun u : elementsSchema G ↦ u.obj.obj)
     (schemaElem_eqToHom_obj h _)) (schemaElem_eqToHom_heq h _)
 /-- Eliminator `rec_Σ` for `sigmaProd`. -/
-def recSigma {X : SimplicialSchema.{u}} {J : RelCat X} {G : RelCat (elementsSchema J)}
+@[expose] def recSigma {X : SimplicialSchema.{u}} {J : RelCat X} {G : RelCat (elementsSchema J)}
     {C : RelCat (elementsSchema (sigmaProd J G))}
     (c₀ : Trm (substInstance (sectionHom (pairTrm J G))
       (substInstance (eqToHom (congrArg elementsSchema
@@ -262,7 +264,7 @@ def recSigma {X : SimplicialSchema.{u}} {J : RelCat X} {G : RelCat (elementsSche
       HEq.rfl
   exact hsub hq _
 /-- Congruence isomorphism `sigmaProd J₁ G₁ ≅ sigmaProd J₂ G₂`. -/
-noncomputable def sigmaProdCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X}
+@[expose] noncomputable def sigmaProdCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X}
     {G₁ : RelCat (elementsSchema J₁)} {G₂ : RelCat (elementsSchema J₂)}
     (eJ : J₁ ≅ J₂) (eG : G₁ ≅ substInstance (elementsIso eJ).hom G₂) :
     sigmaProd J₁ G₁ ≅ sigmaProd J₂ G₂ := RelCat.isoMk <| NatIso.ofComponents
@@ -312,8 +314,9 @@ noncomputable def sigmaProdCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X
         rintro a' rfl k; rw [Subsingleton.elim k (schemaElemHom J₂ f.le _)]; rfl
       exact Sigma.ext hfa ((heq_of_eq hnat).trans (hsub hfa.symm _))
 
-/-- Identity instance `Id_J : RelCat (elementsSchema (substInstance (elementsProj J) J))`. -/
-def idInstance {X : SimplicialSchema.{u}} (J : RelCat X) :
+/-- Identity instance `Id_J : RelCat (elementsSchema (substInstance (elementsProj J) J))`
+(`database-model.tex`, Section 2.3, lines 663–667). -/
+@[expose] def idInstance {X : SimplicialSchema.{u}} (J : RelCat X) :
     RelCat (elementsSchema (substInstance (elementsProj J) J)) := RelCat.mk
     { obj := fun e ↦ FintypeCat.of (ULift.{u} (PLift (e.obj.val = e.val)))
       map := fun f ↦ FintypeCat.homMk fun h ↦ ULift.up (PLift.up (f.le.1.2.symm.trans
@@ -322,7 +325,7 @@ def idInstance {X : SimplicialSchema.{u}} (J : RelCat X) :
       map_comp := fun _ _ ↦ FintypeCat.hom_ext _ _ fun _ ↦ rfl }
     (IsRelationalInstance.of_subsingleton_obj _ fun _ ↦ ⟨fun ⟨⟨_⟩⟩ ⟨⟨_⟩⟩ ↦ rfl⟩)
 /-- Reflexivity full tuple `refl` for `idInstance`. -/
-def reflTrm {X : SimplicialSchema.{u}} (J : RelCat X) :
+@[expose] def reflTrm {X : SimplicialSchema.{u}} (J : RelCat X) :
     Trm (substInstance (sectionHom (genericVar J)) (idInstance J)) :=
   Trm.mk (fun _ ↦ ULift.up (PLift.up rfl)) fun _ ↦ rfl
 /-- Canonical reflexivity section hits every diagonal element in `elementsSchema (idInstance J)`. -/
@@ -339,6 +342,7 @@ theorem idRefl_eq {X : SimplicialSchema.{u}} (J : RelCat X) (q : elementsSchema 
     exact hsub hobj _ _)
 
 /-- Eliminator `rec_Id` for `idInstance`. -/
+@[expose]
 def recId {X : SimplicialSchema.{u}} {J : RelCat X} {C : RelCat (elementsSchema (idInstance J))}
     (c₀ : Trm (substInstance (sectionHom (reflTrm J))
       (substInstance (liftHom (sectionHom (genericVar J)) (idInstance J)) C))) : Trm C :=
@@ -382,7 +386,7 @@ theorem idInstance_subst {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) (J : RelCat 
       a₁ = b₁ ↔ a₂ = b₂ := by rintro x₁ _ rfl a₁ a₂ b₁ b₂ rfl rfl; exact Iff.rfl
   exact hiff he_obj he_oval (schemaElem_eqToHom_heq hId e)
 /-- Base schema isomorphism `elementsSchema (A_1[↓]) ≅ elementsSchema (A_2[↓])`. -/
-def idBaseIso {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (eJ : J₁ ≅ J₂) :
+@[expose] def idBaseIso {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (eJ : J₁ ≅ J₂) :
     elementsSchema (substInstance (elementsProj J₁) J₁) ≅
       elementsSchema (substInstance (elementsProj J₂) J₂) :=
   elementsIso ((substInstanceFunctor (elementsProj J₁)).mapIso eJ) ≪≫
@@ -392,7 +396,7 @@ def idBaseIso {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (eJ : J₁ ≅ J
       rw [← substInstance_comp, elementsIso_hom_comp_elementsProj])) ≪≫
     liftIso (elementsIso eJ) (substInstance (elementsProj J₂) J₂)
 /-- Congruence isomorphism for `idInstance` induced by `eJ : J₁ ≅ J₂`. -/
-def idInstanceCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (eJ : J₁ ≅ J₂) :
+@[expose] def idInstanceCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (eJ : J₁ ≅ J₂) :
     idInstance J₁ ≅ substInstance (idBaseIso eJ).hom (idInstance J₂) :=
   RelCat.isoMk <| NatIso.ofComponents
     (fun e ↦
@@ -425,8 +429,9 @@ def idInstanceCong {X : SimplicialSchema.{u}} {J₁ J₂ : RelCat X} (eJ : J₁ 
           right_inv := fun ⟨⟨_⟩⟩ ↦ rfl })
     fun {_ _} _ ↦ FintypeCat.hom_ext _ _ fun _ ↦ rfl
 
-/-- Disjoint union `I + J : RelCat X`. -/
-def sumInstance {X : SimplicialSchema.{u}} (I J : RelCat X) : RelCat X := RelCat.mk
+/-- Disjoint union `I + J : RelCat X` (`database-model.tex`, Section 2.3,
+lines 668–671). -/
+@[expose] def sumInstance {X : SimplicialSchema.{u}} (I J : RelCat X) : RelCat X := RelCat.mk
     { obj := fun x ↦ FintypeCat.of (I.obj.obj x ⊕ J.obj.obj x)
       map := fun f ↦ FintypeCat.homMk (Sum.map (I.obj.map f) (J.obj.map f))
       map_id := fun _ ↦ FintypeCat.hom_ext _ _ fun s ↦ by cases s <;> simp <;> rfl
@@ -454,15 +459,15 @@ theorem isRelational_sumInstance {X : SimplicialSchema.{u}} (I J : RelCat X) :
   ext1; exact CategoryTheory.Functor.ext (fun _ ↦ rfl) fun _ _ _ ↦
     FintypeCat.hom_ext _ _ fun s ↦ by cases s <;> simp <;> rfl
 /-- Left injection full tuple `left : Trm (substInstance (elementsProj I) (sumInstance I J))`. -/
-def inlTrm {X : SimplicialSchema.{u}} (I J : RelCat X) :
+@[expose] def inlTrm {X : SimplicialSchema.{u}} (I J : RelCat X) :
     Trm (substInstance (elementsProj I) (sumInstance I J)) :=
   Trm.mk (fun e ↦ Sum.inl e.val) fun h ↦ congrArg Sum.inl h.2
 /-- Right injection full tuple `right : Trm (substInstance (elementsProj J) (sumInstance I J))`. -/
-def inrTrm {X : SimplicialSchema.{u}} (I J : RelCat X) :
+@[expose] def inrTrm {X : SimplicialSchema.{u}} (I J : RelCat X) :
     Trm (substInstance (elementsProj J) (sumInstance I J)) :=
   Trm.mk (fun e ↦ Sum.inr e.val) fun h ↦ congrArg Sum.inr h.2
 /-- Branch-wise helper for the disjoint union eliminator `recSum`. -/
-def recSumVal {X : SimplicialSchema.{u}} {I J : RelCat X}
+@[expose] def recSumVal {X : SimplicialSchema.{u}} {I J : RelCat X}
     {C : RelCat (elementsSchema (sumInstance I J))}
     (c₀ : Trm (substInstance (sectionHom (inlTrm I J))
       (substInstance (liftHom (elementsProj I) (sumInstance I J)) C)))
@@ -481,7 +486,7 @@ def recSumVal {X : SimplicialSchema.{u}} {I J : RelCat X}
         (sectionHom (inrTrm I J) (SchemaElem.mk' e.obj b)) = e))
       (c₁.app (SchemaElem.mk' e.obj b))
 /-- Eliminator `rec_+` for `sumInstance`. -/
-def recSum {X : SimplicialSchema.{u}} {I J : RelCat X}
+@[expose] def recSum {X : SimplicialSchema.{u}} {I J : RelCat X}
     {C : RelCat (elementsSchema (sumInstance I J))}
     (c₀ : Trm (substInstance (sectionHom (inlTrm I J))
       (substInstance (liftHom (elementsProj I) (sumInstance I J)) C)))
@@ -521,7 +526,7 @@ def recSum {X : SimplicialSchema.{u}} {I J : RelCat X}
     substTrm (sectionHom (inrTrm I J)) (substTrm (liftHom (elementsProj J)
       (sumInstance I J)) (recSum c₀ c₁)) = c₁ := Trm.ext fun _ ↦ rel_map_eqToHom_self C.obj _ _
 /-- Congruence isomorphism `sumInstance I₁ J₁ ≅ sumInstance I₂ J₂`. -/
-noncomputable def sumInstanceCong {X : SimplicialSchema.{u}} {I₁ I₂ J₁ J₂ : RelCat X}
+@[expose] noncomputable def sumInstanceCong {X : SimplicialSchema.{u}} {I₁ I₂ J₁ J₂ : RelCat X}
     (eI : I₁ ≅ I₂) (eJ : J₁ ≅ J₂) : sumInstance I₁ J₁ ≅ sumInstance I₂ J₂ :=
   RelCat.isoMk <| NatIso.ofComponents
     (fun x ↦ FintypeCat.equivEquivIso <| Equiv.sumCongr

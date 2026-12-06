@@ -31,7 +31,7 @@ eliminator transport lemmas (`sigLift_sc`, `sigLift_coh`, `sigComp_ty`, `compose
   `tmEqCong`, `sigmaExtract`, `idExtract`, `sumExtract`, `oneExtract`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268.TypeTheory
 
@@ -48,7 +48,7 @@ private abbrev sec {X : Sch} {I : RelCat X} (t : Trm I) := sectionHom t
 mutual
 
 /-- Semantic interpretation relation for context expressions `Γ` as encoded simplicial schemas. -/
-def ICtx : CtxExpr → ∀ (X : SimplicialSchema.{0}), SEnc X → Prop
+@[expose] def ICtx : CtxExpr → ∀ (X : SimplicialSchema.{0}), SEnc X → Prop
   | .delta n, X, eX => X = simplexSchema n ∧ HEq eX (dSE n)
   | .ext Γ A, X, eX =>
       ∃ (X₀ : SimplicialSchema.{0}) (eX₀ : SEnc X₀) (J : RelCat X₀) (eJ : REnc J),
@@ -56,7 +56,7 @@ def ICtx : CtxExpr → ∀ (X : SimplicialSchema.{0}), SEnc X → Prop
 
 /-- Semantic interpretation relation for explicit substitution expressions `σ` as schema
 morphisms. -/
-def ISub : SubExpr → ∀ {X Y : SimplicialSchema.{0}}, SEnc X → SEnc Y → (X ⟶ Y) → Prop
+@[expose] def ISub : SubExpr → ∀ {X Y : SimplicialSchema.{0}}, SEnc X → SEnc Y → (X ⟶ Y) → Prop
   | .comp τ σ, _, _, eX, eZ, h =>
       ∃ (X₀ Y₀ Z₀ : SimplicialSchema.{0}) (eX₀ : SEnc X₀) (eY₀ : SEnc Y₀) (eZ₀ : SEnc Z₀)
         (f₀ : X₀ ⟶ Y₀) (g₀ : Y₀ ⟶ Z₀),
@@ -79,7 +79,7 @@ def ISub : SubExpr → ∀ {X Y : SimplicialSchema.{0}}, SEnc X → SEnc Y → (
   | .face n i, _, _, eX, eY, f => SL eX eY f (dSE n) (dSE (n + 1)) (faceMap n i)
 
 /-- Semantic interpretation relation for type expressions `A` as encoded relational instances. -/
-def ITy : TyExpr → ∀ {X : SimplicialSchema.{0}}, SEnc X → ∀ (J : RelCat X), REnc J → Prop
+@[expose] def ITy : TyExpr → ∀ {X : SimplicialSchema.{0}}, SEnc X → ∀ (J : RelCat X), REnc J → Prop
   | .subst A σ, X, eX, _, eJ =>
       ∃ (Y : SimplicialSchema.{0}) (eY : SEnc Y) (f : X ⟶ Y) (K : RelCat Y) (eK : REnc K),
         ISub σ eX eY f ∧ ITy A eY K eK ∧ RC eJ (subE f eK)
@@ -99,7 +99,7 @@ def ITy : TyExpr → ∀ {X : SimplicialSchema.{0}}, SEnc X → ∀ (J : RelCat 
   | .one, X, _, _, eJ => RC eJ (tmR X)
 
 /-- Semantic interpretation relation for term expressions `t` as full tuples. -/
-def ITm : TmExpr → ∀ {X : SimplicialSchema.{0}}, SEnc X → ∀ {J : RelCat X}, REnc J →
+@[expose] def ITm : TmExpr → ∀ {X : SimplicialSchema.{0}}, SEnc X → ∀ {J : RelCat X}, REnc J →
     Trm J → Prop
   | .subst Γ Δ A a σ, _, eX, _, eJ, tm =>
       ∃ (X₀ Y₀ : SimplicialSchema.{0}) (eX₀ : SEnc X₀) (eY₀ : SEnc Y₀) (K : RelCat X₀)
@@ -457,8 +457,8 @@ theorem sigLift_inv_lift {X₀ : SimplicialSchema.{0}} (eX₀ : SEnc X₀) {K : 
     (eK : REnc K) {G : RelCat (elementsSchema K)} (eG : REnc G) :
     (sIso (sigLift_sc eX₀ eK eG)).inv ≫
       liftHom (elementsProj G ≫ elementsProj K) (sigmaProd K G) = sgL K G := by
-  rw [Iso.inv_comp_eq, sigLift_sc_eq, sgL_def, ← Category.assoc, eqToHom_trans, eqToHom_refl,
-    Category.id_comp]
+  rw [Iso.inv_comp_eq, sigLift_sc_eq eX₀ eK eG, sgL_def, ← Category.assoc, eqToHom_trans,
+    eqToHom_refl, Category.id_comp]
 
 /-- Coherence of `sgL K G` with `liftHom (elementsProj G ≫ elementsProj K) (sigmaProd K G)`. -/
 theorem sigLift_coh {X₀ : SimplicialSchema.{0}} (eX₀ : SEnc X₀) {K : RelCat X₀} (eK : REnc K)

@@ -27,7 +27,6 @@ sorted and chop-sorted arrays, and the Appendix Quicksort algorithm.
 
 ## Modules
 
-- [`Papers/arxiv_1402_4843.lean`](Papers/arxiv_1402_4843/): top-level re-export umbrella.
 - [`Papers/arxiv_1402_4843/RangeAlgebra.lean`](Papers/arxiv_1402_4843/RangeAlgebra.lean): `BoundKind`, `DivMode`,
   `div2`, `IntRange`, comparator half-weights (`+1/2`/`−1/2`), promotion/reduction rules, all ten
   common array-length rules, neighborhood rules, and naive `n / 2` pitfall analysis.

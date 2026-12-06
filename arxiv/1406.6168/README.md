@@ -166,7 +166,33 @@ proof of the sharp amended statement.
      $$\mathrm{firr}_t(G') = \mathrm{firr}_t(J^*_n(x)) + \mathrm{firr}_t(J^*_m(x)) + \sum_{j=1}^n \sum_{k=1}^m \lvert f_{d(v_j)} - f_{d(u_k)}\rvert + \bigl((a - 1) - b + a^* - b^*\bigr)(f_{d(v_i) + 1} - f_{d(v_i)}).$$
    - `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_edgeJoint` in
      [EdgeJoint.lean](Papers/arxiv_1406_6168/EdgeJoint.lean) proves the unified formula valid for all $n \ge 2$ and all
-     $m \ge 1$, subtracting the additional term $n$ when $m = 1$.
+      $m \ge 1$, subtracting the additional term $n$ when $m = 1$.
+
+---
+
+### 6. Notational and Index Clarifications
+
+1. **Source location**: `main.tex`, lines 50–56, 88, 109, 145, and 270, `arXiv:1406.6168` (staged
+   revision updated `2016-01-12`).
+2. **Note**:
+   - Throughout the source paper, $\mathbb{N} = \{1, 2, 3, \dots\}$; the formalization uses `ℕ+`
+     for $J_\infty(x)$ and `Fin n` with the 1-based embedding `u ↦ (u : ℕ) + 1` for $J_n(x)$ and
+     $J^*_n(x)$. In Definition 2.1 (`main.tex`, lines 51–53), the unifying linear arc rule
+     $2i - d^-(v_i) \ge j$ does not depend on the label $x$, so `jacoInfDigraph`, `jacoDigraph`,
+     and `jacoGraph` omit the unused parameter $x$.
+   - On line 88, the inline prose equation $d^-(v_i) = n - d^+(v_i)$ is a typographical slip for
+     $d^-(v_i) = i - d^+(v_i)$ (matching the column header $d^+(v_i) = i - d^-(v_i)$ of Table 1 and
+     proved as `Papers.arxiv_1406_6168.jacoInDegree_add_jacoOutDegree`).
+   - In Theorem 3.1 (line 145), the outer summation index in
+     $\sum_{j=k+1}^{n-1}\sum_{j=i+1}^{n}$ is a typographical slip for $i = k+1, \dots, n-1$, and
+     the concluding display on line 154 writes $k$ where the theorem statement (lines 144–147)
+     distinguishes $\ell_{(1,i)} - \ell_{(2,i)}$; the repaired theorem statement itself holds for
+     all $n \in \mathbb{N}$ in `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_succ`.
+   - In Sections 3 and 4 (`main.tex`, lines 109 and 270), non-regularity of $P_n$ requires $n \ge 3$
+     (`Papers.arxiv_1406_6168.not_isRegular_pathGraph` and
+     `Papers.arxiv_1406_6168.connected_nonregular_isFibRegular_iff_iso_pathGraph`), and
+     $\mathrm{firr}_t^\pm(P_n) = 4(n - 2)$ requires $n \ge 2$
+     (`Papers.arxiv_1406_6168.signedFibTotalIrregularity_pathGraph`).
 
 ## Source & Attribution
 
@@ -184,18 +210,18 @@ proof of the sharp amended statement.
   https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: The source work is licensed "as-is" and provided without warranties
   of any kind, as set forth in Section 5 of CC BY 4.0.
-- **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_1406_6168/`,
-  `Papers/arxiv_1406_6168.lean`, and `README.md` are an AI-generated formalization and
-  mathematical adaptation of the source preprint (including formal counterexamples and repaired
-  statements for five source discrepancies documented in `## Formalization Notes`).
+- **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_1406_6168/` and
+  `README.md` are an AI-generated formalization and mathematical adaptation of the source preprint
+  (including formal counterexamples and repaired statements for source discrepancies documented in
+  `## Formalization Notes`).
 - **Non-Endorsement**: Nothing in this formalization constitutes or implies endorsement by Johan
   Kok.
 
 ## Mathematical Scope & Axiom Status
 
-- **Axioms**: Every declaration in `Papers.arxiv_1406_6168` depends solely on Lean's standard
-  foundational axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero megatheorems and zero
-  open-conjecture hypotheses.
+- **Axioms**: Every declaration in `Papers.arxiv_1406_6168` depends solely on standard Lean axioms
+  (`propext`, `Classical.choice`, `Quot.sound`), with zero megatheorems and zero unproven or
+  conditional assumptions.
 - **Coverage**: All sections of the compiled LaTeX source (`Sections 1–4`, lines 30–282 of
   `main.tex`) are formalized on canonical `SimpleGraph` and `Digraph` carriers:
   - **Section 1**: Total irregularity $\mathrm{irr}_t(G) = \frac{1}{2}\sum_{u,v \in V(G)} \lvert d(u) - d(v)\rvert$,
@@ -220,9 +246,28 @@ proof of the sharp amended statement.
     $\mathrm{firr}_t^\pm(G)$, vanishing on regular graphs and cycles $C_n$, and the exact path
     formula $\mathrm{firr}_t^\pm(P_n) = 4(n - 2)$ for $n \ge 2$.
 
+## Source-to-Lean Correspondence
+
+| Source Item | Lean Module | Key Declarations |
+| :--- | :--- | :--- |
+| Abstract & Section 1 (`main.tex:41`, `46-48`): total irregularity $\mathrm{irr}_t(G)$ and parity of odd-degree vertices | `Irregularity.lean` | `Papers.arxiv_1406_6168.totalWeightIrregularity`, `Papers.arxiv_1406_6168.totalIrregularity`, `Papers.arxiv_1406_6168.totalIrregularity_fin_eq`, `Papers.arxiv_1406_6168.totalIrregularity_fin_Ico_eq`, `Papers.arxiv_1406_6168.totalIrregularity_of_subsingleton`, `Papers.arxiv_1406_6168.totalIrregularity_eq_zero_iff_isRegular`, `Papers.arxiv_1406_6168.even_card_odd_degree` |
+| Section 2, Definition 2.1 (`main.tex:50-53`): infinite linear Jaco root digraph $J_\infty(x)$ and uniqueness | `JacoGraph.lean` | `Papers.arxiv_1406_6168.jacoInfDigraph`, `Papers.arxiv_1406_6168.jacoInfDigraph_adj_iff_inNeighborSet`, `Papers.arxiv_1406_6168.existsUnique_jacoInfDigraph`, `Papers.arxiv_1406_6168.lt_of_jacoInfDigraph_adj`, `Papers.arxiv_1406_6168.jacoInfDigraph_adj_of_lt_of_lt`, `Papers.arxiv_1406_6168.ncard_inNeighborSet_add_outNeighborSet_jacoInfDigraph` |
+| Section 2, Definition 2.2 (`main.tex:54-56`, `88`): finite Jaco digraphs $J_n(x)$, underlying graphs $J^*_n(x)$, degree formulas, and $\Delta(J^*_n(x))$ | `JacoGraph.lean` | `Papers.arxiv_1406_6168.jacoDigraph`, `Papers.arxiv_1406_6168.jacoGraph`, `Papers.arxiv_1406_6168.isOrientationOf_jacoGraph`, `Papers.arxiv_1406_6168.degree_jacoGraph`, `Papers.arxiv_1406_6168.degree_jacoGraph_eq_of_jacoReach_le`, `Papers.arxiv_1406_6168.degree_jacoGraph_eq_of_lt_jacoReach`, `Papers.arxiv_1406_6168.maxDegree_jacoGraph`, `Papers.arxiv_1406_6168.connected_jacoGraph` |
+| Section 2, Table 1 (`main.tex:58-87`): certified degrees and $\mathrm{irr}_t(J^*_n(x))$ for $1 \le n \le 12$ | `JacoGraph.lean`, `Recursion.lean` | `Papers.arxiv_1406_6168.map_jacoInDegree_and_jacoOutDegree_twelve`, `Papers.arxiv_1406_6168.map_degree_jacoGraph_twelve`, `Papers.arxiv_1406_6168.map_totalIrregularity_jacoGraph_twelve`, `Papers.arxiv_1406_6168.totalIrregularity_jacoGraph_twelve`, `Papers.arxiv_1406_6168.totalIrregularity_jacoGraph_twelve_ne` |
+| Section 2, Theorem 2.1 (`main.tex:90-105`): step recursion for $\mathrm{irr}_t(J^*_{n+1}(x))$ (repaired, with counterexample at $n = 4$) | `Recursion.lean` | `Papers.arxiv_1406_6168.jacoSplitLeCount`, `Papers.arxiv_1406_6168.jacoSplitGtCount`, `Papers.arxiv_1406_6168.totalIrregularity_jacoGraph_succ`, `Papers.arxiv_1406_6168.totalIrregularity_jacoGraph_five_ne_triangular` |
+| Section 3 (`main.tex:107-109`): Fibonacci weight $f_{d(v)}$, $\mathrm{firr}_t(G)$, $f$-regularity path classification, $S_{1,n}$, and $K_{n,m}$ | `Irregularity.lean` | `Papers.arxiv_1406_6168.fibWeight`, `Papers.arxiv_1406_6168.fibTotalIrregularity`, `Papers.arxiv_1406_6168.IsFibRegular`, `Papers.arxiv_1406_6168.connected_nonregular_isFibRegular_iff_iso_pathGraph`, `Papers.arxiv_1406_6168.fibTotalIrregularity_starGraph`, `Papers.arxiv_1406_6168.fibTotalIrregularity_completeBipartiteGraph` |
+| Section 3, Table 2 (`main.tex:111-140`): certified Fibonacci weights and $\mathrm{firr}_t(J^*_n(x))$ for $1 \le n \le 12$ | `Recursion.lean` | `Papers.arxiv_1406_6168.map_fibWeight_jacoGraph_twelve`, `Papers.arxiv_1406_6168.map_fibTotalIrregularity_jacoGraph_twelve`, `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_eight`, `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_eight_ne` |
+| Section 3, Theorem 3.1 / Lumin's Theorem (`main.tex:142-155`): step recursion for $\mathrm{firr}_t(J^*_{n+1}(x))$ | `Recursion.lean` | `Papers.arxiv_1406_6168.luminGtCount`, `Papers.arxiv_1406_6168.luminLeCount`, `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_succ` |
+| Section 3.1 (`main.tex:157`): Abdo–Dimitrov disjoint-union superadditivity | `Irregularity.lean` | `Papers.arxiv_1406_6168.totalIrregularity_sum`, `Papers.arxiv_1406_6168.add_totalIrregularity_le_sum` |
+| Section 3.1, Theorem 3.2 / Lumin's 2nd Theorem (`main.tex:158-232`): $\mathrm{irr}_t(J^*_n(x) \cup J^*_m(x))$ (repaired, with counterexample at $(5, 2)$) | `EdgeJoint.lean` | `Papers.arxiv_1406_6168.totalIrregularity_jacoGraph_sum_le`, `Papers.arxiv_1406_6168.totalIrregularity_jacoGraph_sum_self`, `Papers.arxiv_1406_6168.not_totalIrregularity_jacoGraph_five_two_sum_le_two_mul` |
+| Section 3.1, Corollary 3.3 (`main.tex:233-245`): $\mathrm{firr}_t(J^*_n(x) \cup J^*_m(x))$ (repaired, with counterexample at $(6, 4)$) | `EdgeJoint.lean` | `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_sum_le`, `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_sum_self`, `Papers.arxiv_1406_6168.not_fibTotalIrregularity_jacoGraph_six_four_sum_le_two_mul` |
+| Section 3.1, Definition 3.1 (`main.tex:246-248`): edge-joint operation $G \rightsquigarrow_{vu} H$ | `EdgeJoint.lean` | `Papers.arxiv_1406_6168.edgeJoint`, `Papers.arxiv_1406_6168.edgeJoint_adj`, `Papers.arxiv_1406_6168.edgeJointSymmIso`, `Papers.arxiv_1406_6168.connected_edgeJoint`, `Papers.arxiv_1406_6168.connected_jacoGraph_edgeJoint` |
+| Section 3.1, Lemma 3.4 (`main.tex:249-254`): $\mathrm{firr}_t$ invariance under edge-joint at $v_1, u_1$ (guarded for $n, m \ge 2$, exact iff, and $(1, 2)$ counterexample) | `EdgeJoint.lean` | `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_edgeJoint_first_eq`, `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_edgeJoint_first_eq_iff`, `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_one_two_edgeJoint_ne` |
+| Section 3.1, Theorem 3.5 (`main.tex:255-265`): $\mathrm{firr}_t$ under general edge-joint at $v_i, u_1$ (repaired for $m \ge 2$ and $m \ge 1$, with $(3, 2)$ and $(3, 1)$ counterexamples) | `EdgeJoint.lean` | `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_edgeJoint_of_two_le`, `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_edgeJoint`, `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_three_two_edgeJoint_ne_printed`, `Papers.arxiv_1406_6168.fibTotalIrregularity_jacoGraph_three_one_edgeJoint_ne` |
+| Section 4 (`main.tex:266-272`): signed $\pm$-Fibonacci weights $f_i^\pm$, $\mathrm{firr}_t^\pm(C_n) = 0$, and $\mathrm{firr}_t^\pm(P_n) = 4(n - 2)$ ($n \ge 2$) | `Irregularity.lean` | `Papers.arxiv_1406_6168.signedFibWeight`, `Papers.arxiv_1406_6168.signedFibTotalIrregularity`, `Papers.arxiv_1406_6168.signedFibTotalIrregularity_eq_zero_of_isRegular`, `Papers.arxiv_1406_6168.cycleGraph_irregularities_eq_zero`, `Papers.arxiv_1406_6168.signedFibTotalIrregularity_pathGraph` |
+
 ## Module Structure
 
-- Umbrella module: [Papers/arxiv_1406_6168.lean](Papers/arxiv_1406_6168/) (`Papers.arxiv_1406_6168`)
 - [Irregularity.lean](Papers/arxiv_1406_6168/Irregularity.lean) (`Papers.arxiv_1406_6168.Irregularity`):
   General `Papers.arxiv_1406_6168.totalWeightIrregularity`, `totalIrregularity`, `fibWeight`,
   `fibTotalIrregularity`, `IsFibRegular`, path isomorphism classification

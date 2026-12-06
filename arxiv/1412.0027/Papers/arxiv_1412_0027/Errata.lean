@@ -15,7 +15,7 @@ Formal counterexamples on genuine `Complex`, `Matrix`, and `TauCeti.modelSpace` 
 satisfying every standing hypothesis of Tran Duc-Anh, *Une note sur l'article de S. Takahashi*
 (`main.tex`, `arXiv:1412.0027v2`, submitted `2014-11-28`, revised
 `2015-09-03`, public domain `CC0 1.0`), documenting three statement discrepancies together with the
-corresponding repaired checks (see `Papers/arxiv_1412_0027/README.md`, `## Formalization Notes`).
+corresponding repaired checks (see `README.md`, `## Formalization Notes`).
 
 ## Main declarations
 
@@ -110,7 +110,7 @@ private lemma isBigO_sub_one_at_zero_implies_eval_one {φ : ℂ → ℂ}
    (its sole diagonal entry is `-3`), yet `φ = fun _ ↦ 1` is holomorphic on `Metric.ball 0 1`,
    maps `Metric.ball 0 1` into `Metric.closedBall 0 1`, and satisfies the literal display. -/
 theorem erratum_probleme_literal_counterexample :
-    let α : Fin 1 → ℂ := fun _ ↦ 0
+    (let α : Fin 1 → ℂ := fun _ ↦ 0
     let n : Fin 1 → ℕ := fun _ ↦ 1
     let c : ∀ i : Fin 1, Fin (n i) → ℂ := fun _ _ ↦ 0
     let c₂ : ∀ i : Fin 1, Fin (n i) → ℂ := fun _ _ ↦ 2
@@ -127,7 +127,7 @@ theorem erratum_probleme_literal_counterexample :
         Set.MapsTo (fun _ : ℂ ↦ (1 : ℂ)) (Metric.ball 0 1) (Metric.closedBall 0 1) ∧
         ∀ i : Fin 1,
           (fun z : ℂ ↦ (1 : ℂ) - ∑ j : Fin (n i), (z - α i) ^ (j : ℕ)) =O[𝓝 (α i)]
-            fun z : ℂ ↦ (z - α i) ^ n i) := by
+            fun z : ℂ ↦ (z - α i) ^ n i)) := by
   intro α n c c₂
   have hMat1 : takahashiMatrix α c = 1 := by
     ext p q
@@ -177,7 +177,7 @@ with `S_K`, satisfies `‖T‖ ≤ 1`, `0 ≤ 1 - T^* T`, and `T k_{0,0} = \bar{
 open-disk interpolant `HasDiskInterpolation α n c φ` exists (whereas `φ = fun _ ↦ 1` satisfies
 `HasClosedDiskInterpolation α n c φ`). -/
 theorem erratum_open_disk_target_counterexample :
-    let α : Fin 1 → ℂ := fun _ ↦ 0
+    (let α : Fin 1 → ℂ := fun _ ↦ 0
     let n : Fin 1 → ℕ := fun _ ↦ 1
     let c : ∀ i : Fin 1, Fin (n i) → ℂ := fun _ _ ↦ 1
     let hα : ∀ i, α i ∈ Metric.ball (0 : ℂ) 1 := fun _ ↦ Metric.mem_ball_self zero_lt_one
@@ -195,7 +195,7 @@ theorem erratum_open_disk_target_counterexample :
       T (b ⟨0, ⟨0, zero_lt_one⟩⟩) = (starRingEnd ℂ (c 0 ⟨0, zero_lt_one⟩)) •
         b ⟨0, ⟨0, zero_lt_one⟩⟩ ∧
       (¬ ∃ φ : ℂ → ℂ, HasDiskInterpolation α n c φ) ∧
-      (∃ φ : ℂ → ℂ, HasClosedDiskInterpolation α n c φ) := by
+      (∃ φ : ℂ → ℂ, HasClosedDiskInterpolation α n c φ)) := by
   intro α n c hα hα_inj K b _ _ S_K T
   have hMat0 : takahashiMatrix α c = 0 := by
     ext p q
@@ -243,7 +243,7 @@ for `N = 1`, `α = fun _ ↦ 0` (injective in `Metric.ball 0 1`), `n = fun _ ↦
    `modelSpacePoleBasis`.
 3. The Takahashi matrix `takahashiMatrix α c` for this data is positive semidefinite. -/
 theorem erratum_operator_index_counterexample :
-    let α : Fin 1 → ℂ := fun _ ↦ 0
+    (let α : Fin 1 → ℂ := fun _ ↦ 0
     let n : Fin 1 → ℕ := fun _ ↦ 2
     let c : ∀ i : Fin 1, Fin (n i) → ℂ := fun _ j ↦ if j.1 = 0 then 0 else 1
     let hα : ∀ i, α i ∈ Metric.ball (0 : ℂ) 1 := fun _ ↦ Metric.mem_ball_self zero_lt_one
@@ -265,7 +265,7 @@ theorem erratum_operator_index_counterexample :
               Nat.lt_of_le_of_lt (Nat.sub_le p.2.1 k.1) p.2.2⟩)) • b ⟨p.1, k⟩) ∧
         T_rep ∘L S_K = S_K ∘L T_rep ∧
         LinearMap.toMatrix b b T_rep.toLinearMap = (takahashiCoeffMatrix c)ᴴ) ∧
-      (takahashiMatrix α c).PosSemidef := by
+      (takahashiMatrix α c).PosSemidef) := by
   intro α n c hα hα_inj K S_K b
   have : FiniteDimensional ℂ K := Module.Finite.of_basis b
   let e0 : (i : Fin 1) × Fin (n i) := ⟨0, ⟨0, by decide⟩⟩

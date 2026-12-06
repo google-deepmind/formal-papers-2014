@@ -20,8 +20,7 @@ import Mathlib.Data.Fintype.Powerset
 /-!
 # Simplicial Schemas, Display Maps, and Standard Simplices
 
-Formalization of Section 2.1 (`\label{section: the model}`,
-`\label{subsection: Finite simplicial complexes and schemas}`) of Forssell, Gylterud, and Spivak,
+Formalization of Section 2.1 (Section 2, Section 2.1) of Forssell, Gylterud, and Spivak,
 *Type theoretical databases* (`arXiv:1406.6268v1`,
 `database-model.tex`, lines 196–245), defining based posets, finite
 simplicial complexes, simplicial schemas, the category $\mathbb{S}$, display maps, and the standard
@@ -29,21 +28,20 @@ $n$-simplices $\Delta_n$ with face maps $d_i^n$.
 
 ## Main declarations
 
-* **Based posets (`\label{Def: based poset}` items 1–2)**:
+* **Based posets (Definition 1, items 1–2)**:
   - `Papers.«arxiv-1406.6268».basisDown`, `Papers.«arxiv-1406.6268».posetLevel`: the generator
     downset $B_{\le x}$ and dimension levels $X_n$.
   - `Papers.«arxiv-1406.6268».IsBasedPoset`, `IsBasedPoset.eq_of_isBasedPoset`,
     `IsBasedPoset.basisSet_eq_singleton`, `IsBasedPoset.mem_basis_iff_minimal`,
     `IsBasedPoset.posetLevel_zero_eq_basis`, `IsBasedPoset.exists_empty_subset_no_basis_eq`.
-* **Finite simplicial complexes (`\label{Item: simplicial set}`) and Mathlib bridge**:
+* **Finite simplicial complexes (Definition 1, item 3) and Mathlib bridge**:
   - `Papers.«arxiv-1406.6268».IsSimplicialComplex`, `IsSimplicialComplex.basis`,
     `IsSimplicialComplex.level`, `IsSimplicialComplex.level_zero_eq_basis`.
   - `IsSimplicialComplex.toAbstractSimplicialComplex`,
     `IsSimplicialComplex.orderIsoAbstractSimplicialComplex`,
     `IsSimplicialComplex.instIsSimplicialComplexSubtypeMem`,
     `IsSimplicialComplex.basis_abstractSimplicialComplex`.
-* **Simplicial schemas and category $\mathbb{S}$ (`\label{Item: simplicial schema}`,
-  `\label{Item: BPos morphism}`)**:
+* **Simplicial schemas and category $\mathbb{S}$ (Definition 1, items 4–5)**:
   - `Papers.«arxiv-1406.6268».SimplicialSchema`, `Papers.«arxiv-1406.6268».IsAttr`,
     `Papers.«arxiv-1406.6268».attrs`, `Papers.«arxiv-1406.6268».dimLevel`,
     `Papers.«arxiv-1406.6268».dimLevel_zero_eq_isAttr`,
@@ -55,7 +53,7 @@ $n$-simplices $\Delta_n$ with face maps $d_i^n$.
   - `Papers.«arxiv-1406.6268».SimplicialSchemaHom`, `SimplicialSchemaHom.toFunctor`,
     `SimplicialSchemaHom.ext_on_attr`, `SimplicialSchemaHom.ofMapAttrs`, and `Category` on
     `SimplicialSchema`.
-* **Display maps (`\label{Def: based poset}` item 6)**:
+* **Display maps (Definition 1, item 6)**:
   - `Papers.«arxiv-1406.6268».IsDisplay`, `IsDisplay.id`, `IsDisplay.comp`, `IsDisplay.of_isIso`,
     `Papers.«arxiv-1406.6268».isDisplay_iff_injOn_attrs`,
     `Papers.«arxiv-1406.6268».isDisplay_iff_bijective_upper`, `IsDisplay.upperOrderIso`,
@@ -70,24 +68,24 @@ $n$-simplices $\Delta_n$ with face maps $d_i^n$.
 
 ## Source correspondence
 
-* `\label{Def: based poset}` item 1 (`1(a)`–`1(c)`): `IsBasedPoset`, `eq_of_isBasedPoset`.
-* `\label{Item: Based poset}` (item 2): `posetLevel`, `posetLevel_zero_eq_basis`.
-* `\label{Item: simplicial set}` (item 3): `IsSimplicialComplex` (requiring `Y.Nonempty` as
+* Definition 1(1) (`1(a)`–`1(c)`, lines 203–212): `IsBasedPoset`, `eq_of_isBasedPoset`.
+* Definition 1(2) (line 214): `posetLevel`, `posetLevel_zero_eq_basis`.
+* Definition 1(3) (line 216): `IsSimplicialComplex` (requiring `Y.Nonempty` as
   clarified in prose on line 233 of the source).
-* `\label{Item: simplicial schema}` (item 4): `SimplicialSchema`, `IsAttr`, `attrs`, `dimLevel`.
-* `\label{Item: BPos morphism}` (item 5): `SimplicialSchemaHom`, `ext_on_attr`, `Category`.
-* `\label{Def: based poset}` item 6: `IsDisplay`, `isDisplay_iff_bijective_upper`,
+* Definition 1(4) (lines 221–223): `SimplicialSchema`, `IsAttr`, `attrs`, `dimLevel`.
+* Definition 1(5) (line 225): `SimplicialSchemaHom`, `ext_on_attr`, `Category`.
+* Definition 1(6) (lines 227–228): `IsDisplay`, `isDisplay_iff_bijective_upper`,
   `IsDisplay.upperOrderIso`.
 * Section 2.1 paragraph after Definition 1: `simplexSchema`, `faceMap`, `faceMap_comp_faceMap`.
 
 ## Formalization Notes
 
-1. **Empty subset in `\label{Item: simplicial set}` (line 216)**: The formal statement of item 3
+1. **Empty subset in Definition 1(3) (line 216)**: The formal statement of item 3
    writes `$Y \subseteq B_{\le x}$` without `$Y \ne \emptyset$`, although line 233 explicitly
    clarifies "any (nonempty) subset". Because item `1(c)` requires `$B_{\le y} \ne \emptyset$` for
    every `$y \in X$`, `$Y = \emptyset$` can never satisfy `$B_{\le y} = Y$`
    (`IsBasedPoset.exists_empty_subset_no_basis_eq`). `IsSimplicialComplex` enforces `Y.Nonempty`.
-2. **Simplicial identity indices (line 236 and `\label{simplicia-identity}` line 1681)**: The
+2. **Simplicial identity indices (lines 236, 1085–1088, 1678–1681)**: The
    source writes `$d^{n+1}_i \circ d^n_j = d^{n+1}_{j-1} \circ d^n_i$` for `$i < j$` (and
    `$j \le n + 2$`), swapping the inner and outer face indices (note `$d^n_{n+2}$` is not even
    defined when `$j = n + 2$`). The true cosimplicial identity in categorical composition order is
@@ -96,7 +94,7 @@ $n$-simplices $\Delta_n$ with face maps $d_i^n$.
    (`faceMap_comp_faceMap`, `faceMap_comp_faceMap_nat`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268
 
@@ -111,7 +109,7 @@ scoped instance instFiniteFinset {ι : Type*} [Finite ι] : Finite (Finset ι) :
 /-! ### 1. Based posets -/
 
 /-- The subset `B_{≤ x} = {z ∈ B | z ≤ x}` of generators in `B` lying below `x`. -/
-def basisDown {X : Type*} [LE X] (B : Set X) (x : X) : Set X :=
+@[expose] def basisDown {X : Type*} [LE X] (B : Set X) (x : X) : Set X :=
   {z ∈ B | z ≤ x}
 
 /-- Definitional equation for `basisDown`. -/
@@ -127,8 +125,9 @@ theorem basisDown_mono {X : Type*} [Preorder X] {B : Set X} {x y : X} (h : x ≤
     basisDown B x ⊆ basisDown B y :=
   fun _ hz ↦ ⟨hz.1, hz.2.trans h⟩
 
-/-- The `n`-th level `X_n = {x ∈ X | |B_{≤ x}| = n + 1}` of a poset `X` relative to `B`. -/
-noncomputable def posetLevel {X : Type*} [LE X] (B : Set X) (n : ℕ) : Set X :=
+/-- **Definition 1(2)** (`database-model.tex`, Section 2.1, line 214):
+the `n`-th level `X_n = {x ∈ X | |B_{≤ x}| = n + 1}` of a poset `X` relative to `B`. -/
+@[expose] noncomputable def posetLevel {X : Type*} [LE X] (B : Set X) (n : ℕ) : Set X :=
   {x : X | (basisDown B x).ncard = n + 1}
 
 /-- Definitional equation for `posetLevel`. -/
@@ -139,8 +138,10 @@ theorem posetLevel_def {X : Type*} [LE X] (B : Set X) (n : ℕ) :
 theorem mem_posetLevel {X : Type*} [LE X] {B : Set X} {n : ℕ} {x : X} :
     x ∈ posetLevel B n ↔ (basisDown B x).ncard = n + 1 := Iff.rfl
 
-/-- A subset `B` of a partial order `X` is a *basis* of `X` if `≤` is characterized by inclusion
-of `B`-downsets, `B` is an antichain, and every `x : X` has at least one generator in `B`. -/
+/-- **Definition 1(1)** (`database-model.tex`, Section 2.1,
+lines 203–212): a subset `B` of a partial order `X` is a *basis* of `X` if `≤` is characterized by
+inclusion of `B`-downsets, `B` is an antichain, and every `x : X` has at least one generator in
+`B`. -/
 @[mk_iff]
 structure IsBasedPoset {X : Type*} [PartialOrder X] (B : Set X) : Prop where
   /-- Order in `X` is equivalent to inclusion of `B`-downsets. -/
@@ -206,8 +207,10 @@ end IsBasedPoset
 
 /-! ### 2. Finite simplicial complexes and bridge to `AbstractSimplicialComplex` -/
 
-/-- A finite poset `X` is a *simplicial complex* if it admits a basis `B` such that every nonempty
-subset `Y ⊆ B_{≤ x}` is realized as `B_{≤ y}` for some `y : X`. -/
+/-- **Definition 1(3)** (`database-model.tex`, Section 2.1,
+line 216): a finite poset `X` is a *simplicial complex* if it admits a basis `B` such that every
+nonempty subset `Y ⊆ B_{≤ x}` is realized as `B_{≤ y}` for some `y : X` (requiring `Y.Nonempty`
+per Definition 1(1c), confirmed at line 233). -/
 @[mk_iff]
 class IsSimplicialComplex (X : Type*) [PartialOrder X] [Finite X] : Prop where
   /-- `X` admits a basis whose nonempty downset-subsets are realized by elements of `X`. -/
@@ -247,7 +250,7 @@ theorem existsUnique_eq_basisDown {x : X} {Y : Set X} (hY : Y.Nonempty)
   exact ⟨y, hy, fun y' hy' ↦ (isBasedPoset_basis X).eq_iff_basisDown_eq.mpr (hy'.trans hy.symm)⟩
 
 /-- The `n`-th level `X_n = {x ∈ X | |B_{≤ x}| = n + 1}` of a simplicial complex `X`. -/
-noncomputable def level (n : ℕ) : Set X :=
+@[expose] noncomputable def level (n : ℕ) : Set X :=
   posetLevel (basis X) n
 
 /-- Definitional equation for `IsSimplicialComplex.level`. -/
@@ -422,10 +425,12 @@ end IsSimplicialComplex
 
 /-! ### 3. Simplicial schemas -/
 
-/-- A *simplicial schema* is a finite poset `X` whose order dual `Xᵒᵈ` is a simplicial
-complex. Viewing `X` as a category via its preorder structure (`Preorder.smallCategory`), an arrow
-`x ⟶ y` (`homOfLE`) expresses `x ≤ y` in `X`, equivalently `toDual y ≤ toDual x` in `Xᵒᵈ`
-(a projection from a relation `x` to a sub-relation or attribute `y`). -/
+/-- **Definition 1(4)** (`database-model.tex`, Section 2.1,
+lines 221–223): a *simplicial schema* is a finite poset `X` whose order dual `Xᵒᵈ` is a
+simplicial complex. Viewing `X` as a category via its preorder structure
+(`Preorder.smallCategory`), an arrow `x ⟶ y` (`homOfLE`) expresses `x ≤ y` in `X`, equivalently
+`toDual y ≤ toDual x` in `Xᵒᵈ` (a projection from a relation `x` to a sub-relation or attribute
+`y`). -/
 structure SimplicialSchema.{v} where
   /-- The underlying carrier type of attributes and relations of the schema. -/
   carrier : Type v
@@ -443,7 +448,7 @@ instance instPartialOrderSimplicialSchema (X : SimplicialSchema.{u}) : PartialOr
   X.partialOrder
 
 /-- Finiteness instance on the carrier of a simplicial schema `X`. -/
-instance instFiniteSimplicialSchema (X : SimplicialSchema.{u}) : Finite X.carrier :=
+@[expose] instance instFiniteSimplicialSchema (X : SimplicialSchema.{u}) : Finite X.carrier :=
   X.finite
 
 /-- The order dual `Xᵒᵈ` of a simplicial schema `X` is a simplicial complex. -/
@@ -452,7 +457,7 @@ instance instIsSimplicialComplexOrderDual (X : SimplicialSchema.{u}) : IsSimplic
 
 /-- Predicate characterizing the *attributes* (0-dimensional elements) of a simplicial schema `X`,
 namely the elements corresponding to the basis of the complex `Xᵒᵈ`. -/
-def IsAttr (X : SimplicialSchema.{u}) (A : X) : Prop :=
+@[expose] def IsAttr (X : SimplicialSchema.{u}) (A : X) : Prop :=
   OrderDual.toDual A ∈ IsSimplicialComplex.basis Xᵒᵈ
 
 /-- Definitional equation for `IsAttr`. -/
@@ -461,7 +466,7 @@ theorem isAttr_def (X : SimplicialSchema.{u}) (A : X) :
 
 /-- The set `B_{≤ x}` of attributes of `X` admitting a projection arrow `x ⟶ A` (i.e. `x ≤ A`
 in `X`, equivalently `toDual A ≤ toDual x` in `Xᵒᵈ`). -/
-def attrs (X : SimplicialSchema.{u}) (x : X) : Set X :=
+@[expose] def attrs (X : SimplicialSchema.{u}) (x : X) : Set X :=
   {A : X | IsAttr X A ∧ x ≤ A}
 
 /-- Definitional equation for `attrs`. -/
@@ -474,7 +479,7 @@ theorem mem_attrs {X : SimplicialSchema.{u}} {x A : X} :
 
 /-- The `n`-th dimension level `X_n = {x ∈ X | |attrs X x| = n + 1}` of a simplicial schema `X`.
 Elements of `X_0` are attributes and elements of `X_{n + 1}` are `(n + 2)`-ary relations. -/
-noncomputable def dimLevel (X : SimplicialSchema.{u}) (n : ℕ) : Set X :=
+@[expose] noncomputable def dimLevel (X : SimplicialSchema.{u}) (n : ℕ) : Set X :=
   {x : X | (attrs X x).ncard = n + 1}
 
 /-- Definitional equation for `dimLevel`. -/
@@ -559,9 +564,10 @@ theorem isAttr_iff_isMax {X : SimplicialSchema.{u}} {A : X} :
 
 /-! ### 4. Morphisms of simplicial schemas and the category `SimplicialSchema` -/
 
-/-- A morphism of simplicial schemas `f : X → Y` is a monotone map (equivalently a functor on
-the associated preorder categories) whose induced map on `Xᵒᵈ → Yᵒᵈ` preserves attribute downsets:
-`f '' attrs X x = attrs Y (f x)` for all `x : X`. -/
+/-- **Definition 1(5)** (`database-model.tex`, Section 2.1,
+line 225): a morphism of simplicial schemas `f : X → Y` is a monotone map (equivalently a functor
+on the associated preorder categories) whose induced map on `Xᵒᵈ → Yᵒᵈ` preserves attribute
+downsets: `f '' attrs X x = attrs Y (f x)` for all `x : X`. -/
 @[ext]
 structure SimplicialSchemaHom (X Y : SimplicialSchema.{u}) where
   /-- The underlying function on objects. -/
@@ -581,7 +587,7 @@ instance : FunLike (SimplicialSchemaHom X Y) X Y where
   coe := toFun
   coe_injective f g h := by cases f; cases g; congr
 
-instance : OrderHomClass (SimplicialSchemaHom X Y) X Y where
+@[expose] instance : OrderHomClass (SimplicialSchemaHom X Y) X Y where
   map_rel f _ _ h := f.monotone' h
 
 @[simp, grind =]
@@ -600,7 +606,7 @@ theorem map_attrs (f : SimplicialSchemaHom X Y) (x : X) :
 
 /-- View a morphism of simplicial schemas as a functor between the associated preorder
 categories. -/
-def toFunctor (f : SimplicialSchemaHom X Y) : X ⥤ Y :=
+@[expose] def toFunctor (f : SimplicialSchemaHom X Y) : X ⥤ Y :=
   f.monotone.functor
 
 @[simp, grind =]
@@ -683,7 +689,7 @@ theorem ext_on_attr {X Y : SimplicialSchema.{u}} {f g : X ⟶ Y}
 
 /-- Construct a morphism of simplicial schemas solely from a map preserving attribute sets;
 monotonicity follows automatically from `x ≤ y ↔ attrs X y ⊆ attrs X x`. -/
-def ofMapAttrs {X Y : SimplicialSchema.{u}} (f : X → Y)
+@[expose] def ofMapAttrs {X Y : SimplicialSchema.{u}} (f : X → Y)
     (hf : ∀ x : X, f '' attrs X x = attrs Y (f x)) : X ⟶ Y where
   toFun := f
   monotone' _ _ hxy :=
@@ -699,9 +705,10 @@ end SimplicialSchemaHom
 
 /-! ### 5. Display maps -/
 
-/-- A morphism `f : X ⟶ Y` of simplicial schemas is a *display map* if it preserves dimension,
-i.e., sends `X_n` into `Y_n` for every `n : ℕ`. -/
-def IsDisplay {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) : Prop :=
+/-- **Definition 1(6)** (`database-model.tex`, Section 2.1,
+lines 227–228): a morphism `f : X ⟶ Y` of simplicial schemas is a *display map* if it preserves
+dimension, i.e., sends `X_n` into `Y_n` for every `n : ℕ`. -/
+@[expose] def IsDisplay {X Y : SimplicialSchema.{u}} (f : X ⟶ Y) : Prop :=
   ∀ (n : ℕ) (x : X), x ∈ dimLevel X n → f x ∈ dimLevel Y n
 
 /-- Definitional characterization of `IsDisplay`. -/
@@ -794,7 +801,7 @@ theorem isDisplay_iff_bijective_upper {X Y : SimplicialSchema.{u}} (f : X ⟶ Y)
 
 /-- For a display map `f : X ⟶ Y` and `x : X`, the canonical map on upper sets
 `{y : X // x ≤ y} → {z : Y // f x ≤ z}` is an order isomorphism. -/
-noncomputable def IsDisplay.upperOrderIso {X Y : SimplicialSchema.{u}} {f : X ⟶ Y}
+@[expose] noncomputable def IsDisplay.upperOrderIso {X Y : SimplicialSchema.{u}} {f : X ⟶ Y}
     (hf : IsDisplay f) (x : X) :
     {y : X // x ≤ y} ≃o {z : Y // f x ≤ z} :=
   Equiv.toOrderIso
@@ -828,7 +835,7 @@ theorem IsDisplay.upperOrderIso_apply {X Y : SimplicialSchema.{u}} {f : X ⟶ Y}
 
 /-- For a display map `f : X ⟶ Y` and `x : X`, `f` restricts to a bijection
 `attrs X x ≃ attrs Y (f x)`. -/
-noncomputable def IsDisplay.attrsEquiv {X Y : SimplicialSchema.{u}} {f : X ⟶ Y}
+@[expose] noncomputable def IsDisplay.attrsEquiv {X Y : SimplicialSchema.{u}} {f : X ⟶ Y}
     (hf : IsDisplay f) (x : X) : attrs X x ≃ attrs Y (f x) :=
   Equiv.ofBijective
     (fun A ↦ ⟨f A.1, by rw [← SimplicialSchemaHom.hom_map_attrs]; exact Set.mem_image_of_mem f A.2⟩)
@@ -848,7 +855,7 @@ theorem IsDisplay.attrsEquiv_apply {X Y : SimplicialSchema.{u}} {f : X ⟶ Y}
 
 /-- The standard `n`-simplex `Δ_n` as a simplicial schema: nonempty subsets of `Fin (n + 1)`
 ordered by reverse inclusion (`s ≤ t ↔ t.1 ⊆ s.1`). -/
-def simplexSchema (n : ℕ) : SimplicialSchema.{0} :=
+@[expose] def simplexSchema (n : ℕ) : SimplicialSchema.{0} :=
   let po : PartialOrder {s : Finset (Fin (n + 1)) // s.Nonempty} :=
     { le := fun s t ↦ t.1 ⊆ s.1
       lt := fun s t ↦ t.1 ⊆ s.1 ∧ ¬ s.1 ⊆ t.1
@@ -928,7 +935,7 @@ theorem mem_dimLevel_simplexSchema_iff {n k : ℕ} {s : simplexSchema n} :
   rw [dimLevel_simplexSchema, Set.mem_ofPred_eq]
 
 /-- The `i`-th face map `d_i^n : Δ_n ⟶ Δ_{n + 1}` induced by `Fin.succAbove i`. -/
-def faceMap (n : ℕ) (i : Fin (n + 2)) : simplexSchema n ⟶ simplexSchema (n + 1) where
+@[expose] def faceMap (n : ℕ) (i : Fin (n + 2)) : simplexSchema n ⟶ simplexSchema (n + 1) where
   toFun s := ⟨s.1.image (Fin.succAbove i), s.2.image _⟩
   monotone' _ _ h := Finset.image_subset_image h
   map_attrs' s := by
@@ -961,9 +968,10 @@ theorem isDisplay_faceMap (n : ℕ) (i : Fin (n + 2)) : IsDisplay (faceMap n i) 
   rw [faceMap_apply, Finset.card_image_of_injective _ Fin.succAbove_right_injective]
   exact hs
 
-/-- Repaired cosimplicial face identity: for `i : Fin (n + 2)` and `j : Fin (n + 3)` with
-`i.castSucc < j`, `faceMap n i ≫ faceMap (n + 1) j` equals
-`faceMap n (j.pred h.ne_zero) ≫ faceMap (n + 1) i.castSucc`. -/
+/-- Repaired cosimplicial face identity (`database-model.tex`,
+Section 2.1 line 236, Section 3.6 lines 1085–1088, Appendix Part 2 lines 1678–1681): for
+`i : Fin (n + 2)` and `j : Fin (n + 3)` with `i.castSucc < j`, `faceMap n i ≫ faceMap (n + 1) j`
+equals `faceMap n (j.pred h.ne_zero) ≫ faceMap (n + 1) i.castSucc`. -/
 theorem faceMap_comp_faceMap {n : ℕ} {i : Fin (n + 2)} {j : Fin (n + 3)} (h : i.castSucc < j) :
     faceMap n i ≫ faceMap (n + 1) j =
       faceMap n (j.pred h.ne_zero) ≫ faceMap (n + 1) i.castSucc := by

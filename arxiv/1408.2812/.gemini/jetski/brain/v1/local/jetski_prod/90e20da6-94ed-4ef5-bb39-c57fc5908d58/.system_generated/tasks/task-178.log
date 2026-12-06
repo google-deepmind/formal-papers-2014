@@ -1,0 +1,39 @@
+✔ [10380/10422] Built Papers.arxiv_1408_2812.Defs (3.7s)
+✖ [10382/10422] Building Papers.arxiv_1408_2812.Errata (3.7s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1408_2812/Errata.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1408_2812/Errata.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1408_2812/Errata.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1408_2812/Errata.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1408_2812/Errata.setup.json --json
+error: Papers/arxiv_1408_2812/Errata.lean:190:74: Unknown identifier `completeThree_witness`
+error: Papers/arxiv_1408_2812/Errata.lean:193:4: Unknown identifier `completeThree_witness`
+error: Papers/arxiv_1408_2812/Errata.lean:193:31: Unknown identifier `k2OneLoop_witness`
+error: Papers/arxiv_1408_2812/Errata.lean:194:4: Unknown identifier `k2OneLoop_witness`
+error: Papers/arxiv_1408_2812/Errata.lean:194:29: Unknown identifier `k2OneLoop_witness`
+✔ [10384/10422] Built Papers.arxiv_1408_2812.HomRecoloring (4.4s)
+✔ [10388/10422] Built Papers.arxiv_1408_2812.PolyGraphOps (5.4s)
+✔ [10390/10422] Built Papers.arxiv_1408_2812.Characterization (4.0s)
+✔ [10394/10422] Built Papers.arxiv_1408_2812.ComponentDecomp (3.6s)
+✖ [10396/10422] Building Papers.arxiv_1408_2812.Enumeration (5.6s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1408_2812/Enumeration.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1408_2812/Enumeration.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1408_2812/Enumeration.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1408_2812/Enumeration.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1408_2812/Enumeration.setup.json --json
+error: Papers/arxiv_1408_2812/Enumeration.lean:251:35: Unknown constant `PaperLib.LoopGraph.loop_conj_cases`
+error: Papers/arxiv_1408_2812/Enumeration.lean:251:13: Tactic `rcases` failed: `x✝ : ?m.1192` is not an inductive datatype
+error: Papers/arxiv_1408_2812/Enumeration.lean:264:40: Unknown constant `PaperLib.LoopGraph.conj_cyclicallyReduced_structure`
+error: Papers/arxiv_1408_2812/Enumeration.lean:264:13: Tactic `rcases` failed: `x✝ : ?m.1303` is not an inductive datatype
+error: Papers/arxiv_1408_2812/Enumeration.lean:354:22: Unknown constant `PaperLib.LoopGraph.Pi1.commute_eq_zpow_of_commute`
+error: Papers/arxiv_1408_2812/Enumeration.lean:354:11: Tactic `rcases` failed: `x✝ : ?m.211` is not an inductive datatype
+error: Papers/arxiv_1408_2812/Enumeration.lean:421:24: Unknown constant `PaperLib.LoopGraph.Pi1.commute_eq_zpow_of_commute`
+error: Papers/arxiv_1408_2812/Enumeration.lean:421:13: Tactic `rcases` failed: `x✝ : ?m.212` is not an inductive datatype
+error: Papers/arxiv_1408_2812/Enumeration.lean:431:15: Unknown constant `PaperLib.LoopGraph.Pi1.zpow_eq_one_of_zpow_eq_of_not_commute`
+error: Papers/arxiv_1408_2812/Enumeration.lean:545:2: `Adj` is not a field of structure `LoopGraph`
+error: Papers/arxiv_1408_2812/Enumeration.lean:544:86: Fields missing: `edgePairs`
+error: Papers/arxiv_1408_2812/Enumeration.lean:547:94: Tactic `rfl` failed: The left-hand side
+  (reachComponent H a).Adj u v
+is not definitionally equal to the right-hand side
+  H.Adj ↑u ↑v
+
+W : Type u_2
+H : LoopGraph W
+a : W
+u v : { x // H.Reachable a x }
+⊢ (reachComponent H a).Adj u v ↔ H.Adj ↑u ↑v
+Some required targets logged failures:
+- Papers.arxiv_1408_2812.Errata
+- Papers.arxiv_1408_2812.Enumeration
+error: build failed

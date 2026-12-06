@@ -42,7 +42,7 @@ This module completes the proof of **Theorem 2** and **Section 4 Remarks 1–2**
   `ℓ_{2m+2} = c_{2m+2}(1 + o(1))`, `c_{2m+2}(1 + O(m⁻¹))`, and `c_{2m+2}(1 + O(ρ(m)))`, omitting
   both the factor `2` (since `(λ₀ + |c|) - (λ₀ - |c|) = 2|c|`) and the modulus `| · |`. Here we
   prove the sharp repaired formulas `2 ‖c_{2m+2}‖ (1 + ...)`; the literal formulas are refuted in
-  `Papers/arxiv-1407.4994/ExplicitPotentials.lean` (see `Papers/arxiv-1407.4994/README.md`).
+  `Papers/arxiv_1407_4994/ExplicitPotentials.lean` (see `README.md`).
 -/
 
 public section
@@ -843,7 +843,7 @@ private lemma neg_one_zpow_periodic_nat (m : ℕ) :
   norm_num
 
 /-- Master periodic asymptotic bundle under `HasMainCondition a q`
-(Theorem 2, `main.tex:152–159, 489–547`). -/
+(**Theorem 2**, Eq. (1.5), `main.tex:152–159, 489–547`). -/
 theorem main_theorem_periodic {a : ℝ} (ha : 0 < a) {q : ℝ → ℝ}
     (hq : IntervalIntegrable q volume 0 a) (hq0 : ∫ t in (0 : ℝ)..a, q t = 0)
     (hmain : HasMainCondition a q) :
@@ -950,7 +950,7 @@ theorem main_theorem_periodic {a : ℝ} (ha : 0 < a) {q : ℝ → ℝ}
     ht₁.trans hdiv_le, ht₂.trans hdiv_le, hb₁, hb₂, hb₃, hb₄⟩
 
 /-- Eventual algebraic and geometric simplicity of the entire periodic eigenvalue sequence `λ_n`
-under `HasMainCondition a q` (**Theorem 2**). -/
+under `HasMainCondition a q` (**Theorem 2**, `main.tex:152–159, 489–547`). -/
 theorem periodic_eigenvalues_eventually_simple {a : ℝ} (ha : 0 < a) {q : ℝ → ℝ}
     (hq : IntervalIntegrable q volume 0 a) (hq0 : ∫ t in (0 : ℝ)..a, q t = 0)
     (hmain : HasMainCondition a q) :
@@ -973,7 +973,7 @@ theorem periodic_eigenvalues_eventually_simple {a : ℝ} (ha : 0 < a) {q : ℝ �
       exact ⟨hlt, hM2⟩
 
 /-- Improved `O(ρ(m) m⁻¹)` Titchmarsh asymptotics for `λ_{2m+1}, λ_{2m+2}` under
-`HasMainCondition a q` (**Theorem 2**). -/
+`HasMainCondition a q` (**Theorem 2**, `main.tex:152–159, 489–547`). -/
 theorem periodic_eigenvalues_titchmarsh_asymptotics {a : ℝ} (ha : 0 < a) {q : ℝ → ℝ}
     (hq : IntervalIntegrable q volume 0 a) (hq0 : ∫ t in (0 : ℝ)..a, q t = 0)
     (hmain : HasMainCondition a q) :

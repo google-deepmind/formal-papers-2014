@@ -15,7 +15,7 @@ public import Papers.arxiv_1406_6268.PiOperations
 /-!
 # Worked Example: Natural Join as Dependent Product
 
-Formalization of Section 2.3 (`\label{Example: natural join}`, lines 538–638) of
+Formalization of Section 2.3 (Example 1, lines 538–638) of
 Forssell, Gylterud, and Spivak, *Type theoretical databases* (`arXiv:1406.6268v1`,
 `database-model.tex`): presenting the 2-horn schema `S` as an
 instance `hornAsDelta2Instance : RelCat (simplexSchema 2)` over `Δ_2`, transporting `hornInstance`
@@ -35,12 +35,12 @@ onto its category of elements `∫_{Δ_2} S`, and computing all seven tables of 
 
 ## Source correspondence
 
-* `\label{Example: natural join}` (lines 538–638): `hornAsDelta2Instance`,
+* Example 1 (Section 2.3, lines 538–638): `hornAsDelta2Instance`,
   `hornSchemaIsoElements`, `hornFibredInstance`, `naturalJoinInstance`, `naturalJoinTopEquiv`,
   `ncard_naturalJoin_*`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_6268.Examples
 
@@ -53,7 +53,7 @@ private theorem nat_card_bool_eq : Nat.card Bool = 2 := by
 
 /-- Carrier family for `S : RelCat (simplexSchema 2)`: singleton on `{0}, {1}, {2}, {0, 1}, {1, 2}`
 and empty on `{0, 2}` and `{0, 1, 2}`. -/
-def HornDelta2Carrier : Delta2Face → Type
+@[expose] def HornDelta2Carrier : Delta2Face → Type
   | .f0 | .f1 | .f2 | .f01 | .f12 => PUnit | .f02 | .f012 => PEmpty
 
 instance (x : Delta2Face) : Fintype (HornDelta2Carrier x) := by
@@ -66,7 +66,7 @@ instance (x : Delta2Face) : Subsingleton (HornDelta2Carrier x) := by
   cases x <;> dsimp [HornDelta2Carrier] <;> infer_instance
 
 /-- Underlying projection map for `hornAsDelta2Instance` over `Delta2Face`. -/
-def hornDelta2MapOpt :
+@[expose] def hornDelta2MapOpt :
     (x y : Delta2Face) → HornDelta2Carrier x → Option (HornDelta2Carrier y)
   | .f02, _, v => PEmpty.elim v
   | .f012, _, v => PEmpty.elim v
@@ -86,13 +86,13 @@ theorem hornDelta2MapOpt_isSome {x y : Delta2Face} (h : x ≤ y)
     | f02 | f012 => exact absurd h (by decide)
 
 /-- Projection map of `hornAsDelta2Instance` indexed by `Delta2Face`. -/
-def hornDelta2Map {x y : Delta2Face} (h : x ≤ y)
+@[expose] def hornDelta2Map {x y : Delta2Face} (h : x ≤ y)
     (v : HornDelta2Carrier x) : HornDelta2Carrier y :=
   (hornDelta2MapOpt x y v).get (hornDelta2MapOpt_isSome h v)
 
 /-- The 2-horn schema `S` presented as a relational instance over `simplexSchema 2`
 (Section 2.3, Example 1). -/
-def hornAsDelta2Instance : RelCat (simplexSchema 2) :=
+@[expose] def hornAsDelta2Instance : RelCat (simplexSchema 2) :=
   RelCat.mk
     { obj := fun s ↦ FintypeCat.of (HornDelta2Carrier (delta2OrderIso s))
       map := fun {s t} f ↦ FintypeCat.homMk (hornDelta2Map (delta2OrderIso.monotone f.le))
@@ -126,7 +126,7 @@ theorem hornAsDelta2_subsingleton (s : simplexSchema 2) :
   rw [hornAsDelta2Instance_obj_obj]; infer_instance
 
 /-- Build a schema isomorphism from any order isomorphism of simplicial schemas. -/
-def schemaIsoOfOrderIso {X Y : SimplicialSchema.{0}} (e : X ≃o Y) : X ≅ Y :=
+@[expose] def schemaIsoOfOrderIso {X Y : SimplicialSchema.{0}} (e : X ≃o Y) : X ≅ Y :=
   let toHom {A B : SimplicialSchema.{0}} (f : A ≃o B) : A ⟶ B :=
     { toFun := f, monotone' := f.monotone
       map_attrs' := fun x ↦ by
@@ -146,7 +146,7 @@ def schemaIsoOfOrderIso {X Y : SimplicialSchema.{0}} (e : X ≃o Y) : X ≅ Y :=
     inv_hom_id := by ext y; exact e.apply_symm_apply y }
 
 /-- Forward map of `hornOrderIsoElements`. -/
-def hornToElemFun (x : hornSchema) : elementsSchema hornAsDelta2Instance :=
+@[expose] def hornToElemFun (x : hornSchema) : elementsSchema hornAsDelta2Instance :=
   match hornOrderIsoHornObj x with
   | .attrA => SchemaElem.mk' (F := hornAsDelta2Instance.obj) s0 PUnit.unit
   | .attrB => SchemaElem.mk' (F := hornAsDelta2Instance.obj) s1 PUnit.unit
@@ -155,7 +155,7 @@ def hornToElemFun (x : hornSchema) : elementsSchema hornAsDelta2Instance :=
   | .relQ => SchemaElem.mk' (F := hornAsDelta2Instance.obj) s12 PUnit.unit
 
 /-- Inverse map of `hornOrderIsoElements`. -/
-def elemToHornFun (e : elementsSchema hornAsDelta2Instance) : hornSchema :=
+@[expose] def elemToHornFun (e : elementsSchema hornAsDelta2Instance) : hornSchema :=
   match delta2OrderIso e.obj with
   | .f0 => attrA | .f1 => attrB | .f2 => attrC | .f01 => relR | .f12 => relQ
   | .f02 | .f012 => attrA
@@ -173,7 +173,7 @@ theorem hornAsDelta2_not_f012 (e : elementsSchema hornAsDelta2Instance)
   exact PEmpty.elim (cast h e.val)
 
 /-- Order isomorphism `hornSchema ≃o elementsSchema hornAsDelta2Instance`. -/
-def hornOrderIsoElements : hornSchema ≃o elementsSchema hornAsDelta2Instance where
+@[expose] def hornOrderIsoElements : hornSchema ≃o elementsSchema hornAsDelta2Instance where
   toFun := hornToElemFun
   invFun := elemToHornFun
   left_inv x := by
@@ -208,7 +208,7 @@ def hornOrderIsoElements : hornSchema ≃o elementsSchema hornAsDelta2Instance w
 
 /-- Canonical schema isomorphism `hornSchema ≅ elementsSchema hornAsDelta2Instance`
 (`S ≅ ∫_{Δ_2} S`, Section 2.3 Example 1). -/
-def hornSchemaIsoElements : hornSchema ≅ elementsSchema hornAsDelta2Instance :=
+@[expose] def hornSchemaIsoElements : hornSchema ≅ elementsSchema hornAsDelta2Instance :=
   schemaIsoOfOrderIso hornOrderIsoElements
 
 @[simp] theorem hornSchemaIsoElements_hom_attrA :
@@ -270,7 +270,7 @@ theorem hornSchemaIsoElements_comp_proj :
   · exact hornToDelta2_relQ.symm
 
 /-- The instance `I` transported onto `elementsSchema hornAsDelta2Instance`. -/
-def hornFibredInstance : RelCat (elementsSchema hornAsDelta2Instance) :=
+@[expose] def hornFibredInstance : RelCat (elementsSchema hornAsDelta2Instance) :=
   substInstance hornSchemaIsoElements.inv hornInstance
 
 @[simp] theorem hornFibredInstance_obj_obj (e : elementsSchema hornAsDelta2Instance) :
@@ -278,7 +278,7 @@ def hornFibredInstance : RelCat (elementsSchema hornAsDelta2Instance) :=
       FintypeCat.of (HornCarrier (hornOrderIsoHornObj (hornSchemaIsoElements.inv e))) := rfl
 
 /-- Pulling back `hornFibredInstance` along `hornSchemaIsoElements.hom` recovers `hornInstance`. -/
-def substHornFibredIso :
+@[expose] def substHornFibredIso :
     substInstance hornSchemaIsoElements.hom hornFibredInstance ≅ hornInstance :=
   eqToIso (by rw [hornFibredInstance, ← substInstance_comp, hornSchemaIsoElements.hom_inv_id,
     substInstance_id])
@@ -300,26 +300,27 @@ theorem substHornFibredIso_app_val {x : hornSchema}
   rw [aux h v]
   rfl
 
-/-- The dependent product `Π_S I : RelCat (simplexSchema 2)` computing the natural join `R ⋈ Q`
-(Section 2.3, Example 1). -/
-def naturalJoinInstance : RelCat (simplexSchema 2) :=
+/-- **Example 1** (`database-model.tex`, Section 2.3,
+lines 538–638): the dependent product `Π_S I : RelCat (simplexSchema 2)` computing the natural join
+`R ⋈ Q`. -/
+@[expose] def naturalJoinInstance : RelCat (simplexSchema 2) :=
   piProd hornAsDelta2Instance hornFibredInstance
 
 /-- Equivalence between `(naturalJoinInstance).obj.obj s` and `XiElem` at `s`. -/
-noncomputable def naturalJoinXiEquiv (s : simplexSchema 2) :
+@[expose] noncomputable def naturalJoinXiEquiv (s : simplexSchema 2) :
     (naturalJoinInstance).obj.obj s ≃
       XiElem hornAsDelta2Instance hornFibredInstance s :=
   FintypeCat.equivEquivIso.symm
     (relIsoApp (piProdIsoXiProd hornAsDelta2Instance hornFibredInstance) s)
 
 /-- Transport `v : HornCarrier (hornOrderIsoHornObj x)` into `hornFibredInstance.obj.obj e`. -/
-def toFibred {e : elementsSchema hornAsDelta2Instance} {x : hornSchema}
+@[expose] def toFibred {e : elementsSchema hornAsDelta2Instance} {x : hornSchema}
     (h : hornSchemaIsoElements.inv e = x) (v : HornCarrier (hornOrderIsoHornObj x)) :
     hornFibredInstance.obj.obj e :=
   cast (congrArg (fun u ↦ HornCarrier (hornOrderIsoHornObj u)) h.symm) v
 
 /-- Extract `HornCarrier (hornOrderIsoHornObj x)` from `v : hornFibredInstance.obj.obj e`. -/
-def fromFibred {e : elementsSchema hornAsDelta2Instance} {x : hornSchema}
+@[expose] def fromFibred {e : elementsSchema hornAsDelta2Instance} {x : hornSchema}
     (h : hornSchemaIsoElements.inv e = x) (v : hornFibredInstance.obj.obj e) :
     HornCarrier (hornOrderIsoHornObj x) :=
   cast (congrArg (fun u ↦ HornCarrier (hornOrderIsoHornObj u)) h) v
@@ -362,7 +363,7 @@ theorem hornAsDelta2_unit_eq (x : hornSchema) :
     rw [hornToDelta2_relQ, delta2OrderIso_s12]; rfl
 
 /-- Extract the component at `x : hornSchema` from a `XiElem`. -/
-noncomputable def xiGet {s : simplexSchema 2}
+@[expose] noncomputable def xiGet {s : simplexSchema 2}
     (c : XiElem hornAsDelta2Instance hornFibredInstance s)
     (x : hornSchema) (h : s ≤ hornToDelta2 x) : HornCarrier (hornOrderIsoHornObj x) :=
   let a : hornAsDelta2Instance.obj.obj (hornToDelta2 x) :=
@@ -401,7 +402,7 @@ theorem xiGet_nat {s : simplexSchema 2}
   exact hm.symm.trans (congrArg (fromFibred (hornSchemaIsoElements_inv_mk rfl a₂)) hc2)
 
 /-- Helper building `hornElemVal` by matching on `HornObj`. -/
-def hornElemValOpt {s : simplexSchema 2}
+@[expose] def hornElemValOpt {s : simplexSchema 2}
     (vA : s ≤ s0 → ValA) (vB : s ≤ s1 → ValB) (vC : s ≤ s2 → ValC)
     (vR : s ≤ s01 → RowR) (vQ : s ≤ s12 → RowQ)
     (x : hornSchema) (hx : s ≤ hornToDelta2 x) :
@@ -423,7 +424,7 @@ def hornElemValOpt {s : simplexSchema 2}
       subst h; rw [← hornToDelta2_relQ]; exact hx)
 
 /-- Casewise fiber value over `HornObj`. -/
-def hornElemVal {s : simplexSchema 2}
+@[expose] def hornElemVal {s : simplexSchema 2}
     (vA : s ≤ s0 → ValA) (vB : s ≤ s1 → ValB) (vC : s ≤ s2 → ValC)
     (vR : s ≤ s01 → RowR) (vQ : s ≤ s12 → RowQ)
     (x : hornSchema) (hx : s ≤ hornToDelta2 x) : HornCarrier (hornOrderIsoHornObj x) :=
@@ -506,7 +507,7 @@ theorem proj_inv_eq (e : elementsSchema hornAsDelta2Instance) :
   exact congrArg SchemaElem.obj hid
 
 /-- Build a `XiElem hornAsDelta2Instance hornFibredInstance s` from compatible components. -/
-noncomputable def mkXiHorn {s : simplexSchema 2}
+@[expose] noncomputable def mkXiHorn {s : simplexSchema 2}
     (vA : s ≤ s0 → ValA) (vB : s ≤ s1 → ValB) (vC : s ≤ s2 → ValC)
     (vR : s ≤ s01 → RowR) (vQ : s ≤ s12 → RowQ)
     (hRA : ∀ h : s ≤ s01, rowRToA (vR h) = vA (h.trans s01_le_s0))
@@ -598,7 +599,7 @@ theorem xiHorn_ext {s : simplexSchema 2}
 
 /-- Natural join bijection at `{0, 1, 2}`: `(naturalJoinInstance).obj.obj s012` is equivalent to
 the equijoin `{p : RowR × RowQ // rowRToB p.1 = rowQToB p.2}`. -/
-noncomputable def naturalJoinTopEquiv :
+@[expose] noncomputable def naturalJoinTopEquiv :
     (naturalJoinInstance).obj.obj s012 ≃ {p : RowR × RowQ // rowRToB p.1 = rowQToB p.2} :=
   (naturalJoinXiEquiv s012).trans
     { toFun := fun c ↦
@@ -628,7 +629,7 @@ private def naturalJoinSetEquivBool :
   right_inv b := by cases b <;> rfl
 
 /-- Fiber equivalence at `{0, 1}`: `(naturalJoinInstance).obj.obj s01 ≃ RowR`. -/
-noncomputable def naturalJoin01Equiv : (naturalJoinInstance).obj.obj s01 ≃ RowR :=
+@[expose] noncomputable def naturalJoin01Equiv : (naturalJoinInstance).obj.obj s01 ≃ RowR :=
   (naturalJoinXiEquiv s01).trans
     { toFun := fun c ↦ xiGet c relR (hornToDelta2_relR.symm ▸ le_rfl)
       invFun := fun r ↦
@@ -650,7 +651,7 @@ noncomputable def naturalJoin01Equiv : (naturalJoinInstance).obj.obj s01 ≃ Row
       right_inv := fun r ↦ by simp }
 
 /-- Fiber equivalence at `{0, 2}`: `(naturalJoinInstance).obj.obj s02 ≃ ValA × ValC`. -/
-noncomputable def naturalJoin02Equiv : (naturalJoinInstance).obj.obj s02 ≃ ValA × ValC :=
+@[expose] noncomputable def naturalJoin02Equiv : (naturalJoinInstance).obj.obj s02 ≃ ValA × ValC :=
   (naturalJoinXiEquiv s02).trans
     { toFun := fun c ↦
         (xiGet c attrA (hornToDelta2_attrA.symm ▸ s02_le_s0),
@@ -674,7 +675,7 @@ noncomputable def naturalJoin02Equiv : (naturalJoinInstance).obj.obj s02 ≃ Val
       right_inv := fun p ↦ by ext <;> simp }
 
 /-- Fiber equivalence at `{1, 2}`: `(naturalJoinInstance).obj.obj s12 ≃ RowQ`. -/
-noncomputable def naturalJoin12Equiv : (naturalJoinInstance).obj.obj s12 ≃ RowQ :=
+@[expose] noncomputable def naturalJoin12Equiv : (naturalJoinInstance).obj.obj s12 ≃ RowQ :=
   (naturalJoinXiEquiv s12).trans
     { toFun := fun c ↦ xiGet c relQ (hornToDelta2_relQ.symm ▸ le_rfl)
       invFun := fun q ↦
@@ -696,7 +697,7 @@ noncomputable def naturalJoin12Equiv : (naturalJoinInstance).obj.obj s12 ≃ Row
       right_inv := fun q ↦ by simp }
 
 /-- Fiber equivalence at `{0}`: `(naturalJoinInstance).obj.obj s0 ≃ ValA`. -/
-noncomputable def naturalJoin0Equiv : (naturalJoinInstance).obj.obj s0 ≃ ValA :=
+@[expose] noncomputable def naturalJoin0Equiv : (naturalJoinInstance).obj.obj s0 ≃ ValA :=
   (naturalJoinXiEquiv s0).trans
     { toFun := fun c ↦ xiGet c attrA (hornToDelta2_attrA.symm ▸ le_rfl)
       invFun := fun v ↦
@@ -719,7 +720,7 @@ noncomputable def naturalJoin0Equiv : (naturalJoinInstance).obj.obj s0 ≃ ValA 
       right_inv := fun v ↦ by simp }
 
 /-- Fiber equivalence at `{1}`: `(naturalJoinInstance).obj.obj s1 ≃ ValB`. -/
-noncomputable def naturalJoin1Equiv : (naturalJoinInstance).obj.obj s1 ≃ ValB :=
+@[expose] noncomputable def naturalJoin1Equiv : (naturalJoinInstance).obj.obj s1 ≃ ValB :=
   (naturalJoinXiEquiv s1).trans
     { toFun := fun c ↦ xiGet c attrB (hornToDelta2_attrB.symm ▸ le_rfl)
       invFun := fun v ↦
@@ -742,7 +743,7 @@ noncomputable def naturalJoin1Equiv : (naturalJoinInstance).obj.obj s1 ≃ ValB 
       right_inv := fun v ↦ by simp }
 
 /-- Fiber equivalence at `{2}`: `(naturalJoinInstance).obj.obj s2 ≃ ValC`. -/
-noncomputable def naturalJoin2Equiv : (naturalJoinInstance).obj.obj s2 ≃ ValC :=
+@[expose] noncomputable def naturalJoin2Equiv : (naturalJoinInstance).obj.obj s2 ≃ ValC :=
   (naturalJoinXiEquiv s2).trans
     { toFun := fun c ↦ xiGet c attrC (hornToDelta2_attrC.symm ▸ le_rfl)
       invFun := fun v ↦

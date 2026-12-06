@@ -1,0 +1,24 @@
+✔ [10390/10422] Built Papers.arxiv_1408_2812.Errata (5.8s)
+✔ [10392/10422] Built Papers.arxiv_1408_2812.Enumeration (7.6s)
+✔ [10394/10422] Built Papers.arxiv_1408_2812.PolyBFS (4.5s)
+✔ [10396/10422] Built Papers.arxiv_1408_2812.ThreeColoring (6.4s)
+✔ [10398/10422] Built Papers.arxiv_1408_2812.PolyTargetBFS (5.1s)
+✖ [10400/10422] Building Papers.arxiv_1408_2812.Witnesses (13s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1408_2812/Witnesses.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1408_2812/Witnesses.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1408_2812/Witnesses.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1408_2812/Witnesses.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1408_2812/Witnesses.setup.json --json
+error: Papers/arxiv_1408_2812/Witnesses.lean:791:22: failed to synthesize
+  Decidable (∀ (k : Fin 3), ∃ j, ↑j ≤ ↑k ∧ pawWithLoop.Adj j k.succ)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+✔ [10402/10422] Built Papers.arxiv_1408_2812.PolyTightWalks (5.1s)
+✔ [10404/10422] Built Papers.arxiv_1408_2812.PolyWalkAlg (5.0s)
+✔ [10406/10422] Built Papers.arxiv_1408_2812.PolyStepLoops (2.8s)
+✔ [10408/10422] Built Papers.arxiv_1408_2812.PolySCS (2.9s)
+✔ [10410/10422] Built Papers.arxiv_1408_2812.PolySCSSpec (5.6s)
+✔ [10412/10422] Built Papers.arxiv_1408_2812.PolyReach (5.5s)
+✔ [10414/10422] Built Papers.arxiv_1408_2812.PolyCost (5.7s)
+✔ [10416/10422] Built Papers.arxiv_1408_2812.PolynomialTime (2.0s)
+✔ [10418/10422] Built Papers.arxiv_1408_2812.PolyVarWalkOps (3.2s)
+✔ [10420/10422] Built Papers.arxiv_1408_2812.PolyCharacterization (6.2s)
+Some required targets logged failures:
+- Papers.arxiv_1408_2812.Witnesses
+error: build failed

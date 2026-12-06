@@ -27,7 +27,8 @@ Construction of Optimal Asymmetric Quantum Codes* (`arXiv:1403.7755v1`), connect
 2. **Asymmetric quantum codes (`Definition 3.1`, `main.tex:160`)**:
    `IsAsymmetricQuantumCode α β n k d_z d_x Q`, asserting that `Q` is a `(Nat.card F) ^ k`-
    dimensional `ℂ`-subspace of `EuclideanSpace ℂ (Fin n → I → ZMod p)` detecting all Pauli errors
-   `quditPauli α β a b` with `hammingNorm a < d_x` and `hammingNorm b < d_z`, together with
+   `quditPauli α β a b` with `hammingNorm a < d_x` and `hammingNorm b < d_z` (including the pure
+   stabilizer condition `c = 0` for `(a, b) ≠ (0, 0)` when `k = 0`), together with
    `IsAsymmetricQuantumCode.corrects_pauli_errors` proving Knill–Laflamme error correction for all
    qudit-flip errors up to `(d_x - 1) / 2` and all phase-shift errors up to `(d_z - 1) / 2`.
 3. **Hermitian CSS construction (`Theorem 3.2`, `main.tex:164`)**:
@@ -36,27 +37,28 @@ Construction of Optimal Asymmetric Quantum Codes* (`arXiv:1403.7755v1`), connect
    `hermitianCSSCodeSubspace α β q hq C₁ C₂ := cssCodeSubspace α β (frobTwistCode q hq C₁) C₂`
    yields an asymmetric quantum code with parameters
    `[[n, k₂ + k₁ - n, asymDistZ q hq C₁ C₂ / asymDistX q hq C₁ C₂]]_{q^2}` whenever
-   `Submodule.hermitianDual q hq C₁ < C₂` (`hermitianCSS_isAsymmetricQuantumCode`).
+   `Submodule.hermitianDual q hq C₁ ≤ C₂` (`hermitianCSS_isAsymmetricQuantumCode`, handling both
+   `Submodule.hermitianDual q hq C₁ < C₂` and the `k = 0` pure-stabilizer case `C₁^{⊥_H} = C₂`).
 4. **Asymmetric quantum Singleton bound (`Theorem 3.3`, `main.tex:168`) and MDS optimality**:
    `hermitianCSS_singleton_bound` proves `k + d_z + d_x ≤ n + 2` for every Hermitian CSS code
-   with `Submodule.hermitianDual q hq C₁ < C₂`, `IsOptimalAsymmetricQuantumCode` formalizes
+   with `Submodule.hermitianDual q hq C₁ ≤ C₂`, `IsOptimalAsymmetricQuantumCode` formalizes
    attainment `k + d_z + d_x = n + 2`, and `hermitianCSS_mds_exact_parameters` proves that when
    `C₁` and `C₂` are classical MDS codes (`d₁ = n - k₁ + 1`, `d₂ = n - k₂ + 1`) with
-   `Submodule.hermitianDual q hq C₁ < C₂`, the resulting asymmetric quantum code achieves exact
+   `Submodule.hermitianDual q hq C₁ ≤ C₂`, the resulting asymmetric quantum code achieves exact
    asymmetric distances `d_z = d₂`, `d_x = d₁` and attains the asymmetric quantum Singleton bound.
 
 ## Main declarations
 
-* `Papers.«arxiv-1403.7755».pauliQuantumWeight`, `Papers.«arxiv-1403.7755».pauliXWeight`,
-  `Papers.«arxiv-1403.7755».pauliZWeight`: quantum, `X`-, and `Z`-weights of Pauli errors.
-* `Papers.«arxiv-1403.7755».IsAsymmetricQuantumCode`,
-  `Papers.«arxiv-1403.7755».IsAsymmetricQuantumCode.corrects_pauli_errors`: Definition 3.1.
-* `Papers.«arxiv-1403.7755».frobTwistCode`, `Papers.«arxiv-1403.7755».hermitianCSSCodeSubspace`,
-  `Papers.«arxiv-1403.7755».asymDistZ`, `Papers.«arxiv-1403.7755».asymDistX`,
-  `Papers.«arxiv-1403.7755».hermitianCSS_isAsymmetricQuantumCode`: Theorem 3.2.
-* `Papers.«arxiv-1403.7755».hermitianCSS_singleton_bound`,
-  `Papers.«arxiv-1403.7755».IsOptimalAsymmetricQuantumCode`,
-  `Papers.«arxiv-1403.7755».hermitianCSS_mds_exact_parameters`: Theorem 3.3 and MDS optimality.
+* `Papers.arxiv_1403_7755.pauliQuantumWeight`, `Papers.arxiv_1403_7755.pauliXWeight`,
+  `Papers.arxiv_1403_7755.pauliZWeight`: quantum, `X`-, and `Z`-weights of Pauli errors.
+* `Papers.arxiv_1403_7755.IsAsymmetricQuantumCode`,
+  `Papers.arxiv_1403_7755.IsAsymmetricQuantumCode.corrects_pauli_errors`: Definition 3.1.
+* `Papers.arxiv_1403_7755.frobTwistCode`, `Papers.arxiv_1403_7755.hermitianCSSCodeSubspace`,
+  `Papers.arxiv_1403_7755.asymDistZ`, `Papers.arxiv_1403_7755.asymDistX`,
+  `Papers.arxiv_1403_7755.hermitianCSS_isAsymmetricQuantumCode`: Theorem 3.2.
+* `Papers.arxiv_1403_7755.hermitianCSS_singleton_bound`,
+  `Papers.arxiv_1403_7755.IsOptimalAsymmetricQuantumCode`,
+  `Papers.arxiv_1403_7755.hermitianCSS_mds_exact_parameters`: Theorem 3.3 and MDS optimality.
 
 ## Source correspondence
 
@@ -101,15 +103,18 @@ def pauliZWeight [DecidableEq F] {n : ℕ} (b : Fin n → F) : ℕ :=
 `Q : Submodule ℂ (EuclideanSpace ℂ (Fin n → I → ZMod p))` is a `|F|`-ary asymmetric quantum code
 with parameters `[[n, k, d_z / d_x]]_{|F|}` (`1 ≤ d_z`, `1 ≤ d_x`) if `Module.finrank ℂ Q =
 (Nat.card F) ^ k` and `Q` satisfies the Knill–Laflamme detection condition for every multi-qudit
-Pauli operator `Matrix.quditPauli α β a b` with `hammingNorm a < d_x` and `hammingNorm b < d_z`. -/
+Pauli operator `Matrix.quditPauli α β a b` with `hammingNorm a < d_x` and `hammingNorm b < d_z`
+(together with the standard pure-stabilizer distance condition `c = 0` for non-identity low-weight
+errors when `k = 0`). -/
 def IsAsymmetricQuantumCode [DecidableEq F]
     (α β : Module.Basis I (ZMod p) F) (n k d_z d_x : ℕ)
     (Q : Submodule ℂ (EuclideanSpace ℂ (Fin n → I → ZMod p))) : Prop :=
   1 ≤ d_z ∧ 1 ≤ d_x ∧
   Module.finrank ℂ Q = (Nat.card F) ^ k ∧
   ∀ a b : Fin n → F, hammingNorm a < d_x → hammingNorm b < d_z →
-    ∃ c : ℂ, ∀ ψ₁ ∈ Q, ∀ ψ₂ ∈ Q,
-      inner ℂ ψ₁ (Matrix.toEuclideanLin (Matrix.quditPauli α β a b) ψ₂) = c * inner ℂ ψ₁ ψ₂
+    ∃ c : ℂ, (k = 0 → (a, b) ≠ (0, 0) → c = 0) ∧
+      ∀ ψ₁ ∈ Q, ∀ ψ₂ ∈ Q,
+        inner ℂ ψ₁ (Matrix.toEuclideanLin (Matrix.quditPauli α β a b) ψ₂) = c * inner ℂ ψ₁ ψ₂
 
 omit [Finite F] in
 /-- Definitional expansion of `IsAsymmetricQuantumCode`. -/
@@ -120,16 +125,17 @@ theorem isAsymmetricQuantumCode_def [DecidableEq F]
       1 ≤ d_z ∧ 1 ≤ d_x ∧
       Module.finrank ℂ Q = (Nat.card F) ^ k ∧
       ∀ a b : Fin n → F, hammingNorm a < d_x → hammingNorm b < d_z →
-        ∃ c : ℂ, ∀ ψ₁ ∈ Q, ∀ ψ₂ ∈ Q,
-          inner ℂ ψ₁ (Matrix.toEuclideanLin (Matrix.quditPauli α β a b) ψ₂) =
-            c * inner ℂ ψ₁ ψ₂ := by
+        ∃ c : ℂ, (k = 0 → (a, b) ≠ (0, 0) → c = 0) ∧
+          ∀ ψ₁ ∈ Q, ∀ ψ₂ ∈ Q,
+            inner ℂ ψ₁ (Matrix.toEuclideanLin (Matrix.quditPauli α β a b) ψ₂) =
+              c * inner ℂ ψ₁ ψ₂ := by
   rfl
 
 /-- **Error-correction consequence of Definition 3.1 (`main.tex:160`)**: any
 `[[n, k, d_z / d_x]]_{|F|}` asymmetric quantum code `Q` corrects all Pauli errors
 `E₁ = quditPauli α β a₁ b₁`, `E₂ = quditPauli α β a₂ b₂` with `hammingNorm a₁, hammingNorm a₂ ≤
 (d_x - 1) / 2` and `hammingNorm b₁, hammingNorm b₂ ≤ (d_z - 1) / 2` in the Knill–Laflamme
-sense (`E₁ᴴ * E₂` acts as a scalar on `Q`). -/
+sense (`E₁ᴴ * E₂` acts as a scalar on `Q`, with `c = 0` when `k = 0` and `(a₁, b₁) ≠ (a₂, b₂)`). -/
 theorem IsAsymmetricQuantumCode.corrects_pauli_errors [DecidableEq F]
     {α β : Module.Basis I (ZMod p) F} (hαβ : FiniteField.IsTraceDualBasis p α β)
     {n k d_z d_x : ℕ} {Q : Submodule ℂ (EuclideanSpace ℂ (Fin n → I → ZMod p))}
@@ -151,7 +157,7 @@ theorem IsAsymmetricQuantumCode.corrects_pauli_errors [DecidableEq F]
     have htri : hammingNorm (b₂ - b₁) ≤ hammingNorm b₂ + hammingNorm b₁ := by
       simpa [sub_eq_add_neg] using hammingNorm_add_le b₂ (-b₁)
     omega
-  obtain ⟨c₀, hc₀⟩ := hkl (a₂ - a₁) (b₂ - b₁) hdiff_a hdiff_b
+  obtain ⟨c₀, _, hc₀⟩ := hkl (a₂ - a₁) (b₂ - b₁) hdiff_a hdiff_b
   let φ : ZMod p :=
     Matrix.quditSymplecticTrace p a₁ b₁ + Matrix.quditSymplecticTrace p a₂ (-b₁)
   refine ⟨WeylHeisenberg.rootOfUnity φ * c₀, fun ψ₁ hψ₁ ψ₂ hψ₂ ↦ ?_⟩
@@ -165,6 +171,50 @@ theorem IsAsymmetricQuantumCode.corrects_pauli_errors [DecidableEq F]
     rw [ha_eq, hb_eq]
   rw [hprod, map_smul, LinearMap.smul_apply, inner_smul_right, hc₀ ψ₁ hψ₁ ψ₂ hψ₂]
   ring
+
+/-- When `k = 0` (`dim Q = 1`), distinct correctable Pauli errors `(a₁, b₁) ≠ (a₂, b₂)` map `Q`
+to mutually orthogonal subspaces (`⟨ψ₁, E₁ᴴ E₂ ψ₂⟩ = 0`). -/
+theorem IsAsymmetricQuantumCode.corrects_pauli_errors_of_ne [DecidableEq F]
+    {α β : Module.Basis I (ZMod p) F} (hαβ : FiniteField.IsTraceDualBasis p α β)
+    {n d_z d_x : ℕ} {Q : Submodule ℂ (EuclideanSpace ℂ (Fin n → I → ZMod p))}
+    (hQ : IsAsymmetricQuantumCode α β n 0 d_z d_x Q)
+    {a₁ b₁ a₂ b₂ : Fin n → F} (hne : (a₁, b₁) ≠ (a₂, b₂))
+    (ha₁ : hammingNorm a₁ ≤ (d_x - 1) / 2) (ha₂ : hammingNorm a₂ ≤ (d_x - 1) / 2)
+    (hb₁ : hammingNorm b₁ ≤ (d_z - 1) / 2) (hb₂ : hammingNorm b₂ ≤ (d_z - 1) / 2) :
+    ∀ ψ₁ ∈ Q, ∀ ψ₂ ∈ Q,
+      inner ℂ ψ₁
+        (Matrix.toEuclideanLin
+          ((Matrix.quditPauli α β a₁ b₁)ᴴ * Matrix.quditPauli α β a₂ b₂) ψ₂) = 0 := by
+  rcases hQ with ⟨hdz, hdx, _, hkl⟩
+  have hdiff_a : hammingNorm (a₂ - a₁) < d_x := by
+    have htri : hammingNorm (a₂ - a₁) ≤ hammingNorm a₂ + hammingNorm a₁ := by
+      simpa [sub_eq_add_neg] using hammingNorm_add_le a₂ (-a₁)
+    omega
+  have hdiff_b : hammingNorm (b₂ - b₁) < d_z := by
+    have htri : hammingNorm (b₂ - b₁) ≤ hammingNorm b₂ + hammingNorm b₁ := by
+      simpa [sub_eq_add_neg] using hammingNorm_add_le b₂ (-b₁)
+    omega
+  have hdiff_ne : (a₂ - a₁, b₂ - b₁) ≠ (0, 0) := by
+    intro h0
+    apply hne
+    have ha : a₂ - a₁ = 0 := congrArg Prod.fst h0
+    have hb : b₂ - b₁ = 0 := congrArg Prod.snd h0
+    exact Prod.ext (sub_eq_zero.mp ha).symm (sub_eq_zero.mp hb).symm
+  obtain ⟨c₀, hc₀_pure, hc₀⟩ := hkl (a₂ - a₁) (b₂ - b₁) hdiff_a hdiff_b
+  have hc0 : c₀ = 0 := hc₀_pure rfl hdiff_ne
+  let φ : ZMod p :=
+    Matrix.quditSymplecticTrace p a₁ b₁ + Matrix.quditSymplecticTrace p a₂ (-b₁)
+  intro ψ₁ hψ₁ ψ₂ hψ₂
+  have hprod : (Matrix.quditPauli α β a₁ b₁)ᴴ * Matrix.quditPauli α β a₂ b₂ =
+      WeylHeisenberg.rootOfUnity φ • Matrix.quditPauli α β (a₂ - a₁) (b₂ - b₁) := by
+    rw [Matrix.quditPauli_conjTranspose hαβ, Matrix.smul_mul, Matrix.quditPauli_mul hαβ,
+      smul_smul, ← WeylHeisenberg.rootOfUnity_add]
+    have ha_eq : -a₁ + a₂ = a₂ - a₁ := by abel
+    have hb_eq : -b₁ + b₂ = b₂ - b₁ := by abel
+    dsimp only [φ]
+    rw [ha_eq, hb_eq]
+  rw [hprod, map_smul, LinearMap.smul_apply, inner_smul_right, hc₀ ψ₁ hψ₁ ψ₂ hψ₂, hc0,
+    zero_mul, mul_zero]
 
 end AsymmetricDefinition
 
@@ -316,33 +366,79 @@ theorem hermitianDual_le_iff_euclideanDual_le_frobTwistCode (q : ℕ) (hq : Nat.
     fun h ↦ (Submodule.euclideanDual_le_euclideanDual_iff.mpr h).trans_eq
       (Submodule.euclideanDual_euclideanDual _)⟩
 
-/-- Asymmetric `Z`-distance `d_z = wt(C₂ \ C₁^{⊥_H})` (`main.tex:164`). -/
+/-- Asymmetric `Z`-distance `d_z`: `wt(C₂ \ C₁^{⊥_H})` when `C₁^{⊥_H} ≠ C₂`, and the pure-code
+minimum distance `wt(C₂ \ {0})` (or `n + 1` when `C₂ = ⊥`) at the `k = 0` boundary `C₁^{⊥_H} = C₂`
+(`main.tex:164`). -/
 @[expose] noncomputable def asymDistZ [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
     (C₁ C₂ : LinearCode F (Fin n)) : ℕ :=
-  sInf (hammingNorm ''
-    ((C₂ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₁ : Set (Fin n → F))))
+  if Submodule.hermitianDual q hq C₁ = C₂ then
+    if C₂ = ⊥ then n + 1 else Set.hammingMinDist (C₂ : Set (Fin n → F))
+  else
+    sInf (hammingNorm ''
+      ((C₂ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₁ : Set (Fin n → F))))
 
-/-- Asymmetric `X`-distance `d_x = wt(C₁ \ C₂^{⊥_H})` (`main.tex:164`). -/
+/-- Asymmetric `X`-distance `d_x`: `wt(C₁ \ C₂^{⊥_H})` when `C₂^{⊥_H} ≠ C₁`, and the pure-code
+minimum distance `wt(C₁ \ {0})` (or `n + 1` when `C₁ = ⊥`) at the `k = 0` boundary `C₂^{⊥_H} = C₁`
+(`main.tex:164`). -/
 @[expose] noncomputable def asymDistX [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
     (C₁ C₂ : LinearCode F (Fin n)) : ℕ :=
-  sInf (hammingNorm ''
-    ((C₁ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₂ : Set (Fin n → F))))
+  if Submodule.hermitianDual q hq C₂ = C₁ then
+    if C₁ = ⊥ then n + 1 else Set.hammingMinDist (C₁ : Set (Fin n → F))
+  else
+    sInf (hammingNorm ''
+      ((C₁ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₂ : Set (Fin n → F))))
 
 theorem asymDistZ_eq_asymDistX_swap [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
     (C₁ C₂ : LinearCode F (Fin n)) :
     asymDistZ q hq C₁ C₂ = asymDistX q hq C₂ C₁ := by
   rfl
 
+theorem hermitianDual_swap_le (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
+    {C₁ C₂ : LinearCode F (Fin n)} (hle : Submodule.hermitianDual q hq C₁ ≤ C₂) :
+    Submodule.hermitianDual q hq C₂ ≤ C₁ := by
+  have hcomm := Submodule.hermitianDual_antitone hq hle
+  rwa [Submodule.hermitianDual_hermitianDual] at hcomm
+
 theorem hermitianDual_swap_lt (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
     {C₁ C₂ : LinearCode F (Fin n)} (hlt : Submodule.hermitianDual q hq C₁ < C₂) :
     Submodule.hermitianDual q hq C₂ < C₁ := by
-  have hle : Submodule.hermitianDual q hq C₂ ≤ C₁ := by
-    have hcomm := Submodule.hermitianDual_antitone hq (le_of_lt hlt)
-    rwa [Submodule.hermitianDual_hermitianDual] at hcomm
+  have hle : Submodule.hermitianDual q hq C₂ ≤ C₁ := hermitianDual_swap_le q hq (le_of_lt hlt)
   refine lt_of_le_of_ne hle fun heq ↦ ?_
   have h := congrArg (Submodule.hermitianDual q hq) heq
   rw [Submodule.hermitianDual_hermitianDual] at h
   exact (ne_of_lt hlt) h.symm
+
+theorem hermitianDual_swap_eq_iff (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
+    {C₁ C₂ : LinearCode F (Fin n)} :
+    Submodule.hermitianDual q hq C₂ = C₁ ↔ Submodule.hermitianDual q hq C₁ = C₂ := by
+  constructor <;> intro h <;> have h' := congrArg (Submodule.hermitianDual q hq) h <;>
+    simpa [Submodule.hermitianDual_hermitianDual] using h'.symm
+
+theorem asymDistZ_eq_of_lt [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
+    {C₁ C₂ : LinearCode F (Fin n)} (hlt : Submodule.hermitianDual q hq C₁ < C₂) :
+    asymDistZ q hq C₁ C₂ =
+      sInf (hammingNorm ''
+        ((C₂ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₁ : Set (Fin n → F)))) := by
+  simp only [asymDistZ, hlt.ne, ↓reduceIte]
+
+theorem asymDistX_eq_of_lt [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
+    {C₁ C₂ : LinearCode F (Fin n)} (hlt : Submodule.hermitianDual q hq C₁ < C₂) :
+    asymDistX q hq C₁ C₂ =
+      sInf (hammingNorm ''
+        ((C₁ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₂ : Set (Fin n → F)))) := by
+  simp only [asymDistX, (hermitianDual_swap_lt q hq hlt).ne, ↓reduceIte]
+
+theorem asymDistZ_eq_of_eq [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
+    {C₁ C₂ : LinearCode F (Fin n)} (heq : Submodule.hermitianDual q hq C₁ = C₂) :
+    asymDistZ q hq C₁ C₂ =
+      if C₂ = ⊥ then n + 1 else Set.hammingMinDist (C₂ : Set (Fin n → F)) := by
+  simp only [asymDistZ, heq, ↓reduceIte]
+
+theorem asymDistX_eq_of_eq [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
+    {C₁ C₂ : LinearCode F (Fin n)} (heq : Submodule.hermitianDual q hq C₁ = C₂) :
+    asymDistX q hq C₁ C₂ =
+      if C₁ = ⊥ then n + 1 else Set.hammingMinDist (C₁ : Set (Fin n → F)) := by
+  simp only [asymDistX, (hermitianDual_swap_eq_iff q hq).mpr heq, ↓reduceIte]
 
 theorem hermitianDual_lt_iff_finrank (q : ℕ) (hq : Nat.card F = q ^ 2) {n : ℕ}
     {C₁ C₂ : LinearCode F (Fin n)} (hle : Submodule.hermitianDual q hq C₁ ≤ C₂) :
@@ -367,7 +463,7 @@ theorem one_le_asymDistZ_of_hermitianDual_lt [DecidableEq F] (q : ℕ) (hq : Nat
     ⟨hammingNorm v, v, ⟨hv₂, hv_not⟩, rfl⟩
   obtain ⟨w, ⟨_, hw_not⟩, hw_eq⟩ := Nat.sInf_mem hne
   have hw0 : w ≠ 0 := fun h0 ↦ hw_not (h0 ▸ (Submodule.hermitianDual q hq C₁).zero_mem)
-  rw [asymDistZ, ← hw_eq]
+  rw [asymDistZ_eq_of_lt q hq hlt, ← hw_eq]
   exact hammingNorm_pos_iff.mpr hw0
 
 theorem one_le_asymDistX_of_hermitianDual_lt [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2)
@@ -375,11 +471,31 @@ theorem one_le_asymDistX_of_hermitianDual_lt [DecidableEq F] (q : ℕ) (hq : Nat
     1 ≤ asymDistX q hq C₁ C₂ :=
   one_le_asymDistZ_of_hermitianDual_lt q hq (hermitianDual_swap_lt q hq hlt)
 
+theorem one_le_asymDistZ_of_hermitianDual_le [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2)
+    {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)} (hle : Submodule.hermitianDual q hq C₁ ≤ C₂) :
+    1 ≤ asymDistZ q hq C₁ C₂ := by
+  rcases eq_or_lt_of_le hle with heq | hlt
+  · rw [asymDistZ_eq_of_eq q hq heq]
+    split_ifs with hbot
+    · omega
+    · have hnt : (C₂ : Set (Fin n → F)).Nontrivial := by
+        obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hbot
+        exact ⟨x, hx, 0, C₂.zero_mem, hx0⟩
+      exact Set.hammingMinDist_pos_iff.mpr hnt
+  · exact one_le_asymDistZ_of_hermitianDual_lt q hq hlt
+
+theorem one_le_asymDistX_of_hermitianDual_le [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2)
+    {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)} (hle : Submodule.hermitianDual q hq C₁ ≤ C₂) :
+    1 ≤ asymDistX q hq C₁ C₂ :=
+  one_le_asymDistZ_of_hermitianDual_le q hq (hermitianDual_swap_le q hq hle)
+
 theorem asymDistZ_le_of_hermitianDual_lt [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2)
     {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)} (hlt : Submodule.hermitianDual q hq C₁ < C₂) :
     asymDistZ q hq C₁ C₂ ≤ n := by
   obtain ⟨v, hv₂, hv_not⟩ := Set.not_subset.mp (not_le_of_gt hlt)
-  have hle : asymDistZ q hq C₁ C₂ ≤ hammingNorm v := Nat.sInf_le ⟨v, ⟨hv₂, hv_not⟩, rfl⟩
+  have hle : asymDistZ q hq C₁ C₂ ≤ hammingNorm v := by
+    rw [asymDistZ_eq_of_lt q hq hlt]
+    exact Nat.sInf_le ⟨v, ⟨hv₂, hv_not⟩, rfl⟩
   have hwt_le : hammingNorm v ≤ n := by
     simpa [hammingNorm] using Finset.card_le_univ (Finset.univ.filter (fun i : Fin n ↦ v i ≠ 0))
   exact hle.trans hwt_le
@@ -390,21 +506,26 @@ theorem asymDistX_le_of_hermitianDual_lt [DecidableEq F] (q : ℕ) (hq : Nat.car
   asymDistZ_le_of_hermitianDual_lt q hq (hermitianDual_swap_lt q hq hlt)
 
 theorem hammingMinDist_le_asymDistZ [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2)
-    {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)} (hlt : Submodule.hermitianDual q hq C₁ < C₂) :
+    {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)} (hle : Submodule.hermitianDual q hq C₁ ≤ C₂) :
     Set.hammingMinDist (C₂ : Set (Fin n → F)) ≤ asymDistZ q hq C₁ C₂ := by
-  obtain ⟨v, hv₂, hv_not⟩ := Set.not_subset.mp (not_le_of_gt hlt)
-  have hne : (hammingNorm ''
-      ((C₂ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₁ : Set (Fin n → F)))).Nonempty :=
-    ⟨hammingNorm v, v, ⟨hv₂, hv_not⟩, rfl⟩
-  obtain ⟨w, ⟨hw₂, hw_not⟩, hw_eq⟩ := Nat.sInf_mem hne
-  rw [asymDistZ, ← hw_eq]
-  exact Set.hammingMinDist_le_hammingNorm C₂.zero_mem hw₂
-    (fun h0 ↦ hw_not (h0 ▸ (Submodule.hermitianDual q hq C₁).zero_mem))
+  rcases eq_or_lt_of_le hle with heq | hlt
+  · rw [asymDistZ_eq_of_eq q hq heq]
+    split_ifs with hbot
+    · simp [hbot]
+    · exact le_rfl
+  · obtain ⟨v, hv₂, hv_not⟩ := Set.not_subset.mp (not_le_of_gt hlt)
+    have hne : (hammingNorm ''
+        ((C₂ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₁ : Set (Fin n → F)))).Nonempty :=
+      ⟨hammingNorm v, v, ⟨hv₂, hv_not⟩, rfl⟩
+    obtain ⟨w, ⟨hw₂, hw_not⟩, hw_eq⟩ := Nat.sInf_mem hne
+    rw [asymDistZ_eq_of_lt q hq hlt, ← hw_eq]
+    exact Set.hammingMinDist_le_hammingNorm C₂.zero_mem hw₂
+      (fun h0 ↦ hw_not (h0 ▸ (Submodule.hermitianDual q hq C₁).zero_mem))
 
 theorem hammingMinDist_le_asymDistX [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2)
-    {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)} (hlt : Submodule.hermitianDual q hq C₁ < C₂) :
+    {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)} (hle : Submodule.hermitianDual q hq C₁ ≤ C₂) :
     Set.hammingMinDist (C₁ : Set (Fin n → F)) ≤ asymDistX q hq C₁ C₂ :=
-  hammingMinDist_le_asymDistZ q hq (hermitianDual_swap_lt q hq hlt)
+  hammingMinDist_le_asymDistZ q hq (hermitianDual_swap_le q hq hle)
 
 end FrobeniusTwist
 
@@ -463,22 +584,23 @@ private lemma toEuclideanLin_quditPauli_repr
     exact absurd (Finset.mem_univ (y - a)) hnot
 
 /-- **Theorem 3.2 (`main.tex:164`, Hermitian CSS construction)**: if `C₁, C₂ : LinearCode F (Fin n)`
-over a finite field `F` with `Nat.card F = q ^ 2` satisfy `Submodule.hermitianDual q hq C₁ < C₂`,
+over a finite field `F` with `Nat.card F = q ^ 2` satisfy `Submodule.hermitianDual q hq C₁ ≤ C₂`,
 then `hermitianCSSCodeSubspace α β q hq C₁ C₂` is an asymmetric quantum code with parameters
-`[[n, k₂ + k₁ - n, asymDistZ q hq C₁ C₂ / asymDistX q hq C₁ C₂]]_{q^2}`. -/
+`[[n, k₂ + k₁ - n, asymDistZ q hq C₁ C₂ / asymDistX q hq C₁ C₂]]_{q^2}` (including the pure
+`k = 0` boundary `C₁^{⊥_H} = C₂`). -/
 theorem hermitianCSS_isAsymmetricQuantumCode [DecidableEq F]
     {α β : Module.Basis I (ZMod p) F} (hαβ : FiniteField.IsTraceDualBasis p α β)
     {q n : ℕ} (hq : Nat.card F = q ^ 2) {C₁ C₂ : LinearCode F (Fin n)}
-    (hlt : Submodule.hermitianDual q hq C₁ < C₂) :
+    (hle : Submodule.hermitianDual q hq C₁ ≤ C₂) :
     IsAsymmetricQuantumCode α β n
       (Module.finrank F C₂ + Module.finrank F C₁ - n)
       (asymDistZ q hq C₁ C₂) (asymDistX q hq C₁ C₂)
       (hermitianCSSCodeSubspace α β q hq C₁ C₂) := by
   let _ := Fintype.ofFinite F
   have hsub : C₂.euclideanDual ≤ frobTwistCode q hq C₁ :=
-    (hermitianDual_le_iff_euclideanDual_le_frobTwistCode q hq).mp (le_of_lt hlt)
-  refine ⟨one_le_asymDistZ_of_hermitianDual_lt q hq hlt,
-    one_le_asymDistX_of_hermitianDual_lt q hq hlt, ?_, ?_⟩
+    (hermitianDual_le_iff_euclideanDual_le_frobTwistCode q hq).mp hle
+  refine ⟨one_le_asymDistZ_of_hermitianDual_le q hq hle,
+    one_le_asymDistX_of_hermitianDual_le q hq hle, ?_, ?_⟩
   · change Module.finrank ℂ (cssCodeSubspace α β (frobTwistCode q hq C₁) C₂) =
       Nat.card F ^ (Module.finrank F C₂ + Module.finrank F C₁ - n)
     rw [finrank_cssCodeSubspace hαβ hsub, Nat.card_eq_fintype_card, finrank_frobTwistCode,
@@ -488,40 +610,77 @@ theorem hermitianCSS_isAsymmetricQuantumCode [DecidableEq F]
       Equiv.piCongrRight fun _ ↦ α.repr.toEquiv.trans Finsupp.equivFunOnFinite
     by_cases ha₁ : a ∈ frobTwistCode q hq C₁
     · by_cases hb₂ : b ∈ C₂
-      · refine ⟨1, fun ψ₁ hψ₁ ψ₂ hψ₂ ↦ ?_⟩
-        have ha_not_diff : frobTwistVec q hq a ∉
-            ((C₁ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₂ : Set (Fin n → F))) := by
-          rintro ⟨_, hnot⟩
-          have hle : asymDistX q hq C₁ C₂ ≤ hammingNorm a := by
-            rw [← hammingNorm_frobTwistVec q hq a]
-            exact Nat.sInf_le ⟨frobTwistVec q hq a, ⟨ha₁, hnot⟩, rfl⟩
-          omega
-        have ha_hdual : frobTwistVec q hq a ∈ Submodule.hermitianDual q hq C₂ := by
-          by_contra hnot
-          exact ha_not_diff ⟨ha₁, hnot⟩
-        have ha_edual : a ∈ C₂.euclideanDual := by
-          rw [← frobTwistCode_hermitianDual_eq_euclideanDual q hq C₂, mem_frobTwistCode]
-          simpa only [frobTwistVec_involutive q hq a] using ha_hdual
-        have hb_not_diff : b ∉
-            ((C₂ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₁ : Set (Fin n → F))) := by
-          rintro ⟨_, hnot⟩
-          have hle : asymDistZ q hq C₁ C₂ ≤ hammingNorm b :=
-            Nat.sInf_le ⟨b, ⟨hb₂, hnot⟩, rfl⟩
-          omega
-        have hb_edual : b ∈ (frobTwistCode q hq C₁).euclideanDual := by
-          rw [← hermitianDual_eq_euclideanDual_frobTwistCode q hq C₁]
-          by_contra hnot
-          exact hb_not_diff ⟨hb₂, hnot⟩
-        have hfix : Matrix.toEuclideanLin (Matrix.quditPauli α β a b) ψ₂ = ψ₂ := by
-          have hmul : Matrix.quditPauli α β a 0 * Matrix.quditPauli α β 0 b =
-              Matrix.quditPauli α β a b := by
-            rw [Matrix.quditPauli_mul hαβ, Matrix.quditSymplecticTrace_zero_left,
-              WeylHeisenberg.rootOfUnity_zero, one_smul, add_zero, zero_add]
-          rw [← hmul, Matrix.toLpLin_mul_same, LinearMap.comp_apply,
-            ((mem_cssCodeSubspace_iff α β (frobTwistCode q hq C₁) C₂).mp hψ₂).2 b hb_edual,
-            ((mem_cssCodeSubspace_iff α β (frobTwistCode q hq C₁) C₂).mp hψ₂).1 a ha_edual]
-        rw [hfix, one_mul]
-      · refine ⟨0, fun ψ₁ hψ₁ ψ₂ hψ₂ ↦ ?_⟩
+      · rcases eq_or_lt_of_le hle with heq | hlt
+        · have ha0 : a = 0 := by
+            have haf : frobTwistVec q hq a ∈ C₁ := ha₁
+            have haf0 : frobTwistVec q hq a = 0 := by
+              by_cases hC₁ : C₁ = ⊥
+              · rw [hC₁] at haf
+                exact haf
+              · by_contra hne
+                have hmin : Set.hammingMinDist (C₁ : Set (Fin n → F)) ≤
+                    hammingNorm (frobTwistVec q hq a) :=
+                  Set.hammingMinDist_le_hammingNorm C₁.zero_mem haf hne
+                rw [asymDistX_eq_of_eq q hq heq] at ha
+                simp only [hC₁, ↓reduceIte] at ha
+                rw [hammingNorm_frobTwistVec] at hmin
+                omega
+            have hz : frobTwistVec q hq (0 : Fin n → F) = 0 := by
+              ext i
+              simp only [frobTwistVec_apply, Pi.zero_apply, map_zero]
+            have ha0' := congrArg (frobTwistVec q hq) haf0
+            rwa [frobTwistVec_involutive, hz] at ha0'
+          have hb0 : b = 0 := by
+            by_cases hC₂ : C₂ = ⊥
+            · rw [hC₂] at hb₂
+              exact hb₂
+            · by_contra hne
+              have hmin : Set.hammingMinDist (C₂ : Set (Fin n → F)) ≤ hammingNorm b :=
+                Set.hammingMinDist_le_hammingNorm C₂.zero_mem hb₂ hne
+              rw [asymDistZ_eq_of_eq q hq heq] at hb
+              simp only [hC₂, ↓reduceIte] at hb
+              omega
+          refine ⟨1, fun _ hne ↦ absurd (Prod.ext ha0 hb0) hne, fun ψ₁ _ ψ₂ _ ↦ ?_⟩
+          rw [ha0, hb0, Matrix.quditPauli_zero_zero, Matrix.toLpLin_one, LinearMap.id_apply,
+            one_mul]
+        · have hk_ne : Module.finrank F C₂ + Module.finrank F C₁ - n ≠ 0 := by
+            have hgt := (hermitianDual_lt_iff_finrank q hq hle).mp hlt
+            omega
+          refine ⟨1, fun hk0 ↦ absurd hk0 hk_ne, fun ψ₁ hψ₁ ψ₂ hψ₂ ↦ ?_⟩
+          have ha_not_diff : frobTwistVec q hq a ∉
+              ((C₁ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₂ : Set (Fin n → F))) := by
+            rintro ⟨_, hnot⟩
+            have hle_x : asymDistX q hq C₁ C₂ ≤ hammingNorm a := by
+              rw [asymDistX_eq_of_lt q hq hlt, ← hammingNorm_frobTwistVec q hq a]
+              exact Nat.sInf_le ⟨frobTwistVec q hq a, ⟨ha₁, hnot⟩, rfl⟩
+            omega
+          have ha_hdual : frobTwistVec q hq a ∈ Submodule.hermitianDual q hq C₂ := by
+            by_contra hnot
+            exact ha_not_diff ⟨ha₁, hnot⟩
+          have ha_edual : a ∈ C₂.euclideanDual := by
+            rw [← frobTwistCode_hermitianDual_eq_euclideanDual q hq C₂, mem_frobTwistCode]
+            simpa only [frobTwistVec_involutive q hq a] using ha_hdual
+          have hb_not_diff : b ∉
+              ((C₂ : Set (Fin n → F)) \ (Submodule.hermitianDual q hq C₁ : Set (Fin n → F))) := by
+            rintro ⟨_, hnot⟩
+            have hle_z : asymDistZ q hq C₁ C₂ ≤ hammingNorm b := by
+              rw [asymDistZ_eq_of_lt q hq hlt]
+              exact Nat.sInf_le ⟨b, ⟨hb₂, hnot⟩, rfl⟩
+            omega
+          have hb_edual : b ∈ (frobTwistCode q hq C₁).euclideanDual := by
+            rw [← hermitianDual_eq_euclideanDual_frobTwistCode q hq C₁]
+            by_contra hnot
+            exact hb_not_diff ⟨hb₂, hnot⟩
+          have hfix : Matrix.toEuclideanLin (Matrix.quditPauli α β a b) ψ₂ = ψ₂ := by
+            have hmul : Matrix.quditPauli α β a 0 * Matrix.quditPauli α β 0 b =
+                Matrix.quditPauli α β a b := by
+              rw [Matrix.quditPauli_mul hαβ, Matrix.quditSymplecticTrace_zero_left,
+                WeylHeisenberg.rootOfUnity_zero, one_smul, add_zero, zero_add]
+            rw [← hmul, Matrix.toLpLin_mul_same, LinearMap.comp_apply,
+              ((mem_cssCodeSubspace_iff α β (frobTwistCode q hq C₁) C₂).mp hψ₂).2 b hb_edual,
+              ((mem_cssCodeSubspace_iff α β (frobTwistCode q hq C₁) C₂).mp hψ₂).1 a ha_edual]
+          rw [hfix, one_mul]
+      · refine ⟨0, fun _ _ ↦ rfl, fun ψ₁ hψ₁ ψ₂ hψ₂ ↦ ?_⟩
         rw [zero_mul]
         have hb_not_ddual : b ∉ C₂.euclideanDual.euclideanDual := by
           rwa [Submodule.euclideanDual_euclideanDual]
@@ -561,7 +720,7 @@ theorem hermitianCSS_isAsymmetricQuantumCode [DecidableEq F]
           linear_combination hin
         exact (mul_eq_zero.mp hsub0).resolve_left
           (sub_ne_zero.mpr (mt (WeylHeisenberg.rootOfUnity_eq_one_iff _).mp htr))
-    · refine ⟨0, fun ψ₁ hψ₁ ψ₂ hψ₂ ↦ ?_⟩
+    · refine ⟨0, fun _ _ ↦ rfl, fun ψ₁ hψ₁ ψ₂ hψ₂ ↦ ?_⟩
       rw [zero_mul, PiLp.inner_apply, ← e.sum_comp]
       refine Finset.sum_eq_zero fun y _ ↦ ?_
       change inner ℂ (ψ₁ (fun j ↦ α.repr (y j)))
@@ -630,7 +789,10 @@ private lemma finrank_add_asymDistZ_le [DecidableEq F] (q : ℕ) (hq : Nat.card 
       change (Finset.univ.filter (fun i : Fin n ↦ v i ≠ 0)).card < d_z
       omega
     by_contra hv_not
-    have hle_sInf : d_z ≤ hammingNorm v := Nat.sInf_le ⟨v, ⟨hv₂, hv_not⟩, rfl⟩
+    have hle_sInf : d_z ≤ hammingNorm v := by
+      dsimp only [d_z]
+      rw [asymDistZ_eq_of_lt q hq hlt]
+      exact Nat.sInf_le ⟨v, ⟨hv₂, hv_not⟩, rfl⟩
     omega
   have hrk := LinearMap.finrank_range_add_finrank_ker (resT.domRestrict C₂)
   have hsub_le : Module.finrank F (LinearMap.range (resT.domRestrict C₂)) ≤
@@ -655,11 +817,7 @@ private lemma finrank_add_asymDistZ_le [DecidableEq F] (q : ℕ) (hq : Nat.card 
   rw [Fintype.card_fin] at hdual_sum
   omega
 
-/-- **Theorem 3.3 (`main.tex:168`, Asymmetric quantum Singleton bound for Hermitian CSS codes)**:
-for every pair of classical linear codes `C₁, C₂ : LinearCode F (Fin n)` over `𝔽_{q^2}`
-(`Nat.card F = q ^ 2`) with `Submodule.hermitianDual q hq C₁ < C₂`, the resulting
-`[[n, k, d_z / d_x]]_{q^2}` asymmetric quantum code satisfies `k + d_z + d_x ≤ n + 2`. -/
-theorem hermitianCSS_singleton_bound [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2) :
+private lemma hermitianCSS_singleton_bound_lt [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2) :
     ∀ {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)},
       Submodule.hermitianDual q hq C₁ < C₂ →
       (Module.finrank F C₂ + Module.finrank F C₁ - n) +
@@ -834,9 +992,7 @@ theorem hermitianCSS_singleton_bound [DecidableEq F] (q : ℕ) (hq : Nat.card F 
               (Submodule.hermitianDual q hq C₂ : Set (Fin (n + 1) → F))))
             ⟨(Pi.single (0 : Fin (n + 1)) (1 : F) : Fin (n + 1) → F),
               ⟨hsingle_C₁, hsingle_not_dual⟩, rfl⟩
-          change sInf (hammingNorm ''
-            ((C₁ : Set (Fin (n + 1) → F)) \
-              (Submodule.hermitianDual q hq C₂ : Set (Fin (n + 1) → F)))) ≤ 1
+          rw [asymDistX_eq_of_lt q hq hlt]
           omega
         omega
       have hgt := (hermitianDual_lt_iff_finrank q hq (le_of_lt hlt)).mp hlt
@@ -849,7 +1005,7 @@ theorem hermitianCSS_singleton_bound [DecidableEq F] (q : ℕ) (hq : Nat.card F 
               (Submodule.hermitianDual q hq C₁' : Set (Fin n → F)))).Nonempty :=
           ⟨hammingNorm z₀, z₀, ⟨hz₂', hz_not'⟩, rfl⟩
         obtain ⟨w, ⟨hw₂', hw_not'⟩, hw_eq⟩ := Nat.sInf_mem hne'
-        rw [asymDistZ, asymDistZ, ← hw_eq]
+        rw [asymDistZ_eq_of_lt q hq hlt, asymDistZ_eq_of_lt q hq hlt', ← hw_eq]
         obtain ⟨v₀, hv₀, rfl⟩ := Submodule.mem_map.mp hw₂'
         rcases Submodule.mem_inf.mp hv₀ with ⟨hv₀_C₂, hv₀_ker⟩
         rw [LinearMap.mem_ker] at hv₀_ker
@@ -880,7 +1036,7 @@ theorem hermitianCSS_singleton_bound [DecidableEq F] (q : ℕ) (hq : Nat.card F 
               (Submodule.hermitianDual q hq C₂' : Set (Fin n → F)))).Nonempty :=
           ⟨hammingNorm z₀, z₀, ⟨hz₁', hz_not'⟩, rfl⟩
         obtain ⟨u', ⟨hu₁', hu_not'⟩, hu_eq⟩ := Nat.sInf_mem hne'
-        rw [asymDistX, asymDistX, ← hu_eq]
+        rw [asymDistX_eq_of_lt q hq hlt, asymDistX_eq_of_lt q hq hlt', ← hu_eq]
         obtain ⟨u, hu₁, rfl⟩ := Submodule.mem_map.mp hu₁'
         have hu_not : u ∉ Submodule.hermitianDual q hq C₂ := by
           intro hu_in
@@ -928,17 +1084,73 @@ theorem hermitianCSS_singleton_bound [DecidableEq F] (q : ℕ) (hq : Nat.card F 
           rw [← hdecomp, hcons_wt] at htri
           omega
         omega
-      have ih := hermitianCSS_singleton_bound q hq hlt'
+      have ih := hermitianCSS_singleton_bound_lt q hq hlt'
       omega
+
+/-- **Theorem 3.3 (`main.tex:168`, Asymmetric quantum Singleton bound for Hermitian CSS codes)**:
+for every pair of classical linear codes `C₁, C₂ : LinearCode F (Fin n)` over `𝔽_{q^2}`
+(`Nat.card F = q ^ 2`) with `Submodule.hermitianDual q hq C₁ ≤ C₂`, the resulting
+`[[n, k, d_z / d_x]]_{q^2}` asymmetric quantum code satisfies `k + d_z + d_x ≤ n + 2`. -/
+theorem hermitianCSS_singleton_bound [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2)
+    {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)} (hle : Submodule.hermitianDual q hq C₁ ≤ C₂) :
+    (Module.finrank F C₂ + Module.finrank F C₁ - n) +
+      asymDistZ q hq C₁ C₂ + asymDistX q hq C₁ C₂ ≤ n + 2 := by
+  rcases eq_or_lt_of_le hle with heq | hlt
+  · have hsum := Submodule.finrank_add_finrank_hermitianDual hq C₁
+    rw [Fintype.card_fin, heq] at hsum
+    have hk0 : Module.finrank F C₂ + Module.finrank F C₁ - n = 0 := by omega
+    rw [hk0, zero_add, asymDistZ_eq_of_eq q hq heq, asymDistX_eq_of_eq q hq heq]
+    by_cases hC₂ : C₂ = ⊥
+    · have hC₁ : C₁ = ⊤ := by
+        have h := congrArg (Submodule.hermitianDual q hq) heq
+        rw [Submodule.hermitianDual_hermitianDual, hC₂, Submodule.hermitianDual_bot] at h
+        exact h
+      simp only [hC₂, ↓reduceIte]
+      by_cases hn : n = 0
+      · subst hn
+        have hC₁_bot : C₁ = ⊥ := Submodule.finrank_eq_zero.mp (Nat.eq_zero_of_le_zero (by
+          simpa using Submodule.finrank_le C₁))
+        simp only [hC₁_bot, ↓reduceIte]
+        omega
+      · have hC₁_ne : C₁ ≠ ⊥ := by
+          intro hbot
+          have hfr : Module.finrank F C₁ = n := by
+            rw [hC₁, finrank_top, Module.finrank_pi, Fintype.card_fin]
+          rw [hbot, finrank_bot] at hfr
+          exact hn hfr.symm
+        simp only [hC₁_ne, ↓reduceIte]
+        have hd₁ : Set.hammingMinDist (C₁ : Set (Fin n → F)) ≤ n := by
+          simpa using Set.hammingMinDist_le_card (C := (C₁ : Set (Fin n → F)))
+        have hfr₁ : Module.finrank F C₁ = n := by
+          rw [hC₁, finrank_top, Module.finrank_pi, Fintype.card_fin]
+        have hsb₁ := finrank_add_hammingMinDist_le_card_add_one hC₁_ne
+        rw [Fintype.card_fin, hfr₁] at hsb₁
+        omega
+    · by_cases hC₁ : C₁ = ⊥
+      · have hC₂_top : C₂ = ⊤ := by
+          rw [← heq, hC₁, Submodule.hermitianDual_bot]
+        simp only [hC₂, hC₁, ↓reduceIte]
+        have hC₂_ne : C₂ ≠ ⊥ := hC₂
+        have hfr₂ : Module.finrank F C₂ = n := by
+          rw [hC₂_top, finrank_top, Module.finrank_pi, Fintype.card_fin]
+        have hsb₂ := finrank_add_hammingMinDist_le_card_add_one hC₂_ne
+        rw [Fintype.card_fin, hfr₂] at hsb₂
+        omega
+      · simp only [hC₂, hC₁, ↓reduceIte]
+        have hsb₁ := finrank_add_hammingMinDist_le_card_add_one hC₁
+        have hsb₂ := finrank_add_hammingMinDist_le_card_add_one hC₂
+        rw [Fintype.card_fin] at hsb₁ hsb₂
+        omega
+  · exact hermitianCSS_singleton_bound_lt q hq hlt
 
 /-- **Exact asymmetric distances and Singleton optimality for classical MDS pairs**
 (`main.tex:164, 168, 190-192`): if `C₁, C₂ : LinearCode F (Fin n)` satisfy
-`Submodule.hermitianDual q hq C₁ < C₂` and both `C₁` and `C₂` attain the classical Singleton bound
+`Submodule.hermitianDual q hq C₁ ≤ C₂` and both `C₁` and `C₂` attain the classical Singleton bound
 (`d₁ = n - k₁ + 1`, `d₂ = n - k₂ + 1`), then the resulting Hermitian CSS code achieves exact
 asymmetric distances `asymDistZ q hq C₁ C₂ = n - k₂ + 1` and `asymDistX q hq C₁ C₂ = n - k₁ + 1`
 and attains the asymmetric quantum Singleton bound (`IsOptimalAsymmetricQuantumCode`). -/
 theorem hermitianCSS_mds_exact_parameters [DecidableEq F] (q : ℕ) (hq : Nat.card F = q ^ 2)
-    {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)} (hlt : Submodule.hermitianDual q hq C₁ < C₂)
+    {n : ℕ} {C₁ C₂ : LinearCode F (Fin n)} (hle : Submodule.hermitianDual q hq C₁ ≤ C₂)
     (hd₁ : Set.hammingMinDist (C₁ : Set (Fin n → F)) = n - Module.finrank F C₁ + 1)
     (hd₂ : Set.hammingMinDist (C₂ : Set (Fin n → F)) = n - Module.finrank F C₂ + 1) :
     asymDistZ q hq C₁ C₂ = n - Module.finrank F C₂ + 1 ∧
@@ -946,16 +1158,19 @@ theorem hermitianCSS_mds_exact_parameters [DecidableEq F] (q : ℕ) (hq : Nat.ca
       IsOptimalAsymmetricQuantumCode n
         (Module.finrank F C₂ + Module.finrank F C₁ - n)
         (asymDistZ q hq C₁ C₂) (asymDistX q hq C₁ C₂) := by
-  have hgt := (hermitianDual_lt_iff_finrank q hq (le_of_lt hlt)).mp hlt
+  have hsum := Submodule.finrank_add_finrank_hermitianDual hq C₁
+  rw [Fintype.card_fin] at hsum
+  have hdual_le : Module.finrank F (Submodule.hermitianDual q hq C₁) ≤ Module.finrank F C₂ :=
+    Submodule.finrank_mono hle
   have hk₁_le : Module.finrank F C₁ ≤ n := by
     simpa using Submodule.finrank_le C₁
   have hk₂_le : Module.finrank F C₂ ≤ n := by
     simpa using Submodule.finrank_le C₂
   have hdz_ge : n - Module.finrank F C₂ + 1 ≤ asymDistZ q hq C₁ C₂ :=
-    hd₂ ▸ hammingMinDist_le_asymDistZ q hq hlt
+    hd₂ ▸ hammingMinDist_le_asymDistZ q hq hle
   have hdx_ge : n - Module.finrank F C₁ + 1 ≤ asymDistX q hq C₁ C₂ :=
-    hd₁ ▸ hammingMinDist_le_asymDistX q hq hlt
-  have hsing := hermitianCSS_singleton_bound q hq hlt
+    hd₁ ▸ hammingMinDist_le_asymDistX q hq hle
+  have hsing := hermitianCSS_singleton_bound q hq hle
   rw [isOptimalAsymmetricQuantumCode_def]
   exact ⟨by omega, by omega, by omega⟩
 
