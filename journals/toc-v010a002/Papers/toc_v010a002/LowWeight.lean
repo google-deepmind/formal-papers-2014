@@ -267,13 +267,13 @@ private theorem restrictPoly_eq_self_of_fourierCoeff_disjoint {ι : Type*} [Fint
   · rw [hq T hd, zero_mul, zero_mul]
 
 /-- **Theorem 1.2** (`paper.md:496`, explicit form): for every `d ≥ 1`, every degree-`d` PTF
-`f : (Fin n → Bool) → Bool`, and every `ε ∈ (0, 1]`, let `τ = tau41 d (ε / 2)` and
+`f : (Fin n → Bool) → Bool`, and every `ε > 0`, let `τ = tau41 d (ε / 2)` and
 `D = depthBound d τ`. Then there exists an integer-coefficient polynomial `q` of degree
 `≤ d + D` and weight
 `polyWeight q ≤ 2 ^ (4 * D) * (max n 1) ^ d * (constW41 * (2 * d) / ε) ^ (18 * d)`
 such that `ptfDist f (signRound q) ≤ ε`. -/
 theorem theorem_1_2 {n d : ℕ} (hd : 1 ≤ d) {f : (Fin n → Bool) → Bool} (hf : IsPTF d f)
-    {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) :
+    {ε : ℝ} (hε0 : 0 < ε) :
     let τ := tau41 d (ε / 2)
     let D := depthBound d τ
     ∃ q : (Fin n → Bool) → ℝ,
@@ -284,6 +284,14 @@ theorem theorem_1_2 {n d : ℕ} (hd : 1 ≤ d) {f : (Fin n → Bool) → Bool} (
       ptfDist f (signRound q) ≤ ε := by
   classical
   intro τ D
+  by_cases hε1 : 1 < ε
+  · refine ⟨0, Submodule.zero_mem _, fun S ↦ ⟨0, by simp [fourierCoeff]⟩, ?_, ?_⟩
+    · rw [show (0 : (Fin n → Bool) → ℝ) = fun _ ↦ 0 from rfl, polyWeight_const]
+      have hcw : 0 ≤ constW41 := le_trans zero_le_one constW41_ge_one
+      norm_num
+      positivity
+    · exact (ptfDist_le_one _ _).trans hε1.le
+  push Not at hε1
   obtain ⟨p₀, hp₀_deg, hp₀_rep⟩ := hf
   have hp₀_mem : p₀ ∈ lowDegree ℝ (Fin n) d :=
     mem_lowDegree_iff_fourierCoeff_eq_zero.2 fun S hS ↦

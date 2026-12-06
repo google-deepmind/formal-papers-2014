@@ -14,7 +14,7 @@ module
 
 public import CslibFrontier.Foundations.Probability.Multilinear.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Papers.toc_v010a002.Defs
+import Papers.toc_v010a002.Defs
 import CslibFrontier.Foundations.Probability.Gaussian.Multivariate
 import Mathlib.Algebra.Polynomial.Degree.Operations
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -33,7 +33,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Order.IntermediateValue
-public import Papers.toc_v010a002.CarberyWright1D
+import Papers.toc_v010a002.CarberyWright1D
 import TauCeti.Analysis.Convex.LogConcave
 import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
 

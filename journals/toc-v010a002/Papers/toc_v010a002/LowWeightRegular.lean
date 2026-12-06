@@ -173,148 +173,199 @@ private theorem nat_rpow_inv_eight_le_two {d : ℕ} (hd : 1 ≤ d) :
   rwa [hexp, Real.rpow_one] at h1
 
 /-- **Claim 4.2** (`paper.md:508`): if `p : (Fin n → Bool) → ℝ` is a `τ`-regular degree-`d`
-(`d ≥ 1`) polynomial with `variance p = 1`, then
+polynomial with `variance p = 1`, then
 `Pr_x[|p(x)| ≤ τ] ≤ constC42 * d * τ ^ (1 / (8 * d))`. -/
-theorem claim_4_2 {n d : ℕ} (hd : 1 ≤ d) {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ ≤ 1)
+theorem claim_4_2 {n d : ℕ} {τ : ℝ}
     {p : (Fin n → Bool) → ℝ} (hp : p ∈ lowDegree ℝ (Fin n) d) (hvar : variance p = 1)
     (hreg : IsRegular τ p) :
     (dens ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n → Bool)) : ℝ) ≤
       constC42 * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by
   classical
-  have hinf : ∀ i : Fin n, influence i p ≤ (d : ℝ) * τ := by
-    intro i
-    have htot : totalInfluence p ≤ (d : ℝ) := by
-      have h := totalInfluence_le_deg_mul_variance hp
-      rwa [hvar, mul_one] at h
-    calc influence i p ≤ τ * totalInfluence p := hreg i
-      _ ≤ τ * (d : ℝ) := mul_le_mul_of_nonneg_left htot hτ0.le
-      _ = (d : ℝ) * τ := mul_comm _ _
-  have hd_rpow := nat_rpow_inv_eight_le_two hd
-  by_cases hdτ : 1 < (d : ℝ) * τ
-  · -- Trivial case `d * τ > 1`: `constC42 * d * τ^{1/(8d)} ≥ 1`.
-    have hτ_lb : (d : ℝ)⁻¹ < τ := by
-      have hdpos : (0 : ℝ) < (d : ℝ) := Nat.cast_pos.2 (by omega)
-      rw [inv_lt_iff_one_lt_mul₀' hdpos]
-      exact hdτ
-    have hprod_ge1 : (1 : ℝ) ≤ ((d : ℝ) * τ) ^ (1 / (8 * (d : ℝ))) :=
-      Real.one_le_rpow hdτ.le (by positivity)
-    rw [Real.mul_rpow (Nat.cast_nonneg d) hτ0.le] at hprod_ge1
-    have hτ_rpow_ge : 1 / 2 ≤ τ ^ (1 / (8 * (d : ℝ))) := by
-      have hpos : 0 ≤ τ ^ (1 / (8 * (d : ℝ))) := by positivity
-      nlinarith
-    have hdens_le1 : (dens ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n → Bool)) : ℝ) ≤ 1 := by
-      exact_mod_cast dens_le_one
-    have hc42 : 2 ≤ constC42 := by
-      unfold constC42
-      linarith [one_le_constMOO, one_le_constCW]
-    have hd1 : (1 : ℝ) ≤ (d : ℝ) := Nat.one_le_cast.2 hd
-    have hcd : (2 : ℝ) ≤ constC42 * (d : ℝ) := by nlinarith
-    have h1 : (1 : ℝ) ≤ constC42 * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by nlinarith
-    exact hdens_le1.trans h1
-  · push Not at hdτ
-    let μ : Measure (Fin n → ℝ) := Measure.pi fun _ : Fin n ↦ gaussianReal 0 1
-    -- Pick a threshold `s ∈ [-2 * τ, -τ)` separating `{x | p x < -τ}` from `{x | -τ ≤ p x}`.
-    let Neg : Finset (Fin n → Bool) := Finset.univ.filter fun x ↦ p x < -τ
-    have hex_s : ∃ s : ℝ, -2 * τ ≤ s ∧ s < -τ ∧
-        (Finset.univ.filter fun x : Fin n → Bool ↦ p x < -τ) =
-          Finset.univ.filter fun x : Fin n → Bool ↦ p x ≤ s := by
-      by_cases hne : Neg.Nonempty
-      · let m : ℝ := Neg.sup' hne p
-        have hm_lt : m < -τ := (Finset.sup'_lt_iff hne).2 fun x hx ↦ (Finset.mem_filter.1 hx).2
-        refine ⟨max (-2 * τ) ((m +
-          (-τ)) / 2), le_max_left _ _, max_lt (by linarith) (by linarith), ?_⟩
-        ext x
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-        constructor
-        · intro hx
-          have hxm : p x ≤ m := Finset.le_sup' p (Finset.mem_filter.2 ⟨Finset.mem_univ x, hx⟩)
-          exact le_trans (by linarith) (le_max_right _ _)
-        · intro hx
-          have hmax_lt : max (-2 * τ) ((m + (-τ)) / 2) < -τ := max_lt (by linarith) (by linarith)
-          linarith
-      · refine ⟨-2 * τ, le_rfl, by linarith, ?_⟩
-        rw [Finset.not_nonempty_iff_eq_empty] at hne
-        ext x
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-        constructor
-        · intro hx; exfalso
-          have : x ∈ Neg := Finset.mem_filter.2 ⟨Finset.mem_univ x, hx⟩
-          simp [hne] at this
-        · intro hx; linarith
-    obtain ⟨s, hs_ge, hs_lt, hs_eq⟩ := hex_s
-    -- Express `dens {|p x| ≤ τ} = dens {p x ≤ τ} - dens {p x ≤ s}`.
-    have hdiff_dens : (dens ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n → Bool)) : ℝ) =
-        (dens ({x : Fin n → Bool | p x ≤ τ} : Finset (Fin n → Bool)) : ℝ) -
-        (dens ({x : Fin n → Bool | p x ≤ s} : Finset (Fin n → Bool)) : ℝ) := by
-      let A : Finset (Fin n → Bool) := Finset.univ.filter fun x ↦ p x ≤ τ
-      let B : Finset (Fin n → Bool) := Finset.univ.filter fun x ↦ p x ≤ s
-      let E : Finset (Fin n → Bool) := Finset.univ.filter fun x ↦ |p x| ≤ τ
-      have hBA : B ⊆ A := fun x hx ↦
-        Finset.mem_filter.2 ⟨Finset.mem_univ x, by linarith [(Finset.mem_filter.1 hx).2]⟩
-      have hEsdiff : E = A \ B := by
-        ext x
-        simp only [E, A, B, Finset.mem_sdiff, Finset.mem_filter, Finset.mem_univ, true_and, abs_le]
-        have hiff : p x ≤ s ↔ p x < -τ := by
-          have := Finset.ext_iff.1 hs_eq x
-          simpa using this.symm
-        rw [hiff, not_lt]
-        tauto
-      rw [show ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n → Bool)) = E from rfl, hEsdiff]
-      have hcard : #(A \ B) + #B = #A := Finset.card_sdiff_add_card_eq_card hBA
-      have hcast : (#(A \ B) : ℝ) = (#A : ℝ) - (#B : ℝ) := by
-        have : (#(A \ B) : ℝ) + (#B : ℝ) = (#A : ℝ) := by exact_mod_cast hcard
-        linarith
-      simp only [dens, NNRat.cast_div, NNRat.cast_natCast, hcast, sub_div]
-      rfl
-    -- Apply Theorem 2.5 at `t = τ` and `t = s`, and Theorem 2.4 at `t = 0, ε = 2 * τ`.
-    have h25_hi := (abs_le.1 (theorem_2_5 hd hp hvar (by positivity) hdτ hinf τ)).2
-    have h25_lo := (abs_le.1 (theorem_2_5 hd hp hvar (by positivity) hdτ hinf s)).1
-    have h24 := theorem_2_4 hd hp (by linarith) 0 (ε := 2 * τ) (by positivity)
-    rw [hvar, Real.sqrt_one, mul_one] at h24
-    have hgauss_diff : μ.real {G | multilinearEval (fourierCoeff p) G ≤ τ} -
-        μ.real {G | multilinearEval (fourierCoeff p) G ≤ s} ≤
-        μ.real {G | |multilinearEval (fourierCoeff p) G - 0| ≤ 2 * τ} := by
-      have hsub : {G : Fin n → ℝ | multilinearEval (fourierCoeff p) G ≤ τ} ⊆
-          {G | multilinearEval (fourierCoeff p) G ≤ s} ∪
-          {G | |multilinearEval (fourierCoeff p) G - 0| ≤ 2 * τ} := by
-        intro G hG
-        change multilinearEval (fourierCoeff p) G ≤ τ at hG
-        rcases le_or_gt (multilinearEval (fourierCoeff p) G) s with hle | hgt
-        · exact Or.inl hle
-        · exact Or.inr (show |multilinearEval (fourierCoeff p) G - 0| ≤ 2 * τ by
-            rw [sub_zero, abs_le]; constructor <;> linarith)
-      have h1 := (measureReal_mono (μ := μ) hsub).trans (measureReal_union_le _ _)
+  -- `variance p = 1` implies `1 ≤ d`, `1 ≤ n`, and `0 < τ`.
+  have hd : 1 ≤ d := by
+    by_contra h0
+    have hd0 : d = 0 := by omega
+    subst hd0
+    have hv0 : variance p = 0 := by
+      rw [variance_eq_sum_fourierCoeff_sq]
+      refine Finset.sum_eq_zero fun S hS ↦ ?_
+      have hne : S ≠ ∅ := (Finset.mem_filter.1 hS).2
+      have hpos : 0 < #S := Finset.card_pos.2 (Finset.nonempty_iff_ne_empty.2 hne)
+      rw [fourierCoeff_eq_zero_of_mem_lowDegree hp hpos]; ring
+    linarith
+  have hn1 : 1 ≤ n := by
+    by_contra h0
+    have hn0 : n = 0 := by omega
+    subst hn0
+    have hv0 : variance p = 0 := by
+      rw [variance_eq_sum_fourierCoeff_sq]
+      refine Finset.sum_eq_zero fun S hS ↦ ?_
+      exfalso
+      have hne : S ≠ ∅ := (Finset.mem_filter.1 hS).2
+      obtain ⟨x, _⟩ := Finset.nonempty_iff_ne_empty.2 hne
+      exact Fin.elim0 x
+    linarith
+  have htot_ge : 1 ≤ totalInfluence p := by linarith [variance_le_totalInfluence p]
+  have hτ0 : 0 < τ := by
+    have h0le : 0 ≤ influence ⟨0, hn1⟩ p := influence_nonneg _ _
+    have hreg0 : influence ⟨0, hn1⟩ p ≤ τ * totalInfluence p := hreg ⟨0, hn1⟩
+    by_contra hle
+    push Not at hle
+    rcases lt_or_eq_of_le hle with hlt | heq
+    · have : τ * totalInfluence p < 0 := mul_neg_of_neg_of_pos hlt (by linarith)
       linarith
-    have h2τ_rpow : (2 * τ) ^ (1 / (d : ℝ)) ≤ 2 * τ ^ (1 / (8 * (d : ℝ))) := by
-      rw [Real.mul_rpow (by norm_num) hτ0.le]
-      have h1d : 1 / (d : ℝ) ≤ 1 := div_le_one_of_le₀ (Nat.one_le_cast.2 hd) (by positivity)
-      have h2le : (2 : ℝ) ^ (1 / (d : ℝ)) ≤ 2 := by
-        calc (2 : ℝ) ^ (1 / (d : ℝ)) ≤ (2 : ℝ) ^ (1 : ℝ) :=
-              Real.rpow_le_rpow_of_exponent_le (by norm_num) h1d
-          _ = 2 := Real.rpow_one _
+    · have hall0 : ∀ i : Fin n, influence i p ≤ 0 := fun i ↦ by
+        have := hreg i
+        rwa [heq, zero_mul] at this
+      have htot_le : totalInfluence p ≤ 0 := Finset.sum_nonpos fun i _ ↦ hall0 i
+      linarith
+  by_cases hτ1 : 1 < τ
+  · have hdens_le1 : (dens ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n → Bool)) : ℝ) ≤ 1 := by
+      exact_mod_cast dens_le_one
+    have hrpow : 1 ≤ τ ^ (1 / (8 * (d : ℝ))) := Real.one_le_rpow hτ1.le (by positivity)
+    have hc42 : 1 ≤ constC42 := constC42_ge_one
+    have hd1 : (1 : ℝ) ≤ (d : ℝ) := Nat.one_le_cast.2 hd
+    have h1 : 1 ≤ constC42 * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) :=
+      one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hc42 hd1) hrpow
+    exact hdens_le1.trans h1
+  · push Not at hτ1
+    have hinf : ∀ i : Fin n, influence i p ≤ (d : ℝ) * τ := by
+      intro i
+      have htot : totalInfluence p ≤ (d : ℝ) := by
+        have h := totalInfluence_le_deg_mul_variance hp
+        rwa [hvar, mul_one] at h
+      calc influence i p ≤ τ * totalInfluence p := hreg i
+        _ ≤ τ * (d : ℝ) := mul_le_mul_of_nonneg_left htot hτ0.le
+        _ = (d : ℝ) * τ := mul_comm _ _
+    have hd_rpow := nat_rpow_inv_eight_le_two hd
+    by_cases hdτ : 1 < (d : ℝ) * τ
+    · -- Trivial case `d * τ > 1`: `constC42 * d * τ^{1/(8d)} ≥ 1`.
+      have hτ_lb : (d : ℝ)⁻¹ < τ := by
+        have hdpos : (0 : ℝ) < (d : ℝ) := Nat.cast_pos.2 (by omega)
+        rw [inv_lt_iff_one_lt_mul₀' hdpos]
+        exact hdτ
+      have hprod_ge1 : (1 : ℝ) ≤ ((d : ℝ) * τ) ^ (1 / (8 * (d : ℝ))) :=
+        Real.one_le_rpow hdτ.le (by positivity)
+      rw [Real.mul_rpow (Nat.cast_nonneg d) hτ0.le] at hprod_ge1
+      have hτ_rpow_ge : 1 / 2 ≤ τ ^ (1 / (8 * (d : ℝ))) := by
+        have hpos : 0 ≤ τ ^ (1 / (8 * (d : ℝ))) := by positivity
+        nlinarith
+      have hdens_le1 :
+          (dens ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n → Bool)) : ℝ) ≤ 1 := by
+        exact_mod_cast dens_le_one
+      have hc42 : 2 ≤ constC42 := by
+        unfold constC42
+        linarith [one_le_constMOO, one_le_constCW]
       have hd1 : (1 : ℝ) ≤ (d : ℝ) := Nat.one_le_cast.2 hd
-      have hτle : τ ^ (1 / (d : ℝ)) ≤ τ ^ (1 / (8 * (d : ℝ))) :=
-        Real.rpow_le_rpow_of_exponent_ge hτ0 hτ1
-          (one_div_le_one_div_of_le (by positivity) (by nlinarith))
-      exact mul_le_mul h2le hτle (by positivity) (by norm_num)
-    have hdτ_rpow : ((d : ℝ) * τ) ^ (1 / (8 * (d : ℝ))) ≤ 2 * τ ^ (1 / (8 * (d : ℝ))) := by
-      rw [Real.mul_rpow (Nat.cast_nonneg d) hτ0.le]
-      exact mul_le_mul_of_nonneg_right hd_rpow (by positivity)
-    have hmoo_nn : 0 ≤ constMOO := constMOO_nonneg
-    have hcw_nn : 0 ≤ constCW := constCW_nonneg
-    calc (dens ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n → Bool)) : ℝ)
-        ≤ (μ.real {G | multilinearEval (fourierCoeff p) G ≤ τ} -
-            μ.real {G | multilinearEval (fourierCoeff p) G ≤ s}) +
-            2 * (constMOO * (d : ℝ) * ((d : ℝ) * τ) ^ (1 / (8 * (d : ℝ)))) := by linarith
-      _ ≤ constCW * (d : ℝ) * (2 * τ) ^ (1 / (d : ℝ)) +
-            2 * (constMOO * (d : ℝ) * (2 * τ ^ (1 / (8 * (d : ℝ))))) := by
-          have h1 := hgauss_diff.trans h24
-          have h2 : 2 * (constMOO * (d : ℝ) * ((d : ℝ) * τ) ^ (1 / (8 * (d : ℝ)))) ≤
-              2 * (constMOO * (d : ℝ) * (2 * τ ^ (1 / (8 * (d : ℝ))))) := by gcongr
+      have hcd : (2 : ℝ) ≤ constC42 * (d : ℝ) := by nlinarith
+      have h1 : (1 : ℝ) ≤ constC42 * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by nlinarith
+      exact hdens_le1.trans h1
+    · push Not at hdτ
+      let μ : Measure (Fin n → ℝ) := Measure.pi fun _ : Fin n ↦ gaussianReal 0 1
+      -- Pick a threshold `s ∈ [-2 * τ, -τ)` separating `{x | p x < -τ}` from `{x | -τ ≤ p x}`.
+      let Neg : Finset (Fin n → Bool) := Finset.univ.filter fun x ↦ p x < -τ
+      have hex_s : ∃ s : ℝ, -2 * τ ≤ s ∧ s < -τ ∧
+          (Finset.univ.filter fun x : Fin n → Bool ↦ p x < -τ) =
+            Finset.univ.filter fun x : Fin n → Bool ↦ p x ≤ s := by
+        by_cases hne : Neg.Nonempty
+        · let m : ℝ := Neg.sup' hne p
+          have hm_lt : m < -τ := (Finset.sup'_lt_iff hne).2 fun x hx ↦ (Finset.mem_filter.1 hx).2
+          refine ⟨max (-2 * τ) ((m +
+            (-τ)) / 2), le_max_left _ _, max_lt (by linarith) (by linarith), ?_⟩
+          ext x
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          constructor
+          · intro hx
+            have hxm : p x ≤ m := Finset.le_sup' p (Finset.mem_filter.2 ⟨Finset.mem_univ x, hx⟩)
+            exact le_trans (by linarith) (le_max_right _ _)
+          · intro hx
+            have hmax_lt : max (-2 * τ) ((m + (-τ)) / 2) < -τ :=
+              max_lt (by linarith) (by linarith)
+            linarith
+        · refine ⟨-2 * τ, le_rfl, by linarith, ?_⟩
+          rw [Finset.not_nonempty_iff_eq_empty] at hne
+          ext x
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          constructor
+          · intro hx; exfalso
+            have : x ∈ Neg := Finset.mem_filter.2 ⟨Finset.mem_univ x, hx⟩
+            simp [hne] at this
+          · intro hx; linarith
+      obtain ⟨s, hs_ge, hs_lt, hs_eq⟩ := hex_s
+      -- Express `dens {|p x| ≤ τ} = dens {p x ≤ τ} - dens {p x ≤ s}`.
+      have hdiff_dens : (dens ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n → Bool)) : ℝ) =
+          (dens ({x : Fin n → Bool | p x ≤ τ} : Finset (Fin n → Bool)) : ℝ) -
+          (dens ({x : Fin n → Bool | p x ≤ s} : Finset (Fin n → Bool)) : ℝ) := by
+        let A : Finset (Fin n → Bool) := Finset.univ.filter fun x ↦ p x ≤ τ
+        let B : Finset (Fin n → Bool) := Finset.univ.filter fun x ↦ p x ≤ s
+        let E : Finset (Fin n → Bool) := Finset.univ.filter fun x ↦ |p x| ≤ τ
+        have hBA : B ⊆ A := fun x hx ↦
+          Finset.mem_filter.2 ⟨Finset.mem_univ x, by linarith [(Finset.mem_filter.1 hx).2]⟩
+        have hEsdiff : E = A \ B := by
+          ext x
+          simp only [E, A, B, Finset.mem_sdiff, Finset.mem_filter, Finset.mem_univ, true_and,
+            abs_le]
+          have hiff : p x ≤ s ↔ p x < -τ := by
+            have := Finset.ext_iff.1 hs_eq x
+            simpa using this.symm
+          rw [hiff, not_lt]
+          tauto
+        rw [show ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n → Bool)) = E from rfl, hEsdiff]
+        have hcard : #(A \ B) + #B = #A := Finset.card_sdiff_add_card_eq_card hBA
+        have hcast : (#(A \ B) : ℝ) = (#A : ℝ) - (#B : ℝ) := by
+          have : (#(A \ B) : ℝ) + (#B : ℝ) = (#A : ℝ) := by exact_mod_cast hcard
           linarith
-      _ ≤ constCW * (d : ℝ) * (2 * τ ^ (1 / (8 * (d : ℝ)))) +
-            2 * (constMOO * (d : ℝ) * (2 * τ ^ (1 / (8 * (d : ℝ))))) := by gcongr
-      _ = constC42 * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by unfold constC42; ring
+        simp only [dens, NNRat.cast_div, NNRat.cast_natCast, hcast, sub_div]
+        rfl
+      -- Apply Theorem 2.5 at `t = τ` and `t = s`, and Theorem 2.4 at `t = 0, ε = 2 * τ`.
+      have h25_hi := (abs_le.1 (theorem_2_5 hp hvar hinf τ)).2
+      have h25_lo := (abs_le.1 (theorem_2_5 hp hvar hinf s)).1
+      have h24 := theorem_2_4 hp (by linarith) 0 (ε := 2 * τ) (by positivity)
+      rw [hvar, Real.sqrt_one, mul_one] at h24
+      have hgauss_diff : μ.real {G | multilinearEval (fourierCoeff p) G ≤ τ} -
+          μ.real {G | multilinearEval (fourierCoeff p) G ≤ s} ≤
+          μ.real {G | |multilinearEval (fourierCoeff p) G - 0| ≤ 2 * τ} := by
+        have hsub : {G : Fin n → ℝ | multilinearEval (fourierCoeff p) G ≤ τ} ⊆
+            {G | multilinearEval (fourierCoeff p) G ≤ s} ∪
+            {G | |multilinearEval (fourierCoeff p) G - 0| ≤ 2 * τ} := by
+          intro G hG
+          change multilinearEval (fourierCoeff p) G ≤ τ at hG
+          rcases le_or_gt (multilinearEval (fourierCoeff p) G) s with hle | hgt
+          · exact Or.inl hle
+          · exact Or.inr (show |multilinearEval (fourierCoeff p) G - 0| ≤ 2 * τ by
+              rw [sub_zero, abs_le]; constructor <;> linarith)
+        have h1 := (measureReal_mono (μ := μ) hsub).trans (measureReal_union_le _ _)
+        linarith
+      have h2τ_rpow : (2 * τ) ^ (1 / (d : ℝ)) ≤ 2 * τ ^ (1 / (8 * (d : ℝ))) := by
+        rw [Real.mul_rpow (by norm_num) hτ0.le]
+        have h1d : 1 / (d : ℝ) ≤ 1 := div_le_one_of_le₀ (Nat.one_le_cast.2 hd) (by positivity)
+        have h2le : (2 : ℝ) ^ (1 / (d : ℝ)) ≤ 2 := by
+          calc (2 : ℝ) ^ (1 / (d : ℝ)) ≤ (2 : ℝ) ^ (1 : ℝ) :=
+                Real.rpow_le_rpow_of_exponent_le (by norm_num) h1d
+            _ = 2 := Real.rpow_one _
+        have hd1 : (1 : ℝ) ≤ (d : ℝ) := Nat.one_le_cast.2 hd
+        have hτle : τ ^ (1 / (d : ℝ)) ≤ τ ^ (1 / (8 * (d : ℝ))) :=
+          Real.rpow_le_rpow_of_exponent_ge hτ0 hτ1
+            (one_div_le_one_div_of_le (by positivity) (by nlinarith))
+        exact mul_le_mul h2le hτle (by positivity) (by norm_num)
+      have hdτ_rpow : ((d : ℝ) * τ) ^ (1 / (8 * (d : ℝ))) ≤ 2 * τ ^ (1 / (8 * (d : ℝ))) := by
+        rw [Real.mul_rpow (Nat.cast_nonneg d) hτ0.le]
+        exact mul_le_mul_of_nonneg_right hd_rpow (by positivity)
+      have hmoo_nn : 0 ≤ constMOO := constMOO_nonneg
+      have hcw_nn : 0 ≤ constCW := constCW_nonneg
+      calc (dens ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n → Bool)) : ℝ)
+          ≤ (μ.real {G | multilinearEval (fourierCoeff p) G ≤ τ} -
+              μ.real {G | multilinearEval (fourierCoeff p) G ≤ s}) +
+              2 * (constMOO * (d : ℝ) * ((d : ℝ) * τ) ^ (1 / (8 * (d : ℝ)))) := by linarith
+        _ ≤ constCW * (d : ℝ) * (2 * τ) ^ (1 / (d : ℝ)) +
+              2 * (constMOO * (d : ℝ) * (2 * τ ^ (1 / (8 * (d : ℝ))))) := by
+            have h1 := hgauss_diff.trans h24
+            have h2 : 2 * (constMOO * (d : ℝ) * ((d : ℝ) * τ) ^ (1 / (8 * (d : ℝ)))) ≤
+                2 * (constMOO * (d : ℝ) * (2 * τ ^ (1 / (8 * (d : ℝ))))) := by gcongr
+            linarith
+        _ ≤ constCW * (d : ℝ) * (2 * τ ^ (1 / (8 * (d : ℝ)))) +
+              2 * (constMOO * (d : ℝ) * (2 * τ ^ (1 / (8 * (d : ℝ))))) := by gcongr
+        _ = constC42 * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by unfold constC42; ring
 
 /-- Elementary rounding bound: `|(round u : ℝ)| ≤ 2 * |u|` for all `u : ℝ`. -/
 private theorem abs_round_le_two_mul_abs (u : ℝ) : |(round u : ℝ)| ≤ 2 * |u| := by
@@ -820,7 +871,7 @@ theorem lemma_4_1 {n d : ℕ} (hd : 1 ≤ d) {ε : ℝ} (hε0 : 0 < ε) (hε1 : 
       -- Probability of anti-concentration event (ii): `dens {|p x| ≤ τ} ≤ ε / 2`.
       have hanti_prob : (dens ({x : Fin n → Bool | |p x| ≤ τ} : Finset (Fin n →
         Bool)) : ℝ) ≤ ε / 2 := by
-        have h42 := claim_4_2 hd hτ0 hτ1 hp hvar hreg
+        have h42 := claim_4_2 hp hvar hreg
         refine h42.trans ?_
         rw [show τ ^ (1 / (8 * (d : ℝ))) = ε / (4 * constC42 * (d : ℝ)) from tau41_rpow_eq hd hε0]
         have hcne : constC42 ≠ 0 := (lt_of_lt_of_le zero_lt_one constC42_ge_one).ne'

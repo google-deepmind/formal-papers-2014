@@ -38,9 +38,9 @@ import Papers.toc_v010a002.CarberyWrightLoc
 Proves Theorems 2.4 and 2.5 of Diakonikolas–Servedio–Tan–Wan (`toc-v010a002`) strictly under
 standard Lean axioms:
 
-* **Theorem 2.4** (`Papers.toc_v010a002.theorem_2_4`, Carbery–Wright anti-concentration for
-  multilinear Gaussian polynomials):
-  `Pr_{G ~ N^n}[|p(G) - t| ≤ ε * √Var[p(G)]] ≤ constCW * d * ε^{1 / d}`.
+* **Theorem 2.4** (`Papers.toc_v010a002.carberyWright_multilinear`,
+  `Papers.toc_v010a002.theorem_2_4`, Carbery–Wright anti-concentration for multilinear Gaussian
+  polynomials): `Pr_{G ~ N^n}[|p(G) - t| ≤ ε * √Var[p(G)]] ≤ constCW * d * ε^{1 / d}`.
 * **Theorem 2.5** (`Papers.toc_v010a002.theorem_2_5`, Mossel–O'Donnell–Oleszkiewicz invariance
   principle in Kolmogorov distance):
   `|Pr_x[p(x) ≤ t] - Pr_G[p(G) ≤ t]| ≤ constMOO * d * τ^{1 / (8 d)}`.
@@ -522,22 +522,131 @@ private theorem sqrt_sum_sq_le_three_pow_mul_expect_abs {n d : ℕ} {c : Finset 
     calc √b ≤ √((3 ^ d * a) ^ 2) := Real.sqrt_le_sqrt hb_le
       _ = 3 ^ d * a := Real.sqrt_sq (by positivity)
 
-/-- **Theorem 2.4** (`paper.md:208`, Carbery–Wright Gaussian anti-concentration):
-for any degree-`d` (`d ≥ 1`) multilinear polynomial `p : (Fin n → Bool) → ℝ` with `0 < variance p`,
-any `t : ℝ`, and any `ε > 0`,
-`Pr_{G ~ N(0, I_n)}[|p(G) - t| ≤ ε * √(Var[p])] ≤ constCW * d * ε ^ (1 / d)`. -/
-theorem theorem_2_4 {n d : ℕ} (hd : 1 ≤ d) {p : (Fin n → Bool) → ℝ}
-    (hp : p ∈ lowDegree ℝ (Fin n) d) (hvar : 0 < variance p) (t : ℝ) {ε : ℝ} (hε : 0 < ε) :
+/-- Mean of a multilinear polynomial under standard Gaussians: `𝔼_G[multilinearEval c G] = c ∅`. -/
+theorem integral_multilinearEval_gaussian {n : ℕ} (c : Finset (Fin n) → ℝ) :
     let μ : Measure (Fin n → ℝ) := Measure.pi fun _ : Fin n ↦ gaussianReal 0 1
-    μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ ε * √(variance p)} ≤
-      constCW * (d : ℝ) * ε ^ (1 / (d : ℝ)) := by
+    ∫ G, multilinearEval c G ∂μ = c ∅ := by
   intro μ
-  -- When `n = 0`, every function is constant so `variance p = 0`, contradicting `hvar`.
+  let c1 : Finset (Fin n) → ℝ := fun S ↦ if S = ∅ then c ∅ + 1 else c S
+  let c2 : Finset (Fin n) → ℝ := fun S ↦ if S = ∅ then c ∅ - 1 else c S
+  have hc1 : ∀ G : Fin n → ℝ, multilinearEval c1 G = multilinearEval c G + 1 := by
+    intro G
+    rw [multilinearEval_def, multilinearEval_def]
+    have hsplit1 := Finset.add_sum_erase (Finset.univ : Finset (Finset (Fin n)))
+      (fun S ↦ c1 S * ∏ i ∈ S, G i) (Finset.mem_univ ∅)
+    have hsplit2 := Finset.add_sum_erase (Finset.univ : Finset (Finset (Fin n)))
+      (fun S ↦ c S * ∏ i ∈ S, G i) (Finset.mem_univ ∅)
+    have hrest : ∑ S ∈ Finset.univ.erase ∅, c1 S * ∏ i ∈ S, G i =
+        ∑ S ∈ Finset.univ.erase ∅, c S * ∏ i ∈ S, G i :=
+      Finset.sum_congr rfl fun S hS ↦ by simp [c1, (Finset.mem_erase.1 hS).1]
+    simp only [c1, ↓reduceIte, Finset.prod_empty, mul_one] at hsplit1
+    simp only [Finset.prod_empty, mul_one] at hsplit2
+    linarith
+  have hc2 : ∀ G : Fin n → ℝ, multilinearEval c2 G = multilinearEval c G - 1 := by
+    intro G
+    rw [multilinearEval_def, multilinearEval_def]
+    have hsplit1 := Finset.add_sum_erase (Finset.univ : Finset (Finset (Fin n)))
+      (fun S ↦ c2 S * ∏ i ∈ S, G i) (Finset.mem_univ ∅)
+    have hsplit2 := Finset.add_sum_erase (Finset.univ : Finset (Finset (Fin n)))
+      (fun S ↦ c S * ∏ i ∈ S, G i) (Finset.mem_univ ∅)
+    have hrest : ∑ S ∈ Finset.univ.erase ∅, c2 S * ∏ i ∈ S, G i =
+        ∑ S ∈ Finset.univ.erase ∅, c S * ∏ i ∈ S, G i :=
+      Finset.sum_congr rfl fun S hS ↦ by simp [c2, (Finset.mem_erase.1 hS).1]
+    simp only [c2, ↓reduceIte, Finset.prod_empty, mul_one] at hsplit1
+    simp only [Finset.prod_empty, mul_one] at hsplit2
+    linarith
+  have h4_mem : ∀ i : Fin n, MemLp id 4 (gaussianReal 0 1) :=
+    fun _ ↦ hasInvarianceMoments_gaussianReal.memLp_four
+  have hi1 : Integrable (fun G ↦ multilinearEval c1 G ^ 2) μ :=
+    integrable_multilinearEval_pow (fun _ ↦ gaussianReal 0 1) h4_mem c1 (by norm_num)
+  have hi2 : Integrable (fun G ↦ multilinearEval c2 G ^ 2) μ :=
+    integrable_multilinearEval_pow (fun _ ↦ gaussianReal 0 1) h4_mem c2 (by norm_num)
+  have hsq1 : ∫ G, multilinearEval c1 G ^ 2 ∂μ = ∑ S, c1 S ^ 2 :=
+    integral_multilinearEval_sq_of_hasInvarianceMoments
+      (fun _ ↦ gaussianReal 0 1) (fun _ ↦ hasInvarianceMoments_gaussianReal) c1
+  have hsq2 : ∫ G, multilinearEval c2 G ^ 2 ∂μ = ∑ S, c2 S ^ 2 :=
+    integral_multilinearEval_sq_of_hasInvarianceMoments
+      (fun _ ↦ gaussianReal 0 1) (fun _ ↦ hasInvarianceMoments_gaussianReal) c2
+  have hdiff_fn : (fun G ↦ 4 * multilinearEval c G) =
+      fun G ↦ multilinearEval c1 G ^ 2 - multilinearEval c2 G ^ 2 := by
+    funext G; rw [hc1 G, hc2 G]; ring
+  have hint_eq : ∫ G, 4 * multilinearEval c G ∂μ = ∑ S, c1 S ^ 2 - ∑ S, c2 S ^ 2 := by
+    rw [hdiff_fn, integral_sub hi1 hi2, hsq1, hsq2]
+  have hsum_diff : ∑ S, c1 S ^ 2 - ∑ S, c2 S ^ 2 = 4 * c ∅ := by
+    have hs1 := Finset.add_sum_erase (Finset.univ : Finset (Finset (Fin n)))
+      (fun S ↦ c1 S ^ 2) (Finset.mem_univ ∅)
+    have hs2 := Finset.add_sum_erase (Finset.univ : Finset (Finset (Fin n)))
+      (fun S ↦ c2 S ^ 2) (Finset.mem_univ ∅)
+    have hrest : ∑ S ∈ Finset.univ.erase ∅, c1 S ^ 2 =
+        ∑ S ∈ Finset.univ.erase ∅, c2 S ^ 2 :=
+      Finset.sum_congr rfl fun S hS ↦ by simp [c1, c2, (Finset.mem_erase.1 hS).1]
+    simp only [c1, c2, ↓reduceIte] at hs1 hs2
+    linarith
+  rw [integral_const_mul] at hint_eq
+  linarith
+
+/-- Variance of a multilinear polynomial under standard Gaussians:
+`Var_{G ~ N(0, I_n)}[multilinearEval c G] = ∑_{S ≠ ∅} (c S)^2`. -/
+theorem variance_multilinearEval_gaussian {n : ℕ} (c : Finset (Fin n) → ℝ) :
+    let μ : Measure (Fin n → ℝ) := Measure.pi fun _ : Fin n ↦ gaussianReal 0 1
+    ∫ G, (multilinearEval c G - ∫ H, multilinearEval c H ∂μ) ^ 2 ∂μ =
+      ∑ S with S ≠ ∅, c S ^ 2 := by
+  intro μ
+  rw [integral_multilinearEval_gaussian c]
+  let c0 : Finset (Fin n) → ℝ := fun S ↦ if S = ∅ then 0 else c S
+  have hc0 : ∀ G : Fin n → ℝ, multilinearEval c G - c ∅ = multilinearEval c0 G := by
+    intro G
+    rw [multilinearEval_def, multilinearEval_def]
+    have hsplit1 := Finset.add_sum_erase (Finset.univ : Finset (Finset (Fin n)))
+      (fun S ↦ c S * ∏ i ∈ S, G i) (Finset.mem_univ ∅)
+    have hsplit2 := Finset.add_sum_erase (Finset.univ : Finset (Finset (Fin n)))
+      (fun S ↦ c0 S * ∏ i ∈ S, G i) (Finset.mem_univ ∅)
+    have hrest : ∑ S ∈ Finset.univ.erase ∅, c S * ∏ i ∈ S, G i =
+        ∑ S ∈ Finset.univ.erase ∅, c0 S * ∏ i ∈ S, G i :=
+      Finset.sum_congr rfl fun S hS ↦ by simp [c0, (Finset.mem_erase.1 hS).1]
+    simp only [c0, ↓reduceIte, zero_add, Finset.prod_empty, mul_one] at hsplit1 hsplit2
+    linarith
+  simp_rw [hc0]
+  rw [integral_multilinearEval_sq_of_hasInvarianceMoments
+    (fun _ ↦ gaussianReal 0 1) (fun _ ↦ hasInvarianceMoments_gaussianReal) c0]
+  have hfilt : (Finset.univ.filter fun S : Finset (Fin n) ↦ S ≠ ∅) = Finset.univ.erase ∅ := by
+    ext S; simp
+  rw [hfilt]
+  have hs := Finset.add_sum_erase (Finset.univ : Finset (Finset (Fin n)))
+    (fun S ↦ c0 S ^ 2) (Finset.mem_univ ∅)
+  simp only [c0, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_add] at hs
+  rw [← hs]
+  refine Finset.sum_congr rfl fun S hS ↦ by simp [(Finset.mem_erase.1 hS).1]
+
+/-- **Theorem 2.4** (`paper.md:164`, Carbery–Wright Gaussian anti-concentration for general
+multilinear polynomials): for any degree-`d` multilinear polynomial `multilinearEval c` with
+nonzero Gaussian variance `0 < ∑_{S ≠ ∅} (c S)^2`, any `t : ℝ`, and any `ε > 0`,
+`Pr_{G ~ N(0, I_n)}[|multilinearEval c G - t| ≤ ε * √Var[multilinearEval c G]] ≤
+  constCW * d * ε ^ (1 / d)`. -/
+theorem carberyWright_multilinear {n d : ℕ} {c : Finset (Fin n) → ℝ}
+    (hc : ∀ S, d < #S → c S = 0) (hvar : 0 < ∑ S with S ≠ ∅, c S ^ 2)
+    (t : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    let μ : Measure (Fin n → ℝ) := Measure.pi fun _ : Fin n ↦ gaussianReal 0 1
+    let v : ℝ := ∑ S with S ≠ ∅, c S ^ 2
+    μ.real {G | |multilinearEval c G - t| ≤ ε * √v} ≤
+      constCW * (d : ℝ) * ε ^ (1 / (d : ℝ)) := by
+  intro μ v
+  -- Nonzero non-constant variance implies `1 ≤ d` and `1 ≤ n`.
+  have hd : 1 ≤ d := by
+    by_contra h0
+    have hd0 : d = 0 := by omega
+    subst hd0
+    have hv0 : v = 0 := by
+      refine Finset.sum_eq_zero fun S hS ↦ ?_
+      have hne : S ≠ ∅ := (Finset.mem_filter.1 hS).2
+      have hpos : 0 < #S := Finset.card_pos.2 (Finset.nonempty_iff_ne_empty.2 hne)
+      rw [hc S hpos]; ring
+    linarith
   cases n with
   | zero =>
     exfalso
-    have hvar0 : variance p = 0 := by
-      rw [variance_eq_sum_fourierCoeff_sq]
+    have hv0 : v = 0 := by
       refine Finset.sum_eq_zero fun S hS ↦ ?_
       exfalso
       have hne : S ≠ ∅ := (Finset.mem_filter.1 hS).2
@@ -545,163 +654,198 @@ theorem theorem_2_4 {n d : ℕ} (hd : 1 ≤ d) {p : (Fin n → Bool) → ℝ}
       exact Fin.elim0 x
     linarith
   | succ m =>
-    -- Shift `q x := p x - t` so `multilinearEval (fourierCoeff q) G = multilinearEval (fourierCoeff
-    -- p) G - t`.
-    let q : (Fin (m + 1) → Bool) → ℝ := fun x ↦ p x - t
-    have hq_deg : q ∈ lowDegree ℝ (Fin (m + 1)) d :=
-      Submodule.sub_mem _ hp (const_mem_lowDegree _ _)
-    have hq_coeff : ∀ S, d < #S → fourierCoeff q S = 0 :=
-      fun S hS ↦ fourierCoeff_eq_zero_of_mem_lowDegree hq_deg hS
-    have hq_eval : ∀ G : Fin (m + 1) → ℝ,
-        multilinearEval (fourierCoeff q) G = multilinearEval (fourierCoeff p) G - t := by
+    -- Shift constant coefficient `c' S = c S - (if S = ∅ then t else 0)`.
+    let c' : Finset (Fin (m + 1)) → ℝ := fun S ↦ c S - if S = ∅ then t else 0
+    have hc'_deg : ∀ S, d < #S → c' S = 0 := fun S hS ↦ by
+      have hne : S ≠ ∅ := by intro h; subst h; simp at hS
+      simp [c', hne, hc S hS]
+    have hc'_eval : ∀ G : Fin (m + 1) → ℝ,
+        multilinearEval c' G = multilinearEval c G - t := by
       intro G
-      have hc : ∀ S : Finset (Fin (m + 1)),
-          fourierCoeff q S = fourierCoeff p S - (if S = ∅ then t else 0) := by
-        intro S
-        dsimp [q]
-        rw [fourierCoeff_sub, fourierCoeff_const]
       rw [multilinearEval_def, multilinearEval_def]
-      simp_rw [hc, sub_mul, Finset.sum_sub_distrib]
+      simp_rw [c', sub_mul, Finset.sum_sub_distrib]
       congr 1
       rw [Finset.sum_eq_single ∅]
       · simp
       · intro S _ hS; simp [hS]
       · intro h; exact absurd (Finset.mem_univ ∅) h
-    -- Show `variance p ≤ ∑ S, fourierCoeff q S ^ 2`.
-    have hvar_le : variance p ≤ ∑ S : Finset (Fin (m + 1)), fourierCoeff q S ^ 2 := by
-      rw [variance_eq_sum_fourierCoeff_sq]
-      have hcoeff_ne : ∀ S : Finset (Fin (m + 1)), S ≠ ∅ → fourierCoeff q S = fourierCoeff p S := by
-        intro S hS
-        dsimp [q]
-        rw [fourierCoeff_sub, fourierCoeff_const, ite_eq_right hS, sub_zero]
-      calc ∑ S with S ≠ ∅, fourierCoeff p S ^ 2
-          = ∑ S with S ≠ ∅, fourierCoeff q S ^ 2 :=
+    have hv_le : v ≤ ∑ S : Finset (Fin (m + 1)), c' S ^ 2 := by
+      have hcoeff_ne : ∀ S : Finset (Fin (m + 1)), S ≠ ∅ → c' S = c S := by
+        intro S hS; simp [c', hS]
+      calc ∑ S with S ≠ ∅, c S ^ 2
+          = ∑ S with S ≠ ∅, c' S ^ 2 :=
             Finset.sum_congr rfl fun S hS ↦ by rw [hcoeff_ne S (Finset.mem_filter.1 hS).2]
-        _ ≤ ∑ S : Finset (Fin (m + 1)), fourierCoeff q S ^ 2 :=
+        _ ≤ ∑ S : Finset (Fin (m + 1)), c' S ^ 2 :=
             Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun _ _ _ ↦ sq_nonneg _
-    -- Compare `L¹` norm of `q(G)` with `√(variance p)`.
-    have hL1_lb : 3⁻¹ ^ d * √(variance p) ≤ ∫ G, |multilinearEval (fourierCoeff q) G| ∂μ := by
-      have h1 := sqrt_sum_sq_le_three_pow_mul_expect_abs hq_coeff
-      have h2 : √(variance p) ≤ √(∑ S, fourierCoeff q S ^ 2) := Real.sqrt_le_sqrt hvar_le
-      have h3 : √(variance p) ≤ 3 ^ d * ∫ G, |multilinearEval (fourierCoeff q) G| ∂μ := h2.trans h1
+    have hL1_lb : 3⁻¹ ^ d * √v ≤ ∫ G, |multilinearEval c' G| ∂μ := by
+      have h1 := sqrt_sum_sq_le_three_pow_mul_expect_abs hc'_deg
+      have h2 : √v ≤ √(∑ S, c' S ^ 2) := Real.sqrt_le_sqrt hv_le
+      have h3 : √v ≤ 3 ^ d * ∫ G, |multilinearEval c' G| ∂μ := h2.trans h1
       rw [inv_pow]
       have hpos : (0 : ℝ) < 3 ^ d := by positivity
-      calc (3 ^ d)⁻¹ * √(variance p) ≤
-        (3 ^ d)⁻¹ * (3 ^ d * ∫ G, |multilinearEval (fourierCoeff q) G| ∂μ) :=
+      calc (3 ^ d)⁻¹ * √v ≤
+        (3 ^ d)⁻¹ * (3 ^ d * ∫ G, |multilinearEval c' G| ∂μ) :=
             mul_le_mul_of_nonneg_left h3 (inv_nonneg.2 hpos.le)
-        _ = ∫ G, |multilinearEval (fourierCoeff q) G| ∂μ := by field_simp
-    -- Transfer `carberyWright_L1` from `stdGaussian` to `μ = Measure.pi (gaussianReal 0 1)`.
-    let α : ℝ := ε * √(variance p)
+        _ = ∫ G, |multilinearEval c' G| ∂μ := by field_simp
+    let α : ℝ := ε * √v
     have hα_pos : 0 < α := mul_pos hε (Real.sqrt_pos.2 hvar)
-    have hcw1 := carberyWright_L1 hd hq_coeff hα_pos
+    have hcw1 := carberyWright_L1 hd hc'_deg hα_pos
     have hmp := measurePreserving_toLp_pi_gaussianReal (Fin (m + 1))
     have hmeas_tr : (stdGaussian (EuclideanSpace ℝ (Fin (m + 1)))).real
-        {x | |multilinearEval (fourierCoeff q) (WithLp.ofLp x)| ≤ α} =
-        μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ α} := by
+        {x | |multilinearEval c' (WithLp.ofLp x)| ≤ α} =
+        μ.real {G | |multilinearEval c G - t| ≤ α} := by
       have hms : MeasurableSet {x : EuclideanSpace ℝ (Fin (m + 1)) |
-          |multilinearEval (fourierCoeff q) (WithLp.ofLp x)| ≤ α} :=
+          |multilinearEval c' (WithLp.ofLp x)| ≤ α} :=
         (isClosed_le ((continuous_multilinearEval _).comp (PiLp.continuous_ofLp 2 _)).abs
           continuous_const).measurableSet
       rw [← measureReal_pi_gaussianReal_eq hms]
       congr 1
       ext G
-      simp [hq_eval G]
-    have hint_tr : (∫ x, |multilinearEval (fourierCoeff q) (WithLp.ofLp x)| ∂
+      simp [hc'_eval G]
+    have hint_tr : (∫ x, |multilinearEval c' (WithLp.ofLp x)| ∂
           stdGaussian (EuclideanSpace ℝ (Fin (m + 1)))) =
-        ∫ G, |multilinearEval (fourierCoeff q) G| ∂μ := by
+        ∫ G, |multilinearEval c' G| ∂μ := by
       have hf_meas : AEStronglyMeasurable
           (fun x : EuclideanSpace ℝ (Fin (m + 1)) ↦
-            |multilinearEval (fourierCoeff q) (WithLp.ofLp x)|)
+            |multilinearEval c' (WithLp.ofLp x)|)
           (Measure.map (WithLp.toLp 2) μ) :=
         ((continuous_multilinearEval _).comp (PiLp.continuous_ofLp 2 _)).abs.aestronglyMeasurable
       rw [← hmp.map_eq, integral_map hmp.measurable.aemeasurable hf_meas]
     dsimp only at hcw1
     rw [hmeas_tr, hint_tr] at hcw1
-    -- Substitute `hL1_lb` and cancel `(√(variance p)) ^ (1 / d)`.
     have hdne : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
     have hpow3 : (3⁻¹ ^ d : ℝ) ^ (1 / (d : ℝ)) = 1 / 3 := by
       rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), mul_one_div_cancel hdne,
         Real.rpow_one, one_div]
-    have hlhs : (1 / 3 : ℝ) * (√(variance p)) ^ (1 / (d : ℝ)) ≤
-        (∫ G, |multilinearEval (fourierCoeff q) G| ∂μ) ^ (1 / (d : ℝ)) := by
-      calc (1 / 3 : ℝ) * (√(variance p)) ^ (1 / (d : ℝ))
-          = (3⁻¹ ^ d : ℝ) ^ (1 / (d : ℝ)) * (√(variance p)) ^ (1 / (d : ℝ)) := by rw [hpow3]
-        _ = (3⁻¹ ^ d * √(variance p)) ^ (1 / (d : ℝ)) :=
+    have hlhs : (1 / 3 : ℝ) * (√v) ^ (1 / (d : ℝ)) ≤
+        (∫ G, |multilinearEval c' G| ∂μ) ^ (1 / (d : ℝ)) := by
+      calc (1 / 3 : ℝ) * (√v) ^ (1 / (d : ℝ))
+          = (3⁻¹ ^ d : ℝ) ^ (1 / (d : ℝ)) * (√v) ^ (1 / (d : ℝ)) := by rw [hpow3]
+        _ = (3⁻¹ ^ d * √v) ^ (1 / (d : ℝ)) :=
             (Real.mul_rpow (by positivity) (Real.sqrt_nonneg _)).symm
-        _ ≤ (∫ G, |multilinearEval (fourierCoeff q) G| ∂μ) ^ (1 / (d : ℝ)) :=
+        _ ≤ (∫ G, |multilinearEval c' G| ∂μ) ^ (1 / (d : ℝ)) :=
             Real.rpow_le_rpow (by positivity) hL1_lb (by positivity)
-    have hα_rpow : α ^ (1 / (d : ℝ)) = ε ^ (1 / (d : ℝ)) * (√(variance p)) ^ (1 / (d : ℝ)) :=
+    have hα_rpow : α ^ (1 / (d : ℝ)) = ε ^ (1 / (d : ℝ)) * (√v) ^ (1 / (d : ℝ)) :=
       Real.mul_rpow hε.le (Real.sqrt_nonneg _)
-    have hprod : μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ α} *
-          ((1 / 3 : ℝ) * (√(variance p)) ^ (1 / (d : ℝ))) ≤
-        3000000 * (d : ℝ) * (ε ^ (1 / (d : ℝ)) * (√(variance p)) ^ (1 / (d : ℝ))) := by
-      calc μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ α} *
-              ((1 / 3 : ℝ) * (√(variance p)) ^ (1 / (d : ℝ)))
-          ≤ μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ α} *
-              (∫ G, |multilinearEval (fourierCoeff q) G| ∂μ) ^ (1 / (d : ℝ)) :=
+    have hprod : μ.real {G | |multilinearEval c G - t| ≤ α} *
+          ((1 / 3 : ℝ) * (√v) ^ (1 / (d : ℝ))) ≤
+        3000000 * (d : ℝ) * (ε ^ (1 / (d : ℝ)) * (√v) ^ (1 / (d : ℝ))) := by
+      calc μ.real {G | |multilinearEval c G - t| ≤ α} *
+              ((1 / 3 : ℝ) * (√v) ^ (1 / (d : ℝ)))
+          ≤ μ.real {G | |multilinearEval c G - t| ≤ α} *
+              (∫ G, |multilinearEval c' G| ∂μ) ^ (1 / (d : ℝ)) :=
             mul_le_mul_of_nonneg_left hlhs measureReal_nonneg
         _ ≤ 3000000 * (d : ℝ) * α ^ (1 / (d : ℝ)) := hcw1
-        _ = 3000000 * (d : ℝ) * (ε ^ (1 / (d : ℝ)) * (√(variance p)) ^ (1 / (d : ℝ))) := by
+        _ = 3000000 * (d : ℝ) * (ε ^ (1 / (d : ℝ)) * (√v) ^ (1 / (d : ℝ))) := by
             rw [hα_rpow]
-    have hsv_pos : 0 < (√(variance p)) ^ (1 / (d : ℝ)) :=
+    have hsv_pos : 0 < (√v) ^ (1 / (d : ℝ)) :=
       Real.rpow_pos_of_pos (Real.sqrt_pos.2 hvar) _
-    have hcancel : μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ α} * (1 / 3 : ℝ) ≤
+    have hcancel : μ.real {G | |multilinearEval c G - t| ≤ α} * (1 / 3 : ℝ) ≤
         3000000 * (d : ℝ) * ε ^ (1 / (d : ℝ)) := by
-      have h1 : (μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ α} * (1 / 3 : ℝ)) *
-            (√(variance p)) ^ (1 / (d : ℝ)) ≤
-          (3000000 * (d : ℝ) * ε ^ (1 / (d : ℝ))) * (√(variance p)) ^ (1 / (d : ℝ)) := by
+      have h1 : (μ.real {G | |multilinearEval c G - t| ≤ α} * (1 / 3 : ℝ)) *
+            (√v) ^ (1 / (d : ℝ)) ≤
+          (3000000 * (d : ℝ) * ε ^ (1 / (d : ℝ))) * (√v) ^ (1 / (d : ℝ)) := by
         linarith
       exact le_of_mul_le_mul_right h1 hsv_pos
     unfold constCW
     linarith
 
+/-- **Theorem 2.4** (`paper.md:164`, Carbery–Wright Gaussian anti-concentration):
+for any degree-`d` multilinear polynomial `p : (Fin n → Bool) → ℝ` with `0 < variance p`,
+any `t : ℝ`, and any `ε > 0`,
+`Pr_{G ~ N(0, I_n)}[|p(G) - t| ≤ ε * √(Var[p])] ≤ constCW * d * ε ^ (1 / d)`. -/
+theorem theorem_2_4 {n d : ℕ} {p : (Fin n → Bool) → ℝ}
+    (hp : p ∈ lowDegree ℝ (Fin n) d) (hvar : 0 < variance p) (t : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    let μ : Measure (Fin n → ℝ) := Measure.pi fun _ : Fin n ↦ gaussianReal 0 1
+    μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ ε * √(variance p)} ≤
+      constCW * (d : ℝ) * ε ^ (1 / (d : ℝ)) := by
+  have hc : ∀ S, d < #S → fourierCoeff p S = 0 :=
+    fun S hS ↦ fourierCoeff_eq_zero_of_mem_lowDegree hp hS
+  have hvar' : 0 < ∑ S with S ≠ ∅, fourierCoeff p S ^ 2 := by
+    rwa [← variance_eq_sum_fourierCoeff_sq]
+  simpa only [← variance_eq_sum_fourierCoeff_sq] using
+    carberyWright_multilinear hc hvar' t hε
+
+/-- Counterexample showing why Theorem 2.4 (`paper.md:164`) requires non-constant `0 < variance p`
+rather than merely `p ≠ 0`: for the nonzero constant polynomial `p ≡ 1`, `Var[p] = 0`, so at
+`t = 1` the Gaussian probability is `1` for every `ε > 0`. -/
+private theorem theorem_2_4_const_counterexample :
+    let p : (Fin 1 → Bool) → ℝ := fun _ ↦ 1
+    let μ : Measure (Fin 1 → ℝ) := Measure.pi fun _ : Fin 1 ↦ gaussianReal 0 1
+    let ε : ℝ := (2 * constCW)⁻¹
+    p ∈ lowDegree ℝ (Fin 1) 1 ∧ p ≠ 0 ∧ 0 < ε ∧
+      constCW * (1 : ℝ) * ε ^ (1 / (1 : ℝ)) <
+        μ.real {G | |multilinearEval (fourierCoeff p) G - 1| ≤ ε * √(variance p)} := by
+  intro p μ ε
+  refine ⟨const_mem_lowDegree _ _, ?_, ?_, ?_⟩
+  · intro h0
+    have h1 := congrFun h0 (fun _ ↦ false)
+    norm_num [p] at h1
+  · dsimp [ε]; unfold constCW; positivity
+  · have hv : variance p = 0 := by
+      rw [variance_eq_expect_sq_sub]
+      simp [p]
+    have hval : ∀ G : Fin 1 → ℝ, multilinearEval (fourierCoeff p) G = 1 := by
+      intro G
+      rw [multilinearEval_def, Finset.sum_eq_single ∅]
+      · simp [p]
+      · intro S _ hS; simp [p, fourierCoeff_const, hS]
+      · intro h; exact absurd (Finset.mem_univ ∅) h
+    have hset : {G : Fin 1 → ℝ | |multilinearEval (fourierCoeff p) G - 1| ≤ ε * √(variance p)} =
+        Set.univ := by
+      ext G; simp [hval G, hv]
+    rw [hset]
+    have huniv : μ.real Set.univ = 1 := by simp [Measure.real_def, measure_univ]
+    rw [huniv]
+    have hcw_pos : 0 < constCW := lt_of_lt_of_le zero_lt_one one_le_constCW
+    simp only [ε, div_self one_ne_zero, Real.rpow_one, mul_one]
+    have hhalf : constCW * (2 * constCW)⁻¹ = (1 / 2 : ℝ) := by field_simp
+    rw [hhalf]
+    norm_num
+
 /-! ### Part 4: Theorem 2.5 (MOO Invariance Principle in Kolmogorov Distance) -/
 
-/-- **Theorem 2.5** (`paper.md:214`, Mossel–O'Donnell–Oleszkiewicz invariance principle):
-if `p : (Fin n → Bool) → ℝ` has degree `≤ d` (`d ≥ 1`), `variance p = 1`, and
-`∀ i, influence i p ≤ τ` (`0 < τ ≤ 1`), then for every threshold `t : ℝ`,
+/-- **Theorem 2.5** (`paper.md:173`, Mossel–O'Donnell–Oleszkiewicz invariance principle):
+if `p : (Fin n → Bool) → ℝ` has degree `≤ d`, `variance p = 1`, and
+`∀ i, influence i p ≤ τ`, then for every threshold `t : ℝ`,
 `|Pr_x[p(x) ≤ t] - Pr_G[p(G) ≤ t]| ≤ constMOO * d * τ ^ (1 / (8 * d))`. -/
-theorem theorem_2_5 {n d : ℕ} (hd : 1 ≤ d) {p : (Fin n → Bool) → ℝ}
+theorem theorem_2_5 {n d : ℕ} {p : (Fin n → Bool) → ℝ}
     (hp : p ∈ lowDegree ℝ (Fin n) d) (hvar : variance p = 1)
-    {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ ≤ 1) (hinf : ∀ i : Fin n, influence i p ≤ τ) (t : ℝ) :
+    {τ : ℝ} (hinf : ∀ i : Fin n, influence i p ≤ τ) (t : ℝ) :
     let μ : Measure (Fin n → ℝ) := Measure.pi fun _ : Fin n ↦ gaussianReal 0 1
     |(dens ({x : Fin n → Bool | p x ≤ t} : Finset (Fin n → Bool)) : ℝ) -
       μ.real {G | multilinearEval (fourierCoeff p) G ≤ t}| ≤
       constMOO * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by
   classical
   intro μ
-  let δ : ℝ := 4 * 2 ^ d * τ ^ (1 / 5 : ℝ)
-  have hδ_pos : 0 < δ := by positivity
-  -- Key bound: `δ ^ (1 / d) ≤ 8 * τ ^ (1 / (8 * d))`.
-  have hδ_rpow : δ ^ (1 / (d : ℝ)) ≤ 8 * τ ^ (1 / (8 * (d : ℝ))) := by
-    have hdne : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
-    have h4 : (4 : ℝ) ^ (1 / (d : ℝ)) ≤ 4 := by
-      have h1d : 1 / (d : ℝ) ≤ 1 := div_le_one_of_le₀ (Nat.one_le_cast.2 hd) (by positivity)
-      calc (4 : ℝ) ^ (1 / (d : ℝ)) ≤ (4 : ℝ) ^ (1 : ℝ) :=
-            Real.rpow_le_rpow_of_exponent_le (by norm_num) h1d
-        _ = 4 := Real.rpow_one _
-    have h2 : ((2 : ℝ) ^ d) ^ (1 / (d : ℝ)) = 2 := by
-      rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), mul_one_div_cancel hdne,
-        Real.rpow_one]
-    have hτ_exp : (τ ^ (1 / 5 : ℝ)) ^ (1 / (d : ℝ)) ≤ τ ^ (1 / (8 * (d : ℝ))) := by
-      rw [← Real.rpow_mul hτ0.le]
-      refine Real.rpow_le_rpow_of_exponent_ge hτ0 hτ1 ?_
-      have h1 : (1 / 5 : ℝ) * (1 / (d : ℝ)) = 1 / (5 * (d : ℝ)) := by ring
-      rw [h1]
-      have hd1 : (1 : ℝ) ≤ (d : ℝ) := Nat.one_le_cast.2 hd
-      exact one_div_le_one_div_of_le (by positivity) (by nlinarith)
-    dsimp [δ]
-    rw [Real.mul_rpow (by positivity) (by positivity),
-      Real.mul_rpow (by norm_num) (by positivity), h2]
-    calc (4 : ℝ) ^ (1 / (d : ℝ)) * 2 * (τ ^ (1 / 5 : ℝ)) ^ (1 / (d : ℝ))
-        ≤ 4 * 2 * τ ^ (1 / (8 * (d : ℝ))) := by gcongr
-      _ = 8 * τ ^ (1 / (8 * (d : ℝ))) := by ring
-  -- Handle `1 < δ` trivially since both probabilities lie in `[0, 1]`.
-  by_cases hδ1 : 1 < δ
-  · have h1le : 1 ≤ δ ^ (1 / (d : ℝ)) := Real.one_le_rpow hδ1.le (by positivity)
-    have hprob1_nn : (0 : ℝ) ≤ (dens ({x : Fin n → Bool | p x ≤ t} : Finset (Fin n →
-      Bool)) : ℝ) :=
-      NNRat.cast_nonneg _
+  -- `variance p = 1` implies `1 ≤ d` and `0 < τ`.
+  have hd : 1 ≤ d := by
+    by_contra h0
+    have hd0 : d = 0 := by omega
+    subst hd0
+    have hv0 : variance p = 0 := by
+      rw [variance_eq_sum_fourierCoeff_sq]
+      refine Finset.sum_eq_zero fun S hS ↦ ?_
+      have hne : S ≠ ∅ := (Finset.mem_filter.1 hS).2
+      have hpos : 0 < #S := Finset.card_pos.2 (Finset.nonempty_iff_ne_empty.2 hne)
+      rw [fourierCoeff_eq_zero_of_mem_lowDegree hp hpos]; ring
+    linarith
+  have hτ0 : 0 < τ := by
+    have htot_ge : 1 ≤ totalInfluence p := by
+      linarith [variance_le_totalInfluence p]
+    have htot_le : totalInfluence p ≤ (n : ℝ) * τ := by
+      unfold totalInfluence
+      calc ∑ i : Fin n, influence i p
+          ≤ ∑ _i : Fin n, τ := Finset.sum_le_sum fun i _ ↦ hinf i
+        _ = (n : ℝ) * τ := by simp
+    have hmul : 1 ≤ (n : ℝ) * τ := htot_ge.trans htot_le
+    by_contra hle
+    push Not at hle
+    have : (n : ℝ) * τ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg n) hle
+    linarith
+  by_cases hτ1 : 1 < τ
+  · have hprob1_nn : (0 : ℝ) ≤ (dens ({x : Fin n → Bool | p x ≤ t} : Finset (Fin n →
+        Bool)) : ℝ) := NNRat.cast_nonneg _
     have hprob1_le : (dens ({x : Fin n → Bool | p x ≤ t} : Finset (Fin n → Bool)) : ℝ) ≤ 1 := by
       exact_mod_cast dens_le_one
     have hprob2_nn : 0 ≤ μ.real {G | multilinearEval (fourierCoeff p) G ≤ t} := measureReal_nonneg
@@ -710,73 +854,121 @@ theorem theorem_2_5 {n d : ℕ} (hd : 1 ≤ d) {p : (Fin n → Bool) → ℝ}
         _ = 1 := by simp [Measure.real_def, measure_univ]
     have habs : |(dens ({x : Fin n → Bool | p x ≤ t} : Finset (Fin n → Bool)) : ℝ) -
         μ.real {G | multilinearEval (fourierCoeff p) G ≤ t}| ≤ 1 :=
-          abs_le.2 ⟨by linarith, by linarith⟩
+      abs_le.2 ⟨by linarith, by linarith⟩
+    have hrpow : 1 ≤ τ ^ (1 / (8 * (d : ℝ))) := Real.one_le_rpow hτ1.le (by positivity)
     have hd1 : (1 : ℝ) ≤ (d : ℝ) := Nat.one_le_cast.2 hd
-    have hcw1 : (1 : ℝ) ≤ constCW + 1 := by unfold constCW; norm_num
-    calc _ ≤ 1 := habs
-      _ ≤ 8 * τ ^ (1 / (8 * (d : ℝ))) := h1le.trans hδ_rpow
-      _ ≤ constMOO * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by
-          unfold constMOO
-          have hnn : 0 ≤ τ ^ (1 / (8 * (d : ℝ))) := by positivity
-          have hmul : (8 : ℝ) ≤ 8 * (constCW + 1) * (d : ℝ) := by nlinarith
-          exact mul_le_mul_of_nonneg_right hmul hnn
-  · push Not at hδ1
-    have hδ_le_rpow : δ ≤ δ ^ (1 / (d : ℝ)) := by
-      have h1d : 1 / (d : ℝ) ≤ 1 := div_le_one_of_le₀ (Nat.one_le_cast.2 hd) (by positivity)
-      calc δ = δ ^ (1 : ℝ) := (Real.rpow_one δ).symm
-        _ ≤ δ ^ (1 / (d : ℝ)) := Real.rpow_le_rpow_of_exponent_ge hδ_pos hδ1 h1d
-    have hdeg : totalDegree p ≤ d := totalDegree_le_iff_mem_lowDegree.2 hp
-    have hvar_le : 𝔼 x, (p x - 𝔼 y, p y) ^ 2 ≤ 1 := by
-      have : variance p = 𝔼 x, (p x - 𝔼 y, p y) ^ 2 := rfl
-      linarith
-    have hup := dens_le_le_measureReal_multilinearEval_le_add
-      (μ := fun _ : Fin n ↦ gaussianReal 0 1)
-      (fun _ ↦ hasInvarianceMoments_gaussianReal) hdeg hvar_le hτ0.le hinf t
-    have hlo := measureReal_multilinearEval_le_sub_le_dens
-      (μ := fun _ : Fin n ↦ gaussianReal 0 1)
-      (fun _ ↦ hasInvarianceMoments_gaussianReal) hdeg hvar_le hτ0.le hinf t
-    have hcw := theorem_2_4 hd hp (by linarith) t hδ_pos
-    rw [hvar, Real.sqrt_one, mul_one] at hcw
-    -- Bound `μ.real {p(G) ≤ t + δ} - μ.real {p(G) ≤ t} ≤ μ.real {|p(G) - t| ≤ δ}`.
-    have hdiff_up : μ.real {G | multilinearEval (fourierCoeff p) G ≤ t + δ} ≤
-        μ.real {G | multilinearEval (fourierCoeff p) G ≤ t} +
-        μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ δ} := by
-      have hsub : {G : Fin n → ℝ | multilinearEval (fourierCoeff p) G ≤ t + δ} ⊆
-          {G | multilinearEval (fourierCoeff p) G ≤ t} ∪
-          {G | |multilinearEval (fourierCoeff p) G - t| ≤ δ} := by
-        intro G hG
-        change multilinearEval (fourierCoeff p) G ≤ t + δ at hG
-        rcases le_or_gt (multilinearEval (fourierCoeff p) G) t with hle | hgt
-        · exact Or.inl hle
-        · exact Or.inr (show |multilinearEval (fourierCoeff p) G - t| ≤ δ from
-            abs_le.2 ⟨by linarith, by linarith⟩)
-      exact (measureReal_mono hsub).trans (measureReal_union_le _ _)
-    have hdiff_lo : μ.real {G | multilinearEval (fourierCoeff p) G ≤ t} ≤
-        μ.real {G | multilinearEval (fourierCoeff p) G ≤ t - δ} +
-        μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ δ} := by
-      have hsub : {G : Fin n → ℝ | multilinearEval (fourierCoeff p) G ≤ t} ⊆
-          {G | multilinearEval (fourierCoeff p) G ≤ t - δ} ∪
-          {G | |multilinearEval (fourierCoeff p) G - t| ≤ δ} := by
-        intro G hG
-        change multilinearEval (fourierCoeff p) G ≤ t at hG
-        rcases le_or_gt (multilinearEval (fourierCoeff p) G) (t - δ) with hle | hgt
-        · exact Or.inl hle
-        · exact Or.inr (show |multilinearEval (fourierCoeff p) G - t| ≤ δ from
-            abs_le.2 ⟨by linarith, by linarith⟩)
-      exact (measureReal_mono hsub).trans (measureReal_union_le _ _)
-    have hcomb : constCW * (d : ℝ) * δ ^ (1 / (d : ℝ)) + δ ≤
-        constMOO * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by
+    have hmoo1 : 1 ≤ constMOO := one_le_constMOO
+    have h1 : 1 ≤ constMOO * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) :=
+      one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hmoo1 hd1) hrpow
+    exact habs.trans h1
+  · push Not at hτ1
+    let δ : ℝ := 4 * 2 ^ d * τ ^ (1 / 5 : ℝ)
+    have hδ_pos : 0 < δ := by positivity
+    -- Key bound: `δ ^ (1 / d) ≤ 8 * τ ^ (1 / (8 * d))`.
+    have hδ_rpow : δ ^ (1 / (d : ℝ)) ≤ 8 * τ ^ (1 / (8 * (d : ℝ))) := by
+      have hdne : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+      have h4 : (4 : ℝ) ^ (1 / (d : ℝ)) ≤ 4 := by
+        have h1d : 1 / (d : ℝ) ≤ 1 := div_le_one_of_le₀ (Nat.one_le_cast.2 hd) (by positivity)
+        calc (4 : ℝ) ^ (1 / (d : ℝ)) ≤ (4 : ℝ) ^ (1 : ℝ) :=
+              Real.rpow_le_rpow_of_exponent_le (by norm_num) h1d
+          _ = 4 := Real.rpow_one _
+      have h2 : ((2 : ℝ) ^ d) ^ (1 / (d : ℝ)) = 2 := by
+        rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), mul_one_div_cancel hdne,
+          Real.rpow_one]
+      have hτ_exp : (τ ^ (1 / 5 : ℝ)) ^ (1 / (d : ℝ)) ≤ τ ^ (1 / (8 * (d : ℝ))) := by
+        rw [← Real.rpow_mul hτ0.le]
+        refine Real.rpow_le_rpow_of_exponent_ge hτ0 hτ1 ?_
+        have h1 : (1 / 5 : ℝ) * (1 / (d : ℝ)) = 1 / (5 * (d : ℝ)) := by ring
+        rw [h1]
+        have hd1 : (1 : ℝ) ≤ (d : ℝ) := Nat.one_le_cast.2 hd
+        exact one_div_le_one_div_of_le (by positivity) (by nlinarith)
+      dsimp [δ]
+      rw [Real.mul_rpow (by positivity) (by positivity),
+        Real.mul_rpow (by norm_num) (by positivity), h2]
+      calc (4 : ℝ) ^ (1 / (d : ℝ)) * 2 * (τ ^ (1 / 5 : ℝ)) ^ (1 / (d : ℝ))
+          ≤ 4 * 2 * τ ^ (1 / (8 * (d : ℝ))) := by gcongr
+        _ = 8 * τ ^ (1 / (8 * (d : ℝ))) := by ring
+    -- Handle `1 < δ` trivially since both probabilities lie in `[0, 1]`.
+    by_cases hδ1 : 1 < δ
+    · have h1le : 1 ≤ δ ^ (1 / (d : ℝ)) := Real.one_le_rpow hδ1.le (by positivity)
+      have hprob1_nn : (0 : ℝ) ≤ (dens ({x : Fin n → Bool | p x ≤ t} : Finset (Fin n →
+        Bool)) : ℝ) :=
+        NNRat.cast_nonneg _
+      have hprob1_le : (dens ({x : Fin n → Bool | p x ≤ t} : Finset (Fin n → Bool)) : ℝ) ≤ 1 := by
+        exact_mod_cast dens_le_one
+      have hprob2_nn : 0 ≤ μ.real {G | multilinearEval (fourierCoeff p) G ≤ t} := measureReal_nonneg
+      have hprob2_le : μ.real {G | multilinearEval (fourierCoeff p) G ≤ t} ≤ 1 := by
+        calc μ.real _ ≤ μ.real Set.univ := measureReal_mono (Set.subset_univ _)
+          _ = 1 := by simp [Measure.real_def, measure_univ]
+      have habs : |(dens ({x : Fin n → Bool | p x ≤ t} : Finset (Fin n → Bool)) : ℝ) -
+          μ.real {G | multilinearEval (fourierCoeff p) G ≤ t}| ≤ 1 :=
+            abs_le.2 ⟨by linarith, by linarith⟩
       have hd1 : (1 : ℝ) ≤ (d : ℝ) := Nat.one_le_cast.2 hd
-      have hδd : δ ≤ (d : ℝ) * δ ^ (1 / (d : ℝ)) := by
-        nlinarith [hδ_le_rpow, Real.rpow_nonneg hδ_pos.le (1 / (d : ℝ))]
-      calc constCW * (d : ℝ) * δ ^ (1 / (d : ℝ)) + δ
-          ≤ (constCW + 1) * (d : ℝ) * δ ^ (1 / (d : ℝ)) := by linarith
-        _ ≤ (constCW + 1) * (d : ℝ) * (8 * τ ^ (1 / (8 * (d : ℝ)))) := by
-            have hcw_nn : 0 ≤ (constCW + 1) * (d : ℝ) := by unfold constCW; positivity
-            exact mul_le_mul_of_nonneg_left hδ_rpow hcw_nn
-        _ = constMOO * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by unfold constMOO; ring
-    rw [abs_le]
-    constructor <;> linarith
+      have hcw1 : (1 : ℝ) ≤ constCW + 1 := by unfold constCW; norm_num
+      calc _ ≤ 1 := habs
+        _ ≤ 8 * τ ^ (1 / (8 * (d : ℝ))) := h1le.trans hδ_rpow
+        _ ≤ constMOO * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by
+            unfold constMOO
+            have hnn : 0 ≤ τ ^ (1 / (8 * (d : ℝ))) := by positivity
+            have hmul : (8 : ℝ) ≤ 8 * (constCW + 1) * (d : ℝ) := by nlinarith
+            exact mul_le_mul_of_nonneg_right hmul hnn
+    · push Not at hδ1
+      have hδ_le_rpow : δ ≤ δ ^ (1 / (d : ℝ)) := by
+        have h1d : 1 / (d : ℝ) ≤ 1 := div_le_one_of_le₀ (Nat.one_le_cast.2 hd) (by positivity)
+        calc δ = δ ^ (1 : ℝ) := (Real.rpow_one δ).symm
+          _ ≤ δ ^ (1 / (d : ℝ)) := Real.rpow_le_rpow_of_exponent_ge hδ_pos hδ1 h1d
+      have hdeg : totalDegree p ≤ d := totalDegree_le_iff_mem_lowDegree.2 hp
+      have hvar_le : 𝔼 x, (p x - 𝔼 y, p y) ^ 2 ≤ 1 := by
+        have : variance p = 𝔼 x, (p x - 𝔼 y, p y) ^ 2 := rfl
+        linarith
+      have hup := dens_le_le_measureReal_multilinearEval_le_add
+        (μ := fun _ : Fin n ↦ gaussianReal 0 1)
+        (fun _ ↦ hasInvarianceMoments_gaussianReal) hdeg hvar_le hτ0.le hinf t
+      have hlo := measureReal_multilinearEval_le_sub_le_dens
+        (μ := fun _ : Fin n ↦ gaussianReal 0 1)
+        (fun _ ↦ hasInvarianceMoments_gaussianReal) hdeg hvar_le hτ0.le hinf t
+      have hcw := theorem_2_4 hp (by linarith) t hδ_pos
+      rw [hvar, Real.sqrt_one, mul_one] at hcw
+      -- Bound `μ.real {p(G) ≤ t + δ} - μ.real {p(G) ≤ t} ≤ μ.real {|p(G) - t| ≤ δ}`.
+      have hdiff_up : μ.real {G | multilinearEval (fourierCoeff p) G ≤ t + δ} ≤
+          μ.real {G | multilinearEval (fourierCoeff p) G ≤ t} +
+          μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ δ} := by
+        have hsub : {G : Fin n → ℝ | multilinearEval (fourierCoeff p) G ≤ t + δ} ⊆
+            {G | multilinearEval (fourierCoeff p) G ≤ t} ∪
+            {G | |multilinearEval (fourierCoeff p) G - t| ≤ δ} := by
+          intro G hG
+          change multilinearEval (fourierCoeff p) G ≤ t + δ at hG
+          rcases le_or_gt (multilinearEval (fourierCoeff p) G) t with hle | hgt
+          · exact Or.inl hle
+          · exact Or.inr (show |multilinearEval (fourierCoeff p) G - t| ≤ δ from
+              abs_le.2 ⟨by linarith, by linarith⟩)
+        exact (measureReal_mono hsub).trans (measureReal_union_le _ _)
+      have hdiff_lo : μ.real {G | multilinearEval (fourierCoeff p) G ≤ t} ≤
+          μ.real {G | multilinearEval (fourierCoeff p) G ≤ t - δ} +
+          μ.real {G | |multilinearEval (fourierCoeff p) G - t| ≤ δ} := by
+        have hsub : {G : Fin n → ℝ | multilinearEval (fourierCoeff p) G ≤ t} ⊆
+            {G | multilinearEval (fourierCoeff p) G ≤ t - δ} ∪
+            {G | |multilinearEval (fourierCoeff p) G - t| ≤ δ} := by
+          intro G hG
+          change multilinearEval (fourierCoeff p) G ≤ t at hG
+          rcases le_or_gt (multilinearEval (fourierCoeff p) G) (t - δ) with hle | hgt
+          · exact Or.inl hle
+          · exact Or.inr (show |multilinearEval (fourierCoeff p) G - t| ≤ δ from
+              abs_le.2 ⟨by linarith, by linarith⟩)
+        exact (measureReal_mono hsub).trans (measureReal_union_le _ _)
+      have hcomb : constCW * (d : ℝ) * δ ^ (1 / (d : ℝ)) + δ ≤
+          constMOO * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by
+        have hd1 : (1 : ℝ) ≤ (d : ℝ) := Nat.one_le_cast.2 hd
+        have hδd : δ ≤ (d : ℝ) * δ ^ (1 / (d : ℝ)) := by
+          nlinarith [hδ_le_rpow, Real.rpow_nonneg hδ_pos.le (1 / (d : ℝ))]
+        calc constCW * (d : ℝ) * δ ^ (1 / (d : ℝ)) + δ
+            ≤ (constCW + 1) * (d : ℝ) * δ ^ (1 / (d : ℝ)) := by linarith
+          _ ≤ (constCW + 1) * (d : ℝ) * (8 * τ ^ (1 / (8 * (d : ℝ)))) := by
+              have hcw_nn : 0 ≤ (constCW + 1) * (d : ℝ) := by unfold constCW; positivity
+              exact mul_le_mul_of_nonneg_left hδ_rpow hcw_nn
+          _ = constMOO * (d : ℝ) * τ ^ (1 / (8 * (d : ℝ))) := by unfold constMOO; ring
+      rw [abs_le]
+      constructor <;> linarith
 
 end MultilinearMomentAndMainTheorems
 
