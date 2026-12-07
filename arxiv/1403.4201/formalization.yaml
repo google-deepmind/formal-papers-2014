@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/1403.4201"
     source_category: "arxiv"
     arxiv: "1403.4201"
-    arxiv_version: "v1"
+    arxiv_version: "v6"
     doi: "10.1007/s12215-014-0174-6"
     venue: "Published (math.RA, DOI 10.1007/s12215-014-0174-6)"
 

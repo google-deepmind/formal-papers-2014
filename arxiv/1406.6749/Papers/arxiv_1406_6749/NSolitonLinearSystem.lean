@@ -55,20 +55,20 @@ All declarations reside in `Papers.arxiv_1406_6749` and depend only on standard 
 
 ## Source correspondence
 
-- Section 3 (`\label{c14}`, first symmetry): `flipMatrix_mul_solitonPsi_mul_flipMatrix`.
-- Section 4 (`\label{d2}`–`\label{d12}`): `solitonPhaseG`, `solitonPhaseH`, `solitonU`,
+- Section 3 (Eq. (3.12), first symmetry): `flipMatrix_mul_solitonPsi_mul_flipMatrix`.
+- Section 4 (Eqs. (4.2)–(4.12)): `solitonPhaseG`, `solitonPhaseH`, `solitonU`,
   `solitonV`, `solitonW`, `solitonPsi`, `solitonPhiHat_vec_eq_iff`, `solitonPsi12_vec_eq_iff`,
   `solitonPsi_eval_eq`, `solitonU_eq_neg_I_mul_det_sub_div`, `solitonV_eq_det_sub_div_sub`.
-- Section 4 (`\label{d21}`–`\label{d30}`): `det_one_add_solitonMtilde_eq_det_one_add_solitonM`,
+- Section 4 (Eqs. (4.17)–(4.25)): `det_one_add_solitonMtilde_eq_det_one_add_solitonM`,
   `solitonU_eq_neg_I_mul_cauchyBinet_div`, `det_one_add_solitonM_add_vecMulVec_sub_eq`,
   `det_one_sub_solitonN_eq_star_det_one_add_solitonM`,
   `det_one_sub_solitonN_add_vecMulVec_sub_eq_neg_star`, `solitonV_eq_two_re`.
 
 ## Formalization Notes
 
-- In `\label{d7}` (line 270 of `cusp_LSW.tex`), `\phi(k_j) = 1 + \sum_{n,m} \dots` is printed
-  with `+`, whereas substituting `\label{d6}` gives `-`, matching `\hat\phi = E - \hat\phi
-  (\tilde{G} - G) H` in `\label{d8}` (line 287).
+- In Eq. (4.7) (`cusp_LSW.tex:270`), `\phi(k_j) = 1 + \sum_{n,m} \dots` is printed
+  with `+`, whereas substituting Eq. (4.6) gives `-`, matching `\hat\phi = E - \hat\phi
+  (\tilde{G} - G) H` in Eq. (4.8) (`cusp_LSW.tex:287`).
 -/
 
 public section

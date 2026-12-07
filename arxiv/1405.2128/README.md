@@ -1,5 +1,7 @@
 # Variational Image Segmentation Model Coupled with Image Restoration Achievements (`arXiv:1405.2128v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical results in Xiaohao Cai, *Variational Image Segmentation Model Coupled with Image Restoration Achievements* (`arXiv:1405.2128v1`). All declarations in `Papers/arxiv-1405.2128/` and the supporting library module `PaperLib/Analysis/Convex/BanachStrongConvex.lean` are proved with zero `sorry`s strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Scope

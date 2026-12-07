@@ -41,7 +41,7 @@ import TauCeti.Probability.Quantile
 
 This module formalizes the general dominated parametric theory of Subsection 3.2
 (`main.tex` L698–795) of Henryk Zähle, *"A definition of qualitative robustness for general point
-estimators, and examples"* (`arXiv:1406.7711v1`).
+estimators, and examples"* (`arXiv:1406.7711v3`).
 Concrete Bernoulli, Poisson, exponential, and normal MLE examples (Examples 3.14 and 3.17) are
 formalized in `Papers.«arxiv-1406.7711».ParametricExamples`.
 
@@ -60,7 +60,7 @@ formalized in `Papers.«arxiv-1406.7711».ParametricExamples`.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`, Subsection 3.2):
+From `main.tex` (`arXiv:1406.7711v3`, Subsection 3.2):
 - Theorem 3.13 (L709–735):
   `levyProkhorovDist_withDensity_le_of_integral_abs_sub_le`,
   `parametric_finiteSample_robust_of_metrizes`, `parametric_finiteSample_robust`.

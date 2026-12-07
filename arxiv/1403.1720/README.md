@@ -1,5 +1,7 @@
 # The Sequence Space `bv` and Some Applications (`arXiv:1403.1720v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`namespace Papers.arxiv_1403_1720`) of Murat Kirişci, *The sequence space `bv` and some applications* (`arXiv:1403.1720v1`, 2014-03-07). All definitions and theorems are built on canonical `Mathlib`, `TauCeti`, and `PaperLib` sequence-space carriers (`lp`, `C₀(ℕ, 𝕜)`, `ConvergentSeq`, `MatrixDomain`, `BVSeq`, `IsBKSpace`, `IsAKSpace`, `IsFrechetSequenceSpace`, `Seminorm.LocalCompletion`) and proved strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 Sections 1–2 are formalized faithfully. Several displayed formulas and theorem statements in Sections 3.1–3.3 (`bv(C)`, `bv(G)`, and `bv(R)`) contain index swaps, dropped diagonal terms, or mismatched dual-space conditions in the source LaTeX; each is formalized in sharp amended form in `WeightedMeanBV.lean`, `RieszBV.lean`, and `CesaroBV.lean`, with explicit standard-Lean-axioms counterexample theorems disproving the literal statements in `ErrataCounterexamples.lean` and documented in `## Formalization Notes`. Section 4 (`Conclusion`, `main.tex:576–589`) contains bibliographic remarks and open future directions rather than formal mathematical claims.

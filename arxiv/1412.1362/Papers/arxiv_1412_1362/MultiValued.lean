@@ -11,7 +11,7 @@ module
 -/
 
 public import Papers.arxiv_1412_1362.Defs
-public import Papers.arxiv_1412_1362.MultiValuedFixedPt
+import Papers.arxiv_1412_1362.MultiValuedFixedPt
 
 /-!
 # Multi-Valued Coincidence and Common Fixed Point Theorems for `arXiv:1412.1362v1`
@@ -38,7 +38,7 @@ $q$-spherical completeness of $(f(X), d|_{f(X)})$, and coincidence-restricted Ra
 
 ## Formalization Notes
 
-See `Papers/arxiv-1412.1362/README.md` (`## Formalization Notes`) for discrepancies in the
+See `README.md` (`## Formalization Notes`) for discrepancies in the
 literal `0 < min` guard, range $q$-spherical completeness, non-uniqueness in Theorem 4.2, $T_0$
 separation on $2^X_j$ (Definition 4.1), the intermediate symmetrized radius-attainment inequality
 (`main.tex:277, 312`), the concluding equality $z = f^2 z$, and unrestricted Equation (8).
@@ -57,9 +57,10 @@ universe u
 
 variable {X : Type u}
 
-/-- If $(f(X), d|_{f(X)})$ is $q$-spherically complete, $T x \subseteq f(X)$ for all $x$, and
-$f, T$ satisfy `IsMultiJungckContraction` ($x \ne y$), then there exists a coincidence point
-$z \in X$ with $f z \in T z$. -/
+/-- **Theorem 4.4 (coincidence part)** (`main.tex:243-328`, repaired): If $(f(X), d|_{f(X)})$
+is $q$-spherically complete, $T x \subseteq f(X)$ for all $x$, and $f, T$ satisfy
+`IsMultiJungckContraction` ($x \ne y$), then there exists a coincidence point $z \in X$ with
+$f z \in T z$. -/
 theorem multivalued_coincidence_repaired {d : X → X → ℝ} [hd : IsT0UltraQuasiMetric d]
     {f : X → X} {T : X → JoinCompacts d}
     (hqf : IsQSphericallyComplete (restrictQuasiMetric d (Set.range f)))
@@ -128,10 +129,10 @@ theorem multivalued_coincidence_repaired {d : X → X → ℝ} [hd : IsT0UltraQu
   obtain ⟨y, hy⟩ := multivalued_agyingi_fixedPt_repaired hqf hcontrY
   exact ⟨s y, (hs y).symm ▸ hy⟩
 
-/-- From a coincidence point $f z \in T z$, `IsMultiJungckContraction` ($x \ne y$),
-coincidence-restricted separation `IsRaoCoincidenceSeparation`, and coincidental commutativity
-at $z$, conclude $f z = z = f(f z) \in T(f z)$ and that $f z$ is the unique common fixed point
-of $f$ and $T$. -/
+/-- **Theorem 4.4 (common fixed point and uniqueness)** (`main.tex:252-260, 330-360`): From a
+coincidence point $f z \in T z$, `IsMultiJungckContraction` ($x \ne y$), coincidence-restricted
+separation `IsRaoCoincidenceSeparation`, and coincidental commutativity at $z$, conclude
+$f z = z = f(f z) \in T(f z)$ and that $f z$ is the unique common fixed point of $f$ and $T$. -/
 theorem multivalued_commonFixedPt_and_unique_of_coincidence {d : X → X → ℝ}
     [hd : IsT0UltraQuasiMetric d] {f : X → X} {T : X → JoinCompacts d}
     (hcontr : IsMultiJungckContraction d f (fun x ↦ (T x : Set X)))
@@ -172,10 +173,10 @@ theorem multivalued_commonFixedPt_and_unique_of_coincidence {d : X → X → ℝ
     max_eq_left (hd.isPremetric.nonneg (f z) w)] at hcontr_zw
   exact (lt_irrefl _) ((le_symmetrizeDist_left d (f z) w).trans hsym_le |>.trans_lt hcontr_zw)
 
-/-- Under $T x \subseteq f(X)$, $q$-spherical completeness of $(f(X), d|_{f(X)})$, and
-`IsMultiJungckContraction` ($x \ne y$), there exists $z \in X$ with $f z \in T z$; moreover, under
-`IsRaoCoincidenceSeparation` and coincidental commutativity at $z$, $z = f z = f(f z)$ is the
-unique common fixed point of $f$ and $T$. -/
+/-- **Theorem 4.4** (`main.tex:243-362`, repaired): Under $T x \subseteq f(X)$, $q$-spherical
+completeness of $(f(X), d|_{f(X)})$, and `IsMultiJungckContraction` ($x \ne y$), there exists
+$z \in X$ with $f z \in T z$; moreover, under `IsRaoCoincidenceSeparation` and coincidental
+commutativity at $z$, $z = f z = f(f z)$ is the unique common fixed point of $f$ and $T$. -/
 theorem multivalued_jungck_repaired {d : X → X → ℝ} [IsT0UltraQuasiMetric d]
     {f : X → X} {T : X → JoinCompacts d}
     (hqf : IsQSphericallyComplete (restrictQuasiMetric d (Set.range f)))
@@ -190,7 +191,8 @@ theorem multivalued_jungck_repaired {d : X → X → ℝ} [IsT0UltraQuasiMetric 
   exact ⟨z, hz, fun hrao hcomm ↦
     multivalued_commonFixedPt_and_unique_of_coincidence hcontr hrao hz hcomm⟩
 
-/-- Surjective specialization of `multivalued_jungck_repaired` where `hqf` is derived from `hq`. -/
+/-- **Theorem 4.4** (`main.tex:243-362`, surjective specialization) where `hqf` is derived from
+`hq`. -/
 theorem multivalued_jungck_of_surjective {d : X → X → ℝ} [IsT0UltraQuasiMetric d]
     {f : X → X} {T : X → JoinCompacts d}
     (hq : IsQSphericallyComplete d) (hf : Surjective f)

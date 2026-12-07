@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Generalized Bell Identities, Classical Specializations, and Multi-Group Partitions
 
-Formalizes all remaining Section 1–3 results of `arXiv:1410.0742v1` (`main.tex`):
+Formalizes all remaining Section 1–3 results of `arXiv:1410.0742v4` (`main.tex`):
 
 - Normal-ordering rescaled recurrence for $h^{n-k} S_{s,q}[n,k]$ (`main.tex:158`).
 - Remark 3 (`main.tex:224-226`) showing individual $r$-summands of Eqs. (2) and (3) differ.
@@ -48,7 +48,7 @@ Formalizes all remaining Section 1–3 results of `arXiv:1410.0742v1` (`main.tex
 
 ## Source correspondence
 
-- `arXiv:1410.0742v1`, `main.tex` lines `122`, `158`, `224-226`, `234-264`, `281-323`, and `393`,
+- `arXiv:1410.0742v4`, `main.tex` lines `122`, `158`, `224-226`, `234-264`, `281-323`, and `393`,
   under standard Lean axioms.
 -/
 

@@ -65,7 +65,7 @@ standard Lean axioms.
   `tendsto_truncatedFractionalEnergy`.
 -/
 
-@[expose] public section
+public section
 noncomputable section
 
 open Filter Function MeasureTheory ProbabilityTheory Set TopologicalSpace
@@ -86,13 +86,13 @@ def IsInfiniteActivityKernel (γ : ℝ → ℝ → ℝ) : Prop :=
 /-- Defining identity for `IsInfiniteActivityKernel`. -/
 theorem isInfiniteActivityKernel_def (γ : ℝ → ℝ → ℝ) :
     IsInfiniteActivityKernel γ =
-      (∀ x, ∀ lam > 0, ∫⁻ y in Set.Ioo (-lam) lam, ENNReal.ofReal (γ x y) = ⊤) := rfl
+      (∀ x, ∀ lam > 0, ∫⁻ y in Set.Ioo (-lam) lam, ENNReal.ofReal (γ x y) = ⊤) := by rfl
 
 /-- Unfolding characterization of `IsInfiniteActivityKernel`. -/
 @[simp, grind =]
 theorem isInfiniteActivityKernel_iff (γ : ℝ → ℝ → ℝ) :
     IsInfiniteActivityKernel γ ↔
-      ∀ x, ∀ lam > 0, ∫⁻ y in Set.Ioo (-lam) lam, ENNReal.ofReal (γ x y) = ⊤ := Iff.rfl
+      ∀ x, ∀ lam > 0, ∫⁻ y in Set.Ioo (-lam) lam, ENNReal.ofReal (γ x y) = ⊤ := by rfl
 
 /-- An infinite-activity kernel `γ x` is not Lebesgue integrable on `(-lam, lam)` for any `x` and
 `lam > 0`. -/
@@ -141,7 +141,7 @@ def truncAlphaStableKernel (m alpha lam y : ℝ) : ℝ :=
 /-- Defining identity for `truncAlphaStableKernel`. -/
 theorem truncAlphaStableKernel_def (m alpha lam y : ℝ) :
     truncAlphaStableKernel m alpha lam y =
-      if 0 < |y| ∧ |y| < lam then (1 / m) * (1 / |y| ^ (1 + alpha)) else 0 := rfl
+      if 0 < |y| ∧ |y| < lam then (1 / m) * (1 / |y| ^ (1 + alpha)) else 0 := by rfl
 
 /-- Evaluation of `truncAlphaStableKernel` when `0 < |y| < lam`. -/
 @[simp, grind =]
@@ -366,7 +366,7 @@ def truncAlphaStableMeasure (m alpha lam : ℝ) : Measure ℝ :=
 /-- Defining identity for `truncAlphaStableMeasure`. -/
 theorem truncAlphaStableMeasure_def (m alpha lam : ℝ) :
     truncAlphaStableMeasure m alpha lam =
-      volume.withDensity fun y ↦ ENNReal.ofReal (truncAlphaStableKernel m alpha lam y) := rfl
+      volume.withDensity fun y ↦ ENNReal.ofReal (truncAlphaStableKernel m alpha lam y) := by rfl
 
 /-- `truncAlphaStableMeasure` is `σ`-finite for all parameters. -/
 instance instSigmaFiniteTruncAlphaStableMeasure (m alpha lam : ℝ) :
@@ -504,7 +504,7 @@ theorem truncAlphaStableApprox_def (m alpha lam eps y : ℝ) :
     truncAlphaStableApprox m alpha lam eps y =
       if |y| < eps then (1 / m) * (1 / eps ^ (1 + alpha))
       else if |y| < lam then (1 / m) * (1 / |y| ^ (1 + alpha))
-      else 0 := rfl
+      else 0 := by rfl
 
 /-- Evaluation of `truncAlphaStableApprox` on the inner plateau `|y| < eps`. -/
 @[simp, grind =]
@@ -669,7 +669,7 @@ def truncAlphaStableApproxMeasure (m alpha lam eps : ℝ) : Measure ℝ :=
 /-- Defining identity for `truncAlphaStableApproxMeasure`. -/
 theorem truncAlphaStableApproxMeasure_def (m alpha lam eps : ℝ) :
     truncAlphaStableApproxMeasure m alpha lam eps =
-      volume.withDensity fun y ↦ ENNReal.ofReal (truncAlphaStableApprox m alpha lam eps y) := rfl
+      volume.withDensity fun y ↦ ENNReal.ofReal (truncAlphaStableApprox m alpha lam eps y) := by rfl
 
 /-- For every `eps > 0`, `truncAlphaStableApproxMeasure m alpha lam eps` is a finite measure. -/
 theorem isFiniteMeasure_truncAlphaStableApproxMeasure (m alpha lam : ℝ) {eps : ℝ}
@@ -820,7 +820,7 @@ theorem truncatedFractionalEnergy_def (lam alpha : ℝ) (u : ℝ → ℝ) :
       (1 / 2) * fractionalKernelConst 1 alpha *
         ∫ z : ℝ × ℝ,
           (if ‖z.1 - z.2‖ < lam then (u z.1 - u z.2) ^ 2 / ‖z.1 - z.2‖ ^ (1 + alpha) else 0)
-          ∂(volume.prod volume) := rfl
+          ∂(volume.prod volume) := by rfl
 
 /-- Nonnegativity of `truncatedFractionalEnergy` for `0 < alpha < 2`. -/
 theorem truncatedFractionalEnergy_nonneg (lam : ℝ) {alpha : ℝ} (halpha0 : 0 < alpha)

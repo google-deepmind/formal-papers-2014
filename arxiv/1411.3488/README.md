@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1411.3488v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Long Shi, Zu-Guo Yu, Hai-Lan Huang, Zhi Mao, and Ai-Guo Xiao, *"The subordinated processes controlled by a family of subordinators and corresponding Fokker-Planck type equations"* (`arXiv:1411.3488v1`, *J. Stat. Mech.: Theor. Exp.*, 2014: P12002).
 
 ## Source & Attribution
@@ -56,7 +58,7 @@ This document records two analytical statement discrepancies identified during f
   1. If $M \ge 0$ is continuous on $[0, \infty)$, then $M$ is bounded on $[0, 1]$ by some $K \ge 0$, giving $I(s) \le K s$ and hence $\phi(\tau) \le \frac{K^\alpha}{\alpha + 1} \tau^{\alpha + 1}$ for $\tau \in (0, 1]$. Near $\tau \to 0^+$, $\phi(\tau) = \tau^{\alpha/\beta}$ requires $\alpha/\beta \ge \alpha + 1$, i.e. $\beta \le \frac{\alpha}{\alpha + 1} < \alpha < 1$.
   2. Even for an arbitrary nonnegative locally integrable memory function $M \in L^1_{\mathrm{loc}}(0, \infty)$, $s \mapsto I(s)^\alpha$ is monotone nondecreasing on $(0, \infty)$, so $\phi(\tau) = \int_0^\tau I(s)^\alpha\,\mathrm{d}s$ satisfies $2\phi(1) \le \phi(2)$ (and $\phi(\tau) \to 0$ with $\phi(\delta) \le \delta \phi'(\delta)$ for small $\delta > 0$). Thus $\phi(\tau) = \tau^{\alpha/\beta}$ is impossible whenever $\beta \ge \alpha$, excluding in particular all normal-diffusive ($\beta = 1$) and superdiffusive ($1 < \beta < 2$) cases under $0 < \alpha < 1$.
 
-- **Formal refutations (`Papers/arxiv-1411.3488/PowerScaledSubordination.lean`)**:
+- **Formal refutations (`Papers/arxiv_1411_3488/PowerScaledSubordination.lean`)**:
   - `Papers.arxiv_1411_3488.not_correlatedCTRWTimeScale_eq_rpow_of_continuous`: proves for every $0 < \alpha < 1$ and $\beta > \alpha / (\alpha + 1)$ that no $M$ continuous and nonnegative on $[0, \infty)$ satisfies $\phi(\tau) = \tau^{\alpha/\beta}$ for all $\tau > 0$.
   - `Papers.arxiv_1411_3488.not_correlatedCTRWTimeScale_eq_rpow_of_locallyIntegrable`: proves for every $0 < \alpha < 1$ and $\beta \ge \alpha$ that no locally integrable nonnegative $M$ on $(0, \infty)$ satisfies $\phi(\tau) = \tau^{\alpha/\beta}$ for all $\tau > 0$.
   - `Papers.arxiv_1411_3488.not_correlatedCTRW_alpha_half_beta_one`: concrete impossibility instantiation at $\alpha = 1/2$, $\beta = 1$.
@@ -79,7 +81,7 @@ This document records two analytical statement discrepancies identified during f
   1. **Obstruction A (half-plane divergence, Eq. (41) line 4 and Eq. (43))**: Whenever $\frac{\alpha\pi}{2} < \arg(s) < \min\bigl(\frac{3\alpha\pi}{2}, \frac{\pi}{2}\bigr)$ (which corresponds to a nonempty open vertical arc $y \in (a \tan\theta_1, a \tan\theta_2)$ for every $0 < \alpha < 1$ and $a > 0$), $\mathrm{Re}(s^{1/\alpha}) < 0$. Consequently, $t' \mapsto e^{-s^{1/\alpha} t'} h(t')$ fails to be integrable on $(0, \infty)$ for $h(t') = 1$, $h(t') = (t' + 1)^{-p}$, the Section 4 subordinated density $W(0, t')$, and $L_{\mathrm{FP},0} W(0, t')$ (`shiftedFreeParentPDF τ₀`, `τ₀ > 0`).
   2. **Obstruction B (principal-branch mismatch, Eq. (41) line 3)**: Whenever $\arg(s) > \alpha\pi$ ($0 < \alpha < 1/2$), $(s^{1/\alpha})^\alpha \ne s$. Moreover, for $0 < \alpha < 1/3$ on the nonempty open arc where $\frac{3\alpha\pi}{2} < \arg(s) < \min\bigl(2\alpha\pi, \frac{\pi}{2}\bigr)$, we simultaneously have $\mathrm{Re}(s^{1/\alpha}) > 0$ (all Laplace transforms converge absolutely) and $(s^{1/\alpha})^\alpha = s e^{-2\pi i \alpha} \ne s$. Evaluated on the genuine normalized smooth free-field parent PDF `freeParentPDF` (`TauCeti.heatKernel`, satisfying `f₁ x 0 = 0` and `HasHalfPlaneDecay 0 0`) at any nonzero position $x \ne 0$ ($\beta = \alpha$), the line-3 integrand factor has strictly smaller modulus than line 2 everywhere along this arc, refuting the full Eq. (41) line-2/line-3 integrand identity.
 
-- **Formal refutations (`Papers/arxiv-1411.3488/ContourRefutation.lean`)**:
+- **Formal refutations (`Papers/arxiv_1411_3488/ContourRefutation.lean`)**:
   - `Papers.arxiv_1411_3488.vertical_line_cpow_re_neg`, `Papers.arxiv_1411_3488.not_integrableOn_cexp_neg_mul_subordinated_section4_zero`, `Papers.arxiv_1411_3488.not_integrableOn_cexp_neg_mul_fokkerPlanck1D_subordinated_section4_zero`, and `Papers.arxiv_1411_3488.section4_eq41_line4_eq43_vertical_obstruction` (Obstruction A).
   - `Papers.arxiv_1411_3488.vertical_line_cpow_inv_cpow_ne`, `Papers.arxiv_1411_3488.vertical_line_cpow_re_pos_and_inv_cpow_ne`, `Papers.arxiv_1411_3488.realLaplaceTransform_freeParentPDF`, `Papers.arxiv_1411_3488.laplaceTransform_freeParentPDF`, `Papers.arxiv_1411_3488.complexFokkerPlanck1D_laplace_freeParentPDF`, and `Papers.arxiv_1411_3488.section4_eq41_line3_branch_obstruction` (Obstruction B).
 

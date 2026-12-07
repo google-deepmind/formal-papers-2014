@@ -16,7 +16,7 @@ import Mathlib.Tactic.Positivity
 # Endpoint Continuity, Jump Formulas, and Non-Degenerate Witness for Modified Multifunctions
 
 Completes Proposition 3.3 (`\label{prop2.3}`) from R. B. Vinter, *Multifunctions of Bounded
-Variation* (`arXiv:1411.0155v1`, `CC0 1.0`), building on
+Variation* (`arXiv:1411.0155v3`, `CC0 1.0`), building on
 `Papers.«arxiv-1411.0155».EndpointJumpInterior`:
 
 1. Right-endpoint jump identities `\eqref{right_cont1}` and `\eqref{right_cont2}`, left-continuity

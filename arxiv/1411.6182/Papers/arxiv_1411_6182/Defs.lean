@@ -40,7 +40,7 @@ Corresponds to `main.tex` (`arXiv:1411.6182v1`):
 
 ## Formalization notes
 
-See `Papers/arxiv-1411.6182/README.md` (`## Formalization Notes`). In particular,
+See `README.md` (`## Formalization Notes`). In particular,
 `not_isOpen_naiveNodalSet` shows that openness of $S^\nu_n$ in $E$ (`main.tex:271`) requires
 simple zeros on all of $[0,1]$ (including endpoints $0$ and $1$).
 -/
@@ -219,7 +219,6 @@ theorem nodalClass_def (ν : Sign) (n : ℕ) :
           ∀ hx : x ∈ Set.Icc (0 : ℝ) 1, 0 < ν.toReal * u.1 ⟨x, hx⟩)} := by
   rfl
 
-@[simp]
 theorem mem_nodalClass_iff {ν : Sign} {n : ℕ} {u : C1Zero} :
     u ∈ nodalClass ν n ↔
       0 < n ∧

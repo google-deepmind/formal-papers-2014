@@ -40,7 +40,7 @@ $T_0$-ultra-quasi-metric spaces from Collins Amburo Agyingi and Yaé Ulrich Gaba
 
 ## Formalization Notes
 
-See `Papers/arxiv-1412.1362/README.md` (`## Formalization Notes`) for discrepancies in the
+See `README.md` (`## Formalization Notes`) for discrepancies in the
 literal `0 < min` guard, unrestricted Equation (8), and symmetrized radius attainment.
 -/
 
@@ -54,7 +54,8 @@ section SingleValuedDefs
 
 variable {X : Type*}
 
-/-- Maps $f, T : X \to X$ *coincidentally commute* at $z \in X$ if $T(f z) = f(T z)$. -/
+/-- **Definition 3.1** (`main.tex:99`): Maps $f, T : X \to X$ *coincidentally commute* at
+$z \in X$ if $T(f z) = f(T z)$. -/
 @[expose] def CoincidentallyCommuteAt (f T : X → X) (z : X) : Prop :=
   T (f z) = f (T z)
 
@@ -65,8 +66,8 @@ lemma coincidentallyCommuteAt_def (f T : X → X) (z : X) :
 lemma coincidentallyCommuteAt_iff {f T : X → X} {z : X} :
     CoincidentallyCommuteAt f T z ↔ T (f z) = f (T z) := Iff.rfl
 
-/-- Single-valued Jungck contraction with the distinctness guard $x \ne y$ replacing the
-vacuous $0 < \min\{d(x, y), d(y, x)\}$ guard:
+/-- **Theorem 3.2, Equation (2)** (`main.tex:105-108`, repaired): Single-valued Jungck contraction
+with the distinctness guard $x \ne y$ replacing the vacuous $0 < \min\{d(x, y), d(y, x)\}$ guard:
 $$d(Tx, Ty) < \max\{d(fx, fy), d(Tx, fx), d(fy, Ty)\}.$$ -/
 @[expose] def IsSingleJungckContraction (d : X → X → ℝ) (f T : X → X) : Prop :=
   ∀ ⦃x y : X⦄, x ≠ y →
@@ -83,7 +84,7 @@ lemma isSingleJungckContraction_iff {d : X → X → ℝ} {f T : X → X} :
       ∀ ⦃x y : X⦄, x ≠ y →
         d (T x) (T y) < max (d (f x) (f y)) (max (d (T x) (f x)) (d (f y) (T y))) := Iff.rfl
 
-/-- Literal single-valued Jungck contraction guarded by $0 < \min\{d(x, y), d(y, x)\}$,
+/-- Literal **Equation (2)** (`main.tex:105-108`) guarded by $0 < \min\{d(x, y), d(y, x)\}$,
 preserved to demonstrate its vacuousness on asymmetric $T_0$-ultra-quasi-metric spaces. -/
 @[expose] def IsLiteralMinSingleJungckContraction (d : X → X → ℝ) (f T : X → X) : Prop :=
   ∀ ⦃x y : X⦄, 0 < min (d x y) (d y x) →
@@ -100,7 +101,8 @@ lemma isLiteralMinSingleJungckContraction_iff {d : X → X → ℝ} {f T : X →
       ∀ ⦃x y : X⦄, 0 < min (d x y) (d y x) →
         d (T x) (T y) < max (d (f x) (f y)) (max (d (T x) (f x)) (d (f y) (T y))) := Iff.rfl
 
-/-- Five-term single-valued Jungck contraction with distinctness guard $x \ne y$:
+/-- **Corollary 3.3, Equation (5)** (`main.tex:202-205`, repaired): Five-term single-valued Jungck
+contraction with distinctness guard $x \ne y$:
 $$d(Tx, Ty) < \max\{d(Tx, Ty), d(Tx, fx), d(fy, Ty), d(fx, Ty), d(Tx, fy)\}.$$ -/
 @[expose] def IsFiveTermJungckContraction (d : X → X → ℝ) (f T : X → X) : Prop :=
   ∀ ⦃x y : X⦄, x ≠ y →
@@ -125,8 +127,7 @@ lemma isFiveTermJungckContraction_iff {d : X → X → ℝ} {f T : X → X} :
             (max (d (T x) (f x))
               (max (d (f y) (T y)) (max (d (f x) (T y)) (d (T x) (f y))))) := Iff.rfl
 
-/-- Literal five-term single-valued Jungck contraction guarded by
-$0 < \min\{d(x, y), d(y, x)\}$. -/
+/-- Literal **Equation (5)** (`main.tex:202-205`) guarded by $0 < \min\{d(x, y), d(y, x)\}$. -/
 @[expose] def IsLiteralMinFiveTermJungckContraction (d : X → X → ℝ) (f T : X → X) : Prop :=
   ∀ ⦃x y : X⦄, 0 < min (d x y) (d y x) →
     d (T x) (T y) <
@@ -178,8 +179,9 @@ section MultiValuedDefs
 
 variable {X : Type*}
 
-/-- Multi-valued coincidental commutativity: $f : X \to X$ and $T : X \to \mathcal{P}(X)$
-*coincidentally commute* at $z \in X$ if $f z \in T z \implies f(T z) \subseteq T(f z)$. -/
+/-- **Definition 4.3** (`main.tex:241`): Multi-valued coincidental commutativity:
+$f : X \to X$ and $T : X \to \mathcal{P}(X)$ *coincidentally commute* at $z \in X$ if
+$f z \in T z \implies f(T z) \subseteq T(f z)$. -/
 @[expose] def IsMultiCoincidentallyCommutingAt (f : X → X) (T : X → Set X) (z : X) : Prop :=
   f z ∈ T z → f '' T z ⊆ T (f z)
 
@@ -190,7 +192,7 @@ lemma isMultiCoincidentallyCommutingAt_def (f : X → X) (T : X → Set X) (z : 
 lemma isMultiCoincidentallyCommutingAt_iff {f : X → X} {T : X → Set X} {z : X} :
     IsMultiCoincidentallyCommutingAt f T z ↔ (f z ∈ T z → f '' T z ⊆ T (f z)) := Iff.rfl
 
-/-- Multi-valued Agyingi contraction:
+/-- **Theorem 4.2** (`main.tex:237-239`): Multi-valued Agyingi contraction:
 $$H(Tx, Ty) < \max\{d(x, y), d(Tx, x), d(y, Ty)\} \quad \text{for all } x \ne y.$$ -/
 @[expose] def IsMultiAgyingiContraction (d : X → X → ℝ) (T : X → Set X) : Prop :=
   ∀ ⦃x y : X⦄, x ≠ y →
@@ -210,8 +212,8 @@ lemma isMultiAgyingiContraction_iff {d : X → X → ℝ} {T : X → Set X} :
         quasiHausdorffDist d (T x) (T y) <
           max (d x y) (max (distSetPt d (T x) x) (distPtSet d y (T y))) := Iff.rfl
 
-/-- Multi-valued Jungck contraction with distinctness guard $x \ne y$ replacing
-$0 < \min\{d(x, y), d(y, x)\}$:
+/-- **Theorem 4.4, Equation (7)** (`main.tex:247-250`, repaired): Multi-valued Jungck contraction
+with distinctness guard $x \ne y$ replacing $0 < \min\{d(x, y), d(y, x)\}$:
 $$H(Tx, Ty) < \max\{d(fx, fy), d(Tx, fx), d(fy, Ty)\}.$$ -/
 @[expose] def IsMultiJungckContraction (d : X → X → ℝ) (f : X → X) (T : X → Set X) : Prop :=
   ∀ ⦃x y : X⦄, x ≠ y →
@@ -232,7 +234,7 @@ lemma isMultiJungckContraction_iff {d : X → X → ℝ} {f : X → X} {T : X �
           max (d (f x) (f y)) (max (distSetPt d (T x) (f x)) (distPtSet d (f y) (T y))) :=
   Iff.rfl
 
-/-- Literal multi-valued Jungck contraction guarded by $0 < \min\{d(x, y), d(y, x)\}$. -/
+/-- Literal **Equation (7)** (`main.tex:247-250`) guarded by $0 < \min\{d(x, y), d(y, x)\}$. -/
 @[expose] def IsLiteralMinMultiJungckContraction (d : X → X → ℝ) (f : X → X) (T : X → Set X) :
     Prop :=
   ∀ ⦃x y : X⦄, 0 < min (d x y) (d y x) →
@@ -253,7 +255,8 @@ lemma isLiteralMinMultiJungckContraction_iff {d : X → X → ℝ} {f : X → X}
           max (d (f x) (f y)) (max (distSetPt d (T x) (f x)) (distPtSet d (f y) (T y))) :=
   Iff.rfl
 
-/-- Unrestricted Rao–Kishore separation condition:
+/-- **Theorem 4.4, Equation (8)** (`main.tex:253-255`, literal): Unrestricted Rao–Kishore
+separation condition:
 $$d^s(fu, fx) \le \min\{H(Tu, Tfy), H(Tfy, Tu)\} \quad \forall x, y, u \in X \text{ with }
 fx \in Ty.$$ -/
 @[expose] def IsRaoSeparationCondition (d : X → X → ℝ) (f : X → X) (T : X → Set X) : Prop :=
@@ -276,8 +279,8 @@ lemma isRaoSeparationCondition_iff {d : X → X → ℝ} {f : X → X} {T : X �
           min (quasiHausdorffDist d (T u) (T (f y))) (quasiHausdorffDist d (T (f y)) (T u)) :=
   Iff.rfl
 
-/-- Coincidence-restricted Rao–Kishore separation condition: for all coincidence points
-$f x \in T x$ and $f u \in T u$,
+/-- **Theorem 4.4, Equation (8)** (`main.tex:253-255`, repaired): Coincidence-restricted
+Rao–Kishore separation condition: for all coincidence points $f x \in T x$ and $f u \in T u$,
 $$d^s(fu, fx) \le \min\{H(Tu, Tfx), H(Tfx, Tu)\}.$$
 Unlike the unrestricted quantification over all $u \in X$ (which together with
 `IsMultiJungckContraction` collapses $X$ to a subsingleton), this restriction captures every
@@ -308,8 +311,8 @@ lemma IsRaoSeparationCondition.toIsRaoCoincidenceSeparation {d : X → X → ℝ
     {T : X → Set X} (h : IsRaoSeparationCondition d f T) : IsRaoCoincidenceSeparation d f T :=
   fun _ _ hx _ ↦ h hx
 
-/-- Symmetrized radius attainability condition: for every $x \in X$, there exists $u \in T x$
-with $d^s(f x, u) \le \max\{d(T x, f x), d(f x, T x)\}$.
+/-- Symmetrized radius attainability condition (`main.tex:277, 312`): for every $x \in X$, there
+exists $u \in T x$ with $d^s(f x, u) \le \max\{d(T x, f x), d(f x, T x)\}$.
 This inequality does not hold in general for joincompact sets in asymmetric $T_0$-ultra-quasi-metric
 spaces, though it holds automatically when $d$ is symmetric or $T$ is singleton valued. -/
 @[expose] def IsSymmAttainableRadius (d : X → X → ℝ) (f : X → X) (T : X → Set X) : Prop :=

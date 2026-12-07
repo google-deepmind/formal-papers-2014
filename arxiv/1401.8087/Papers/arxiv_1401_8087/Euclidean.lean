@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joris Bierkens,
-   "Non-reversible Metropolis-Hastings", arXiv:1401.8087 (arXiv:1401.8087v3),
+   "Non-reversible Metropolis-Hastings", arXiv:1401.8087 (arXiv:1401.8087v4),
    https://arxiv.org/abs/1401.8087 (Stat. Comput. 26, 1213-1228, 2016,
    DOI: 10.1007/s11222-015-9598-x). Original paper copyright (c) 2014 Joris Bierkens,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
@@ -20,7 +20,7 @@ import Mathlib.Probability.Kernel.Composition.WithDensity
 
 This module formalizes the continuous-state-space Euclidean Lebesgue-density theory and dominance
 scaling results from Sections 4.1 and 5 of Joris Bierkens, *Non-reversible Metropolis–Hastings*
-(`arXiv:1401.8087v3`):
+(`arXiv:1401.8087v4`):
 
 1. **Section 4.1 — Euclidean Lebesgue-density NRMH**: compatible vorticity densities
    `Papers.«arxiv-1401.8087».IsCompatibleEuclideanVorticity` on `EuclideanSpace ℝ (Fin n)`,

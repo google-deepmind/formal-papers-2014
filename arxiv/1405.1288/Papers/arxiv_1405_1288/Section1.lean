@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pingzhi Yuan, Lihua You,
-   "Some remarks on P, P_0, B and B_0 tensors", arXiv:1405.1288v1,
-   https://arxiv.org/abs/1405.1288v1. Original paper copyright (c) 2014 the author(s),
+   "Some remarks on P, P_0, B and B_0 tensors", arXiv:1405.1288v3,
+   https://arxiv.org/abs/1405.1288v3. Original paper copyright (c) 2014 the author(s),
    licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -15,7 +15,7 @@ public import PaperLib.LinearAlgebra.StructuredTensor.BTensor
 # Section 1: Introduction and Song–Qi Preliminaries
 
 Formalization of the definitions, preliminaries, and cited theorems in Section 1 of Pingzhi Yuan
-and Lihua You, *Some remarks on $P$, $P_0$, $B$ and $B_0$ tensors* (`arXiv:1405.1288v1`).
+and Lihua You, *Some remarks on $P$, $P_0$, $B$ and $B_0$ tensors* (`arXiv:1405.1288v3`).
 
 ## Main declarations
 
@@ -37,7 +37,7 @@ and Lihua You, *Some remarks on $P$, $P_0$, $B$ and $B_0$ tensors* (`arXiv:1405.
 
 ## Source correspondence
 
-* `BPtensor20140516.tex` (`arXiv:1405.1288v1`), Section 1:
+* `BPtensor20140516.tex` (`arXiv:1405.1288v3`), Section 1:
   - Positive semidefiniteness/definiteness remarks (lines 98–100) ->
     `odd_isPosSemidef_homogForm_eq_zero`, `odd_not_isPosDef`
   - Definition 1.1 -> `CubicTensor.IsP0Tensor`, `CubicTensor.IsPTensor`,

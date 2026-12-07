@@ -1,5 +1,7 @@
 # Formalization of Jin Li, *Large Even Number Represent The Sum Of Odd Primes* (`arXiv:1404.3296v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of `arXiv:1404.3296v1`, establishing via Hardy–Littlewood–Vinogradov's circle
 method, the Siegel–Walfisz theorem, and Vinogradov's prime exponential-sum estimate that every
 sufficiently large even integer $N$ admits a representation

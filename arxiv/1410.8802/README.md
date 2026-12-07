@@ -1,5 +1,7 @@
 # Low Rank Matrix Approximation in Linear Time (`arXiv:1410.8802`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization of Sariel Har-Peled, *"Low Rank Matrix Approximation
 in Linear Time"* (`arXiv:1410.8802`), proved unconditionally under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) with zero external megatheorem axioms.
@@ -14,7 +16,7 @@ in full under `namespace Papers.arxiv_1410_8802`.
 - **Title**: *Low Rank Matrix Approximation in Linear Time*
 - **Author(s)**: Sariel Har-Peled
 - **Copyright**: Copyright © 2014 Sariel Har-Peled (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1410.8802 (`arXiv:1410.8802`)
+- **Source**: https://arxiv.org/abs/1410.8802 (`arXiv:1410.8802v1`)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

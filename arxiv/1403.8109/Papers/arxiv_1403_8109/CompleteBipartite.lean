@@ -16,7 +16,7 @@ public import Papers.arxiv_1403_8109.StarsAndEdgeJoint
 # Sprout Weights of Complete Bipartite Graphs
 
 This module formalizes Section 4.5 (complete bipartite graphs `K_{n,m}`) from Johan Kok and
-Naduvath Sudev, *A Study on Sprout Graphs* (`arXiv:1403.8109v1`), under standard Lean axioms
+Naduvath Sudev, *A Study on Sprout Graphs* (`arXiv:1403.8109v2`), under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -36,7 +36,7 @@ In `Papers.arxiv_1403_8109`:
 
 ## Formalization Notes
 
-- Section 4.5 (`arXiv:1403.8109v1`, lines 475–487): the stated `K_{n,m}` formulas fail on small
+- Section 4.5 (`arXiv:1403.8109v2`, lines 475–487): the stated `K_{n,m}` formulas fail on small
   cases such as `K_{2,2}` and `K_{2,3}` (formalized in `ErrataCounterexamples.lean`). The repaired
   formulas above hold for all `n, m : ℕ`.
 -/

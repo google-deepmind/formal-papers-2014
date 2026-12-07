@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeremy E. Kozdon, Lucas C. Wilcox, "Stable
-   Coupling of Nonconforming, High-Order Finite Difference Methods", arXiv:1410.5746v2,
-   https://arxiv.org/abs/1410.5746v2, DOI: https://doi.org/10.1137/15M1022823. Public domain
+   Coupling of Nonconforming, High-Order Finite Difference Methods", arXiv:1410.5746v3,
+   https://arxiv.org/abs/1410.5746v3, DOI: https://doi.org/10.1137/15M1022823. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -32,7 +32,7 @@ Formalization of Section 2, Lemma 2.3, Section 4.1 affine glue scaling and scale
 the Mattsson--Carpenter compound-operator consistency relation, and the stencil operators,
 parameter counts, and polynomial accuracy conditions of Appendix B from Jeremy E. Kozdon and
 Lucas C. Wilcox, *Stable Coupling of Nonconforming, High-Order Finite Difference Methods*
-(`arXiv:1410.5746v2`).
+(`arXiv:1410.5746v3`).
 
 1. **General SBP property and continuous counterpart** (Section 2, Definition 2.1,
    Eqs. (2.1)--(2.2)):
@@ -82,7 +82,7 @@ Lucas C. Wilcox, *Stable Coupling of Nonconforming, High-Order Finite Difference
 
 ## Source correspondence
 
-- `sbp_projection.tex` (`arXiv:1410.5746v2`):
+- `sbp_projection.tex` (`arXiv:1410.5746v3`):
   - Section 2, Definition 2.1 & Eqs. (2.1)--(2.2) (lines 189--216): `IsSBPOperator`,
     `IsSBPOperator.eq_inv_mul`, `IsSBPOperator.dotProduct_mulVec_self`,
     `integral_mul_deriv_eq_half_sub_sq`, `isSBPOperator_of_isFSBPOperator`.

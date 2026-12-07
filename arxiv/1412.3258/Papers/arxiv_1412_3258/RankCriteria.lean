@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada, Sajad Salami, "On
-   $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+   $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
    https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -25,9 +25,9 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLut
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 
 /-!
-# Main Rank and Rational Criteria for Theorem 1.1 (`\label{th1}`)
+# Main Rank and Rational Criteria for Theorem 1.1
 
-This module formalizes Theorem 1.1 (`\label{th1}`) of `arXiv:1412.3258v1`, together with its
+This module formalizes Theorem 1.1 of `arXiv:1412.3258v2`, together with its
 sharp Mordell–Weil rank repairs, the lines 132–137 counterexample `(2, -1, 1, 3)`, a
 standard-Lean-axiom refutation of the literal rank criterion at `n ∈ {1, 2, 3, 6}`, and a
 standard-Lean-axiom intended-domain inhabitation witness:
@@ -56,13 +56,13 @@ standard-Lean-axiom intended-domain inhabitation witness:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`):
-* Section 1 & Section 3, `\label{th1}` (lines 123–129, 325–345) and lines 132–137.
+`main.tex` (`arXiv:1412.3258v2`):
+* Section 1 & Section 3, Theorem 1.1 (lines 123–129, 325–345) and lines 132–137.
 
 ## Formalization notes
 
-* **Theorem 1.1 (`\label{th1}`, lines 126–127) rank equivalence at `n ∈ {1, 2, 3, 6}`**:
-  the proof invokes `\label{p1}` without assuming `T_{n,θ}(ℚ) ⊆ E_{n,θ}[2]`. At
+* **Theorem 1.1 (lines 126–127) rank equivalence at `n ∈ {1, 2, 3, 6}`**:
+  the proof invokes Proposition 3.1 without assuming `T_{n,θ}(ℚ) ⊆ E_{n,θ}[2]`. At
   `(r, s, n, m) = (2, 1, 1, 5)`, all hypotheses of Theorem 1.1 hold (`m = 5 ≠ 1 = sqf(4)` and
   `mn = 5 ∉ {2, 3, 6}`), `1` is `(ℚ(√5), π / 3)`-congruent via `(2, 2, 2)`, yet
   `rank E_{1,π/3}(ℚ(√5)) = 0` (`exists_counterexample_th1_rank_equiv`). The second part (`n` or
@@ -180,11 +180,11 @@ private lemma isThetaCongruentOver_of_pos_finrank
 
 end RankHelpers
 
-/-! ### Theorem 1.1 (`\label{th1}`), sharp repairs, and counterexamples -/
+/-! ### Theorem 1.1, sharp repairs, and counterexamples -/
 
 section Theorem1_1
 
-/-- **Theorem 1.1, Part 2 (`\label{th1}`)**: for a rational-cosine pair `(r, s)` and coprime
+/-- **Theorem 1.1, Part 2**: for a rational-cosine pair `(r, s)` and coprime
 squarefree integers `m > 1`, `n > 0` with `m * n ∉ {2, 3, 6}` and
 `m ≠ sqf(2r(r - s))`, `n` is `(ℚ(√m), θ)`-congruent if and only if either `n` or `m * n` is
 `θ`-congruent over `ℚ`. -/

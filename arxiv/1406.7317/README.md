@@ -1,5 +1,7 @@
 # Combinatorial Interpretation of General Eulerian Numbers
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Tingyao Xiong, Jonathan I. Hall, and Hung-ping Tsao, *Combinatorial Interpretation of General Eulerian Numbers* (`arXiv:1406.7317v1`).
 
 ## Source & Attribution
@@ -24,7 +26,6 @@ Several small boundary, notation, and worked-example discrepancies in `arXiv:140
 
 | Module | Paper Section | Contents |
 | :--- | :--- | :--- |
-| [`Papers/arxiv_1406_7317.lean`](Papers/arxiv_1406_7317/) | All | Public root export module |
 | [`Basic.lean`](Papers/arxiv_1406_7317/Basic.lean) | Section 1, §2 opening | `weakExcFinset`, Eulerian recurrences & sums, `qEulerianCoeff`, `qEulerian`, `generalEulerian`, `eulerianCoeff`, `posOfMax` |
 | [`FundamentalBijection.lean`](Papers/arxiv_1406_7317/FundamentalBijection.lean) | Section 2 | Standard cycle form, `fundamentalBijection`, `ascentsEquivWeakExc`, `n = 7` example |
 | [`BarArrangements.lean`](Papers/arxiv_1406_7317/BarArrangements.lean) | Section 2 | `compElements`, `barSequence`, `IsExtraneousBar`, `IsGapExtraneousBar`, `n = 7, k = 4` bar example, `compAvoidEquivGapBars` |
@@ -33,6 +34,33 @@ Several small boundary, notation, and worked-example discrepancies in `arXiv:140
 | [`SwapExtensions.lean`](Papers/arxiv_1406_7317/SwapExtensions.lean) | Section 3 | `extLast`, `restrictOfFixLast`, and weak-excedance transition lemmas for the five swap insertion patterns |
 | [`BoundaryRecurrenceAW.lean`](Papers/arxiv_1406_7317/BoundaryRecurrenceAW.lean) | Section 3 | Nine-case Table 1 combinatorial bijection `awRecEquiv`, `card_awFinset_rec_bijective` (`n ≥ 3`), `awRecEquiv_witness_fin3`, Table 1 Case `a.3`/`a.4` counterexample |
 | [`BoundaryRecurrenceBW.lean`](Papers/arxiv_1406_7317/BoundaryRecurrenceBW.lean) | Section 3 | Eight-case Table 2 combinatorial bijection `bwRecEquiv`, `card_bwFinset_rec_bijective` (`n ≥ 3`), all seven `n = 4, k = 2` Table 2 arrows (`example3_table2_fin4`) |
+
+## Source Correspondence
+
+Every definition, proposition, lemma, theorem, remark, equation, and worked example in `main.tex` (`arXiv:1406.7317v1`) is mapped below using compiled TeX numbers and `main.tex:line` spans:
+
+| Source Item | `main.tex` Span | Lean Declarations | Module |
+| :--- | :--- | :--- | :--- |
+| Definition 1.1 | `main.tex:45-47` | `isAscentAt_and_isWeakExcedanceAt_iff`, `Equiv.Perm.IsAscentAt`, `Equiv.Perm.IsWeakExcedanceAt` | [`Basic.lean`](Papers/arxiv_1406_7317/Basic.lean) |
+| Eq. (1)–(2) | `main.tex:50-61` | `card_weakExcFinset_one`, `card_weakExcFinset_of_gt`, `card_weakExcFinset_rec`, `cast_card_weakExcFinset_eq_sum` | [`Basic.lean`](Papers/arxiv_1406_7317/Basic.lean) |
+| Definition 1.2 | `main.tex:62-70` | `Equiv.Perm.majorIndex`, `qEulerianCoeff` | [`Basic.lean`](Papers/arxiv_1406_7317/Basic.lean) |
+| Eq. (3) | `main.tex:72-76` | `qEulerian`, `qEulerian_one`, `qEulerian_eq_sum_qEulerianCoeff`, `qEulerian_literal_counterexample` | [`Basic.lean`](Papers/arxiv_1406_7317/Basic.lean) |
+| Eq. (4)–(5) | `main.tex:79-90` | `generalEulerian` | [`Basic.lean`](Papers/arxiv_1406_7317/Basic.lean) |
+| Definition 2.1 | `main.tex:98-100` | `weakExcFinset`, `posOfMax` | [`Basic.lean`](Papers/arxiv_1406_7317/Basic.lean) |
+| Proposition 2.2 | `main.tex:104-106` | `fundamentalBijection`, `ascentsEquivWeakExc`, `posOfMax_fundamentalInvFun` | [`FundamentalBijection.lean`](Papers/arxiv_1406_7317/FundamentalBijection.lean) |
+| Example 1 | `main.tex:108-110` | `fundamentalBijection_example_fin7` | [`FundamentalBijection.lean`](Papers/arxiv_1406_7317/FundamentalBijection.lean) |
+| Definition 2.3 | `main.tex:114-120` | `IsExtraneousBar`, `IsGapExtraneousBar`, `isGapExtraneousBar_iff_isExtraneousBar_of_not_preceded` | [`BarArrangements.lean`](Papers/arxiv_1406_7317/BarArrangements.lean) |
+| Example 2 | `main.tex:122-128` | `example_bars_fin7`, `example_bars_fin7_literal_discrepancy` | [`BarArrangements.lean`](Papers/arxiv_1406_7317/BarArrangements.lean) |
+| Eq. (6)–(7) | `main.tex:131-164` | `eulerianCoeff`, `generalEulerian_eq_sum_eulerianCoeff` | [`Basic.lean`](Papers/arxiv_1406_7317/Basic.lean) |
+| Theorem 2.4, Eq. (8)–(10) | `main.tex:169-216` | `hasExtraBarAt`, `hasExtraBarAt_comp_of_lt`, `eulerianCoeff_eq_card_weakExcFinset` | [`MainTheorem.lean`](Papers/arxiv_1406_7317/MainTheorem.lean) |
+| Theorem 2.5 | `main.tex:221-227`, `248-261` | `sum_eulerianCoeff_eq_factorial`, `eulerianCoeff_symm` | [`MainTheorem.lean`](Papers/arxiv_1406_7317/MainTheorem.lean) |
+| Lemma 2.6 | `main.tex:230-243` | `revComplementInvolution`, `card_weakExcFinset_filter_posOfMax_eq` | [`MainTheorem.lean`](Papers/arxiv_1406_7317/MainTheorem.lean) |
+| Section 2 Remark | `main.tex:263-275` | `eulerianCoeff_symm_sum` | [`MainTheorem.lean`](Papers/arxiv_1406_7317/MainTheorem.lean) |
+| Definition 3.1 | `main.tex:291-293` | `awFinset`, `bwFinset`, `mem_awFinset_iff_not_mem_inversions`, `mem_bwFinset_iff_mem_inversions` | [`BoundarySets.lean`](Papers/arxiv_1406_7317/BoundarySets.lean) |
+| Theorem 3.2 | `main.tex:295-305` | `eulerianCoeff_one_eq_two_mul_card_awFinset`, `eulerianCoeff_pred_eq_two_mul_card_bwFinset`, `cnk_aw_bw_counterexample_n1` | [`BoundarySets.lean`](Papers/arxiv_1406_7317/BoundarySets.lean) |
+| Theorem 3.3 | `main.tex:308-311` | `card_awFinset_eq_card_bwFinset`, `card_awFinset_ne_card_bwFinset_fin3` | [`BoundarySets.lean`](Papers/arxiv_1406_7317/BoundarySets.lean) |
+| Theorem 3.4, Eq. (11)–(12) | `main.tex:315-461` | `card_awFinset_rec`, `card_bwFinset_rec`, `recursive_aw_bw_counterexample_n2`, `awRecEquiv`, `card_awFinset_rec_bijective`, `table1_literal_a3_counterexample`, `bwRecEquiv`, `card_bwFinset_rec_bijective` | [`BoundarySets.lean`](Papers/arxiv_1406_7317/BoundarySets.lean), [`BoundaryRecurrenceAW.lean`](Papers/arxiv_1406_7317/BoundaryRecurrenceAW.lean), [`BoundaryRecurrenceBW.lean`](Papers/arxiv_1406_7317/BoundaryRecurrenceBW.lean) |
+| Example 3 | `main.tex:464-491` | `example3_fin4`, `example3_table2_fin4` | [`BoundarySets.lean`](Papers/arxiv_1406_7317/BoundarySets.lean), [`BoundaryRecurrenceBW.lean`](Papers/arxiv_1406_7317/BoundaryRecurrenceBW.lean) |
 
 ## Formalization Notes
 

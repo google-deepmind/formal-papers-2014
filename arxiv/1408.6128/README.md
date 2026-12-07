@@ -1,14 +1,16 @@
 # Random Attractors of Stochastic Lattice Dynamical Systems Driven by Fractional Brownian Motions and its Erratum
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
-Source version audited: `arXiv:1408.6128v1` (containing both `fBm_RA12.tex`, originally published in *Int. J. Bifurcation Chaos* **23**(3), 1350041 (2013), and the author's corrigendum `Erratum__IJBC.tex`, published in *Int. J. Bifurcation Chaos* **24**(2), 1492001 (2014)).
+Source version audited: `arXiv:1408.6128v2` (containing both `fBm_RA12.tex`, originally published in *Int. J. Bifurcation Chaos* **23**(3), 1350041 (2013), and the author's corrigendum `Erratum__IJBC.tex`, published in *Int. J. Bifurcation Chaos* **24**(2), 1492001 (2014)).
 
 ---
 
 ### Note 1: Non-compactness of the closed absorbing ball in $\ell^2(\mathbb{Z}, \mathbb{R})$ (already corrected by the author in `Erratum__IJBC.tex`)
 
-- **Source location (`arXiv:1408.6128v1`)**: `fBm_RA12.tex`, Section 4, lines 687–695 (`"As a consequence of Theorem 1, system (1) has a random attractor..."`), addressed by the author in `Erratum__IJBC.tex`, lines 110–137.
+- **Source location (`arXiv:1408.6128v2`)**: `fBm_RA12.tex`, Section 4, lines 687–695 (`"As a consequence of Theorem 1, system (1) has a random attractor..."`), addressed by the author in `Erratum__IJBC.tex`, lines 110–137.
 - **Note**: Line 687 invokes Theorem 1 (`fBm_RA12.tex`, lines 244–257), which requires a pullback absorbing family $\{B(\omega)\}_{\omega \in \Omega}$ whose fibers $B(\omega)$ are compact. In the infinite-dimensional Hilbert space $\ell^2(\mathbb{Z}, \mathbb{R})$, a closed ball $K(\omega) = \overline{B}_{\ell^2}(\bar{u}(0, \omega), \varrho(\omega))$ of strictly positive radius $\varrho(\omega) \ge 1$ is bounded and norm-closed, but is not compact in the norm topology. Consequently, Theorem 1 cannot be applied directly to $K(\omega)$.
 - **Lean counterexample**: `Papers.arxiv_1408_6128.erratum1_closedBall_absorbing_not_compact` in [`Errata.lean`](Papers/arxiv_1408_6128/Errata.lean) (via `not_isCompact_closedBall_lp_two` in [`RandomDynamicalSystem.lean`](Papers/arxiv_1408_6128/RandomDynamicalSystem.lean)) proves that `Metric.closedBall (fracOU lam 0 ω) (absorbingRadiusRepaired κ f g lam ω)` is never compact in `L2Z`.
 - **Formalized statement**: Following `Erratum__IJBC.tex` (lines 116–137), forward contraction $\|\varphi(t, \omega, u_0) - \varphi(t, \omega, w_0)\| \le e^{-\lambda t}\|u_0 - w_0\|$ combined with pullback absorption of $\{0\}$ implies that $\varphi(t, \theta_{-t}\omega, 0)$ converges in $\ell^2(\mathbb{Z}, \mathbb{R})$ as $t \to \infty$ to a unique tempered random equilibrium $\tilde{u}_0(\omega)$, whose singleton $\{\tilde{u}_0(\omega)\}$ is compact and forms the unique random attractor (`Papers.arxiv_1408_6128.theorem_main_singleton_randomAttractor` in [`Attractor.lean`](Papers/arxiv_1408_6128/Attractor.lean)).
@@ -17,7 +19,7 @@ Source version audited: `arXiv:1408.6128v1` (containing both `fBm_RA12.tex`, ori
 
 ### Note 2: Noise-weight summability and omitted constant / initial-state terms in Eq. (10) and its proof (Proposition 1)
 
-- **Source location (`arXiv:1408.6128v1`)**: `fBm_RA12.tex`, Section 3, Proposition 1, Eq. (10) (lines 396–401) and proof lines 448, 453, 458–460, 476–483.
+- **Source location (`arXiv:1408.6128v2`)**: `fBm_RA12.tex`, Section 3, Proposition 1, Eq. (10) (lines 396–401) and proof lines 448, 453, 458–460, 476–483.
 - **Note**: Three mathematical gaps appear in Eq. (10) and its derivation:
   1. Eq. (10) (lines 396–401) omits the weights $\sigma_i$ altogether, writing $\sum_{i \in \mathbb{Z}} \sup_{\tau \in [0, T]} |\beta_i^H(\tau)| + \sum_{i \in \mathbb{Z}} \sup_{\tau \in [0, T]} |\beta_i^H(\tau)|^p$ (which is infinite a.s. since $\{\beta_i^H\}$ are i.i.d.), while proof lines 458–460 and 481–482 refer instead to $\max_{j \in \mathbb{Z}} |\sigma_j|$. Moreover, Section 3 only assumes $\sigma = (\sigma_i)_{i \in \mathbb{Z}} \in \ell^2(\mathbb{Z}, \mathbb{R})$ (lines 325, 340), which does not even guarantee $\sum_{i \in \mathbb{Z}} |\sigma_i| < \infty$. Meanwhile, $W(\cdot, \omega) \in C([0, T], \ell^2(\mathbb{Z}, \mathbb{R}))$ already has a finite $\ell^2$ norm supremum $\sup_{\tau \in [0, T]} \|W(\tau, \omega)\|_{\ell^2} < \infty$.
   2. Line 453 (following line 448, which also reverses signs on $-|\kappa A W(t)| - |\lambda W(t)|$) bounds $2\langle v, f(v + W) - f(W) + f(W)\rangle$ without the constant $+1$ from the polynomial growth bound Eq. (8) ($\|f(x)\| + \|Df(x)\| \le K(1 + \|x\|^p)$, line 359), treating $f_i(0) = 0$ even though `IsDissipativeNonlinearity` (Eqs. (7)–(8), lines 345–360) does not require $f_i(0) = 0$.
@@ -32,7 +34,7 @@ Source version audited: `arXiv:1408.6128v1` (containing both `fBm_RA12.tex`, ori
 
 ### Note 3: Omitted $-\kappa A \bar{u}(t) + g$ residual terms in Eqs. (21)–(24)
 
-- **Source location (`arXiv:1408.6128v1`)**: `fBm_RA12.tex`, Section 4, Eqs. (21)–(24) (lines 619–686).
+- **Source location (`arXiv:1408.6128v2`)**: `fBm_RA12.tex`, Section 4, Eqs. (21)–(24) (lines 619–686).
 - **Note**: The SLDS Eq. (9) satisfies $du + (\kappa A u + \lambda u)\,dt = (f(u) + g)\,dt + dW(t)$, whereas the auxiliary fractional Ornstein–Uhlenbeck process $\bar{u}(t)$ in Eqs. (13)–(15) solves the uncoupled equation $d\bar{u} + \lambda \bar{u}\,dt = dW(t)$ without the discrete Laplacian $\kappa A \bar{u}$ or forcing $g$. Subtracting the two equations yields
   $$\frac{d}{dt}(u(t) - \bar{u}(t)) + \kappa A(u(t) - \bar{u}(t)) + \lambda(u(t) - \bar{u}(t)) = \bigl(f(u(t)) - f(\bar{u}(t))\bigr) + \bigl(f(\bar{u}(t)) - \kappa A \bar{u}(t) + g\bigr),$$
   rather than cancelling $-\kappa A \bar{u}(t) + g$ as written in Eqs. (21)–(22) (where only $\|f(\bar{u}(s, \omega))\|$ appears inside the integral defining $\varrho(\omega)$). When $g \ne 0$ and $f(0) = 0$, the un-repaired radius $\varrho_{\mathrm{orig}}(0) = 1 + \int_{-\infty}^0 e^{\lambda s}\|f(\bar{u}(s, 0))\|\,ds$ is independent of $\|g\|$ and fails to absorb trajectories when $\|g\|$ is large.
@@ -44,14 +46,14 @@ Source version audited: `arXiv:1408.6128v1` (containing both `fBm_RA12.tex`, ori
 - **Title**: *Random Attractors of Stochastic Lattice Dynamical Systems Driven by Fractional Brownian Motions and its Erratum*
 - **Author(s)**: Anhui Gu
 - **Copyright**: Copyright © 2014 Anhui Gu (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1408.6128 (`arXiv:1408.6128v1`); DOI: https://doi.org/10.1142/S0218127413500417; *International Journal of Bifurcation and Chaos* **23**(3), 1350041 (2013) and *Erratum*, *International Journal of Bifurcation and Chaos* **24**(2), 1492001 (2014); arXiv `math.DS` (2014)
+- **Source**: https://arxiv.org/abs/1408.6128 (`arXiv:1408.6128v2`); DOI: https://doi.org/10.1142/S0218127413500417; *International Journal of Bifurcation and Chaos* **23**(3), 1350041 (2013) and *Erratum*, *International Journal of Bifurcation and Chaos* **24**(2), 1492001 (2014); arXiv `math.DS` (2014)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This directory contains a Lean 4 formalization of `arXiv:1408.6128v1` (both compiled source files `fBm_RA12.tex` and `Erratum__IJBC.tex`), isolated inside `namespace Papers.arxiv_1408_6128` and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero external axioms and zero conditional hypotheses.
+This directory contains a Lean 4 formalization of `arXiv:1408.6128v2` (both compiled source files `fBm_RA12.tex` and `Erratum__IJBC.tex`), isolated inside `namespace Papers.arxiv_1408_6128` and verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero external axioms and zero conditional hypotheses.
 
 The paper studies first-order dissipative stochastic lattice dynamical systems on the infinite integer lattice $\mathbb{Z}$ with state space $\ell^2 = \ell^2(\mathbb{Z}, \mathbb{R})$ (`L2Z := lp (fun _ : ℤ ↦ ℝ) 2`), driven by additive Infinite-Dimensional two-sided fractional Brownian motion $W^H(t, \omega) = \sum_{i \in \mathbb{Z}} \sigma_i \beta_i^H(t, \omega) e^i$ with Hurst parameter $H \in (1/2, 1)$ and noise weights $\sigma = (\sigma_i)_{i \in \mathbb{Z}} \in \ell^2$:
 
@@ -63,7 +65,7 @@ In addition to formalizing both Theorem 1 (`exists_randomAttractor_of_compact_pu
 
 ## Section-to-Module Mapping
 
-| Source Location (`arXiv:1408.6128v1`) | Mathematical Content | Lean 4 Module | Key Declarations (`Papers.arxiv_1408_6128.*`) |
+| Source Location (`arXiv:1408.6128v2`) | Mathematical Content | Lean 4 Module | Key Declarations (`Papers.arxiv_1408_6128.*`) |
 |:--- |:--- |:--- |:--- |
 | `fBm_RA12.tex` §2 (lines 156–262) | Metric dynamical systems, ergodicity, continuous RDS, tempered & pathwise tempered universes, pullback absorption, random compact sets, random equilibria, **Theorem 1**, attractor uniqueness, non-compactness of positive-radius $\ell^2$ balls | [`RandomDynamicalSystem.lean`](Papers/arxiv_1408_6128/RandomDynamicalSystem.lean) | `IsMetricDynamicalSystem`, `IsErgodicMDS`, `IsContinuousRDS`, `IsTemperedPositiveRV`, `IsPathwiseTemperedPositiveRV`, `temperedUniverse`, `pathwiseTemperedUniverse`, `IsRandomAttractor`, `IsPullbackAbsorbing`, `IsRandomEquilibrium`, `isPhiInvariant_singleton_iff_randomEquilibrium`, `exists_randomAttractor_of_compact_pullbackAbsorbing`, `unique_randomAttractor`, `not_isCompact_closedBall_lp_two` |
 | `fBm_RA12.tex` §1 & §3 (lines 66–73, 315–376) | Hilbert lattice space $\ell^2(\mathbb{Z}, \mathbb{R})$, discrete difference operators $B, B^*, A = -\Delta_d = B B^* = B^* B$, Nemytskii operator, dissipative nonlinearity assumptions Eqs. (7)–(8), cubic Ginzburg–Landau nonlinearity $f_i(s) = -s - s^3$ | [`LatticeOperators.lean`](Papers/arxiv_1408_6128/LatticeOperators.lean) | `L2Z`, `basisVec`, `shiftCLM`, `opB`, `opBStar`, `opA`, `opB_comp_opBStar`, `opBStar_comp_opB`, `inner_opA_eq_norm_opB_sq`, `inner_opA_self_nonneg`, `norm_opA_opNorm_le`, `nemytskii`, `IsDissipativeNonlinearity`, `cubicDissipativeNonlinearity`, `isDissipativeNonlinearity_cubic` |

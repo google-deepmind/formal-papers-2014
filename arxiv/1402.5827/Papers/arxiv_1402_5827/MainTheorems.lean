@@ -88,7 +88,7 @@ private lemma fderiv_const_add_coord_proj (k : Fin N) (c : ℝ) (v : EuclideanSp
       (EuclideanSpace.proj k : EuclideanSpace ℝ (Fin N) →L[ℝ] ℝ).hasFDerivAt
   simpa using h.fderiv
 
-/-! ### 1. Theorem `A`: Generalized Constrained Hamilton's Principle -/
+/-! ### 1. Theorem 1: Generalized Constrained Hamilton's Principle -/
 
 /-- The modified Euler--Lagrange derivative of any constant Lagrangian vanishes (`D_ν a = 0`). -/
 @[simp]
@@ -159,7 +159,7 @@ private theorem continuousOn_modifiedEulerLagrange {s : Set ℝ}
         (contDiffAt_velPartial (hγ t ht) (hL t ht) j).continuousAt.continuousWithinAt
 
 /-- General variational equivalence under `δv - d(δx)/dt = A δx`: vanishing of `actionVariation`
-for all `C²` zero-endpoint variations satisfying `\eqref{23}` holds iff `D_ν L = 0` on
+for all `C²` zero-endpoint variations satisfying Eq. (7) holds iff `D_ν L = 0` on
 `[t₀, t₁]`. -/
 theorem actionVariation_transpositional_eq_zero_iff_modifiedEulerLagrange (ht : t₀ < t₁)
     (hA : ∀ i j : Fin N, ContinuousOn (fun t ↦ A t i j) (Icc t₀ t₁))
@@ -240,7 +240,7 @@ theorem modifiedEulerLagrange_extendedLagrangian (hMN : M ≤ N)
         (hLfam (Fin.castLE hMN α)) ν
   · exact Finset.sum_congr rfl fun j _ ↦ modifiedEulerLagrange_const_mul A (lam0 j) hγ (hLfam j) ν
 
-/-- Equivalence between `D_ν L = 0` (`\eqref{24}`) and the first display of `\eqref{D24}`. -/
+/-- Equivalence between `D_ν L = 0` (Eq. (8)) and the first display of Eq. (9). -/
 theorem modifiedEulerLagrange_extendedLagrangian_eq_zero_iff (hMN : M ≤ N)
     (A : ℝ → Matrix (Fin N) (Fin N) ℝ) (lam0 : Fin N → ℝ)
     (hγ : ContDiffAt ℝ 2 γ t)
@@ -257,8 +257,8 @@ theorem modifiedEulerLagrange_extendedLagrangian_eq_zero_iff (hMN : M ≤ N)
   rw [modifiedEulerLagrange_extendedLagrangian hMN A lam0 hγ hL₀ hLfam hlam ν]
   constructor <;> intro h <;> linarith
 
-/-- Equivalence between `D_ν L = 0` (`\eqref{24}`) and the Euler--Lagrange form `\eqref{25}`
-(second display of `\eqref{D24}`, with corrected transpose entry `A t k ν`). -/
+/-- Equivalence between `D_ν L = 0` (Eq. (8)) and the Euler--Lagrange form Eq. (39)
+(second display of Eq. (9), with corrected transpose entry `A t k ν`). -/
 theorem modifiedEulerLagrange_extendedLagrangian_eq_zero_iff_eulerLagrange (hMN : M ≤ N)
     (A : ℝ → Matrix (Fin N) (Fin N) ℝ) (lam0 : Fin N → ℝ)
     (hγ : ContDiffAt ℝ 2 γ t)
@@ -277,10 +277,10 @@ theorem modifiedEulerLagrange_extendedLagrangian_eq_zero_iff_eulerLagrange (hMN 
     modifiedEulerLagrange_def]
   dsimp only; constructor <;> intro h <;> linarith
 
-/-- **Theorem `A` (constrained curve, fixed `L_α = 0`).** Along a curve `γ` satisfying the
-constraints `L_α = 0` on `[t₀, t₁]`, the Hamiltonian principle `\eqref{023}` with transpositional
-relation `\eqref{23}` holds for arbitrary `C²` zero-endpoint `δx` iff `D_ν L = 0` (`\eqref{24}`),
-equivalently `\eqref{D24}` / `\eqref{25}`. -/
+/-- **Theorem 1 (constrained curve, fixed `L_α = 0`).** Along a curve `γ` satisfying the
+constraints `L_α = 0` on `[t₀, t₁]`, the Hamiltonian principle (Eq. (6)) with transpositional
+relation (Eq. (7)) holds for arbitrary `C²` zero-endpoint `δx` iff `D_ν L = 0` (Eq. (8)),
+equivalently Eq. (9) / Eq. (39). -/
 theorem theorem_A_constrained (hMN : M ≤ N) (lam0 : Fin N → ℝ) (ht : t₀ < t₁)
     (hA : ∀ i j : Fin N, ContinuousOn (fun t ↦ A t i j) (Icc t₀ t₁))
     (hγ : ∀ t ∈ Icc t₀ t₁, ContDiffAt ℝ 2 γ t)
@@ -324,10 +324,10 @@ theorem theorem_A_constrained (hMN : M ≤ N) (lam0 : Fin N → ℝ) (ht : t₀ 
     Finset.sum_eq_zero fun α _ ↦ by rw [hconstr t htI α]; ring
   rw [hzero, zero_add]
 
-/-- **Theorem `A` (joint `(δx, δv, δlam)` variational characterization).** The integral of the
+/-- **Theorem 1 (joint `(δx, δv, δlam)` variational characterization).** The integral of the
 total variation `extendedLagrangianVariation` vanishes for all `C²` zero-endpoint `(δx, δv)`
-satisfying `\eqref{23}` and all continuous multiplier variations `δlam` iff BOTH `D_ν L = 0`
-(`\eqref{24}`) and the constraint equations `L_α = 0` hold on `[t₀, t₁]`. -/
+satisfying Eq. (7) and all continuous multiplier variations `δlam` iff BOTH `D_ν L = 0`
+(Eq. (8)) and the constraint equations `L_α = 0` hold on `[t₀, t₁]`. -/
 theorem theorem_A (hMN : M ≤ N) (lam0 : Fin N → ℝ) (ht : t₀ < t₁)
     (hA : ∀ i j : Fin N, ContinuousOn (fun t ↦ A t i j) (Icc t₀ t₁))
     (hγ : ∀ t ∈ Icc t₀ t₁, ContDiffAt ℝ 2 γ t)
@@ -396,10 +396,9 @@ theorem theorem_A (hMN : M ≤ N) (lam0 : Fin N → ℝ) (ht : t₀ < t₁)
       Finset.sum_eq_zero fun α _ ↦ by rw [(hsol t (hu ▸ htI)).2 α]; ring
     rw [hsum, zero_add]
 
-/-! ### 2. Theorem `A1` and Shift Invariance Corollary -/
+/-! ### 2. Theorem 2 and Shift Invariance Corollary -/
 
-/-- **Equation `\eqref{219}`.** `W₁ A = Ω₁` (`\eqref{a1}`) holds iff `D_ν L_i = 0` for all
-`i, ν : Fin N`. -/
+/-- **Eq. (40).** `W₁ A = Ω₁` (Eq. (11)) holds iff `D_ν L_i = 0` for all `i, ν : Fin N`. -/
 theorem velocityJacobian_mul_eq_eulerLagrangeMatrix_iff
     (A : ℝ → Matrix (Fin N) (Fin N) ℝ)
     (Lfam : Fin N → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
@@ -430,7 +429,7 @@ theorem matrix_mul_eq_iff_eq_inv_mul {W A Ω : Matrix (Fin N) (Fin N) ℝ} (hW :
       _ = W⁻¹ * Ω := by rw [h]
   · intro h; rw [h, ← Matrix.mul_assoc, Matrix.mul_nonsing_inv W hW, Matrix.one_mul]
 
-/-- **Theorem `A1` (component form, Eq. `\eqref{210}`).** Under `W₁ A = Ω₁`, Eq. `\eqref{D24}`
+/-- **Theorem 2 (component form, Eq. (12)).** Under `W₁ A = Ω₁`, Eq. (9)
 reduces to `D_ν L₀ = ∑_{α < M} λ̇_α ∂L_α/∂v_ν`. -/
 theorem theorem_A1_component (hMN : M ≤ N) (lam : Fin M → ℝ → ℝ) (lam0 : Fin N → ℝ)
     (hWA : velocityJacobian Lfam t (γ t) (deriv γ t) * A t = eulerLagrangeMatrix Lfam γ t)
@@ -447,10 +446,10 @@ theorem theorem_A1_component (hMN : M ≤ N) (lam : Fin M → ℝ → ℝ) (lam0
   have hD := (velocityJacobian_mul_eq_eulerLagrangeMatrix_iff A Lfam γ t).mp hWA
   simp [hD]
 
-/-- **Theorem `A1` (`\eqref{a1}`, `\eqref{210}`, `\eqref{211}`).** If `W₁` is nonsingular and
-`W₁ A = Ω₁`, then `A(t) = W₁⁻¹ Ω₁`, Eq. `\eqref{D24}` is equivalent to both the component and
-vector forms of Eq. `\eqref{210}`, the transpositional relation becomes `\eqref{211}`, and
-`\eqref{ff1}` holds identically. -/
+/-- **Theorem 2 (Eqs. (11), (12), (13)).** If `W₁` is nonsingular and
+`W₁ A = Ω₁`, then `A(t) = W₁⁻¹ Ω₁`, Eq. (9) is equivalent to both the component and
+vector forms of Eq. (12), the transpositional relation becomes Eq. (13), and
+Eq. (36) holds identically. -/
 theorem theorem_A1 (hMN : M ≤ N) (lam : Fin M → ℝ → ℝ) (lam0 : Fin N → ℝ)
     (hW₁ : IsUnit (velocityJacobian Lfam t (γ t) (deriv γ t)).det)
     (hWA : velocityJacobian Lfam t (γ t) (deriv γ t) * A t = eulerLagrangeMatrix Lfam γ t) :
@@ -524,8 +523,8 @@ theorem modifiedEulerLagrange_sub_const_linearComb (a : Fin N → ℝ)
       rw [modifiedEulerLagrange_const_mul A (a j) hγ (hLfam j) ν, hD j ν, mul_zero]
   rw [hzero, sub_zero]
 
-/-- **Shift Invariance Corollary.** Under `W₁ A = Ω₁`, Eq. `\eqref{210}` is invariant under
-`L₀ ↦ L₀ - ∑_{j : Fin N} a_j L_j` for arbitrary constants `a_j`. -/
+/-- **Corollary 18 (shift invariance, `main.tex:1759--1763`).** Under `W₁ A = Ω₁`, Eq. (12) is
+invariant under `L₀ ↦ L₀ - ∑_{j : Fin N} a_j L_j` for arbitrary constants `a_j`. -/
 theorem theorem_A1_shift_invariance (hMN : M ≤ N) (lam : Fin M → ℝ → ℝ) (a : Fin N → ℝ)
     (hγ : ContDiffAt ℝ 2 γ t)
     (hL₀ : ContDiffAt ℝ 2 (uncurry L₀) (t, (γ t, deriv γ t)))
@@ -541,9 +540,9 @@ theorem theorem_A1_shift_invariance (hMN : M ≤ N) (lam : Fin M → ℝ → ℝ
           velPartial (Lfam (Fin.castLE hMN α)) t (γ t) (deriv γ t) ν) := by
   simp only [modifiedEulerLagrange_sub_const_linearComb a hγ hL₀ hLfam hWA]
 
-/-! ### 3. Theorem `A2` and Gauge-Equivalence Remark -/
+/-! ### 3. Theorem 3 and Gauge-Equivalence Remark -/
 
-/-- The `N × N` matrix `Ω₂` of Theorem `A2` (`\eqref{a2}`): rows `i < N - 1` carry `E_j L_i`,
+/-- The `N × N` matrix `Ω₂` of Theorem 3 (Eq. (15)): rows `i < N - 1` carry `E_j L_i`,
 while the last row `i = N - 1` is identically zero. -/
 noncomputable def eulerLagrangeMatrixZeroLast
     (Lfam : Fin N → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
@@ -567,7 +566,7 @@ theorem eulerLagrangeMatrixZeroLast_apply
       if i.1 + 1 < N then eulerLagrange (Lfam i) γ t j else 0 := by
   rfl
 
-/-- **Equation `\eqref{b2}`.** When `lam0 (N - 1) = 0`, `extendedLagrangian` omits `j = N - 1`. -/
+/-- **Eq. (14).** When `lam0 (N - 1) = 0`, `extendedLagrangian` omits `j = N - 1`. -/
 theorem extendedLagrangian_eq_of_lam0_last_eq_zero (hMN : M < N)
     (hlam0 : ∀ i : Fin N, i.1 + 1 = N → lam0 i = 0)
     (t : ℝ) (xv : EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N)) :
@@ -585,7 +584,7 @@ theorem extendedLagrangian_eq_of_lam0_last_eq_zero (hMN : M < N)
       hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ j, hge, h⟩)
     rw [hlam0 j (by omega), zero_mul]
 
-/-- Characterization of `W₂ A = Ω₂` (`\eqref{a2}`) when `Lfam` has `L₀` in its last row. -/
+/-- Characterization of `W₂ A = Ω₂` (Eq. (15)) when `Lfam` has `L₀` in its last row. -/
 theorem velocityJacobian_mul_eq_zeroLast_iff
     (A : ℝ → Matrix (Fin N) (Fin N) ℝ)
     (hlast : ∀ i : Fin N, i.1 + 1 = N → Lfam i = L₀)
@@ -622,10 +621,10 @@ theorem velocityJacobian_mul_eq_zeroLast_iff
     · simp only [hi, ↓reduceIte, hlast i (by omega)]
       rw [← hL0 ν]; exact Finset.sum_congr rfl fun j _ ↦ mul_comm _ _
 
-/-- **Theorem `A2` (`\eqref{b2}`, `\eqref{a2}`, `\eqref{0210}`, `\eqref{0211}`).** If `M < N`,
+/-- **Theorem 3 (Eqs. (14), (15), (16), (17)).** If `M < N`,
 `Lfam (N - 1) = L₀`, `lam0 (N - 1) = 0`, `W₂` is nonsingular, and `W₂ A = Ω₂`, then
-`A(t) = W₂⁻¹ Ω₂`, `D_ν L₀ = E_ν L₀`, Eq. `\eqref{D24}` is equivalent to `\eqref{0210}`, and
-`\eqref{23}` becomes `\eqref{0211}`. -/
+`A(t) = W₂⁻¹ Ω₂`, `D_ν L₀ = E_ν L₀`, Eq. (9) is equivalent to Eq. (16), and
+Eq. (7) becomes Eq. (17). -/
 theorem theorem_A2 (hMN : M < N) (lam : Fin M → ℝ → ℝ)
     (hlast : ∀ i : Fin N, i.1 + 1 = N → Lfam i = L₀)
     (hlam0 : ∀ i : Fin N, i.1 + 1 = N → lam0 i = 0)
@@ -705,9 +704,9 @@ private theorem totalTimeDeriv_sum_const_mul {ι : Type*} (s : Finset ι) (c : �
     _ = ∑ i ∈ s, ∑ j : Fin N, c i * (partialDeriv (g i t) x j * v j) :=
         Finset.sum_comm
 
-/-- **Gauge-Equivalence Remark (Section 4).** `L ≃ Lhat` (where `Lhat` has `lam0 = 0`) whenever
-every auxiliary index `j ≥ M` satisfies either `lam0 j = 0` or `L_j = df_j/dt` for a `C²`
-function `f_j(t, x)`. -/
+/-- **Remark 17 (Gauge-Equivalence Remark, Section 4, `main.tex:1552--1570`).** `L ≃ Lhat` (where
+`Lhat` has `lam0 = 0`) whenever every auxiliary index `j ≥ M` satisfies either `lam0 j = 0` or
+`L_j = df_j/dt` for a `C²` function `f_j(t, x)`. -/
 theorem extendedLagrangian_lagrangianEquiv_classical (hMN : M ≤ N)
     (L₀ : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (Lfam : Fin N → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
@@ -739,12 +738,12 @@ theorem extendedLagrangian_lagrangianEquiv_classical (hMN : M ≤ N)
   · simp [h0]
   · rw [hEq j (Finset.mem_filter.mp hj).2 h0]; ring
 
-/-! ### 4. Remark `R1`: Multiplier Transformation, `\eqref{HH}`, `\eqref{HHH}`, and Errata -/
+/-! ### 4. Remark 19: Multiplier Transformation, Eqs. (42), (43), and Counterexamples -/
 
-/-- **Remark `R1`(1) (auxiliary function counts and specialization).** For `M < N`, Theorem `A1`
-has `N - M` auxiliary slots (`M ≤ j < N`) while Theorem `A2` has `N - M - 1` free auxiliary slots
-(`M ≤ j < N - 1`), and whenever `A` annihilates `∂L₀/∂v` (`Aᵀ ∂L₀/∂v = 0`), Theorem `A1`'s
-equation `\eqref{210}` reduces directly to Theorem `A2`'s equation `\eqref{0210}`. -/
+/-- **Remark 19(1) (auxiliary function counts and specialization).** For `M < N`, Theorem 2
+has `N - M` auxiliary slots (`M ≤ j < N`) while Theorem 3 has `N - M - 1` free auxiliary slots
+(`M ≤ j < N - 1`), and whenever `A` annihilates `∂L₀/∂v` (`Aᵀ ∂L₀/∂v = 0`), Theorem 2's
+Eq. (12) reduces directly to Theorem 3's Eq. (16). -/
 theorem remark_R1_auxiliary_counts (hMN : M < N)
     (hA0 : (A t)ᵀ *ᵥ velGrad L₀ t (γ t) (deriv γ t) = 0) :
     (Finset.univ.filter (fun j : Fin N ↦ M ≤ j.1)).card = N - M ∧
@@ -802,8 +801,8 @@ theorem transpose_mulVec_padMultipliers_eq_of_eq_first (hMN : M ≤ N)
   rw [transpose_mulVec_padMultipliers hMN W₁, transpose_mulVec_padMultipliers hMN W₂]
   exact Finset.sum_congr rfl fun α _ ↦ by rw [heq α ν]
 
-/-- **Remark `R1`(2) (exact multiplier transformation).** If `W₁` and `W₂` share their first `M`
-rows, `W₂` is nonsingular, and `e` satisfies both `\eqref{210}` (with `dlam`) and `\eqref{0210}`
+/-- **Remark 19(2) (exact multiplier transformation).** If `W₁` and `W₂` share their first `M`
+rows, `W₂` is nonsingular, and `e` satisfies both Eq. (12) (with `dlam`) and Eq. (16)
 (with `dlamTilde`), then `pad dlamTilde = (W₂⁻¹)ᵀ (W₁ᵀ (pad dlam) + (W₁⁻¹ Ω₁)ᵀ vL₀) = pad dlam +
 (W₂⁻¹)ᵀ (W₁⁻¹ Ω₁)ᵀ vL₀`, the last `N - M` components of `(W₂⁻¹)ᵀ (W₁⁻¹ Ω₁)ᵀ vL₀` vanish, and
 `(W₁⁻¹ Ω₁)ᵀ vL₀` lies in the span of the first `M` rows of `W₂`. -/
@@ -879,9 +878,9 @@ theorem mem_span_velGrad_iff_tail_zero (hMN : M ≤ N)
         · rw [padMultipliers_of_ge hMN _ (Nat.le_of_not_lt hj), htail j (Nat.le_of_not_lt hj)]
       rw [hpad, Matrix.mulVec_mulVec, hTinv, Matrix.one_mulVec]
 
-/-- **Remark `R1`(3) (exact condition for `\eqref{HH}`).** When `W₁` and `W₂` agree on their first
-`M` rows and `(W₁⁻¹ Ω₁)ᵀ vL₀ ∈ span{∂_v L_α : α < M}`, Eqs. `\eqref{210}`, `\eqref{0210}`, and
-`\eqref{35}` are mutually equivalent. -/
+/-- **Remark 19(3) (exact condition for Eq. (42)).** When `W₁` and `W₂` agree on their first
+`M` rows and `(W₁⁻¹ Ω₁)ᵀ vL₀ ∈ span{∂_v L_α : α < M}`, Eqs. (12), (16), and
+(33) are mutually equivalent. -/
 theorem remark_R1_HH_iff_of_mem_span (hMN : M ≤ N)
     {W₁ W₂ Ω₁ : Matrix (Fin N) (Fin N) ℝ} {e vL₀ : Fin N → ℝ}
     (heq : ∀ (α : Fin M) (j : Fin N), W₁ (Fin.castLE hMN α) j = W₂ (Fin.castLE hMN α) j)
@@ -915,8 +914,8 @@ theorem remark_R1_HH_iff_of_mem_span (hMN : M ≤ N)
       ← h]
     abel
 
-/-- **Remark `R1`(3), Eq. `\eqref{HHH}` (pointwise).** For general constraints, Eq. `\eqref{0210}`
-is equivalent pointwise to the d'Alembert--Lagrange multiplier equation `\eqref{35}`. -/
+/-- **Remark 19(3), Eq. (43) (pointwise).** For general constraints, Eq. (16)
+is equivalent pointwise to the d'Alembert--Lagrange multiplier equation (Eq. (33)). -/
 theorem remark_R1_HHH_pointwise (hMN : M ≤ N) :
     (∃ dlamTilde : Fin M → ℝ,
       eulerLagrangeVec L₀ γ t =
@@ -931,9 +930,9 @@ theorem remark_R1_HHH_pointwise (hMN : M ≤ N) :
   · rintro ⟨μ, h⟩
     exact ⟨μ, by ext ν; simpa [eulerLagrangeVec_apply, transpose_mulVec_padMultipliers] using h ν⟩
 
-/-- **Remark `R1`(3), Eq. `\eqref{HHH}` (interval version).** On `[t₀, t₁]` (`t₀ ≤ t₁`), there
-exist `C¹` multipliers `lam̃` solving `\eqref{0210}` iff there exist continuous multipliers `μ`
-solving `\eqref{35}` (setting `μ t α = deriv (lam̃ α) t` forward, and integrating a clamped
+/-- **Remark 19(3), Eq. (43) (interval version).** On `[t₀, t₁]` (`t₀ ≤ t₁`), there
+exist `C¹` multipliers `lam̃` solving Eq. (16) iff there exist continuous multipliers `μ`
+solving Eq. (33) (setting `μ t α = deriv (lam̃ α) t` forward, and integrating a clamped
 extension `lam̃ α t = ∫_{t₀}^t μ_ext` backward). -/
 theorem remark_R1_HHH_Icc (hMN : M ≤ N) (ht : t₀ ≤ t₁) :
     (∃ lamTilde : Fin M → ℝ → ℝ,
@@ -1006,10 +1005,10 @@ private lemma eulerLagrange_quad_kinetic_line (t : ℝ) (k : Fin 2) :
   simp_rw [velPartial_quad_kinetic, deriv_unitLine]
   simp [posPartial_apply]
 
-/-- **Counterexample to unconditioned `\eqref{HH}` (Remark `R1`(3) erratum).** For `N = 2, M = 1`,
+/-- **Counterexample to unconditioned Eq. (42) (Remark 19(3)).** For `N = 2, M = 1`,
 `L₀ = (v₀² + v₁²)/2`, linear-in-velocity constraint `L₁ = v₀ = 0`, and auxiliary function
 `L₂ = v₁ + x₁`, both `|W₁| = 1` and `|W₂| = 1` are nonzero along `γ(t) = (0, t)`, which satisfies
-`\eqref{0210}` (`E L₀ = 0`), yet `(W₁⁻¹ Ω₁)ᵀ ∂_v L₀ = (0, -1) ∉ span{∂_v L₁}` and `\eqref{210}`
+Eq. (16) (`E L₀ = 0`), yet `(W₁⁻¹ Ω₁)ᵀ ∂_v L₀ = (0, -1) ∉ span{∂_v L₁}` and Eq. (12)
 has no multiplier solution `dlam`. -/
 theorem remark_R1_HH_counterexample :
     let hMN : 1 ≤ 2 := by omega
@@ -1077,9 +1076,9 @@ theorem remark_R1_HH_counterexample :
     Matrix.one_apply, padMultipliers_def] at h1
   norm_num at h1
 
-/-- **Counterexample to the printed Remark `R1`(2) formula (spurious `W₂⁻¹` erratum).** For
+/-- **Counterexample to the printed Remark 19(2) formula (spurious `W₂⁻¹` factor).** For
 `N = 2, M = 1`, `L₀ = (v₀² + v₁²)/2`, `L₁ = 2 v₀`, and `L₂ = v₁ + x₀`, along `γ(t) = (0, t)` both
-`\eqref{210}` (with `dlam = 1/2`) and `\eqref{0210}` (with `dlam̃ = 0`) hold and
+Eq. (12) (with `dlam = 1/2`) and Eq. (16) (with `dlam̃ = 0`) hold and
 `W₁ = W₂ = diag(2, 1)` is nonsingular, yet the printed formula with the spurious extra `W₂⁻¹`
 evaluates to `(1/4, 0) ≠ (0, 0) = pad dlam̃`. -/
 theorem remark_R1_printed_formula_counterexample :
@@ -1170,9 +1169,9 @@ theorem remark_R1_printed_formula_counterexample :
     simp [dlamTilde, Matrix.mulVec, dotProduct, Fin.sum_univ_two, padMultipliers_def] at h0
     norm_num at h0
 
-/-! ### 5. Section 6: Classical Vakonomic Specialization (`\eqref{K1}`) -/
+/-! ### 5. Section 6: Classical Vakonomic Specialization (Eq. (3)) -/
 
-/-- **Section 6 (classical vakonomic specialization, Eq. `\eqref{K1}`).** Setting `A = 0` and
+/-- **Section 6 (classical vakonomic specialization, Eq. (3)).** Setting `A = 0` and
 `lam0 = 0` reduces `D_ν L = 0` to `E_ν L₀ = ∑_{α < M} (λ_α E_ν L_α + λ̇_α ∂L_α/∂v_ν)`. -/
 theorem vakonomic_specialization_eq (hMN : M ≤ N)
     (hγ : ContDiffAt ℝ 2 γ t)
@@ -1188,8 +1187,8 @@ theorem vakonomic_specialization_eq (hMN : M ≤ N)
   simp
 
 /-- **Section 6 (variational characterization of classical vakonomic mechanics).** Under zero
-transpositional defect (`δv = d(δx)/dt`) and `lam0 = 0`, Theorem `A` is equivalent to the
-classical vakonomic equations `\eqref{K1}` together with `L_α = 0` on `[t₀, t₁]`. -/
+transpositional defect (`δv = d(δx)/dt`) and `lam0 = 0`, Theorem 1 is equivalent to the
+classical vakonomic equations (Eq. (3)) together with `L_α = 0` on `[t₀, t₁]`. -/
 theorem vakonomic_variational_iff (hMN : M ≤ N) (ht : t₀ < t₁)
     (hγ : ∀ t ∈ Icc t₀ t₁, ContDiffAt ℝ 2 γ t)
     (hL₀ : ∀ t ∈ Icc t₀ t₁, ContDiffAt ℝ 2 (uncurry L₀) (t, (γ t, deriv γ t)))
@@ -1307,8 +1306,8 @@ theorem extendedLagrangian_unconstrained_lagrangianEquiv
   exact (EuclideanSpace.proj j : EuclideanSpace ℝ (Fin N) →L[ℝ] ℝ).contDiff.comp contDiff_snd
 
 /-- **Section 7.1 (unconstrained Lagrangian specialization).** For `M = 0` and `L_j = v_j`,
-Theorem `A1` yields `|W₁| = 1`, `Ω₁ = 0`, `A = 0`, the unconstrained Euler--Lagrange equations
-`E_ν L₀ = 0`, and zero transpositional defect `δv = d(δx)/dt` (`\eqref{1313}`). -/
+Theorem 2 yields `|W₁| = 1`, `Ω₁ = 0`, `A = 0`, the unconstrained Euler--Lagrange equations
+`E_ν L₀ = 0`, and zero transpositional defect `δv = d(δx)/dt` (Eq. (29)). -/
 theorem mvm_unconstrained_lagrangian_specialization
     (lam : Fin 0 → ℝ → ℝ) (hγ : ContDiffAt ℝ 2 γ t)
     (hWA : velocityJacobian coordVelLagrangian t (γ t) (deriv γ t) * A t =

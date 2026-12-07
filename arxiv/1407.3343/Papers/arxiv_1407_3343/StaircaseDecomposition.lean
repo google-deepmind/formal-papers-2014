@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Tactic
 This module formalizes the generalized $q$-Bell polynomials and numbers, the uniform subcell-index
 bijection for row-creation rook placements on Ferrers boards, the staircase and shifted-staircase
 column decompositions, and the concrete Figure 2 witness from Section 4 of Corcino, Celeste, and
-Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
+Gonzales (`arXiv:1407.3343v7`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -46,7 +46,7 @@ Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.3343v1`):
+- `main.tex` (`arXiv:1407.3343v7`):
   - Section 4 (lines 400--409): generalized $q$-Bell polynomials $B_{s,h,q}[n; x]$ and numbers
     $B_{s,h,q}[n]$.
   - Section 4 (lines 449--453, 480--509): staircase column decomposition (Lemma 15),

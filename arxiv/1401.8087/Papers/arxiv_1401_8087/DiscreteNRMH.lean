@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joris Bierkens,
-   "Non-reversible Metropolis-Hastings", arXiv:1401.8087 (arXiv:1401.8087v3),
+   "Non-reversible Metropolis-Hastings", arXiv:1401.8087 (arXiv:1401.8087v4),
    https://arxiv.org/abs/1401.8087 (Stat. Comput. 26, 1213-1228, 2016,
    DOI: 10.1007/s11222-015-9598-x). Original paper copyright (c) 2014 Joris Bierkens,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
@@ -20,7 +20,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 # Non-Reversible Metropolis–Hastings on Countable and Finite State Spaces
 
 This module formalizes Section 2 of Joris Bierkens, *Non-reversible Metropolis–Hastings*
-(`arXiv:1401.8087v3`), developing vorticity matrices and the discrete non-reversible
+(`arXiv:1401.8087v4`), developing vorticity matrices and the discrete non-reversible
 Metropolis–Hastings (NRMH) transition mechanism on countable (and general) and finite state spaces:
 
 * **Section 2.1 — Non-reversible Markov chains and vorticity**: positive $\ell^1$ distributions

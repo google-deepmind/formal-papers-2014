@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Ryszard Deszcz, Marian
-   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v1,
+   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v2,
    https://arxiv.org/abs/1405.2181, DOI: https://doi.org/10.5486/PMD.2015.7057. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,12 +20,12 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
 
 /-!
-# Weak Symmetry and Chaki Pseudosymmetry for Generalized Curvature Tensors (`arXiv:1405.2181v1`)
+# Weak Symmetry and Chaki Pseudosymmetry for Generalized Curvature Tensors (`arXiv:1405.2181v2`)
 
 Re-exports `Papers.«arxiv-1405.2181».WeakSymmetryTypes` and formalizes the generalized curvature
 tensor weak-symmetry reductions, proper GCT equivalence with Chaki pseudosymmetry, uniqueness
 criterion under `(B2)`, and Mantica–Suh curvature `2`-form recurrence `(B3)` of Section 3
-(`main.tex`, lines 298–363) of `arXiv:1405.2181v1` under standard Lean axioms:
+(`main.tex`, lines 298–363) of `arXiv:1405.2181v2` under standard Lean axioms:
 
 - **Source correspondence**:
   - Generalized curvature tensor reductions, proper GCT equivalence & uniqueness

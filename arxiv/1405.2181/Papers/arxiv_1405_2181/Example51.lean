@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Ryszard Deszcz, Marian
-   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v1,
+   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v2,
    https://arxiv.org/abs/1405.2181, DOI: https://doi.org/10.5486/PMD.2015.7057. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -17,7 +17,7 @@ public import Papers.arxiv_1405_2181.MainIdentities
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
-# Example 5.1 (`arXiv:1405.2181v1`)
+# Example 5.1 (`arXiv:1405.2181v2`)
 
 Formalizes Example 5.1 (`main.tex`, lines 624–718) on any open
 subset `U : TopologicalSpace.Opens (Eucl 5)` (with `U₅ = ⊤ = ℝ⁵` as concrete connected witness)

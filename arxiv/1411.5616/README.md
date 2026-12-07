@@ -1,5 +1,7 @@
 # Positive Green's Functions for Some Fractional-Order Boundary Value Problems
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Douglas R. Anderson**, *"Positive Green's functions for some fractional-order boundary value problems"* (`arXiv:1411.5616v1`).
 
 ## Formalization Notes
@@ -15,11 +17,11 @@ The notes below record one minor boundary-domain discrepancy encountered when fo
   $$g(t) := \min\left\{\frac{\alpha\delta + \gamma t^\alpha}{\alpha\delta + \gamma}, \frac{\alpha\zeta + \eta(1 - t^\alpha)}{\alpha\zeta + \eta}\right\}.$$
 - **Mathematical observation**:
   In the proof (`main.tex` lines 196–202), for $t \le s$ the ratio $G(t, s) / G(s, s) = (\delta + \frac{\gamma}{\alpha} t^\alpha) / (\delta + \frac{\gamma}{\alpha} s^\alpha)$ is bounded below by $(\alpha\delta + \gamma t^\alpha) / (\alpha\delta + \gamma)$ using $s^\alpha \le 1$. At the boundary $s = 1$ (and symmetrically at $s = 0$ for the $s \le t$ branch, or wherever $G(s, s) = 0$ when $\delta = 0$ or $\zeta = 0$), the inequality $s^\alpha \le 1$ is an equality, so $g(t) G(s, s) = G(t, s)$ holds rather than strict inequality—even when all four boundary coefficients $\gamma, \delta, \eta, \zeta$ are strictly positive and $\alpha \in (0, 1)$.
-- **Counterexample on $[0, 1]^2$ (`Papers/arxiv-1411.5616/TwoIterated.lean`)**:
+- **Counterexample on $[0, 1]^2$ (`Papers/arxiv_1411_5616/TwoIterated.lean`)**:
   Taking $\alpha = \beta = 1/2 \in (0, 1]$ and $\gamma = \delta = \eta = \zeta = 1 > 0$ (so $d = 4 > 0$, satisfying every standing and local hypothesis of Section 2), at $t = 1/16 \in [0, 1]$ and $s = 1 \in [0, 1]$ we have $g(1/16) = 1/2$, $G(1, 1) = 3/4$, and $G(1/16, 1) = 3/8$, hence
   $$g(1/16) G(1, 1) = \frac{3}{8} = G(1/16, 1).$$
   See `Papers.arxiv_1411_5616.twoPointGreen_strict_lower_counterexample_Icc` and `Papers.arxiv_1411_5616.not_forall_twoPointGreen_strict_lower_Icc`.
-- **Sharp formalized statements (`Papers/arxiv-1411.5616/TwoIterated.lean`)**:
+- **Sharp formalized statements (`Papers/arxiv_1411_5616/TwoIterated.lean`)**:
   1. **Closed square $[0, 1]^2$** (`Papers.arxiv_1411_5616.twoPointGreen_bounds_Icc` — analogous to Theorem 3.3's non-strict formulation on $[0, 1]^2$): for all $t, s \in [0, 1]$,
      $$g(t) G(s, s) \le G(t, s) \le G(s, s).$$
   2. **Open square $(0, 1)^2$** (`Papers.arxiv_1411_5616.twoPointGreen_strict_bounds_Ioo`): under the exact standing assumptions $\alpha \in (0, 1]$, $\gamma, \delta, \eta, \zeta \ge 0$, and $d > 0$, for all $t, s \in (0, 1)$,

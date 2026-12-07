@@ -50,7 +50,7 @@ first generalized generating function, under standard Lean axioms.
 
 ## Source correspondence
 
-* `higher.tex` (`arXiv:1405.1918v1`):
+* `higher.tex` (`arXiv:1405.1918v2`):
   * Generating function (Eq. (2.8), L365–368): `hasSum_wilsonPolyC_genFun_two`.
   * Generating function (Eq. (2.14), L426–430): `hasSum_wilsonPolyC_genFun_four`.
   * Theorem 2.1 (Eq. (2.7), L350–360): `hasSum_wilson_genFun_one`,

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Ryszard Deszcz, Marian
-   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v1,
+   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v2,
    https://arxiv.org/abs/1405.2181, DOI: https://doi.org/10.5486/PMD.2015.7057. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -18,7 +18,7 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 public import TauCeti.LinearAlgebra.BilinearForm.KulkarniNomizu
 
 /-!
-# Manifold Curvature Tensors and `CovForm` Bridges for `arXiv:1405.2181v1`
+# Manifold Curvature Tensors and `CovForm` Bridges for `arXiv:1405.2181v2`
 
 Bridges between `TauCeti.Manifold.CovForm`, smooth `1`-forms `SmoothForm I M ℝ 1`, and bilinear /
 quadrilinear tensor fields, together with the paper's sign conventions (`R = -R_TC`, `S = -Ric_TC`,

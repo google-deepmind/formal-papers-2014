@@ -1,7 +1,9 @@
-# On the Asymptotically Simplicity of Periodic Eigenvalues and Titchmarsh's Formula (`arXiv:1407.4994v1`)
+# On the Asymptotically Simplicity of Periodic Eigenvalues and Titchmarsh's Formula (`arXiv:1407.4994v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 This directory contains a complete Lean 4 formalization of Alp Arslan Kıraç's paper *"On the
-asymptotically simplicity of periodic eigenvalues and Titchmarsh's formula"* (`arXiv:1407.4994v1`,
+asymptotically simplicity of periodic eigenvalues and Titchmarsh's formula"* (`arXiv:1407.4994v2`,
 2014-07-18). Every theorem, lemma, corollary, and remark in the paper is proved from scratch in
 Lean 4 under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero
 `sorry` and zero external megatheorems.
@@ -11,7 +13,7 @@ Lean 4 under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.soun
 - **Title**: *On the asymptotically simplicity of periodic eigenvalues and Titchmarsh's formula*
 - **Author(s)**: Alp Arslan Kıraç
 - **Copyright**: Dedicated to the public domain under Creative Commons Public Domain Dedication and Certification.
-- **Source**: https://arxiv.org/abs/1407.4994 (`arXiv:1407.4994v1`); arXiv math.SP (2014)
+- **Source**: https://arxiv.org/abs/1407.4994 (`arXiv:1407.4994v2`); arXiv math.SP (2014)
 - **Source Paper License**: Creative Commons Public Domain Dedication and Certification (https://creativecommons.org/licenses/publicdomain/)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (see https://creativecommons.org/licenses/publicdomain/).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -56,7 +58,7 @@ lemma environments share a single counter, so the compiled numbered statements a
 **Theorem 2**, **Lemma 3**, and **Lemma 4**.
 
 Two local typographical discrepancies were identified in `main.tex`
-(`arXiv:1407.4994v1`, 2014-07-18). Both are straightforwardly repaired without affecting the
+(`arXiv:1407.4994v2`, 2014-07-18). Both are straightforwardly repaired without affecting the
 validity of Lemma 1, Theorem 2, Lemma 3, Lemma 4, or Section 4, Remark 1; for each discrepancy we
 formalize both a concrete genuine-carrier witness against the literal printed formula and the sharp
 repaired statement under standard Lean axioms.

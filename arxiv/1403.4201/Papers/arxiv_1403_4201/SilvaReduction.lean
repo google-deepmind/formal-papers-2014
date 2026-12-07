@@ -19,7 +19,7 @@ import Mathlib.Algebra.MvPolynomial.Funext
 
 This module completes Section 3 (`main.tex:323-390`) of Luís Felipe Gonçalves Fonseca, *Graded
 polynomial identities and central polynomials of matrices over an infinite integral domain*
-(`arXiv:1403.4201v1`):
+(`arXiv:1403.4201v6`):
 
 1. **Definition 3.3 (`main.tex:323-328`)**: Generic evaluations `evalGeneric`, `evalGenericMatrix`
    and universal specialization `specializationHom`, `lift_eq_map_evalGenericMatrix`,

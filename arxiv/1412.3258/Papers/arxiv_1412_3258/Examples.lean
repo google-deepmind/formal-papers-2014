@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada and Sajad Salami,
-"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
 https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -17,7 +17,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange
 
 This module formalizes all four concrete quadratic $\theta$-congruent number examples over
 `Real.ratSqrtSubfield m` (`m = 13, 5, 6`) for `θ = π / 3` (`(r, s) = (2, 1)`) and `θ = 2π / 3`
-(`(r, s) = (2, -1)`) from Section 4 of `arXiv:1412.3258v1`, connecting each example to
+(`(r, s) = (2, -1)`) from Section 4 of `arXiv:1412.3258v2`, connecting each example to
 `IsRationalCosinePair`, `IsThetaTriangle`,
 `IsThetaTriangleType1`–`IsThetaTriangleType4`,
 `IsThetaCongruentOver`, `thetaTriangleToDoublePoint`, and
@@ -56,22 +56,22 @@ This module formalizes all four concrete quadratic $\theta$-congruent number exa
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`, Section 4, lines 529–660):
-Case I & `\label{ex1}` (lines 548–599), `\label{ex2}` (lines 601–618), Case II & Example 4.3
+`main.tex` (`arXiv:1412.3258v2`, Section 4, lines 529–660):
+Case I & Example 4.1 (lines 548–599), Example 4.2 (lines 601–618), Case II & Example 4.3
 (lines 620–641), and Example 4.4 (lines 643–660).
 
 ## Formalization notes
 
-* **Curve-point slips (`arXiv:1412.3258v1`, Section 4)**: `2P₁` in `\label{ex1}` Type 1 is
+* **Curve-point slips (`arXiv:1412.3258v2`, Section 4)**: `2P₁` in Example 4.1 Type 1 is
   `(1849 / 16, -91805 / 64)` rather than `(1894 / 16, -91805 / 64)` (giving
-  `(1849 / 208, 91805√13 / 10816)` on `n = 3`); `\label{ex1}` Types 3 and 4 map to
+  `(1849 / 208, 91805√13 / 10816)` on `n = 3`); Example 4.1 Types 3 and 4 map to
   `(1600 / 9, 18040√13 / 27)` and `(24964 / 2601, 1262578√13 / 132651)`; and Example 4.3 Types 1
   and 2 map to `(47089 / 208, 9325575√13 / 10816)` and `(4693 / 4, 87837√13 / 8)`.
-* **Combined triangles and `V < W` at `θ = π / 3`**: the printed combined triples in `\label{ex2}`
+* **Combined triangles and `V < W` at `θ = π / 3`**: the printed combined triples in Example 4.2
   (`W < 0`) and Example 4.4 (`V < 0, W < 0`, plus `(ℚ, 2π / 3, 6)` for `n = 19` on line 646) are
   replaced by the exact `ψ`-evaluations of `-(Q₁ + Q₂)` and `Q₁ + Q₂`; moreover, every ordered
   `(ℚ(√5), π / 3, 11)`-triangle satisfies `W ≤ V` (`le_and_not_lt_of_isThetaTriangle_example42`),
-  refuting strict `V < W` in `\label{th3}`(1).
+  refuting strict `V < W` in Theorem 1.4(1).
 -/
 
 public section

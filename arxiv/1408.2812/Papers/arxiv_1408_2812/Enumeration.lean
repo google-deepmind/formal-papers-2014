@@ -79,7 +79,7 @@ private lemma hm1 {x y z : W} (s : ReducedWalk H x y) (r : ReducedWalk H y z) :
 private lemma hm2 {x y z : W} (s : ReducedWalk H x y) (r : ReducedWalk H x z) :
     s.mul (s.inv.mul r) = r := by rw [← ReducedWalk.mul_assoc, ReducedWalk.mul_inv]; simp
 
-/-- **Fundamental-cycle characterization (`fact:topoEquivAlgo`)**: `Q` is topologically valid iff
+/-- **Fundamental-cycle characterization (Fact 7.1)**: `Q` is topologically valid iff
 conjugacy holds on all co-tree fundamental cycles `SimpleGraph.rootedFundamentalCycle`. -/
 theorem isTopologicallyValid_iff_fundamentalCycles {T : SimpleGraph V} (hTG : T ≤ G)
     (hT : T.IsTree) (α β : toLoopHom G H) (q : V) (Q : ReducedWalk H (α q) (β q)) :

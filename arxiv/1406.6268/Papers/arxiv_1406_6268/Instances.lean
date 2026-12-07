@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Henrik Forssell, Håkon Robbestad Gylterud, David I. Spivak, "Type theoretical databases",
-arXiv:1406.6268v1 (2014-06-24), https://arxiv.org/abs/1406.6268, DOI: 10.1093/logcom/exaa009.
+arXiv:1406.6268v3 (2014-06-24), https://arxiv.org/abs/1406.6268, DOI: 10.1093/logcom/exaa009.
 Original paper copyright (c) 2014 the authors, licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical statements and
@@ -22,7 +22,7 @@ import Mathlib.Basic.Finite.Sigma
 
 Formalization of Section 2.2 (lines 246–280), Section 2.3 (lines 421–444), and Appendix
 Part 1 (Lemma 6, restating Lemma 1) of Forssell, Gylterud, and Spivak, *Type theoretical databases*
-(`arXiv:1406.6268v1`, `database-model.tex`, lines 246–280,
+(`arXiv:1406.6268v3`, `database-model.tex`, lines 246–280,
 421–444, and 1228–1235).
 
 ## Main declarations

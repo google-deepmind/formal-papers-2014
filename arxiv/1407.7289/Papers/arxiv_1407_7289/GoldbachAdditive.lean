@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: JinHua Fei, "Hardy-Littlewood Conjecture and
-   Exceptional real Zero", arXiv:1407.7289 (v1), https://arxiv.org/abs/1407.7289. Original paper
+   Exceptional real Zero", arXiv:1407.7289 (v2), https://arxiv.org/abs/1407.7289. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -23,7 +23,7 @@ Formalizes the Hardy–Littlewood Goldbach conjecture setup, the twin-prime sing
 constant `d = ∏_{p ≥ 3} (1 - (p - 1)⁻²)`, the Euler-product formula
 `m / φ(m) = ∏_{p ∣ m} p / (p - 1)`, Lemma 1 (Goldbach lower bounds along multiples `2nq` for odd
 `q` and `nm` for even `m`), and Lemma 2 (additive exponential sum orthogonality modulo `m`) from
-`arXiv:1407.7289v1` (`main.tex`).
+`arXiv:1407.7289v2` (`main.tex`).
 
 ## Main declarations
 
@@ -41,7 +41,7 @@ constant `d = ∏_{p ≥ 3} (1 - (p - 1)⁻²)`, the Euler-product formula
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.7289v1`):
+- `main.tex` (`arXiv:1407.7289v2`):
   - Lines 56–61 (`Hardy-Littlewood Conjecture`): `Nat.HardyLittlewoodGoldbachConjecture`,
     `Real.twinPrimeConstant`, `Nat.goldbachPrimePairCount`,
     `Papers.«arxiv-1407.7289».goldbachPrimePairCount_eq_double_sum_real`.

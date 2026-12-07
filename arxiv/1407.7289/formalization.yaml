@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1407.7289"
-  description: "Lean 4 formalization of \"Hardy-Littlewood Conjecture and Exceptional real Zero\" (arXiv:1407.7289v1)."
+  description: "Lean 4 formalization of \"Hardy-Littlewood Conjecture and Exceptional real Zero\" (arXiv:1407.7289v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/1407.7289"
     source_category: "arxiv"
     arxiv: "1407.7289"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     note: "Formalizes the July 2014 v1 preprint (main.tex title \"Hardy-Littlewood Conjecture and Exceptional real Zero\"); later arXiv metadata under 1407.7289 reflects a 2025 revision with a different title."
 
 classification:

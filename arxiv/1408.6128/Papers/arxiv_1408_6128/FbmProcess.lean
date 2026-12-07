@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anhui Gu, "Random Attractors of Stochastic
    Lattice Dynamical Systems Driven by Fractional Brownian Motions and its Erratum",
-   arXiv:1408.6128 (v1), https://arxiv.org/abs/1408.6128, DOI:
+   arXiv:1408.6128 (v2), https://arxiv.org/abs/1408.6128, DOI:
    https://doi.org/10.1142/S0218127413500417. Original paper copyright (c) 2014 the author(s),
    licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ This module constructs the Kolmogorov–Chentsov continuous path-space modificat
 `fbmContinuousMod` and the canonical probability law `fbmPathLaw` on `FbmPathSpace := C(ℝ, L2Z)₀`
 for the infinite-dimensional two-sided fractional Brownian motion
 `W(t) = ∑_{i ∈ ℤ} σ_i β_i^H(t) e^i` (`1 / 2 < H ≤ 1`) from Section 3 of Gu (2013/2014)
-(`arXiv:1408.6128v1`, Eqs. (5)–(6), lines 291–343).
+(`arXiv:1408.6128v2`, Eqs. (5)–(6), lines 291–343).
 
 ## Main declarations
 

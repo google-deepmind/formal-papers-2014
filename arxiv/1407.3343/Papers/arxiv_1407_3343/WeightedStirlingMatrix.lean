@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -31,7 +31,7 @@ product inverse relations, row-shift convolution (Theorem 2), recurrences (Theor
 $q$-binomial inversion pair (Eq. (19)), and generalized Carlitz shift identities (Theorem 7) for
 the two-weight generalized Stirling array $A^{\mathbf{v}, \mathbf{w}}_{n, k}$ from Section 2 of
 Roberto B. Corcino, Richell O. Celeste, and Ken Joffaniel M. Gonzales, *Generalized $q$-Stirling
-numbers and normal ordering* (`arXiv:1407.3343v1`).
+numbers and normal ordering* (`arXiv:1407.3343v7`).
 
 ## Main declarations
 
@@ -71,7 +71,7 @@ numbers and normal ordering* (`arXiv:1407.3343v1`).
 
 Formalizes Theorem 2 (Eqs. (7)--(11)), Theorem 5 (Eqs. (13)--(15)), Carlitz's inversion pair
 (Eq. (19)), and Theorem 7 (Eqs. (20)--(21)) in Section 2 of
-`main.tex` (`arXiv:1407.3343v1`).
+`main.tex` (`arXiv:1407.3343v7`).
 
 ## Formalization Notes
 

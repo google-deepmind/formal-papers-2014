@@ -1,17 +1,19 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada and Sajad Salami,
-"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
 https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
 mathematical statements and proofs translated and formalized in Lean 4; no endorsement by
 the original authors is implied. See README.md. -/
 
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import PaperLib.AlgebraicGeometry.EllipticCurve.SplitTwoDescent
 public import Papers.arxiv_1412_3258.Defs
-public import Papers.arxiv_1412_3258.TwoDivisibility
 
 import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
+import Papers.arxiv_1412_3258.TwoDivisibility
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 
 /-!
@@ -20,7 +22,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 This module develops elementary `2`-descent over `ℚ` on split cubic elliptic curves
 `splitCubic α₁ α₂ α₃ : y² = (x - α₁)(x - α₂)(x - α₃)` (`α₁ < α₂ < α₃` integers) and
 establishes `Module.finrank ℤ E_{n, θ}(ℚ) = 0` for the five rational `θ`-congruent elliptic
-curves appearing in `arXiv:1412.3258v1` (the `n = 1` counterexample over `ℚ(√3)` at `θ = 2π/3`
+curves appearing in `arXiv:1412.3258v2` (the `n = 1` counterexample over `ℚ(√3)` at `θ = 2π/3`
 together with key `θ ∈ {π/3, 2π/3, arccos(-1/8)}` rank-zero curves):
 
 1. **General finitely-generated `2`-descent criterion
@@ -58,7 +60,7 @@ together with key `θ ∈ {π/3, 2π/3, arccos(-1/8)}` rank-zero curves):
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`):
+`main.tex` (`arXiv:1412.3258v2`):
 
 * Section 1, lines 131–137 (`rank(E_{1, 2π/3}(ℚ)) = rank(E_{3, 2π/3}(ℚ)) = 0` counterexample for
   `m = 3 = sqf(2r(r - s))`): `finrank_thetaCongruentCurve_two_neg_one_one`,

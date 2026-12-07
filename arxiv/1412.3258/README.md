@@ -1,11 +1,13 @@
-# Formalization of `arXiv:1412.3258v1`: On $\theta$-Congruent Numbers on Real Quadratic Number Fields
+# Formalization of `arXiv:1412.3258v2`: On $\theta$-Congruent Numbers on Real Quadratic Number Fields
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *On $\theta$-congruent numbers on real quadratic number fields*
 - **Author(s)**: Ali S. Janfada, Sajad Salami
 - **Copyright**: Copyright © 2014 Ali S. Janfada, Sajad Salami (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1412.3258 (`arXiv:1412.3258`, pinned to `arXiv:1412.3258v1`); arXiv math.NT (2014)
+- **Source**: https://arxiv.org/abs/1412.3258 (`arXiv:1412.3258`, pinned to `arXiv:1412.3258v2`); arXiv math.NT (2014)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -14,7 +16,7 @@
 
 This directory contains a `sorry`-free Lean 4 formalization of every definition, theorem,
 proposition, remark, and worked example in Ali S. Janfada and Sajad Salami, *On
-$\theta$-congruent numbers on real quadratic number fields* (`arXiv:1412.3258v1`), placed
+$\theta$-congruent numbers on real quadratic number fields* (`arXiv:1412.3258v2`), placed
 entirely inside `namespace Papers.arxiv_1412_3258` on shared `Mathlib`, `TauCeti`, and
 `PaperLib` carriers (`Real.ratSqrtSubfield`, `PaperLib.Nat.sqfreeCore`, `WeierstrassCurve`,
 Mordell–Weil finite generation, and Nagell–Lutz).
@@ -34,7 +36,7 @@ Mordell–Weil finite generation, and Nagell–Lutz).
   `RankCriteria.lean`, and `MainTheorems.lean`) uses the allowlisted external pillar
   `PaperLib.AlgebraicGeometry.AbelianVariety.mazur_torsion` (Mazur 1977) via
   `PaperLib.AlgebraicGeometry.AbelianVariety.MazurConsequences`.
-- **Statement adjustments**: several printed claims and numerical computations in `arXiv:1412.3258v1`
+- **Statement adjustments**: several printed claims and numerical computations in `arXiv:1412.3258v2`
   require sharp hypothesis or formula adjustments (while remaining valid and proved in full in
   repaired form, with all downstream theorems formalized). See
   [Formalization Notes](#formalization-notes) below for exact `main.tex` line references,
@@ -78,14 +80,14 @@ Mordell–Weil finite generation, and Nagell–Lutz).
 ## Formalization Notes
 
 The mathematical and computational discrepancies identified during formalization of
-`arXiv:1412.3258v1` are documented below together with their sharp statement repairs and
+`arXiv:1412.3258v2` are documented below together with their sharp statement repairs and
 counterexamples in `namespace Papers.arxiv_1412_3258`. Every target-paper counterexample
 theorem below is proved strictly under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 
 ### 1. Theorem 1.1 (`main.tex:123–129, 325–345`): Rank Equivalence at `n ∈ {1, 2, 3, 6}`
 
-- **Discrepancy (`main.tex:126–127`, `arXiv:1412.3258v1`)**: The first assertion of Theorem 1.1
+- **Discrepancy (`main.tex:126–127`, `arXiv:1412.3258v2`)**: The first assertion of Theorem 1.1
   claims that for any squarefree `n > 0` with `gcd(m, n) = 1`, `mn ∉ {2, 3, 6}`, and
   `m ≠ sqf(2r(r - s))`, `n` is `(ℚ(√m), θ)`-congruent if and only if
   `rank(E_{n,θ}(ℚ(√m))) > 0`. The proof invokes Proposition 3.1 without assuming
@@ -108,7 +110,7 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
 
 ### 2. Theorem 1.4 (`main.tex:182–191, 451–527`): Strict `V < W`, `n ∈ {1, 2}` Torsion Obstruction, and Case 1 `b` Formula
 
-- **Discrepancy A (`main.tex:187`, `arXiv:1412.3258v1`)**: Statement `(1)` requires
+- **Discrepancy A (`main.tex:187`, `arXiv:1412.3258v2`)**: Statement `(1)` requires
   `0 < U ≤ V < W`. Whenever `r ≤ 2s` (`cos θ ≥ 1 / 2`), every triangle with `0 < U ≤ V`
   satisfies `W ≤ V` (`Papers.arxiv_1412_3258.IsThetaTriangle.le_of_r_le_two_mul_s` in `Defs.lean`).
   At `(r, s, n, m) = (2, 1, 11, 5)` (`θ = π / 3`), both `11` and `55` are `π / 3`-congruent over
@@ -116,7 +118,7 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
   (`Papers.arxiv_1412_3258.exists_counterexample_th3_acute_pi_div_three` in
   `MainCounterexamples.lean` and `Papers.arxiv_1412_3258.le_and_not_lt_of_isThetaTriangle_example42`
   in `Examples.lean`).
-- **Discrepancy B (`main.tex:185–190, 488`, `arXiv:1412.3258v1`)**: Even for obtuse angles
+- **Discrepancy B (`main.tex:185–190, 488`, `arXiv:1412.3258v2`)**: Even for obtuse angles
   (`s ≤ 0`) and without requiring `V < W`, the `(2) → (1)` implication fails at `n ∈ {1, 2}` when
   `n` is `θ`-congruent over `ℚ` solely via a rational `4`-torsion point (`rank E_{n,θ}(ℚ) = 0`),
   because adding a Galois anti-fixed infinite-order point `P₂` to a rational `4`-torsion point
@@ -126,7 +128,7 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
   `(ℚ(√10), θ, 1)`-triangle satisfies `W ∉ ℚ ∧ W√10 ∉ ℚ`
   (`Papers.arxiv_1412_3258.exists_counterexample_th3_obtuse_rank_zero` in
   `MainCounterexamples.lean`).
-- **Discrepancy C (`main.tex:467`, `arXiv:1412.3258v1`)**: In the Case 1 addition formula
+- **Discrepancy C (`main.tex:467`, `arXiv:1412.3258v2`)**: In the Case 1 addition formula
   `u = a + b √m`, the displayed formula for `b` includes an extraneous factor of `√m` (computing
   `b √m` instead of `b`), and nondegeneracy (`b ≠ 0`, `W₂² ≠ m W₁²`) requires strict inequalities
   `U₁ < V₁`, `U₂ < V₂` and distinct abscissas.
@@ -142,7 +144,7 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
 
 ### 3. Theorem 1.2 (`main.tex:143`) and `S ↔ T` Bijection (`main.tex:327`)
 
-- **Discrepancy (`main.tex:143, 327`, `arXiv:1412.3258v1`)**: Both the definition of `S` (line 327)
+- **Discrepancy (`main.tex:143, 327`, `arXiv:1412.3258v2`)**: Both the definition of `S` (line 327)
   and the hypothesis of Theorem 1.2 (line 143) require `V < W`, which excludes acute-angle
   triangles with `r ≤ 2s` (proved in general by
   `Papers.arxiv_1412_3258.IsThetaTriangle.le_of_r_le_two_mul_s` in `Defs.lean`, and
@@ -153,7 +155,7 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
   bijection (`Papers.arxiv_1412_3258.thetaTriangleDoublePointEquiv`) and four-type
   classification (`Papers.arxiv_1412_3258.isThetaTriangle_type_classification`) in
   `TriangleClassification.lean`.
-- **Coset abscissa lower bound (`main.tex:354`, `arXiv:1412.3258v1`)**: In the proof of
+- **Coset abscissa lower bound (`main.tex:354`, `arXiv:1412.3258v2`)**: In the proof of
   Theorem 1.2, line 354 states that translating a non-`2`-torsion point `P` by
   `E_{n,θ}[2](K)` achieves `x > [(r + s) + √(2r(r - s))] n`. Translating across `((r - s)n, 0)`
   inverts `x - (r - s)n` around `2r(r - s)n^2`, yielding the sharp lower bound
@@ -162,7 +164,7 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
 
 ### 4. Proposition 1.3 (`main.tex:153–179, 411–449`): Type 2 Pair and Dyadic Residue Table
 
-- **Discrepancy A (`main.tex:156–158, 415–417, 429–431`, `arXiv:1412.3258v1`)**: A Type 2
+- **Discrepancy A (`main.tex:156–158, 415–417, 429–431`, `arXiv:1412.3258v2`)**: A Type 2
   triangle reduces to `z² = mx² + m(r² - s²)y²`, whose squarefree coefficient pair is
   `(m, sqf(mA))` (`A = sqf(r² - s²)`) rather than `(m, A)`. Testing `(m, A)` overlooks the Hilbert
   symbol factor `(-1, m)_p`.
@@ -172,7 +174,7 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
     (`(r, s, n, m) = (2, -1, 85, 21)`, with `(m, A) = (21, 3)` and Type 2 triangle
     `(17, 20, 7√21)`) by
     `Papers.arxiv_1412_3258.exists_counterexample_prop13_type2_odd` (`LocalObstructions.lean`).
-- **Discrepancy B (`main.tex:162–165, 436–439`, `arXiv:1412.3258v1`)**: For `p = 2` and odd
+- **Discrepancy B (`main.tex:162–165, 436–439`, `arXiv:1412.3258v2`)**: For `p = 2` and odd
   `a, b`, `(2^α a, 2^β b)_2 = -1` holds at `(α, β) = (0, 1)` precisely when `(a % 8, b % 8)` lies
   in `{(3, 1), (3, 5), (5, 1), (5, 3), (5, 5), (5, 7), (7, 3), (7, 7)}` (the printed list omits
   all `(5, *)` pairs and prints `(7, 5)` for `(7, 3)`), and at `(α, β) = (1, 0)` symmetrically
@@ -188,7 +190,7 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
 
 ### 5. Theorem 2.5 (`main.tex:251`) and Theorem 2.4(2) (`main.tex:235–236`)
 
-- **Discrepancy A (`main.tex:251`, `arXiv:1412.3258v1`)**: In citing Fujiwara's `2 × 8` torsion
+- **Discrepancy A (`main.tex:251`, `arXiv:1412.3258v2`)**: In citing Fujiwara's `2 × 8` torsion
   condition for `n = 1`, `r - s = (a - b)^4` is printed in place of `r - s = (a^2 - b^2)^4`.
   - Refuted in both directions by `Papers.arxiv_1412_3258.exists_counterexample_fujiwara_eightTorsion_printed`
     (`(r, s, n, a, b) = (128, 127, 1, 2, 1)`, satisfying all printed conditions with
@@ -197,7 +199,7 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
     (`(128, 47, 1)`, realizing `ZMod 2 × ZMod 8` via Mazur's torsion theorem while failing the
     printed equation).
   - Repaired by `Papers.arxiv_1412_3258.IsFujiwaraEightTorsionParam` in `FujiwaraTorsion.lean`.
-- **Discrepancy B (`main.tex:235–236`, `arXiv:1412.3258v1`)**: Theorem 2.4(2)
+- **Discrepancy B (`main.tex:235–236`, `arXiv:1412.3258v2`)**: Theorem 2.4(2)
   relies on the standing `Squarefree n` convention from `main.tex:106` (which is needed when e.g.
   `n = 9 = 1 · 3^2`, where `rank E_{9,π/3}(ℚ) = rank E_{1,π/3}(ℚ) = 0` while `9` is
   `π / 3`-congruent via `(6, 6, 6)`). Restored explicitly in
@@ -205,13 +207,13 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
 
 ### 6. Proposition 3.1 (`main.tex:287–322`): Abscissa Formula and `T_{n,θ}(ℚ) ⊆ E[2]` Hypothesis
 
-- **Discrepancy A (`main.tex:293–294`, `arXiv:1412.3258v1`)**: Case (1) prints the `4`-torsion
+- **Discrepancy A (`main.tex:293–294`, `arXiv:1412.3258v2`)**: Case (1) prints the `4`-torsion
   abscissas as `(nh)^2 ± nd√m` instead of `(r - s)n ± nd√m = d^2 m / h^2 ± nd√m` (`2rn = (nh)^2`
   whereas `(r - s)n = d^2 m / h^2`).
   - Refuted at `(r, s, n, m) = (8, 3, 1, 5)` by
     `Papers.arxiv_1412_3258.exists_counterexample_prop31_case1_printed_xcoord`
     (`QuadraticTorsion.lean`).
-- **Discrepancy B (`main.tex:287–303, 312`, `arXiv:1412.3258v1`)**: The statement omits the
+- **Discrepancy B (`main.tex:287–303, 312`, `arXiv:1412.3258v2`)**: The statement omits the
   condition `T_{n,θ}(ℚ) ≃+ ZMod 2 × ZMod 2` assumed on line 312, which can fail when
   `n ∈ {1, 2, 3, 6}` even with `mn ∉ {2, 3, 6}` and `m ≠ sqf(2r(r - s))`.
   - Refuted at `(r, s, n, m) = (2, 1, 1, 5)` by
@@ -224,7 +226,7 @@ theorem below is proved strictly under standard Lean axioms (`propext`, `Classic
 
 ### 7. Section 4 Worked Examples (`main.tex:548–660`)
 
-The following computational and typographical slips in Section 4 (`arXiv:1412.3258v1`) are
+The following computational and typographical slips in Section 4 (`arXiv:1412.3258v2`) are
 explicitly refuted and replaced by exact curve points and triangles in `Examples.lean`:
 
 - **Example 4.1 (`main.tex:563–597`)**: `2P₁` on `E_{39,π/3}` is

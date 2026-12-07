@@ -14,10 +14,10 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Papers.arxiv_1406_6749.MatrixSplitting
-public import Papers.arxiv_1406_6749.CauchyBinetMinors
 public import Papers.arxiv_1406_6749.NSolitonLinearSystem
 
+import Papers.arxiv_1406_6749.MatrixSplitting
+import Papers.arxiv_1406_6749.CauchyBinetMinors
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
@@ -64,34 +64,34 @@ All declarations reside in `Papers.arxiv_1406_6749` and depend only on standard 
 
 ## Source correspondence
 
-- Section 4 (`\label{d13}`, lines 335–341): `oneSoliton_det_one_add_Mtilde_eq`,
+- Section 4 (Eq. (4.13), `cusp_LSW.tex:335-341`): `oneSoliton_det_one_add_Mtilde_eq`,
   `oneSoliton_det_ne_zero`, `oneSoliton_u_eq`, `oneSoliton_v_eq`.
-- Section 4 (`\label{d14}`, lines 343–350): `oneSoliton_denom_pos`, `oneSoliton_hyperbolic_eq`,
-  `contDiff_oneSoliton_u`, `contDiff_oneSoliton_v`.
-- Section 4 (`\label{d15}`, lines 446–478): `twoSolitonT`, `twoSolitonD`,
+- Section 4 (Eq. (4.14), `cusp_LSW.tex:343-350`): `oneSoliton_denom_pos`,
+  `oneSoliton_hyperbolic_eq`, `contDiff_oneSoliton_u`, `contDiff_oneSoliton_v`.
+- Section 4 (Eq. (4.26), `cusp_LSW.tex:446-478`): `twoSolitonT`, `twoSolitonD`,
   `twoSolitonOmega`, `twoSolitonOmega1`, `twoSoliton_det_one_add_Mtilde_eq`,
   `twoSoliton_det_bordered_Mtilde_sub_eq`, `twoSoliton_det_bordered_M_sub_eq`,
   `twoSoliton_hermitian_dets_eq`, `twoSoliton_u_eq`, `twoSoliton_v_eq`.
 
 ## Formalization Notes
 
-1. `\label{d7}` (`cusp_LSW.tex`, line 270): `\phi(k_j) = 1 + \sum_{n,m} \dots` is printed with
-   `+`, whereas substituting `\label{d6}` yields `-`, matching `\hat\phi = E - \hat\phi
-   (\tilde{G} - G) H` in `\label{d8}` (`erratum_d7_plus_sign_counterexample`).
-2. Line 376 (`cusp_LSW.tex`, after `\label{d19}`): `\tilde{H}` is written as `(\tilde{G} - G) H`,
-   whereas `\tilde{M} = (\tilde{G} - G) H` and `\label{d19}` requires `\tilde{H} = \tilde{G} - G`
+1. Eq. (4.7) (`cusp_LSW.tex:270`): `\phi(k_j) = 1 + \sum_{n,m} \dots` is printed with
+   `+`, whereas substituting Eq. (4.6) yields `-`, matching `\hat\phi = E - \hat\phi
+   (\tilde{G} - G) H` in Eq. (4.8) (`erratum_d7_plus_sign_counterexample`).
+2. `cusp_LSW.tex:376` (after Eq. (4.16)): `\tilde{H}` is written as `(\tilde{G} - G) H`,
+   whereas `\tilde{M} = (\tilde{G} - G) H` and Eq. (4.16) requires `\tilde{H} = \tilde{G} - G`
    (`erratum_line376_Htilde_notation_counterexample`).
-3. `\label{d21}` (line 384) and `\label{d25}` (line 413): the printed prefactors `(-2)^\nu` and
-   `(-2)^{\nu - 1}` have extra `(-1)^\nu` and `(-1)^{\nu - 1}` signs relative to the true
-   Cauchy–Binet minor products `+2^\nu` and `+2^{\nu - 1}`
+3. Eq. (4.17) (`cusp_LSW.tex:384`) and Eq. (4.21) (`cusp_LSW.tex:413`): the printed prefactors
+   `(-2)^\nu` and `(-2)^{\nu - 1}` have extra `(-1)^\nu` and `(-1)^{\nu - 1}` signs relative to
+   the true Cauchy–Binet minor products `+2^\nu` and `+2^{\nu - 1}`
    (`erratum_d21_d25_prefactor_sign_counterexample`).
-4. `\label{d27}` (lines 428–431): the printed expansion for `\tilde{\Omega}_1` repeats the
-   `\label{d25}` Cauchy product with prefactor `(-1)^{\nu - 1} 2^\nu` instead of the bordered
+4. Eq. (4.23) (`cusp_LSW.tex:428-431`): the printed expansion for `\tilde{\Omega}_1` repeats
+   the Eq. (4.21) Cauchy product with prefactor `(-1)^{\nu - 1} 2^\nu` instead of the bordered
    `(n_0, r_2, \dots, r_\nu)` minor product (`erratum_d27_printed_formula_counterexample`).
-5. Line 470 (`N = 2` formula for `\Omega_1`): prints `(\bar{k}_1 + \bar{k}_2 - k_1 - k_2)` instead
-   of `(k_1 + k_2 - \bar{k}_1 - \bar{k}_2)`
+5. `cusp_LSW.tex:470` (`N = 2` formula for `\Omega_1`): prints `(\bar{k}_1 + \bar{k}_2 - k_1 - k_2)`
+   instead of `(k_1 + k_2 - \bar{k}_1 - \bar{k}_2)`
    (`erratum_line470_twoSoliton_Omega1_sign_counterexample`).
-6. Line 495 (remark on Figure 2, `k_1 = 1.04 + 0.6\mathrm{i}, \sigma = 1, z_0 = 0,
+6. `cusp_LSW.tex:495` (remark on Figure 2, `k_1 = 1.04 + 0.6\mathrm{i}, \sigma = 1, z_0 = 0,
    \varphi_0 = 0`): claims that the one-soliton has a singularity at its peak, whereas
    `D(x, t) \ge 1 / 4 > 0` everywhere and `(u, v)` is globally smooth (`ContDiff ℝ ⊤`) on
    `ℝ × ℝ` (`erratum_line495_figure2_oneSoliton_smooth_no_singularity`).
@@ -175,7 +175,7 @@ private lemma sum_fin2_orderEmb_fin2 {M : Type*} [AddCommMonoid M]
     · apply Fin.ext; change (e 1 : ℕ) = 1; omega
   · simp
 
-/-! ### 2. Explicit one-soliton specialization ($N = 1$, `\label{d13}` and `\label{d14}`) -/
+/-! ### 2. Explicit one-soliton specialization ($N = 1$, Eqs. (4.13) and (4.14)) -/
 
 private lemma star_sub_self_eq (k₁ : ℂ) :
     starRingEnd ℂ k₁ - k₁ = -2 * Complex.I * (k₁.im : ℂ) := by
@@ -657,7 +657,7 @@ theorem contDiff_oneSoliton_v {k₁ : ℂ} (hre : k₁.re ≠ 0) (him : k₁.im 
     rw [hg_vec, hh_vec, (oneSoliton_v_eq hre him hσ (G p)).2]
   rwa [hfun]
 
-/-! ### 3. Explicit two-soliton specialization ($N = 2$, `\label{d15}` and `\label{d17}`) -/
+/-! ### 3. Explicit two-soliton specialization ($N = 2$, Eqs. (4.26) and (4.27)) -/
 
 /-- Common Cauchy denominator product `\mathcal{T}` for the two-soliton solution (`N = 2`). -/
 def twoSolitonT (k₁ k₂ : ℂ) : ℂ :=

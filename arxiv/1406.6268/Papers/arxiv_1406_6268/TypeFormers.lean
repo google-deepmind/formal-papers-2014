@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Henrik Forssell, Håkon Robbestad Gylterud, David I. Spivak, "Type theoretical databases",
-arXiv:1406.6268v1 (2014-06-24), https://arxiv.org/abs/1406.6268, DOI: 10.1093/logcom/exaa009.
+arXiv:1406.6268v3 (2014-06-24), https://arxiv.org/abs/1406.6268, DOI: 10.1093/logcom/exaa009.
 Original paper copyright (c) 2014 the authors, licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical statements and
@@ -20,7 +20,7 @@ public import Mathlib.Basic.Finite.Sum
 Formalization of the remaining relational-instance formers (`0`, `1`, `Σ`, `Id`, `+`), their
 canonical introductions, eliminators, substitution stability, congruence isomorphisms, and a
 non-vacuity sanity witness from Section 2.3 (lines 640–676) of Forssell, Gylterud, and Spivak,
-*Type theoretical databases* (`arXiv:1406.6268v1`, `database-model.tex`).
+*Type theoretical databases* (`arXiv:1406.6268v3`, `database-model.tex`).
 
 ## Main declarations
 

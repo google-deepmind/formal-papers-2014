@@ -16,7 +16,7 @@ import Mathlib.FieldTheory.Finite.Basic
 
 
 /-!
-# Section 8 (Part 3A): Lemma 8.13 and Theorem 8.14 Generators / Disproof (`arXiv:1403.4201v1`)
+# Section 8 (Part 3A): Lemma 8.13 and Theorem 8.14 Generators / Disproof (`arXiv:1403.4201v6`)
 
 Formalizes Lemma 8.13 (`main.tex:1199-1244`), the literal and optional-$z_1, z_2$ generator
 sets `(8)–(11)` of Theorem 8.14 (`main.tex:1249-1324`), the augmented-endomorphism convention

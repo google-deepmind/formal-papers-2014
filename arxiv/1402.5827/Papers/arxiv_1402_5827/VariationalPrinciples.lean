@@ -82,7 +82,7 @@ namespace Papers.arxiv_1402_5827
 
 variable {N M : ℕ}
 
-/-! ### 1. First Variation with Transpositional Defect (Proposition `LL`) -/
+/-! ### 1. First Variation with Transpositional Defect (Proposition 9) -/
 
 private theorem hasDerivAt_coord {f : ℝ → EuclideanSpace ℝ (Fin N)} {t : ℝ}
     (hf : DifferentiableAt ℝ f t) (k : Fin N) : HasDerivAt (fun s ↦ f s k) (deriv f t k) t :=
@@ -208,7 +208,7 @@ theorem actionVariation_eq_boundary_sub_integral
     intervalIntegral.integral_sub hint₁ hint₂,
     intervalIntegral.integral_eq_sub_of_hasDerivAt hFTC hint₁]
 
-/-- **Proposition `LL` (`\eqref{ttt}`).** First variation of the action functional for a virtual
+/-- **Proposition 9 (Eq. (28)).** First variation of the action functional for a virtual
 variation with vanishing endpoints and general transpositional defect. -/
 theorem actionVariation_eq_neg_integral_with_defect
     {L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ}
@@ -277,10 +277,11 @@ theorem hasDerivAt_lagrangianAction_eq_boundary_sub_eulerLagrange
     ring
   rw [hint]; ring
 
-/-! ### 2. Corollary `ll`, Lemma `Lagrange`, and Corollary `Lag` -/
+/-! ### 2. Corollary 10, Lemma 11, and Corollary 12 -/
 
-/-- **Corollary `ll`.** When the transpositional defect vanishes along `[t₀, t₁]`, the first
-variation of the action reduces to `- ∫_{t₀}^{t₁} ∑_k E_k L · δx_k dt`. -/
+/-- **Corollary 10 (Eq. (29)).** When the transpositional defect
+vanishes along `[t₀, t₁]`, the first variation of the action reduces to
+`- ∫_{t₀}^{t₁} ∑_k E_k L · δx_k dt`. -/
 theorem actionVariation_eq_neg_integral_eulerLagrange
     {L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ}
     {γ δx δv : ℝ → EuclideanSpace ℝ (Fin N)} {t₀ t₁ : ℝ}
@@ -338,8 +339,8 @@ theorem lagrange_lemma_contDiff {f : ℝ → ℝ} {t₀ t₁ : ℝ} (ht : t₀ <
     Measure.eqOn_open_of_ae_eq ((ae_restrict_iff' measurableSet_Ioo).mpr hae)
       isOpen_Ioo hf_open continuousOn_const
 
-/-- **Lemma `Lagrange`.** Fundamental lemma of the calculus of variations for continuous test
-functions vanishing at the endpoints of `[t₀, t₁]` (`t₀ < t₁`). -/
+/-- **Lemma 11.** Fundamental lemma of the calculus of variations
+for continuous test functions vanishing at the endpoints of `[t₀, t₁]` (`t₀ < t₁`). -/
 theorem lagrange_lemma {f : ℝ → ℝ} {t₀ t₁ : ℝ} (ht : t₀ < t₁)
     (hf : ContinuousOn f (Icc t₀ t₁))
     (h : ∀ ζ : ℝ → ℝ, ContinuousOn ζ (Icc t₀ t₁) → ζ t₀ = 0 → ζ t₁ = 0 →
@@ -371,7 +372,7 @@ theorem lagrange_lemma_vec {f : ℝ → Fin N → ℝ} {t₀ t₁ : ℝ} (ht : t
     ∀ t ∈ Icc t₀ t₁, ∀ k : Fin N, f t k = 0 :=
   lagrange_lemma_vec_contDiff ht hf fun ζ hζ h0 h1 ↦ h ζ hζ.continuous.continuousOn h0 h1
 
-/-- **Corollary `Lag` (`\eqref{Lag}`).** Hamilton's variational principle for `C²` zero-endpoint
+/-- **Corollary 12 (Eq. (30)).** Hamilton's variational principle for `C²` zero-endpoint
 variations with `δv = d(δx)/dt` is equivalent to the Euler--Lagrange equations on `[t₀, t₁]`. -/
 theorem hamiltonPrinciple_iff_eulerLagrange
     {L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ}
@@ -434,7 +435,7 @@ theorem isActionStationary_two_iff_actionVariation_eq_zero
   rw [isActionStationary_iff_eulerLagrange_Icc ht le_rfl (by simp) hγ hL,
     hamiltonPrinciple_iff_eulerLagrange ht hγ hL]
 
-/-! ### 3. D'Alembert--Lagrange Principle and Lagrange Multipliers (Proposition `35`) -/
+/-! ### 3. D'Alembert--Lagrange Principle and Lagrange Multipliers (Proposition 13) -/
 
 /-- The `M × N` constraint velocity Jacobian `(W_c)_{α j} = ∂L_α/∂v_j` of `M` constraints. -/
 noncomputable def constraintVelocityJacobian
@@ -489,7 +490,7 @@ theorem forall_orth_iff_exists_linearComb (W : Matrix (Fin M) (Fin N) ℝ) (e : 
   rw [← hS_iff, ← Submodule.orthogonal_orthogonal S]
   simp only [Submodule.mem_orthogonal, hmem_orth, hinner_e]
 
-/-- **Proposition `35` (pointwise).** At any time `t`, the d'Alembert--Lagrange condition holds
+/-- **Proposition 13 (pointwise).** At any time `t`, the d'Alembert--Lagrange condition holds
 for all Chetaev virtual displacements if and only if `E_j L₀` is a linear combination of the
 constraint velocity gradients `∂L_α/∂v_j` with multipliers `μ_α`. -/
 theorem dAlembertLagrange_iff_multipliers_at
@@ -505,9 +506,9 @@ theorem dAlembertLagrange_iff_multipliers_at
     forall_orth_iff_exists_linearComb (constraintVelocityJacobian Lc t (γ t) (deriv γ t))
       (eulerLagrangeVec L₀ γ t)
 
-/-- **Proposition `35` (curve version).** An admissible curve `γ` satisfies the
+/-- **Proposition 13 (curve version).** An admissible curve `γ` satisfies the
 d'Alembert--Lagrange principle on `s` if and only if it satisfies the Lagrange equations with
-multipliers `\eqref{35}` on `s`. -/
+multipliers (Eq. (33)) on `s`. -/
 theorem dAlembertLagrange_iff_lagrangeEquations_with_multipliers
     (L₀ : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (Lc : Fin M → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
@@ -547,7 +548,7 @@ theorem det_mul_transpose_ne_zero_of_rank_eq
   obtain ⟨v, hv0, hv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
   exact hv0 (hinj (by rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, hv, Matrix.mulVec_zero]))
 
-/-- **Proposition `35` (uniqueness and continuity under full row rank).** Along a `C²` curve `γ`
+/-- **Proposition 13 (uniqueness and continuity under full row rank).** Along a `C²` curve `γ`
 where `L₀`, `L_α` are `C²` and the constraint velocity Jacobian `W_c` has full row rank `M`, the
 d'Alembert--Lagrange principle yields unique Lagrange multipliers `μ : ℝ → Fin M → ℝ` that are
 continuous on `s`. -/
@@ -610,7 +611,7 @@ theorem exists_unique_continuousOn_multipliers_of_dAlembertLagrange
   · obtain ⟨ν, hν⟩ := (dAlembertLagrange_iff_multipliers_at L₀ Lc γ t).mp (hdAL t ht)
     rwa [← huniq ht ν hν]
 
-/-! ### 4. Admissible Variations, Proposition `QP`, and Corollary `main11` -/
+/-! ### 4. Admissible Variations, Proposition 14, and Corollary 15 -/
 
 /-- First-order admissibility: if a one-parameter family `(x*, v*)` stays on the constraint
 surface `L(t, x*(ε, t), v*(ε, t)) = 0` near `ε = 0`, then `δL(t) = 0`. -/
@@ -634,7 +635,7 @@ theorem lagrangianVariation_eq_zero_of_admissible_variation
     fderiv_pos_eq_sum_posPartial, fderiv_vel_eq_sum_velPartial,
     ← Finset.sum_add_distrib, lagrangianVariation_def]
 
-/-- **Proposition `QP` (`\eqref{Nat1}`, single constraint).** If the first variation `δL(t) = 0`
+/-- **Proposition 14 (Eq. (34), single constraint).** If the first variation `δL(t) = 0`
 and the Chetaev relation `∑_k (∂L/∂v_k) δx_k = 0` holds in a neighborhood of `t`, then
 `∑_k (∂L/∂v_k)(δv_k - d(δx_k)/dt) = ∑_k (E_k L) δx_k`. -/
 theorem admissibleVariation_transpositional_eq_eulerLagrange
@@ -657,7 +658,7 @@ theorem admissibleVariation_transpositional_eq_eulerLagrange
   rw [Finset.sum_sub_distrib, sub_eq_zero] at hsum
   exact hsum.symm
 
-/-- **Proposition `QP` (`\eqref{Nat1}`, constraint family).** Family version for `M` constraints
+/-- **Proposition 14 (Eq. (34), constraint family).** Family version for `M` constraints
 satisfying `δL_α(t) = 0` and the Chetaev conditions on a neighborhood of `t`. -/
 theorem admissibleVariation_transpositional_eq_eulerLagrange_family
     {Lc : Fin M → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ}
@@ -673,7 +674,7 @@ theorem admissibleVariation_transpositional_eq_eulerLagrange_family
   admissibleVariation_transpositional_eq_eulerLagrange hγ (hLc α) hδx (hvar α)
     (hchet.mono fun _ hs ↦ hs α)
 
-/-- **Equation `\eqref{ff1}`.** Combining Eq. `\eqref{Nat1}` with the linear transpositional
+/-- **Eq. (36).** Combining Eq. (34) with the linear transpositional
 relation `δv - d(δx)/dt = A δx` yields `∑_m δx_m · D_m L = 0`. -/
 theorem sum_modifiedEulerLagrange_eq_zero_of_transpositionalRel
     {A : ℝ → Matrix (Fin N) (Fin N) ℝ}
@@ -700,8 +701,8 @@ theorem sum_modifiedEulerLagrange_eq_zero_of_transpositionalRel
   rw [← Finset.sum_sub_distrib] at hzero
   simpa only [← mul_sub, modifiedEulerLagrange_def] using hzero
 
-/-- **Corollary `main11` (`\eqref{Val}`).** For holonomic (integrable) constraints
-`L_α = dG_α/dt`, Eq. `\eqref{Nat1}` holds if and only if
+/-- **Corollary 15 (Eq. (37)).** For holonomic (integrable) constraints
+`L_α = dG_α/dt`, Eq. (34) holds if and only if
 `∑_k (∂L_α/∂v_k)(δv_k - d(δx_k)/dt) = 0`. -/
 theorem holonomic_admissible_iff_velPartial_defect_eq_zero
     {Lc : Fin M → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ}
@@ -775,9 +776,10 @@ theorem hamiltonSuslov_integral_eq
     intervalIntegral.integral_congr fun t _ ↦ Finset.sum_congr rfl fun k _ ↦ mul_comm _ _]
   ring
 
-/-- **Hamilton--Suslov Proposition (`\eqref{Su11}`).** For constrained (or unconstrained, `M = 0`)
-Lagrangian systems, the d'Alembert--Lagrange principle for `C²` zero-endpoint Chetaev virtual
-displacements is equivalent to the Hamilton--Suslov variational principle `\eqref{Su11}`. -/
+/-- **Proposition 16 (Hamilton--Suslov principle, Eq. (2), `main.tex:1346--1354`).** For
+constrained (or unconstrained, `M = 0`) Lagrangian systems, the d'Alembert--Lagrange principle for
+`C²` zero-endpoint Chetaev virtual displacements is equivalent to the Hamilton--Suslov variational
+principle (Eq. (2)). -/
 theorem dAlembertLagrange_iff_hamiltonSuslov
     {L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ}
     {Lc : Fin M → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ}

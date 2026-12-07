@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: JinHua Fei, "Hardy-Littlewood Conjecture and
-   Exceptional real Zero", arXiv:1407.7289 (v1), https://arxiv.org/abs/1407.7289. Original paper
+   Exceptional real Zero", arXiv:1407.7289 (v2), https://arxiv.org/abs/1407.7289. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -26,7 +26,7 @@ import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
 
 Synthesizes the First Part lower bound (`SecondMomentLower`) and Second Part Landau–Page upper
 bound (`SecondMomentUpper`) to prove the main theorem and closing extended-moduli remark of
-`arXiv:1407.7289v1` (`main.tex`), together with concrete
+`arXiv:1407.7289v2` (`main.tex`), together with concrete
 intended-domain non-vacuity witnesses on composite and extended moduli.
 
 ## Main declarations
@@ -56,7 +56,7 @@ intended-domain non-vacuity witnesses on composite and extended moduli.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.7289v1`):
+- `main.tex` (`arXiv:1407.7289v2`):
   - Lines 67–69 (`Theorem`): `Papers.«arxiv-1407.7289».theorem_exceptionalZero_bound`,
     `Papers.«arxiv-1407.7289».theorem_exceptionalZero_bound_odd_general`.
   - Lines 238–251 (`PROOF OF THEOREM`, synthesis of first and second parts):

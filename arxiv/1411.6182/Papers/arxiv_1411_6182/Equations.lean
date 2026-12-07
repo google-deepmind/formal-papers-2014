@@ -768,9 +768,22 @@ def spectrumCurve (κ : ℝ) (ν : Sign) (n : ℕ) : Set (ℝ × ℝ) :=
   {p | 0 < p.1 ∧ ∃ u : ContDiffIcc 2 0 1 ℝ,
     IsNodalCurvatureSol κ ν n p.1 u ∧ p.2 = ‖u.derivMap 0‖}
 
+theorem spectrumCurve_def (κ : ℝ) (ν : Sign) (n : ℕ) :
+    spectrumCurve κ ν n =
+      {p | 0 < p.1 ∧ ∃ u : ContDiffIcc 2 0 1 ℝ,
+        IsNodalCurvatureSol κ ν n p.1 u ∧ p.2 = ‖u.derivMap 0‖} := by rfl
+
+theorem mem_spectrumCurve_iff (κ : ℝ) (ν : Sign) (n : ℕ) (p : ℝ × ℝ) :
+    p ∈ spectrumCurve κ ν n ↔
+      0 < p.1 ∧ ∃ u : ContDiffIcc 2 0 1 ℝ,
+        IsNodalCurvatureSol κ ν n p.1 u ∧ p.2 = ‖u.derivMap 0‖ := by rfl
+
 /-- The first positive symmetric solution curve $\mathcal{S}_1 = \mathfrak{S}^+_1$. -/
 def spectrumCurvePos (κ : ℝ) : Set (ℝ × ℝ) :=
   spectrumCurve κ .pos 1
+
+theorem spectrumCurvePos_def (κ : ℝ) :
+    spectrumCurvePos κ = spectrumCurve κ .pos 1 := by rfl
 
 /-- Minkowski quadrature time map $J(\lambda, \xi)$ from `(5.6)` (`main.tex:714`). -/
 noncomputable def quadratureJ (κ lam ξ : ℝ) : ℝ :=
@@ -795,6 +808,18 @@ def naiveNodalSet (ν : Sign) (n : ℕ) : Set C1Zero :=
       u.1 ⟨x, Set.Ioo_subset_Icc_self hx⟩ = 0}).ncard = n - 1 ∧
     (∃ δ > 0, ∀ x ∈ Set.Ioo (0 : ℝ) δ,
       ∀ hx : x ∈ Set.Icc (0 : ℝ) 1, 0 < ν.toReal * u.1 ⟨x, hx⟩)}
+
+theorem mem_naiveNodalSet_iff {ν : Sign} {n : ℕ} {u : C1Zero} :
+    u ∈ naiveNodalSet ν n ↔
+      0 < n ∧
+        (∀ x ∈ Set.Ioo (0 : ℝ) 1, ∀ hx : x ∈ Set.Icc (0 : ℝ) 1,
+          u.1 ⟨x, hx⟩ = 0 → u.1.derivMap 1 ⟨x, hx⟩ ≠ 0) ∧
+        ({x : ℝ | ∃ hx : x ∈ Set.Ioo (0 : ℝ) 1,
+          u.1 ⟨x, Set.Ioo_subset_Icc_self hx⟩ = 0}).Finite ∧
+        ({x : ℝ | ∃ hx : x ∈ Set.Ioo (0 : ℝ) 1,
+          u.1 ⟨x, Set.Ioo_subset_Icc_self hx⟩ = 0}).ncard = n - 1 ∧
+        (∃ δ > 0, ∀ x ∈ Set.Ioo (0 : ℝ) δ,
+          ∀ hx : x ∈ Set.Icc (0 : ℝ) 1, 0 < ν.toReal * u.1 ⟨x, hx⟩) := by rfl
 
 /-- Without requiring simple zeros at the endpoints `0` and `1`, `naiveNodalSet .pos 1` is NOT
 open in `C1Zero` (`main.tex:188-190` vs `main.tex:271`), as witnessed by `u(x) = x(1 - x)^2`. -/

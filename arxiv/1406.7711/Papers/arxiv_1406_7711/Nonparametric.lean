@@ -38,7 +38,7 @@ import TauCeti.MeasureTheory.Measure.ProductKernel
 
 This module formalizes Subsection 3.1.1 and the i.i.d. plug-in theory of Subsection 3.1.2
 (`main.tex` L363–511) of Henryk Zähle, *"A definition of qualitative robustness for general point
-estimators, and examples"* (`arXiv:1406.7711v1`):
+estimators, and examples"* (`arXiv:1406.7711v3`):
 
 1. **Empirical probability measures, product laws, and plug-in estimators**:
    `empProbMeasureFin`, `empProbMeasure`, `empiricalProbSet`, `plugInEstFin`, `plugInEst`, and
@@ -75,7 +75,7 @@ The strongly mixing plug-in theory of Subsection 3.1.2 (Theorem 3.6) is formaliz
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`):
+From `main.tex` (`arXiv:1406.7711v3`):
 - Eq. (11) (L367–373): `empProbMeasureFin`, `empProbMeasure`,
   `empiricalProbSet`, `plugInEstFin`, `plugInEst`, `infinitePiProba`.
 - Eq. (12) and Definition 3.1 (L384–401):

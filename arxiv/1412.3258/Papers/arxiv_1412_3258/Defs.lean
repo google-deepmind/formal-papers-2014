@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada and Sajad Salami,
-"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
 https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ public import Mathlib.NumberTheory.NumberField.Basic
 
 This module develops the foundational algebraic and geometric objects for studying
 $\theta$-congruent numbers over real quadratic number fields $\mathbb{K} = \mathbb{Q}(\sqrt{m})$
-(`arXiv:1412.3258v1`):
+(`arXiv:1412.3258v2`):
 
 1. **Real quadratic field infrastructure (`Real.ratSqrtSubfield`)**: canonical square-root
    generator `ratSqrtGen`, bundled `ℚ`-algebra Galois conjugation `ratSqrtConjAlgEquiv`,
@@ -68,15 +68,15 @@ $\theta$-congruent numbers over real quadratic number fields $\mathbb{K} = \math
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`):
+`main.tex` (`arXiv:1412.3258v2`):
 
-- Section 1 (`\label{Intro}`, lines 99–121): `ratSqrtGen`, `ratSqrtConjAlgEquiv`,
+- Section 1 (Introduction, lines 99–121): `ratSqrtGen`, `ratSqrtConjAlgEquiv`,
   `IsRationalCosinePair`, `IsThetaTriangle`,
   `IsThetaCongruentOver`, `thetaCongruentCurve`.
-- Section 1 (`\label{th2}`, lines 139–151): `IsThetaTriangleType1`,
+- Section 1 (Theorem 1.2, lines 139–151): `IsThetaTriangleType1`,
   `IsThetaTriangleType2`, `IsThetaTriangleType3`,
   `IsThetaTriangleType4`.
-- Section 2 (`\label{rem1}`, lines 272–278): base-change and scaling infrastructure for
+- Section 2 (Remark 2.6, lines 272–278): base-change and scaling infrastructure for
   $E_{n,\theta}$ and $(\mathbb{K}, \theta, n)$-triangles.
 
 ## Formalization notes

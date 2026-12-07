@@ -38,7 +38,7 @@ board $J'_{n,\alpha,c}$ and $J'_{n,\alpha}$.
 
 ## Source correspondence
 
-- `arXiv:1410.0742v1`, `main.tex` Section 3 (Lemma 3, Lemma 4, Eqs. (2)-(3), `L196-222`), under
+- `arXiv:1410.0742v4`, `main.tex` Section 3 (Lemma 3, Lemma 4, Eqs. (2)-(3), `L196-222`), under
   standard Lean axioms.
 -/
 

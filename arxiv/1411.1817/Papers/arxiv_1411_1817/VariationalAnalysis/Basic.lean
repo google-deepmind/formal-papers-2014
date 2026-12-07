@@ -47,7 +47,7 @@ Lean axioms.
   and equivalence $V \cong L^2(\Omega)$ for square-integrable degree kernels.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -117,7 +117,7 @@ theorem mem_nonlocalEnergySubmodule_iff {Ω Ω_I : Set X} {μ : Measure X} {α :
         ((p.fst : X × X → ℝ) =ᵐ[(μ.restrict (Ω ∪ Ω_I)).prod (μ.restrict (Ω ∪ Ω_I))]
           fun z ↦ u z.1) ∧
         ((p.snd : X × X → H) =ᵐ[(μ.restrict (Ω ∪ Ω_I)).prod (μ.restrict (Ω ∪ Ω_I))]
-          fun z ↦ nonlocalGrad α u z.1 z.2) := Iff.rfl
+          fun z ↦ nonlocalGrad α u z.1 z.2) := by rfl
 
 /-- The nonlocal energy Hilbert space `V` on `Ω` with interaction domain `Ω_I`. -/
 abbrev NonlocalEnergySpace (Ω Ω_I : Set X) (μ : Measure X) (α : X → X → H) : Type _ :=
@@ -798,6 +798,126 @@ theorem nonlocalEnergySpaceFromLpFun_snd_ae {Ω Ω_I : Set X} {μ : Measure X} {
     (memLp_nonlocalGrad_of_degree_bound hS_lt hα_meas hdeg1 hdeg2
       (memLp_indicator_restrict_union hΩ u))
 
+private lemma norm_nonlocalEnergySpaceFromLpFun_le {Ω Ω_I : Set X} {μ : Measure X}
+    {α : X → X → H} (hdisj : Disjoint Ω Ω_I) (hΩ : MeasurableSet Ω) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    (hα_meas : AEStronglyMeasurable (Function.uncurry α)
+      ((μ.restrict (Ω ∪ Ω_I)).prod (μ.restrict (Ω ∪ Ω_I))))
+    {C : ℝ} (hC : 0 ≤ C)
+    (hdeg1 : ∀ᵐ x ∂μ.restrict (Ω ∪ Ω_I),
+      ∫⁻ y in Ω ∪ Ω_I, ‖α x y‖ₑ ^ (2 : ℝ) ∂μ ≤ ENNReal.ofReal C)
+    (hdeg2 : ∀ᵐ y ∂μ.restrict (Ω ∪ Ω_I),
+      ∫⁻ x in Ω ∪ Ω_I, ‖α x y‖ₑ ^ (2 : ℝ) ∂μ ≤ ENNReal.ofReal C)
+    (u : Lp ℝ 2 (μ.restrict Ω)) :
+    ‖nonlocalEnergySpaceFromLpFun hdisj hΩ hS_lt hα_meas hdeg1 hdeg2 u‖ ≤
+      Real.sqrt (μ.real (Ω ∪ Ω_I) + 4 * C) * ‖u‖ := by
+  set S := Ω ∪ Ω_I
+  set ν := μ.restrict S
+  set ν2 := ν.prod ν
+  have : IsFiniteMeasure ν := isFiniteMeasure_restrict_of_lt_top hS_lt
+  let u_ext := Ω.indicator (u : X → ℝ)
+  have hu_mem := memLp_indicator_restrict_union (Ω_I := Ω_I) hΩ u
+  have hgrad_mem := memLp_nonlocalGrad_of_degree_bound hS_lt hα_meas hdeg1 hdeg2 hu_mem
+  let p := nonlocalEnergySpaceFromLpFun hdisj hΩ hS_lt hα_meas hdeg1 hdeg2 u
+  have h2 : (2 : ℝ≥0∞) ≠ 0 := two_ne_zero
+  have h2top : (2 : ℝ≥0∞) ≠ ∞ := ENNReal.ofNat_ne_top
+  have hu_enorm_eq : ∫⁻ x, ‖u_ext x‖ₑ ^ (2 : ℝ) ∂ν = ‖u‖ₑ ^ (2 : ℝ) := by
+    have hind : (fun x : X ↦ ‖u_ext x‖ₑ ^ (2 : ℝ)) =
+        Ω.indicator (fun x : X ↦ ‖u x‖ₑ ^ (2 : ℝ)) := by
+      ext x
+      by_cases hx : x ∈ Ω <;> simp [u_ext, hx]
+    rw [hind, lintegral_indicator hΩ, Lp.eNorm_def,
+      eLpNorm_eq_lintegral_rpow_eNorm_toReal h2 h2top (Lp.aestronglyMeasurable u),
+      ENNReal.toReal_ofNat, ← ENNReal.rpow_mul, one_div_mul_cancel (by norm_num),
+      ENNReal.rpow_one]
+    have hinter : Ω ∩ S = Ω := inter_eq_self_of_subset_left subset_union_left
+    rw [Measure.restrict_restrict hΩ, hinter]
+  have hp_fst_enorm : ‖p.1.fst‖ₑ ^ (2 : ℝ) = ENNReal.ofReal (μ.real S) * ‖u‖ₑ ^ (2 : ℝ) := by
+    rw [Lp.eNorm_def,
+      eLpNorm_congr_ae (nonlocalEnergySpaceFromLpFun_fst_ae hdisj hΩ hS_lt hα_meas hdeg1
+        hdeg2 u),
+      eLpNorm_eq_lintegral_rpow_eNorm_toReal h2 h2top
+        (memLp_comp_fst_of_memLp hS_lt hu_mem).aestronglyMeasurable,
+      ENNReal.toReal_ofNat, ← ENNReal.rpow_mul, one_div_mul_cancel (by norm_num),
+      ENNReal.rpow_one, lintegral_enorm_sq_comp_fst hS_lt hu_mem.aestronglyMeasurable,
+      hu_enorm_eq, Measure.real_def, ENNReal.ofReal_toReal hS_lt.ne]
+  have hp_snd_enorm : ‖p.1.snd‖ₑ ^ (2 : ℝ) ≤ 4 * ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ) := by
+    rw [Lp.eNorm_def,
+      eLpNorm_congr_ae (nonlocalEnergySpaceFromLpFun_snd_ae hdisj hΩ hS_lt hα_meas hdeg1
+        hdeg2 u),
+      eLpNorm_eq_lintegral_rpow_eNorm_toReal h2 h2top hgrad_mem.aestronglyMeasurable,
+      ENNReal.toReal_ofNat, ← ENNReal.rpow_mul, one_div_mul_cancel (by norm_num),
+      ENNReal.rpow_one]
+    have hm1 : AEMeasurable (fun z : X × X ↦ ‖u_ext z.1‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ))
+        ν2 :=
+      ((hu_mem.aestronglyMeasurable.comp_quasiMeasurePreserving
+        (Measure.quasiMeasurePreserving_fst (μ := ν) (ν := ν))).eNorm.pow_const 2).mul
+        (hα_meas.eNorm.pow_const 2)
+    have hm2 : AEMeasurable (fun z : X × X ↦ ‖u_ext z.2‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ))
+        ν2 :=
+      ((hu_mem.aestronglyMeasurable.comp_quasiMeasurePreserving
+        (Measure.quasiMeasurePreserving_snd (μ := ν) (ν := ν))).eNorm.pow_const 2).mul
+        (hα_meas.eNorm.pow_const 2)
+    have hI1 : ∫⁻ z : X × X, ‖u_ext z.1‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ) ∂ν2 ≤
+        ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ) := by
+      rw [lintegral_prod _ hm1, ← hu_enorm_eq]
+      calc ∫⁻ x, ∫⁻ y, ‖u_ext x‖ₑ ^ (2 : ℝ) * ‖α x y‖ₑ ^ (2 : ℝ) ∂ν ∂ν
+          ≤ ∫⁻ x, ‖u_ext x‖ₑ ^ (2 : ℝ) * ENNReal.ofReal C ∂ν := by
+            refine lintegral_mono_ae ?_
+            filter_upwards [hdeg1] with x hx
+            rw [lintegral_const_mul' _ _
+              (ENNReal.rpow_ne_top_of_nonneg (by norm_num) eNorm_lt_top.ne)]
+            gcongr
+        _ = ENNReal.ofReal C * ∫⁻ x, ‖u_ext x‖ₑ ^ (2 : ℝ) ∂ν := by
+            rw [lintegral_mul_const'' _
+              (hu_mem.aestronglyMeasurable.eNorm.pow_const 2), mul_comm]
+    have hI2 : ∫⁻ z : X × X, ‖u_ext z.2‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ) ∂ν2 ≤
+        ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ) := by
+      rw [lintegral_prod_symm _ hm2, ← hu_enorm_eq]
+      calc ∫⁻ y, ∫⁻ x, ‖u_ext y‖ₑ ^ (2 : ℝ) * ‖α x y‖ₑ ^ (2 : ℝ) ∂ν ∂ν
+          ≤ ∫⁻ y, ‖u_ext y‖ₑ ^ (2 : ℝ) * ENNReal.ofReal C ∂ν := by
+            refine lintegral_mono_ae ?_
+            filter_upwards [hdeg2] with y hy
+            rw [lintegral_const_mul' _ _
+              (ENNReal.rpow_ne_top_of_nonneg (by norm_num) eNorm_lt_top.ne)]
+            gcongr
+        _ = ENNReal.ofReal C * ∫⁻ y, ‖u_ext y‖ₑ ^ (2 : ℝ) ∂ν := by
+            rw [lintegral_mul_const'' _
+              (hu_mem.aestronglyMeasurable.eNorm.pow_const 2), mul_comm]
+    calc ∫⁻ z : X × X, ‖nonlocalGrad α u_ext z.1 z.2‖ₑ ^ (2 : ℝ) ∂ν2
+        ≤ ∫⁻ z : X × X, ((2 : ℝ≥0∞) * (‖u_ext z.1‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ)) +
+            (2 : ℝ≥0∞) * (‖u_ext z.2‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ))) ∂ν2 := by
+          refine lintegral_mono fun z ↦ (enorm_nonlocalGrad_sq_le u_ext z.1 z.2).trans_eq ?_
+          ring
+      _ = (2 : ℝ≥0∞) * (∫⁻ z : X × X, ‖u_ext z.1‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ) ∂ν2) +
+            (2 : ℝ≥0∞) *
+              (∫⁻ z : X × X, ‖u_ext z.2‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ) ∂ν2) := by
+          rw [lintegral_add_left' (hm1.const_mul 2), lintegral_const_mul'' _ hm1,
+            lintegral_const_mul'' _ hm2]
+      _ ≤ (2 : ℝ≥0∞) * (ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ)) +
+            (2 : ℝ≥0∞) * (ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ)) := by gcongr
+      _ = 4 * ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ) := by ring
+  have hfst_real : ‖p.1.fst‖ ^ 2 = μ.real S * ‖u‖ ^ 2 := by
+    have h := congrArg ENNReal.toReal hp_fst_enorm
+    simp only [← ENNReal.toReal_rpow, ENNReal.toReal_mul, ← ofReal_norm,
+      ENNReal.toReal_ofReal (norm_nonneg _), Measure.real_def,
+      ENNReal.toReal_ofReal ENNReal.toReal_nonneg, Real.rpow_two] at h
+    exact h
+  have hsnd_real : ‖p.1.snd‖ ^ 2 ≤ 4 * C * ‖u‖ ^ 2 := by
+    have hfin : 4 * ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ) ≠ ⊤ :=
+      ENNReal.mul_ne_top (ENNReal.mul_ne_top (by norm_num) ENNReal.ofReal_ne_top)
+        (ENNReal.rpow_ne_top_of_nonneg (by norm_num) eNorm_lt_top.ne)
+    have h := ENNReal.toReal_mono hfin hp_snd_enorm
+    simp only [← ENNReal.toReal_rpow, ENNReal.toReal_mul, ENNReal.toReal_ofNat,
+      ENNReal.toReal_ofReal hC, ← ofReal_norm, ENNReal.toReal_ofReal (norm_nonneg _),
+      Real.rpow_two] at h
+    exact h
+  have hp_sq : ‖p‖ ^ 2 ≤ (Real.sqrt (μ.real S + 4 * C) * ‖u‖) ^ 2 := by
+    change ‖(p : NonlocalEnergyAmbient Ω Ω_I μ H)‖ ^ 2 ≤ _
+    rw [WithLp.prod_norm_sq_eq_of_L2, hfst_real, mul_pow,
+      Real.sq_sqrt (by positivity)]
+    linarith
+  exact (sq_le_sq₀ (norm_nonneg p) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg u))).mp hp_sq
+
 /-- Continuous linear embedding `Lp ℝ 2 (μ.restrict Ω) →L[ℝ] NonlocalEnergySpace Ω Ω_I μ α`
 extending by zero outside `Ω` under bounded $L^2$-degree of `α`. -/
 def nonlocalEnergySpaceFromLpOmega {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
@@ -911,114 +1031,7 @@ def nonlocalEnergySpaceFromLpOmega {Ω Ω_I : Set X} {μ : Measure X} {α : X �
             simp only [Pi.smul_apply, smul_eq_mul]
           exact hsnd_cu.trans hsm_ae }
     (Real.sqrt (μ.real (Ω ∪ Ω_I) + 4 * C))
-    (fun u ↦ by
-      set S := Ω ∪ Ω_I
-      set ν := μ.restrict S
-      set ν2 := ν.prod ν
-      have : IsFiniteMeasure ν := isFiniteMeasure_restrict_of_lt_top hS_lt
-      let u_ext := Ω.indicator (u : X → ℝ)
-      have hu_mem := memLp_indicator_restrict_union (Ω_I := Ω_I) hΩ u
-      have hgrad_mem := memLp_nonlocalGrad_of_degree_bound hS_lt hα_meas hdeg1 hdeg2 hu_mem
-      let p := nonlocalEnergySpaceFromLpFun hdisj hΩ hS_lt hα_meas hdeg1 hdeg2 u
-      have h2 : (2 : ℝ≥0∞) ≠ 0 := two_ne_zero
-      have h2top : (2 : ℝ≥0∞) ≠ ∞ := ENNReal.ofNat_ne_top
-      have hu_enorm_eq : ∫⁻ x, ‖u_ext x‖ₑ ^ (2 : ℝ) ∂ν = ‖u‖ₑ ^ (2 : ℝ) := by
-        have hind : (fun x : X ↦ ‖u_ext x‖ₑ ^ (2 : ℝ)) =
-            Ω.indicator (fun x : X ↦ ‖u x‖ₑ ^ (2 : ℝ)) := by
-          ext x
-          by_cases hx : x ∈ Ω <;> simp [u_ext, hx]
-        rw [hind, lintegral_indicator hΩ, Lp.eNorm_def,
-          eLpNorm_eq_lintegral_rpow_eNorm_toReal h2 h2top (Lp.aestronglyMeasurable u),
-          ENNReal.toReal_ofNat, ← ENNReal.rpow_mul, one_div_mul_cancel (by norm_num),
-          ENNReal.rpow_one]
-        have hinter : Ω ∩ S = Ω := inter_eq_self_of_subset_left subset_union_left
-        rw [Measure.restrict_restrict hΩ, hinter]
-      have hp_fst_enorm : ‖p.1.fst‖ₑ ^ (2 : ℝ) = ENNReal.ofReal (μ.real S) * ‖u‖ₑ ^ (2 : ℝ) := by
-        rw [Lp.eNorm_def,
-          eLpNorm_congr_ae (nonlocalEnergySpaceFromLpFun_fst_ae hdisj hΩ hS_lt hα_meas hdeg1
-            hdeg2 u),
-          eLpNorm_eq_lintegral_rpow_eNorm_toReal h2 h2top
-            (memLp_comp_fst_of_memLp hS_lt hu_mem).aestronglyMeasurable,
-          ENNReal.toReal_ofNat, ← ENNReal.rpow_mul, one_div_mul_cancel (by norm_num),
-          ENNReal.rpow_one, lintegral_enorm_sq_comp_fst hS_lt hu_mem.aestronglyMeasurable,
-          hu_enorm_eq, Measure.real_def, ENNReal.ofReal_toReal hS_lt.ne]
-      have hp_snd_enorm : ‖p.1.snd‖ₑ ^ (2 : ℝ) ≤ 4 * ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ) := by
-        rw [Lp.eNorm_def,
-          eLpNorm_congr_ae (nonlocalEnergySpaceFromLpFun_snd_ae hdisj hΩ hS_lt hα_meas hdeg1
-            hdeg2 u),
-          eLpNorm_eq_lintegral_rpow_eNorm_toReal h2 h2top hgrad_mem.aestronglyMeasurable,
-          ENNReal.toReal_ofNat, ← ENNReal.rpow_mul, one_div_mul_cancel (by norm_num),
-          ENNReal.rpow_one]
-        have hm1 : AEMeasurable (fun z : X × X ↦ ‖u_ext z.1‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ))
-            ν2 :=
-          ((hu_mem.aestronglyMeasurable.comp_quasiMeasurePreserving
-            (Measure.quasiMeasurePreserving_fst (μ := ν) (ν := ν))).eNorm.pow_const 2).mul
-            (hα_meas.eNorm.pow_const 2)
-        have hm2 : AEMeasurable (fun z : X × X ↦ ‖u_ext z.2‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ))
-            ν2 :=
-          ((hu_mem.aestronglyMeasurable.comp_quasiMeasurePreserving
-            (Measure.quasiMeasurePreserving_snd (μ := ν) (ν := ν))).eNorm.pow_const 2).mul
-            (hα_meas.eNorm.pow_const 2)
-        have hI1 : ∫⁻ z : X × X, ‖u_ext z.1‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ) ∂ν2 ≤
-            ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ) := by
-          rw [lintegral_prod _ hm1, ← hu_enorm_eq]
-          calc ∫⁻ x, ∫⁻ y, ‖u_ext x‖ₑ ^ (2 : ℝ) * ‖α x y‖ₑ ^ (2 : ℝ) ∂ν ∂ν
-              ≤ ∫⁻ x, ‖u_ext x‖ₑ ^ (2 : ℝ) * ENNReal.ofReal C ∂ν := by
-                refine lintegral_mono_ae ?_
-                filter_upwards [hdeg1] with x hx
-                rw [lintegral_const_mul' _ _
-                  (ENNReal.rpow_ne_top_of_nonneg (by norm_num) eNorm_lt_top.ne)]
-                gcongr
-            _ = ENNReal.ofReal C * ∫⁻ x, ‖u_ext x‖ₑ ^ (2 : ℝ) ∂ν := by
-                rw [lintegral_mul_const'' _
-                  (hu_mem.aestronglyMeasurable.eNorm.pow_const 2), mul_comm]
-        have hI2 : ∫⁻ z : X × X, ‖u_ext z.2‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ) ∂ν2 ≤
-            ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ) := by
-          rw [lintegral_prod_symm _ hm2, ← hu_enorm_eq]
-          calc ∫⁻ y, ∫⁻ x, ‖u_ext y‖ₑ ^ (2 : ℝ) * ‖α x y‖ₑ ^ (2 : ℝ) ∂ν ∂ν
-              ≤ ∫⁻ y, ‖u_ext y‖ₑ ^ (2 : ℝ) * ENNReal.ofReal C ∂ν := by
-                refine lintegral_mono_ae ?_
-                filter_upwards [hdeg2] with y hy
-                rw [lintegral_const_mul' _ _
-                  (ENNReal.rpow_ne_top_of_nonneg (by norm_num) eNorm_lt_top.ne)]
-                gcongr
-            _ = ENNReal.ofReal C * ∫⁻ y, ‖u_ext y‖ₑ ^ (2 : ℝ) ∂ν := by
-                rw [lintegral_mul_const'' _
-                  (hu_mem.aestronglyMeasurable.eNorm.pow_const 2), mul_comm]
-        calc ∫⁻ z : X × X, ‖nonlocalGrad α u_ext z.1 z.2‖ₑ ^ (2 : ℝ) ∂ν2
-            ≤ ∫⁻ z : X × X, ((2 : ℝ≥0∞) * (‖u_ext z.1‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ)) +
-                (2 : ℝ≥0∞) * (‖u_ext z.2‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ))) ∂ν2 := by
-              refine lintegral_mono fun z ↦ (enorm_nonlocalGrad_sq_le u_ext z.1 z.2).trans_eq ?_
-              ring
-          _ = (2 : ℝ≥0∞) * (∫⁻ z : X × X, ‖u_ext z.1‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ) ∂ν2) +
-                (2 : ℝ≥0∞) *
-                  (∫⁻ z : X × X, ‖u_ext z.2‖ₑ ^ (2 : ℝ) * ‖α z.1 z.2‖ₑ ^ (2 : ℝ) ∂ν2) := by
-              rw [lintegral_add_left' (hm1.const_mul 2), lintegral_const_mul'' _ hm1,
-                lintegral_const_mul'' _ hm2]
-          _ ≤ (2 : ℝ≥0∞) * (ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ)) +
-                (2 : ℝ≥0∞) * (ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ)) := by gcongr
-          _ = 4 * ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ) := by ring
-      have hfst_real : ‖p.1.fst‖ ^ 2 = μ.real S * ‖u‖ ^ 2 := by
-        have h := congrArg ENNReal.toReal hp_fst_enorm
-        simp only [← ENNReal.toReal_rpow, ENNReal.toReal_mul, ← ofReal_norm,
-          ENNReal.toReal_ofReal (norm_nonneg _), Measure.real_def,
-          ENNReal.toReal_ofReal ENNReal.toReal_nonneg, Real.rpow_two] at h
-        exact h
-      have hsnd_real : ‖p.1.snd‖ ^ 2 ≤ 4 * C * ‖u‖ ^ 2 := by
-        have hfin : 4 * ENNReal.ofReal C * ‖u‖ₑ ^ (2 : ℝ) ≠ ⊤ :=
-          ENNReal.mul_ne_top (ENNReal.mul_ne_top (by norm_num) ENNReal.ofReal_ne_top)
-            (ENNReal.rpow_ne_top_of_nonneg (by norm_num) eNorm_lt_top.ne)
-        have h := ENNReal.toReal_mono hfin hp_snd_enorm
-        simp only [← ENNReal.toReal_rpow, ENNReal.toReal_mul, ENNReal.toReal_ofNat,
-          ENNReal.toReal_ofReal hC, ← ofReal_norm, ENNReal.toReal_ofReal (norm_nonneg _),
-          Real.rpow_two] at h
-        exact h
-      have hp_sq : ‖p‖ ^ 2 ≤ (Real.sqrt (μ.real S + 4 * C) * ‖u‖) ^ 2 := by
-        change ‖(p : NonlocalEnergyAmbient Ω Ω_I μ H)‖ ^ 2 ≤ _
-        rw [WithLp.prod_norm_sq_eq_of_L2, hfst_real, mul_pow,
-          Real.sq_sqrt (by positivity)]
-        linarith
-      exact (sq_le_sq₀ (norm_nonneg p) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg u))).mp hp_sq)
+    (norm_nonlocalEnergySpaceFromLpFun_le hdisj hΩ hS_lt hα_meas hC hdeg1 hdeg2)
 
 /-- First component a.e. equality for `nonlocalEnergySpaceFromLpOmega`. -/
 theorem nonlocalEnergySpaceFromLpOmega_fst_ae {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
@@ -1159,6 +1172,21 @@ def nonlocalEnergySpaceEquivLp {Ω Ω_I : Set X} {μ : Measure X} {α : X → X 
     continuous_toFun := toF.continuous
     continuous_invFun := invF.continuous }
 
+/-- Forward map of `nonlocalEnergySpaceEquivLp` is `nonlocalEnergySpaceToLpOmega`. -/
+theorem nonlocalEnergySpaceEquivLp_apply {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
+    (hdisj : Disjoint Ω Ω_I) (hΩ : MeasurableSet Ω) (hS_pos : 0 < μ (Ω ∪ Ω_I))
+    (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    (hα_meas : AEStronglyMeasurable (Function.uncurry α)
+      ((μ.restrict (Ω ∪ Ω_I)).prod (μ.restrict (Ω ∪ Ω_I))))
+    {C : ℝ} (hC : 0 ≤ C)
+    (hdeg1 : ∀ᵐ x ∂μ.restrict (Ω ∪ Ω_I),
+      ∫⁻ y in Ω ∪ Ω_I, ‖α x y‖ₑ ^ (2 : ℝ) ∂μ ≤ ENNReal.ofReal C)
+    (hdeg2 : ∀ᵐ y ∂μ.restrict (Ω ∪ Ω_I),
+      ∫⁻ x in Ω ∪ Ω_I, ‖α x y‖ₑ ^ (2 : ℝ) ∂μ ≤ ENNReal.ofReal C)
+    (p : NonlocalEnergySpace Ω Ω_I μ α) :
+    nonlocalEnergySpaceEquivLp hdisj hΩ hS_pos hS_lt hα_meas hC hdeg1 hdeg2 p =
+      nonlocalEnergySpaceToLpOmega hS_pos hS_lt p := by rfl
+
 /-- Antisymmetric-kernel specialization of `nonlocalEnergySpaceEquivLp` requiring only the single
 degree bound `∫_S ‖α(x, y)‖² dμ(y) ≤ C`. -/
 def nonlocalEnergySpaceEquivLpOfIsAntisymKernel {Ω Ω_I : Set X} {μ : Measure X}
@@ -1212,6 +1240,19 @@ def nonlocalEnergySpaceEquivLpOfBound {Ω Ω_I : Set X} {μ : Measure X} {α : X
       ENNReal.ofReal_toReal hS_lt.ne]
   exact nonlocalEnergySpaceEquivLp hdisj hΩ hS_pos hS_lt hα_meas
     (mul_nonneg (sq_nonneg M) ENNReal.toReal_nonneg) hbound hbound2
+
+/-- Forward map of `nonlocalEnergySpaceEquivLpOfBound` is `nonlocalEnergySpaceToLpOmega`. -/
+theorem nonlocalEnergySpaceEquivLpOfBound_apply {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
+    (hdisj : Disjoint Ω Ω_I) (hΩ : MeasurableSet Ω) (hS_pos : 0 < μ (Ω ∪ Ω_I))
+    (hS_lt : μ (Ω ∪ Ω_I) < ⊤) (hS_meas : MeasurableSet (Ω ∪ Ω_I))
+    (hα_meas : AEStronglyMeasurable (Function.uncurry α)
+      ((μ.restrict (Ω ∪ Ω_I)).prod (μ.restrict (Ω ∪ Ω_I))))
+    {M : ℝ} (hM : 0 ≤ M) (hα_bdd : ∀ x ∈ Ω ∪ Ω_I, ∀ y ∈ Ω ∪ Ω_I, ‖α x y‖ ≤ M)
+    (p : NonlocalEnergySpace Ω Ω_I μ α) :
+    nonlocalEnergySpaceEquivLpOfBound hdisj hΩ hS_pos hS_lt hS_meas hα_meas hM hα_bdd p =
+      nonlocalEnergySpaceToLpOmega hS_pos hS_lt p := by
+  unfold nonlocalEnergySpaceEquivLpOfBound
+  exact nonlocalEnergySpaceEquivLp_apply hdisj hΩ hS_pos hS_lt hα_meas _ _ _ p
 
 end SpaceIdentifications
 

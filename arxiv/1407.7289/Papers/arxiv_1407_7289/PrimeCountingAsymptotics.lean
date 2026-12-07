@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: JinHua Fei, "Hardy-Littlewood Conjecture and
-   Exceptional real Zero", arXiv:1407.7289 (v1), https://arxiv.org/abs/1407.7289. Original paper
+   Exceptional real Zero", arXiv:1407.7289 (v2), https://arxiv.org/abs/1407.7289. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -22,7 +22,7 @@ import PaperLib.NumberTheory.Sieve.LandauPageProgression
 /-!
 # Landau–Page Prime Counting in Arithmetic Progressions and Logarithmic Integrals
 
-Formalizes Lemma 3 of `arXiv:1407.7289v1` (`main.tex`), comprising:
+Formalizes Lemma 3 of `arXiv:1407.7289v2` (`main.tex`), comprising:
 1. the Landau–Page asymptotic for `Nat.primeCountingMod x q a` in arithmetic progressions
    `(a, q) = 1` up to `q ≤ exp(c₁ √(log x))`, isolating the secondary term
    `-χ(a) / φ(q) * ∫_2^x u^{β - 1} / log u du` from a possible exceptional real zero `β`;
@@ -46,7 +46,7 @@ Formalizes Lemma 3 of `arXiv:1407.7289v1` (`main.tex`), comprising:
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.7289v1`):
+- `main.tex` (`arXiv:1407.7289v2`):
   - Lines 118–134 (`Lemma 3`): `Papers.«arxiv-1407.7289».lemma3_landauPage_primeCountingMod`,
     `Papers.«arxiv-1407.7289».lemma3_logIntegral_asymp`,
     `Papers.«arxiv-1407.7289».lemma3_logIntegralPow_asymp`.

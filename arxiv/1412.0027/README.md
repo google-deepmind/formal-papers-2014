@@ -1,8 +1,10 @@
-# Formalization of arXiv:1412.0027v2 — *Une note sur l'article de S. Takahashi*
+# Formalization of arXiv:1412.0027v3 — *Une note sur l'article de S. Takahashi*
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-Source: Tran Duc-Anh, *Une note sur l'article de S. Takahashi* (`arXiv:1412.0027v2`, submitted `2014-11-28`, revised `2015-09-03`, staged LaTeX source `main.tex`).
+Source: Tran Duc-Anh, *Une note sur l'article de S. Takahashi* (`arXiv:1412.0027v3`, submitted `2014-11-28`, revised `2015-09-03`, staged LaTeX source `main.tex`).
 
 Three literal statement discrepancies in `main.tex` are documented below, each backed by a compiling Lean 4 counterexample on genuine `Complex`, `Matrix`, and `TauCeti.modelSpace` carriers satisfying every standing assumption of the paper, together with the corresponding repaired declarations.
 
@@ -53,7 +55,7 @@ Three literal statement discrepancies in `main.tex` are documented below, each b
 
 - **Title**: *Une note sur l'article de S. Takahashi*
 - **Author**: Tran Duc-Anh (Department of Mathematics, Hanoi National University of Education)
-- **Source**: [arXiv:1412.0027v2](https://arxiv.org/abs/1412.0027v2) (math.CV, submitted `2014-11-28`, revised `2015-09-03`; staged LaTeX source in `main.tex`)
+- **Source**: [arXiv:1412.0027v3](https://arxiv.org/abs/1412.0027v3) (math.CV, submitted `2014-11-28`, revised `2015-09-03`; staged LaTeX source in `main.tex`)
 - **Copyright Status**: Public domain dedication under CC0 1.0 (no explicit copyright notice appears in `main.tex`).
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication ([https://creativecommons.org/publicdomain/zero/1.0/](https://creativecommons.org/publicdomain/zero/1.0/), legal code at [https://creativecommons.org/publicdomain/zero/1.0/legalcode](https://creativecommons.org/publicdomain/zero/1.0/legalcode)).
 - **Disclaimer of Warranties**: The source preprint is provided as-is without warranties of any kind (see Section 4(b) of CC0 1.0).

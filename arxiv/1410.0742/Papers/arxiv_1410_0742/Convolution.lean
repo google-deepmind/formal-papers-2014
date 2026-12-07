@@ -33,7 +33,7 @@ generalized Stirling numbers $S_{s,q}[n,k]$.
 
 ## Source correspondence
 
-- `arXiv:1410.0742v1`, `main.tex` Section 3 (Theorems 5-7, Eqs. (4), (7), (10)-(11), `L228-277`),
+- `arXiv:1410.0742v4`, `main.tex` Section 3 (Theorems 5-7, Eqs. (4), (7), (10)-(11), `L228-277`),
   under standard Lean axioms.
 -/
 

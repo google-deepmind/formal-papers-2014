@@ -18,7 +18,7 @@ public import PaperLib.Combinatorics.Enumerative.QBinomialPartition
 # Médicis-Leroux $q$-Binomial Partition Identities
 
 Formalizes the two rectangular-partition expansions of $q$-binomial coefficients stated in
-`arXiv:1410.0742v1`, Section 3 (`main.tex:188-190`), via `QAnalogue.rectBox`.
+`arXiv:1410.0742v4`, Section 3 (`main.tex:188-190`), via `QAnalogue.rectBox`.
 
 ## Main declarations
 
@@ -28,7 +28,7 @@ Formalizes the two rectangular-partition expansions of $q$-binomial coefficients
 
 ## Source correspondence
 
-- `arXiv:1410.0742v1`, `main.tex` Section 3 (`L188-190`), citing Médicis and Leroux (1995),
+- `arXiv:1410.0742v4`, `main.tex` Section 3 (`L188-190`), citing Médicis and Leroux (1995),
   under standard Lean axioms.
 -/
 

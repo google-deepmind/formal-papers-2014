@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alp Arslan Kıraç, "On the asymptotically
-   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v1),
+   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v2),
    https://arxiv.org/abs/1407.4994. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -19,7 +19,7 @@ import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
 /-!
-# Zero-Potential Single-Sum Bounds (`arXiv:1407.4994v1`)
+# Zero-Potential Single-Sum Bounds (`arXiv:1407.4994v2`)
 
 This module proves summability and `O(ρ(|N|) / |N|)` decay bounds for the zero-potential single
 perturbation sums (Eq. (3.9) and Eq. (3.12)), together with shared summation and
@@ -37,7 +37,7 @@ integration-by-parts helpers used for double-sum remainders.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.4994v1`): Section 3, equations
+- `main.tex` (`arXiv:1407.4994v2`): Section 3, equations
   Eq. (3.9) and Eq. (3.12).
 -/
 

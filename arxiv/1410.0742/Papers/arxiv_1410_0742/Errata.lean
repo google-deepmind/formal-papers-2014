@@ -20,7 +20,7 @@ import Mathlib.Tactic.NormNum
 # Discrepancy Counterexamples and Joint Non-Vacuity Witness
 
 Provides explicit standard-Lean-axioms counterexamples for all nine source discrepancy groups in
-`arXiv:1410.0742v1` (`main.tex`), together with a joint intended-domain non-vacuity witness.
+`arXiv:1410.0742v4` (`main.tex`), together with a joint intended-domain non-vacuity witness.
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ Provides explicit standard-Lean-axioms counterexamples for all nine source discr
 
 ## Source correspondence
 
-- `arXiv:1410.0742v1`, `main.tex:196, 291, 316, 333, 337-340, 344, 349-350, 354, 358, 366, 370,
+- `arXiv:1410.0742v4`, `main.tex:196, 291, 316, 333, 337-340, 344, 349-350, 354, 358, 366, 370,
   389, 397, 401, 407`, under standard Lean axioms.
 -/
 

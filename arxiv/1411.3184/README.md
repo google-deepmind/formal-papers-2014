@@ -1,5 +1,7 @@
 # Linear Elliptic System with Nonlinear Boundary Conditions without Landesman–Lazer Conditions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization of ALzaki Fadlallah, *Linear elliptic system with
 nonlinear boundary conditions without Landesman-Lazer conditions* (`arXiv:1411.3184v1`, 2014),
 proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero

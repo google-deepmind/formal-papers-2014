@@ -37,7 +37,7 @@ generating functions of Baeder–Cohl–Volkmer (`arXiv:1405.1918`).
 
 ## Source correspondence
 
-* `higher.tex` (`arXiv:1405.1918v1`), Section 6 (L1215–1312):
+* `higher.tex` (`arXiv:1405.1918v2`), Section 6 (L1215–1312):
   Wilson orthogonality `(9.1.2)` and $L^2$ prerequisites for Corollaries 6.1 and 6.2.
 -/
 

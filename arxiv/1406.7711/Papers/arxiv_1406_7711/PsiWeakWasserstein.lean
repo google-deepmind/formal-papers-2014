@@ -29,7 +29,7 @@ import TauCeti.Probability.Quantile
 This module establishes the shared definitions and metrization bridge for the Average Value at
 Risk collective premium example of Subsection 3.1.3 (Example 3.9 and Lemma 3.10,
 `main.tex` L608–650) of Henryk Zähle, *"A definition of qualitative robustness for general point
-estimators, and examples"* (`arXiv:1406.7711v1`):
+estimators, and examples"* (`arXiv:1406.7711v3`):
 
 1. **Definitions and basic identities**:
    `avarFunctional`, `mem_psiProbSet_psiPow_one_iff`,
@@ -52,7 +52,7 @@ estimators, and examples"* (`arXiv:1406.7711v1`):
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`):
+From `main.tex` (`arXiv:1406.7711v3`):
 - Example 3.9 and Eq. (19) (L614–632): `avarFunctional`,
   `convPowerProba`, `avarCollectiveFunctional`, `avarCollectiveEst`,
   `avarFunctional_eq_cdf_integral`.

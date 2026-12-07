@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Ryszard Deszcz, Marian
-   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v1,
+   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v2,
    https://arxiv.org/abs/1405.2181, DOI: https://doi.org/10.5486/PMD.2015.7057. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,10 +19,10 @@ public import Papers.arxiv_1405_2181.Example55Identities
 import Papers.arxiv_1405_2181.WeakSymmetry
 
 /-!
-# Counterexamples for Section 2 and Examples 5.2 / 5.4 / 5.5 Discrepancies (`arXiv:1405.2181v1`)
+# Counterexamples for Section 2 and Examples 5.2 / 5.4 / 5.5 Discrepancies (`arXiv:1405.2181v2`)
 
 Formalizes genuine manifold counterexamples under standard Lean axioms for printed coefficient
-and sign discrepancies in Section 2 and Section 5 of `arXiv:1405.2181v1`
+and sign discrepancies in Section 2 and Section 5 of `arXiv:1405.2181v2`
 (`main.tex`):
 
 1. `note148_projective_printed_counterexample` (`main.tex:148`): printed projective factor

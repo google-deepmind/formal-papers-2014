@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada, Sajad Salami, "On
-   $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+   $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
    https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -25,10 +25,10 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLut
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 
 /-!
-# Counterexamples to Theorem 1.4 (`\label{th3}`) Under Standard Lean Axioms
+# Counterexamples to Theorem 1.4 Under Standard Lean Axioms
 
 This module formalizes standard-Lean-axiom refutations of the literal `(2) → (1)` implication in
-Theorem 1.4 (`\label{th3}`) of `arXiv:1412.3258v1` in both the acute-angle (`θ ≤ π / 3`) and
+Theorem 1.4 of `arXiv:1412.3258v2` in both the acute-angle (`θ ≤ π / 3`) and
 obtuse-angle rank-`0` `4`-torsion (`n = 1`) regimes:
 
 1. `exists_counterexample_th3_acute_pi_div_three`: at `(r, s, n, m) = (2, 1, 11, 5)` (`θ = π / 3`),
@@ -46,12 +46,12 @@ obtuse-angle rank-`0` `4`-torsion (`n = 1`) regimes:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`):
-* Section 1 & Section 3, `\label{th3}` (lines 182–191, 451–527).
+`main.tex` (`arXiv:1412.3258v2`):
+* Section 1 & Section 3, Theorem 1.4 (lines 182–191, 451–527).
 
 ## Formalization notes
 
-* **Literal Theorem 1.4 (`\label{th3}`, lines 182–191) `(2) → (1)` obstruction**:
+* **Literal Theorem 1.4 (lines 182–191) `(2) → (1)` obstruction**:
   when `r ≤ 2s` (e.g., `(r, s, n, m) = (2, 1, 11, 5)`), every ordered triangle satisfies `W ≤ V`
   (`exists_counterexample_th3_acute_pi_div_three`); even for `s ≤ 0`, `(8, -1, 1, 10)` has `1` and
   `10` `θ`-congruent over `ℚ` while `E_{1,θ}(ℚ)` has rank `0` and torsion of order `4` blocking
@@ -70,7 +70,7 @@ open WeierstrassCurve
 
 open WeierstrassCurve.Affine
 
-/-! ### Theorem 1.4 (`\label{th3}`) counterexamples under standard Lean axioms -/
+/-! ### Theorem 1.4 counterexamples under standard Lean axioms -/
 
 section Theorem1_4Counterexamples
 

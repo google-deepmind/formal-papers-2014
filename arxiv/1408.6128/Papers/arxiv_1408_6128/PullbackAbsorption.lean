@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anhui Gu, "Random Attractors of Stochastic
    Lattice Dynamical Systems Driven by Fractional Brownian Motions and its Erratum",
-   arXiv:1408.6128 (v1), https://arxiv.org/abs/1408.6128, DOI:
+   arXiv:1408.6128 (v2), https://arxiv.org/abs/1408.6128, DOI:
    https://doi.org/10.1142/S0218127413500417. Original paper copyright (c) 2014 the author(s),
    licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Pullback Absorption for Stochastic Lattice Dynamical Systems (`Section 4`, Part I)
 
-This module formalizes the first part of Section 4 of Gu (2013/2014) (`arXiv:1408.6128v1`,
+This module formalizes the first part of Section 4 of Gu (2013/2014) (`arXiv:1408.6128v2`,
 `fBm_RA12.tex`, lines 535–540 and 583–686):
 
 1. Restriction of the canonical fractional Brownian motion metric dynamical system and generated

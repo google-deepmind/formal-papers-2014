@@ -39,7 +39,7 @@ the complex-parameter Wilson polynomials `wilsonPolyC`, under standard Lean axio
 
 ## Source correspondence
 
-* `higher.tex` (`arXiv:1405.1918v1`):
+* `higher.tex` (`arXiv:1405.1918v2`):
   * Section 2 (L305): parameter symmetry of $W_n(x^2; a, b, c, d)$ (`wilsonPolyC_swap_ab`,
     `wilsonPolyC_swap_bc`, `wilsonPolyC_swap_cd`, `wilsonPolyC_of_multiset_eq`).
   * Eq. (2.1) (L313–318), Eq. (2.10) (L380–383): `wilsonConnCoeff`,

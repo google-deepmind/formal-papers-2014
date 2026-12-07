@@ -44,10 +44,10 @@ $\mathcal{B}$-symmetry.
 
 ## Source correspondence
 
-- `\label{c13}`, `\label{c14}`: `isCoupledLSWSolutionOn_solitonField`,
+- Eqs. (3.11), (3.12): `isCoupledLSWSolutionOn_solitonField`,
   `solitonPsi_mul_metricMatrix_mul_conjTranspose`,
   `solitonPsi_conjTranspose_mul_metricMatrix_mul`.
-- `\label{a1}`, `\label{d9}`–`\label{d17}`: `isLongShortWaveSolutionOn_soliton`,
+- Eqs. (1.1), (4.9)–(4.27): `isLongShortWaveSolutionOn_soliton`,
   `oneSoliton_isLongShortWaveSolution`, `twoSoliton_isLongShortWaveSolutionOn`.
 
 ## Formalization Notes
@@ -275,7 +275,7 @@ theorem isLongShortWaveSolutionOn_soliton {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) 
   simpa only [solitonFieldU_def, solitonFieldV_def, hh_phase] using
     (isCoupledLSWSolutionOn_iff_isLongShortWaveSolutionOn hσ (lswSolitonRegularLocus σ k ξ)
       (solitonFieldU k l ξ η) (fun x t ↦ (solitonFieldV k l ξ η x t).re)).mp hcongr
-/-- Global one-soliton solution (`N = 1`, `\label{d13}`–`\label{d14}`) for `k₁.re ≠ 0`,
+/-- Global one-soliton solution (`N = 1`, Eqs. (4.13)–(4.14)) for `k₁.re ≠ 0`,
 `k₁.im ≠ 0`, and `σ = ±1`, stated for both `(solitonU, (solitonV).re)` and the closed-form
 rational formulas. -/
 theorem oneSoliton_isLongShortWaveSolution {k₁ : ℂ} (hre : k₁.re ≠ 0) (him : k₁.im ≠ 0)
@@ -312,8 +312,8 @@ theorem oneSoliton_isLongShortWaveSolution {k₁ : ℂ} (hre : k₁.re ≠ 0) (h
     (isLongShortWaveSolution_iff _ _ _).mpr (isLongShortWaveSolutionOn_congr isOpen_univ
       (fun x t _ ↦ by rw [hh_eq, hg_eq]; exact oneSoliton_u_eq hre him hσ _)
       (fun x t _ ↦ by rw [hh_eq, hg_eq]; exact (oneSoliton_v_eq hre him hσ _).2) hsol_on)⟩
-/-- Explicit two-soliton solution (`N = 2`, `\label{d15}`–`\label{d17}`) on `{p | twoSolitonD
-p ≠ 0}`, stated for both `(solitonU, (solitonV).re)` and the closed-form rational formulas. -/
+/-- Explicit two-soliton solution (`N = 2`, Eqs. (4.26)–(4.27)) on `{p | twoSolitonD p ≠ 0}`,
+stated for both `(solitonU, (solitonV).re)` and the closed-form rational formulas. -/
 theorem twoSoliton_isLongShortWaveSolutionOn {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     {k₁ k₂ : ℂ} (ξ₁ ξ₂ : ℂ)
     (hsub : ∀ i j : Fin 2,

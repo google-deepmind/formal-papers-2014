@@ -66,7 +66,7 @@ reconfiguration via homotopy* (`arXiv:1408.2812v2`, `homoReconf.tex`):
   - Lines 87–91, 178–180 ($\Hom_1(G, H)$, $H$-Recoloring, Shortest $H$-Recoloring, uniform in $H$)
   - Lines 182–188 (recoloring steps and unique neighbor color $h$)
   - Lines 258–280 (Section 3: vertex walk $S(v)$, `IsRealizable`, mapped walks $\alpha(W)$)
-  - Lines 381–387 (Definition 4.2, `\label{def:topoValidDef}`, `IsTopologicallyValid`)
+  - Lines 381–387 (Definition 4.2, `IsTopologicallyValid`)
   - Lines 435–438, 486–487 (Section 5: `IsFrozenVertex`, `IsTightClosedWalk`, `TightDartStep`)
 -/
 

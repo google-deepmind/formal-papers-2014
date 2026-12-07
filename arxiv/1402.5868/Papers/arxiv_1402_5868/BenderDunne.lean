@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos R. Handy, Daniel Vrinceanu, Rahul
    Gupta, "A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the
-   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v2 (17 Feb 2014),
+   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v1 (17 Feb 2014),
    https://arxiv.org/abs/1402.5868, DOI: https://doi.org/10.1088/1751-8113/47/29/295203.
    Original paper copyright (c) 2014 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -48,10 +48,10 @@ potential.
 
 ## Source correspondence
 
-Section 7, Eqs. (78)--(84) (analogous to Sections 4.1--5.1, Eqs. (41)--(63)) of `arXiv:1402.5868v2`.
+Section 7, Eqs. (78)--(84) (analogous to Sections 4.1--5.1, Eqs. (41)--(63)) of `arXiv:1402.5868v1`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Polynomial Set
 open scoped Topology
@@ -67,6 +67,7 @@ private lemma bd_deriv_eqOn_open {U : Set ℝ} (hU : IsOpen U) {f g : ℝ → �
 
 /-- Recursive energy-polynomial multiplier `Λ_ρ(E)` expressing `ν(ρ) = Λ_ρ(E) * ν(0)` for
 `0 ≤ ρ ≤ n₀` under the QES constraint `4 * n₀ + 2 * γ + m + 3 = 0`. -/
+@[expose]
 noncomputable def bdLambda (γ : ℝ) (n₀ : ℕ) : ℕ → ℝ[X]
   | 0 => 1
   | ρ + 1 =>
@@ -103,6 +104,7 @@ theorem bdLambda_def (γ : ℝ) (n₀ : ℕ) (ρ : ℕ) :
   | succ k => exact bdLambda_succ γ n₀ k
 
 /-- The Bender–Dunne QES energy polynomial `P_{n₀}(E)` of degree `n₀ + 1`. -/
+@[expose]
 noncomputable def bdEnergyPoly (γ : ℝ) (n₀ : ℕ) : ℝ[X] :=
   X * bdLambda γ n₀ n₀ +
     C ((n₀ : ℝ) * (4 * (n₀ : ℝ) - 2 + 4 * γ)) * bdLambda γ n₀ (n₀ - 1)
@@ -770,6 +772,7 @@ theorem bdEnergyPoly_distinct_roots {γ : ℝ} (hγ : -1 / 2 < γ) (n₀ : ℕ) 
 
 /-- First tail-moment multiplier sequence `bdTailPolyA γ n₀ k` expressing the `ν (n₀ + 1)`
 component of `ν (n₀ + 1 + k)` for `k : ℕ`. -/
+@[expose]
 noncomputable def bdTailPolyA (γ : ℝ) (n₀ : ℕ) : ℕ → ℝ[X]
   | 0 => 1
   | 1 => C (1 / 4 : ℝ) * X
@@ -822,6 +825,7 @@ theorem bdTailPolyA_def (γ : ℝ) (n₀ k : ℕ) :
 
 /-- Second tail-moment multiplier sequence `bdTailPolyB γ n₀ k` expressing the `ν 0`
 component of `ν (n₀ + 1 + k)` for `k : ℕ`. -/
+@[expose]
 noncomputable def bdTailPolyB (γ : ℝ) (n₀ : ℕ) : ℕ → ℝ[X]
   | 0 => 0
   | 1 =>
@@ -878,6 +882,7 @@ theorem bdTailPolyB_def (γ : ℝ) (n₀ k : ℕ) :
 /-- Two-column polynomial moment-reduction matrix `bdMomentPolyMatrix γ n₀ i ℓ` expressing
 every moment `ν i` as `bdMomentPolyMatrix γ n₀ i 0 * ν 0 + bdMomentPolyMatrix γ n₀ i 1 * ν (n₀ + 1)`
 under `4 * n₀ + 2 * γ + m + 3 = 0`. -/
+@[expose]
 noncomputable def bdMomentPolyMatrix (γ : ℝ) (n₀ i : ℕ) (ℓ : Fin 2) : ℝ[X] :=
   if i ≤ n₀ then
     if ℓ.1 = 0 then bdLambda γ n₀ i else 0
@@ -905,6 +910,7 @@ theorem bdMomentPolyMatrix_apply (γ : ℝ) (n₀ i : ℕ) (ℓ : Fin 2) :
 
 /-- Coefficient `bdOrthonormalCoeff s j i` of `ξ ^ i` in the `j`-th orthonormal polynomial for
 the reduced Bender–Dunne weight `bdWeight s` on `(0, ∞)`. -/
+@[expose]
 noncomputable def bdOrthonormalCoeff (s : ℝ) (j i : ℕ) : ℝ :=
   (orthonormalPoly
     (gramSchmidtMonicPoly (Set.Ioi (0 : ℝ)) (bdWeight s))

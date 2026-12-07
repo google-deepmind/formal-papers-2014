@@ -32,6 +32,8 @@ All declarations reuse the canonical symmetric-group carriers `Equiv.Perm (Fin n
 
 ## Main declarations
 
+* `isAscentAt_and_isWeakExcedanceAt_iff`: characterization of ascents and weak excedances in
+  `Equiv.Perm (Fin n)` (Definition 1.1).
 * `weakExcFinset`: the finset $W_{n,k}$ of permutations of `Fin n` with `k` weak excedances, with
   recurrence `card_weakExcFinset_rec` and alternating sum formula `cast_card_weakExcFinset_eq_sum`.
 * `qEulerianCoeff`: the joint major-index and ascent-count coefficient $a(n, k, i)$.
@@ -46,7 +48,8 @@ All declarations reuse the canonical symmetric-group carriers `Equiv.Perm (Fin n
 ## Source correspondence
 
 - `main.tex` (`arXiv:1406.7317v1`):
-  - Definition 1.1 (`main.tex:45-47`): `Equiv.Perm.IsAscentAt`, `Equiv.Perm.IsWeakExcedanceAt`.
+  - Definition 1.1 (`main.tex:45-47`): `isAscentAt_and_isWeakExcedanceAt_iff`,
+    `Equiv.Perm.IsAscentAt`, `Equiv.Perm.IsWeakExcedanceAt`.
   - Eq. (1) and Eq. (2) (`main.tex:50-61`): `card_weakExcFinset_one`, `card_weakExcFinset_of_gt`,
     `card_weakExcFinset_rec`, `cast_card_weakExcFinset_eq_sum`.
   - Definition 1.2 (`main.tex:62-70`): `Equiv.Perm.majorIndex`, `qEulerianCoeff`.
@@ -65,7 +68,7 @@ All declarations reuse the canonical symmetric-group carriers `Equiv.Perm (Fin n
   `qEulerian_eq_sum_qEulerianCoeff`.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1406_7317
 
@@ -73,9 +76,17 @@ open Equiv.Perm
 
 /-! ### Weak excedance sets and traditional Eulerian numbers -/
 
-/-- The finset $W_{n,k}$ of permutations in `Equiv.Perm (Fin n)` with exactly `k` weak
-excedances. -/
-def weakExcFinset (n k : ℕ) : Finset (Equiv.Perm (Fin n)) :=
+/-- Definition 1.1 (`main.tex:45-47`): characterization of ascents (`Equiv.Perm.IsAscentAt`,
+$p_i < p_{i+1}$) and weak excedances (`Equiv.Perm.IsWeakExcedanceAt`, $p_i \ge i$) for
+permutations $\pi \in \Omega_n$ (`Equiv.Perm (Fin n)`). -/
+theorem isAscentAt_and_isWeakExcedanceAt_iff {n : ℕ} (π : Equiv.Perm (Fin n)) (i : Fin n) :
+    (π.IsAscentAt i ↔ ∃ h : i.val + 1 < n, π i < π ⟨i.val + 1, h⟩) ∧
+      (π.IsWeakExcedanceAt i ↔ i ≤ π i) :=
+  ⟨Equiv.Perm.isAscentAt_iff π i, Equiv.Perm.isWeakExcedanceAt_iff π i⟩
+
+/-- Definition 2.1 (`main.tex:98-100`): the finset $W_{n,k}$ of permutations in `Equiv.Perm (Fin n)`
+with exactly `k` weak excedances. -/
+@[expose] def weakExcFinset (n k : ℕ) : Finset (Equiv.Perm (Fin n)) :=
   Finset.univ.filter fun π : Equiv.Perm (Fin n) ↦ π.weakExcedanceCount = k
 
 /-- Definitional expansion of `weakExcFinset`. -/
@@ -83,14 +94,15 @@ theorem weakExcFinset_def (n k : ℕ) :
     weakExcFinset n k =
       Finset.univ.filter fun π : Equiv.Perm (Fin n) ↦ π.weakExcedanceCount = k := rfl
 
-/-- Membership in `weakExcFinset n k` holds iff `π.weakExcedanceCount = k`. -/
+/-- Auxiliary lemma for Definition 2.1 (`weakExcFinset`, `main.tex:98-100`): membership in
+`weakExcFinset n k` holds iff `π.weakExcedanceCount = k`. -/
 @[simp, grind =]
 theorem mem_weakExcFinset_iff {n k : ℕ} {π : Equiv.Perm (Fin n)} :
     π ∈ weakExcFinset n k ↔ π.weakExcedanceCount = k := by
   simp [weakExcFinset_def]
 
-/-- Every permutation on `Fin n` with `1 ≤ n` has at least `1` and at most `n` weak
-excedances. -/
+/-- Auxiliary bound for Definition 2.1 (`weakExcFinset`, `main.tex:98-100`): every permutation on
+`Fin n` with `1 ≤ n` has at least `1` and at most `n` weak excedances. -/
 theorem one_le_weakExcedanceCount_and_le {n : ℕ} (hn : 1 ≤ n) (π : Equiv.Perm (Fin n)) :
     1 ≤ π.weakExcedanceCount ∧ π.weakExcedanceCount ≤ n := by
   have hsum := excedanceCount_add_fixedPointCount_add_deficiencyCount π
@@ -99,7 +111,8 @@ theorem one_le_weakExcedanceCount_and_le {n : ℕ} (hn : 1 ≤ n) (π : Equiv.Pe
   have hle := excedanceCount_le_pred π⁻¹
   omega
 
-/-- For `1 ≤ n`, no permutation has `0` weak excedances, so `(weakExcFinset n 0).card = 0`. -/
+/-- Auxiliary lemma for Definition 2.1 (`weakExcFinset`, `main.tex:98-100`): for `1 ≤ n`, no
+permutation has `0` weak excedances, so `(weakExcFinset n 0).card = 0`. -/
 @[simp, grind =]
 theorem card_weakExcFinset_zero_right {n : ℕ} (hn : 1 ≤ n) : (weakExcFinset n 0).card = 0 := by
   rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
@@ -154,8 +167,8 @@ theorem card_weakExcFinset_eq_eulerianNumber {n k : ℕ} (hn : 1 ≤ n) (hk : 1 
 theorem card_weakExcFinset_one {n : ℕ} (hn : 1 ≤ n) : (weakExcFinset n 1).card = 1 := by
   rw [card_weakExcFinset_eq_eulerianNumber hn le_rfl, Nat.sub_self, Nat.eulerianNumber_zero_right]
 
-/-- Two-term recurrence for the traditional Eulerian numbers `|W_{n,k}|` when `1 ≤ n` and
-`1 ≤ k ≤ n`. -/
+/-- Eq. (1) (`main.tex:50-52`): two-term recurrence for the traditional Eulerian numbers `|W_{n,k}|`
+when `1 ≤ n` and `1 ≤ k ≤ n`. -/
 theorem card_weakExcFinset_rec {n k : ℕ} (hn : 1 ≤ n) (hk1 : 1 ≤ k) (hkn : k ≤ n) :
     (weakExcFinset n k).card =
       k * (weakExcFinset (n - 1) k).card + (n + 1 - k) * (weakExcFinset (n - 1) (k - 1)).card := by
@@ -180,8 +193,8 @@ theorem card_weakExcFinset_rec {n k : ℕ} (hn : 1 ≤ n) (hk1 : 1 ≤ k) (hkn :
       have hj2 : m + 1 + 1 - (j + 2) = m - j := by omega
       rw [hj2]
 
-/-- Alternating binomial sum formula for the traditional Eulerian numbers `|W_{n,k}|` over any
-commutative ring `R`, for `1 ≤ n` and `1 ≤ k`. -/
+/-- Eq. (2) (`main.tex:55-61`): alternating binomial sum formula for the traditional Eulerian
+numbers `|W_{n,k}|` over any commutative ring `R`, for `1 ≤ n` and `1 ≤ k`. -/
 theorem cast_card_weakExcFinset_eq_sum {R : Type*} [CommRing R] {n k : ℕ}
     (hn : 1 ≤ n) (hk : 1 ≤ k) :
     ((weakExcFinset n k).card : R) =
@@ -194,9 +207,9 @@ theorem cast_card_weakExcFinset_eq_sum {R : Type*} [CommRing R] {n k : ℕ}
 
 /-! ### q-Eulerian coefficients -/
 
-/-- The joint counting function $a(n, k, i)$ giving the number of permutations in
-`Equiv.Perm (Fin n)` with major index `i` and `k` ascents. -/
-def qEulerianCoeff (n k i : ℕ) : ℕ :=
+/-- Definition 1.2 (`main.tex:62-70`): the joint counting function $a(n, k, i)$ giving the number
+of permutations in `Equiv.Perm (Fin n)` with major index `i` and `k` ascents. -/
+@[expose] def qEulerianCoeff (n k i : ℕ) : ℕ :=
   (Finset.univ.filter fun π : Equiv.Perm (Fin n) ↦ π.majorIndex = i ∧ π.ascentCount = k).card
 
 /-- Definitional expansion of `qEulerianCoeff`. -/
@@ -229,10 +242,10 @@ theorem sum_qEulerianCoeff_eq {n k : ℕ} (hn : 1 ≤ n) (hk : k < n) :
     omega
   rw [heq, card_filter_descentCount_eq_eulerianNumber]
 
-/-- Carlitz's $q$-Eulerian polynomial
+/-- Eq. (3) (`main.tex:72-76`): Carlitz's $q$-Eulerian polynomial
 $A_{n,k}(q) = \sum_{\mathrm{asc}(\pi) = n - k} q^{\mathrm{maj}(\pi)}$ over any commutative
 semiring `R`. -/
-def qEulerian {R : Type*} [CommSemiring R] (n k : ℕ) (q : R) : R :=
+@[expose] def qEulerian {R : Type*} [CommSemiring R] (n k : ℕ) (q : R) : R :=
   ∑ π ∈ Finset.univ.filter (fun π : Equiv.Perm (Fin n) ↦ π.ascentCount = n - k),
     q ^ π.majorIndex
 
@@ -324,8 +337,9 @@ theorem majorIndex_le_of_ascentCount {n r : ℕ} (hr : r < n) {π : Equiv.Perm (
     rw [hnr, ← Nat.add_mul, Nat.sub_add_cancel (Nat.le_of_lt hr)]
   omega
 
-/-- Expansion of Carlitz's $q$-Eulerian polynomial `qEulerian n k q` in terms of the shifted
-$q$-Eulerian coefficients `qEulerianCoeff n (n - k) (i + k * (k - 1) / 2)` for `1 ≤ k ≤ n`. -/
+/-- Repaired Eq. (3) (`main.tex:72-76`): expansion of Carlitz's $q$-Eulerian polynomial
+`qEulerian n k q` in terms of the shifted $q$-Eulerian coefficients
+`qEulerianCoeff n (n - k) (i + k * (k - 1) / 2)` for `1 ≤ k ≤ n`. -/
 theorem qEulerian_eq_sum_qEulerianCoeff {R : Type*} [CommSemiring R] {n k : ℕ}
     (hk1 : 1 ≤ k) (hkn : k ≤ n) (q : R) :
     qEulerian n k q =
@@ -388,9 +402,9 @@ theorem qEulerian_literal_counterexample :
 
 /-! ### General Eulerian numbers and expansion coefficients -/
 
-/-- The general Eulerian number $A_{n,k}(a, d)$ associated with the arithmetic progression
-$\{a, a + d, a + 2d, \dots\}$ over any commutative ring `R`. -/
-def generalEulerian {R : Type*} [CommRing R] (n k : ℕ) (a d : R) : R :=
+/-- Eq. (4)–(5) (`main.tex:79-90`): the general Eulerian number $A_{n,k}(a, d)$ associated with the
+arithmetic progression $\{a, a + d, a + 2d, \dots\}$ over any commutative ring `R`. -/
+@[expose] def generalEulerian {R : Type*} [CommRing R] (n k : ℕ) (a d : R) : R :=
   ∑ i ∈ Finset.range (k + 1),
     (-1 : R) ^ i * (((k + 1 - i : ℕ) : R) * d - a) ^ n * ((n + 1).choose i : R)
 
@@ -409,9 +423,9 @@ theorem generalEulerian_zero_one {R : Type*} [CommRing R] {n : ℕ} (hn : 1 ≤ 
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simp
 
-/-- The expansion coefficient $c_{n,k}(j)$ appearing in the decomposition of $A_{n,k}(a, d)$
-in powers of $d - a$ and $a$. -/
-def eulerianCoeff (n k j : ℕ) : ℤ :=
+/-- Eq. (7) (`main.tex:158-164`): the expansion coefficient $c_{n,k}(j)$ appearing in the
+decomposition of $A_{n,k}(a, d)$ in powers of $d - a$ and $a$. -/
+@[expose] def eulerianCoeff (n k j : ℕ) : ℤ :=
   ∑ i ∈ Finset.range (k + 1),
     (-1 : ℤ) ^ i * ((k + 1 - i : ℕ) : ℤ) ^ (n - j) * ((k - i : ℕ) : ℤ) ^ j *
       ((n + 1).choose i : ℤ)
@@ -423,8 +437,9 @@ theorem eulerianCoeff_def (n k j : ℕ) :
         (-1 : ℤ) ^ i * ((k + 1 - i : ℕ) : ℤ) ^ (n - j) * ((k - i : ℕ) : ℤ) ^ j *
           ((n + 1).choose i : ℤ) := rfl
 
-/-- Expansion of the general Eulerian number $A_{n,k}(a, d)$ as a homogeneous degree-`n` polynomial
-in `d - a` and `a` with coefficients `eulerianCoeff n k j * n.choose j`. -/
+/-- Eq. (6) (`main.tex:131-156`): expansion of the general Eulerian number $A_{n,k}(a, d)$ as a
+homogeneous degree-`n` polynomial in `d - a` and `a` with coefficients
+`eulerianCoeff n k j * n.choose j`. -/
 theorem generalEulerian_eq_sum_eulerianCoeff {R : Type*} [CommRing R] (n k : ℕ) (a d : R) :
     generalEulerian n k a d =
       ∑ j ∈ Finset.range (n + 1),
@@ -479,9 +494,9 @@ theorem eulerianCoeff_self {n : ℕ} (hn : 1 ≤ n) (k : ℕ) :
 
 /-! ### Position of the maximum element -/
 
-/-- The $1$-indexed position $Q_n(\pi)$ of the maximum element `n` in the one-line notation of
-`π : Equiv.Perm (Fin n)` (returning `0` when `n = 0`). -/
-def posOfMax {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ :=
+/-- Definition 2.1 (`main.tex:98-100`): the $1$-indexed position $Q_n(\pi)$ of the maximum
+element `n` in the one-line notation of `π : Equiv.Perm (Fin n)` (returning `0` when `n = 0`). -/
+@[expose] def posOfMax {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ :=
   if h : 0 < n then (π⁻¹ ⟨n - 1, Nat.sub_lt h Nat.zero_lt_one⟩).val + 1 else 0
 
 /-- Definitional expansion of `posOfMax`. -/

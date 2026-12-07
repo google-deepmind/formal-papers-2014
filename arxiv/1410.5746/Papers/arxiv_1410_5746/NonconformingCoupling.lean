@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeremy E. Kozdon, Lucas C. Wilcox, "Stable
-   Coupling of Nonconforming, High-Order Finite Difference Methods", arXiv:1410.5746v2,
-   https://arxiv.org/abs/1410.5746v2, DOI: https://doi.org/10.1137/15M1022823. Public domain
+   Coupling of Nonconforming, High-Order Finite Difference Methods", arXiv:1410.5746v3,
+   https://arxiv.org/abs/1410.5746v3, DOI: https://doi.org/10.1137/15M1022823. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 Formalization of the nonconforming glue-grid interface treatment, 1-to-1 interface energy
 stability, coupled two-block curvilinear SBP-SAT ODE stability, and many-to-many multiblock
 interface stability from Section 4 (including Section 4.1) of Jeremy E. Kozdon and Lucas C. Wilcox,
-*Stable Coupling of Nonconforming, High-Order Finite Difference Methods* (`arXiv:1410.5746v2`):
+*Stable Coupling of Nonconforming, High-Order Finite Difference Methods* (`arXiv:1410.5746v3`):
 
 1. **Surface-Jacobian square-root scaling and 1-to-1 glue projections** (Section 4): diagonal
    scaling matrices, forward glue projections, stabilized target states, and identity recovery.
@@ -50,7 +50,7 @@ interface stability from Section 4 (including Section 4.1) of Jeremy E. Kozdon a
 
 ## Source correspondence
 
-- `sbp_projection.tex` (`arXiv:1410.5746v2`):
+- `sbp_projection.tex` (`arXiv:1410.5746v3`):
   - Section 4 (Eq. (4.1), Eqs. (4.2)--(4.3), lines 1040--1097 & 1126--1139): `diagSqrt`,
     `diagInvSqrt`, `diagSqrt_mul_diagSqrt`, `diagSqrt_mul_diagInvSqrt`, `diagInvSqrt_mul_diagSqrt`,
     `diagonal_mul_diagInvSqrt`, `glueProjState`, `nonconTargetState`, `nonconTargetState_sub`,

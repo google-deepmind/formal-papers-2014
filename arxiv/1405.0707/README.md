@@ -1,5 +1,7 @@
 # Preconditioning the Restarted and Shifted Block FOM Algorithm for Matrix Exponential Computation
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of the shifted block FOM with deflated restarting (`SBFOM-DR`), approximate-inverse preconditioning (`PSBFOM-DR`), Sherman–Morrison–Woodbury FOM–GMRES comparison theorems, and Ritz-pair residual bounds from Gang Wu, Hong-kui Pang, and Jiang-li Sun, *"Preconditioning the Restarted and Shifted Block FOM Algorithm for Matrix Exponential Computation"* (`arXiv:1405.0707v1`).
 
 ## Source & Attribution

@@ -33,25 +33,25 @@ master operator.
 
 ## Main declarations
 
-* `Papers.«arxiv-1411.1817».freeSpaceMasterOp`, `Papers.«arxiv-1411.1817».fluxMasterOp`:
+* `Papers.arxiv_1411_1817.freeSpaceMasterOp`, `Papers.arxiv_1411_1817.fluxMasterOp`:
   free-space master operator $\int_E (u(y)\gamma(y, x) - u(x)\gamma(x, y))\,d\mu(y)$ and its
   general flux form $\int_E (h(y, x) - h(x, y))\,d\mu(y)$, together with linearity,
   total-integral cancellation via Fubini, and identification with
   `-TauCeti.PDE.nonlocalOperator` for symmetric jump kernels.
-* `Papers.«arxiv-1411.1817».IsFiniteRangeKernel`: finite-range predicate $\lambda > 0$ and
+* `Papers.arxiv_1411_1817.IsFiniteRangeKernel`: finite-range predicate $\lambda > 0$ and
   $\gamma(x, y) = 0$ for $\mathrm{dist}(x, y) \ge \lambda$, restricting the free-space master
   operator to $B_\lambda(x)$.
-* `Papers.«arxiv-1411.1817».interactionDomain`: interaction domain
+* `Papers.arxiv_1411_1817.interactionDomain`: interaction domain
   $\Omega_{\mathcal{I}} = (\bigcup_{x \in \Omega} B_\lambda(x)) \setminus \Omega$, with
   membership characterization, disjointness, union identity for $\lambda > 0$, measurability,
   boundedness preservation, and explicit computation on real intervals $(a, b)$.
-* `Papers.«arxiv-1411.1817».confinedLevyKernel`, `Papers.«arxiv-1411.1817».confinedMasterOp`:
+* `Papers.arxiv_1411_1817.confinedLevyKernel`, `Papers.arxiv_1411_1817.confinedMasterOp`:
   indicator-confined Lévy kernel and set-restricted master operator, together with
   `eq_zero_of_notMem_union_interactionDomain`, `freeSpaceMasterOp_eq_confinedMasterOp`,
   `integral_confinedMasterOp_eq_zero`, and `freeSpaceMasterOp_confinedLevyKernel_eq`.
-* `Papers.«arxiv-1411.1817».not_freeSpaceMasterOp_confinedLevyKernel_eq_paper_display`,
-  `Papers.«arxiv-1411.1817».not_freeSpaceMasterOp_confinedLevyKernel_eq_paper_display_mem_domain`,
-  `Papers.«arxiv-1411.1817».exists_witness_confinedMasterOp_real`: compiling counterexamples on
+* `Papers.arxiv_1411_1817.not_freeSpaceMasterOp_confinedLevyKernel_eq_paper_display`,
+  `Papers.arxiv_1411_1817.not_freeSpaceMasterOp_confinedLevyKernel_eq_paper_display_mem_domain`,
+  `Papers.arxiv_1411_1817.exists_witness_confinedMasterOp_real`: compiling counterexamples on
   $\mathbb{R}$ documenting the typographical discrepancies in the unnumbered confined-Lévy display
   of Section 3, alongside a non-degenerate witness on $\Omega = (0, 1)$.
 
@@ -85,7 +85,7 @@ master operator.
   and the exact identity is proved in `freeSpaceMasterOp_confinedLevyKernel_eq`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -109,13 +109,13 @@ def freeSpaceMasterOp [MeasurableSpace E] (μ : Measure E) (γ : E → E → ℝ
 /-- Unfolding equality for `freeSpaceMasterOp`. -/
 theorem freeSpaceMasterOp_def [MeasurableSpace E] (μ : Measure E) (γ : E → E → ℝ)
     (u : E → ℝ) (x : E) :
-    freeSpaceMasterOp μ γ u x = ∫ y, (u y * γ y x - u x * γ x y) ∂μ := rfl
+    freeSpaceMasterOp μ γ u x = ∫ y, (u y * γ y x - u x * γ x y) ∂μ := by rfl
 
 /-- Evaluation formula for `freeSpaceMasterOp`. -/
 @[simp, grind =]
 theorem freeSpaceMasterOp_apply [MeasurableSpace E] (μ : Measure E) (γ : E → E → ℝ)
     (u : E → ℝ) (x : E) :
-    freeSpaceMasterOp μ γ u x = ∫ y, (u y * γ y x - u x * γ x y) ∂μ := rfl
+    freeSpaceMasterOp μ γ u x = ∫ y, (u y * γ y x - u x * γ x y) ∂μ := by rfl
 
 /-- General flux-difference operator
 $(F_\mu h)(x) = \int_E (h(y, x) - h(x, y))\,d\mu(y)$ on $(E, \mu)$. -/
@@ -124,12 +124,12 @@ def fluxMasterOp [MeasurableSpace E] (μ : Measure E) (h : E → E → ℝ) (x :
 
 /-- Unfolding equality for `fluxMasterOp`. -/
 theorem fluxMasterOp_def [MeasurableSpace E] (μ : Measure E) (h : E → E → ℝ) (x : E) :
-    fluxMasterOp μ h x = ∫ y, (h y x - h x y) ∂μ := rfl
+    fluxMasterOp μ h x = ∫ y, (h y x - h x y) ∂μ := by rfl
 
 /-- Evaluation formula for `fluxMasterOp`. -/
 @[simp, grind =]
 theorem fluxMasterOp_apply [MeasurableSpace E] (μ : Measure E) (h : E → E → ℝ) (x : E) :
-    fluxMasterOp μ h x = ∫ y, (h y x - h x y) ∂μ := rfl
+    fluxMasterOp μ h x = ∫ y, (h y x - h x y) ∂μ := by rfl
 
 /-- The flux operator vanishes identically on the zero flux field. -/
 theorem fluxMasterOp_zero [MeasurableSpace E] (μ : Measure E) (x : E) :
@@ -171,7 +171,7 @@ theorem fluxMasterOp_symm [MeasurableSpace E] (μ : Measure E) {h : E → E → 
 $h(x, y) = u(x)\gamma(x, y)$. -/
 theorem freeSpaceMasterOp_eq_fluxMasterOp [MeasurableSpace E] (μ : Measure E)
     (γ : E → E → ℝ) (u : E → ℝ) (x : E) :
-    freeSpaceMasterOp μ γ u x = fluxMasterOp μ (fun a b ↦ u a * γ a b) x := rfl
+    freeSpaceMasterOp μ γ u x = fluxMasterOp μ (fun a b ↦ u a * γ a b) x := by rfl
 
 /-- The free-space master operator vanishes on the zero density. -/
 theorem freeSpaceMasterOp_zero [MeasurableSpace E] (μ : Measure E)
@@ -280,12 +280,12 @@ def IsFiniteRangeKernel [PseudoMetricSpace E] (γ : E → E → ℝ) (lam : ℝ)
 
 /-- Unfolding equality for `IsFiniteRangeKernel`. -/
 theorem isFiniteRangeKernel_def [PseudoMetricSpace E] (γ : E → E → ℝ) (lam : ℝ) :
-    IsFiniteRangeKernel γ lam = (0 < lam ∧ ∀ x y, lam ≤ dist x y → γ x y = 0) := rfl
+    IsFiniteRangeKernel γ lam = (0 < lam ∧ ∀ x y, lam ≤ dist x y → γ x y = 0) := by rfl
 
 /-- Characterization of `IsFiniteRangeKernel`. -/
 @[grind =]
 theorem isFiniteRangeKernel_iff [PseudoMetricSpace E] {γ : E → E → ℝ} {lam : ℝ} :
-    IsFiniteRangeKernel γ lam ↔ 0 < lam ∧ ∀ x y, lam ≤ dist x y → γ x y = 0 := Iff.rfl
+    IsFiniteRangeKernel γ lam ↔ 0 < lam ∧ ∀ x y, lam ≤ dist x y → γ x y = 0 := by rfl
 
 /-- Positivity of the range parameter $\lambda$ in `IsFiniteRangeKernel`. -/
 theorem IsFiniteRangeKernel.pos [PseudoMetricSpace E] {γ : E → E → ℝ} {lam : ℝ}
@@ -370,7 +370,7 @@ def interactionDomain [PseudoMetricSpace E] (Ω : Set E) (lam : ℝ) : Set E :=
 
 /-- Unfolding equality for `interactionDomain`. -/
 theorem interactionDomain_def [PseudoMetricSpace E] (Ω : Set E) (lam : ℝ) :
-    interactionDomain Ω lam = (⋃ x ∈ Ω, Metric.ball x lam) \ Ω := rfl
+    interactionDomain Ω lam = (⋃ x ∈ Ω, Metric.ball x lam) \ Ω := by rfl
 
 /-- Membership characterization of `interactionDomain`: $y \in \Omega_{\mathcal{I}}$ if and only
 if $y \in B_\lambda(x)$ for some $x \in \Omega$ and $y \notin \Omega$. -/
@@ -571,7 +571,7 @@ theorem confinedLevyKernel_def [PseudoMetricSpace E] [Sub E] (Ω : Set E) (lam :
     (ν : E → ℝ) (x y : E) :
     confinedLevyKernel Ω lam ν x y =
       (Ω ∪ interactionDomain Ω lam).indicator 1 x *
-        (Ω ∪ interactionDomain Ω lam).indicator 1 y * ν (x - y) := rfl
+        (Ω ∪ interactionDomain Ω lam).indicator 1 y * ν (x - y) := by rfl
 
 /-- Evaluation formula for `confinedLevyKernel`. -/
 @[simp, grind =]
@@ -579,7 +579,7 @@ theorem confinedLevyKernel_apply [PseudoMetricSpace E] [Sub E] (Ω : Set E) (lam
     (ν : E → ℝ) (x y : E) :
     confinedLevyKernel Ω lam ν x y =
       (Ω ∪ interactionDomain Ω lam).indicator 1 x *
-        (Ω ∪ interactionDomain Ω lam).indicator 1 y * ν (x - y) := rfl
+        (Ω ∪ interactionDomain Ω lam).indicator 1 y * ν (x - y) := by rfl
 
 /-- For $x, y \in \Omega \cup \Omega_{\mathcal{I}}$,
 `confinedLevyKernel Ω lam ν x y = ν (x - y)`. -/
@@ -627,13 +627,13 @@ def confinedMasterOp [MeasurableSpace E] (μ : Measure E) (S : Set E) (γ : E �
 /-- Unfolding equality for `confinedMasterOp`. -/
 theorem confinedMasterOp_def [MeasurableSpace E] (μ : Measure E) (S : Set E)
     (γ : E → E → ℝ) (u : E → ℝ) (x : E) :
-    confinedMasterOp μ S γ u x = ∫ y in S, (u y * γ y x - u x * γ x y) ∂μ := rfl
+    confinedMasterOp μ S γ u x = ∫ y in S, (u y * γ y x - u x * γ x y) ∂μ := by rfl
 
 /-- Evaluation formula for `confinedMasterOp`. -/
 @[simp, grind =]
 theorem confinedMasterOp_apply [MeasurableSpace E] (μ : Measure E) (S : Set E)
     (γ : E → E → ℝ) (u : E → ℝ) (x : E) :
-    confinedMasterOp μ S γ u x = ∫ y in S, (u y * γ y x - u x * γ x y) ∂μ := rfl
+    confinedMasterOp μ S γ u x = ∫ y in S, (u y * γ y x - u x * γ x y) ∂μ := by rfl
 
 /-- The confined master operator vanishes on the zero density. -/
 theorem confinedMasterOp_zero [MeasurableSpace E] (μ : Measure E) (S : Set E)

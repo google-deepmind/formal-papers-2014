@@ -36,7 +36,7 @@ $\alpha$-tight closed-walk uniqueness condition, computes in deterministic polyn
 ## Source correspondence
 
 - `homoReconf.tex` (`arXiv:1408.2812` v2, March 2017):
-  Section 6, lines 501–636 (Theorem 6.1 `\label{thm:characterization}` and round-robin
+  Section 6, lines 501–636 (Theorem 6.1 and round-robin
   topological-sort interleaving proof).
 -/
 

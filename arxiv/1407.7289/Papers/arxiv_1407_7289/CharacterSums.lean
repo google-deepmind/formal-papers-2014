@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: JinHua Fei, "Hardy-Littlewood Conjecture and
-   Exceptional real Zero", arXiv:1407.7289 (v1), https://arxiv.org/abs/1407.7289. Original paper
+   Exceptional real Zero", arXiv:1407.7289 (v2), https://arxiv.org/abs/1407.7289. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -24,11 +24,11 @@ import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
 # Shifted Gauss Sums, Quadratic Gauss Sum Signs, and Ramanujan Orthogonality
 
 Formalizes Lemma 4 (shifted primitive Gauss sums `∑_{k=1}^m χ(k) e(nk/m) = conj(χ(n)) τ(χ)`),
-the odd-conductor squarefreeness property (`arXiv:1407.7289v1`, line 52), Lemma 5 (sign
+the odd-conductor squarefreeness property (`arXiv:1407.7289v2`, line 52), Lemma 5 (sign
 determination `τ(χ) = √m` for `m ≡ 1 (mod 4)` and `τ(χ) = i √m` for `m ≡ 3 (mod 4)`, plus the
 general odd-primitive-quadratic identity `τ(χ) = i √m` and explicit `τ(χ₄) = 2i`, `τ(χ₈) = 2√2`,
 `4q`, and `8q` Gauss sums from the closing remark), and Lemma 6 (Ramanujan sum second moment
-`q φ(q)` and character-Ramanujan orthogonality) from `arXiv:1407.7289v1`
+`q φ(q)` and character-Ramanujan orthogonality) from `arXiv:1407.7289v2`
 (`main.tex`).
 
 ## Main declarations
@@ -54,7 +54,7 @@ general odd-primitive-quadratic identity `τ(χ) = i √m` and explicit `τ(χ�
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.7289v1`):
+- `main.tex` (`arXiv:1407.7289v2`):
   - Line 52 (squarefreeness of odd primitive real moduli):
     `Papers.«arxiv-1407.7289».squarefree_of_odd_isPrimitive_isQuadratic`.
   - Lines 138–145 (`Lemma 4`): `Papers.«arxiv-1407.7289».gaussSumStd`,

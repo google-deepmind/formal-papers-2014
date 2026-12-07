@@ -159,16 +159,9 @@ theorem joinCoords_eq_inl_add_inr : joinCoords x y = inlC s₁ s₂ x + inrC s�
   ext i; exact Fin.addCases (fun _ ↦ by simp) (fun _ ↦ by simp) i
 end SplitSimp
 theorem fderiv_sndCoords_single_castAdd {F : PhaseVec (s₁ + s₂) → ℝ} {g : PhaseVec s₂ → ℝ}
-    (hF : ∀ u, F u = g (yPt u)) (u : PhaseVec (s₁ + s₂)) (α : Fin s₁) :
+    (hF : ∀ u, F u = g (yPt u)) {u : PhaseVec (s₁ + s₂)} (hg : DifferentiableAt ℝ g (yPt u))
+    (α : Fin s₁) :
     fderiv ℝ F u (eSingle (cAdd s₂ α) 1) = 0 := by
-  by_cases hd : DifferentiableAt ℝ F u; swap; · rw [fderiv_zero_of_not_differentiableAt hd]; rfl
-  let ι := fun y ↦ inlC s₁ s₂ (xPt u) + inrC s₁ s₂ y
-  have hι : ι (yPt u) = u := by
-    dsimp only [ι]; rw [← joinCoords_eq_inl_add_inr, joinCoords_fstCoords_sndCoords]
-  have hg : DifferentiableAt ℝ g (yPt u) := (funext fun y ↦ by
-    dsimp only [Function.comp_apply, ι]
-    rw [hF, ← joinCoords_eq_inl_add_inr, sndCoords_joinCoords] : g = F ∘ ι) ▸
-    (hι.symm ▸ hd).comp (yPt u) ((inrC s₁ s₂).differentiableAt.const_add _)
   rw [show F = g ∘ yPt from funext hF, (hg.hasFDerivAt.comp u (sndC s₁ s₂).hasFDerivAt).fderiv]
   simp
 theorem fderiv_comp_add_const {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -349,8 +342,8 @@ theorem eulerLagrange_voronetsFamily_castAdd_natAdd {α : Fin s₁} (hγ : ContD
   rw [eulerLagrange_def]; dsimp only; rw [Filter.EventuallyEq.deriv_eq hev, deriv.fun_neg,
     posPartial_voronetsFamily_castAdd_natAdd (hΦ.differentiableAt one_ne_zero) k]; ring
 end VoronetsPartials
-/-! ### 2. Corollary `BBB`: Local Generalized Voronets Form via Implicit Function Theorem -/
-/-- **Corollary `BBB` (leading nonsingular velocity block).** `C¹` constraints `Lc` vanishing at
+/-! ### 2. Corollary 22: Local Generalized Voronets Form via Implicit Function Theorem -/
+/-- **Corollary 22 (leading nonsingular velocity block).** `C¹` constraints `Lc` vanishing at
 `(t₀, z₀, vz₀)` with nonsingular leading `s₁ × s₁` velocity block locally solve `vz_α = Φ_α`. -/
 theorem corollary_BBB_leadingBlock {Lc : Fin s₁ → MechanicsFn s₁ s₂} {t₀ : ℝ}
     {z₀ vz₀ : PhaseVec (s₁ + s₂)}
@@ -501,7 +494,7 @@ theorem exists_perm_isUnit_leading_submatrix_of_rank_eq
     have hr := congrFun (B'.sum_repr (Pi.single γ (1 : ℝ))) α
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hB', Pi.single_apply] at hr
     rw [← hr]; exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _, Matrix.det_one]
-/-- **Corollary `BBB` (`\label{BBB}`, Eq. `\eqref{qpr}`).** Every `C¹` constrained system with
+/-- **Corollary 22 (Eq. (26)).** Every `C¹` constrained system with
 full rank-`M` velocity Jacobian at `(t₀, x₀, v₀)` is locally in generalized Voronets form after a
 coordinate permutation `σ : Equiv.Perm (Fin N)`. -/
 theorem corollary_BBB {Lc : Fin M → ℝ → PhasePt N → ℝ} {t₀ : ℝ} {x₀ v₀ : PhaseVec N}
@@ -575,11 +568,11 @@ theorem corollary_BBB {Lc : Fin M → ℝ → PhasePt N → ℝ} {t₀ : ℝ} {x
     ((forall_congr' fun _ ↦ by simp [Lc']).symm.trans hiff).trans
       (forall_congr' fun α ↦ by
         rw [hfst v α]; dsimp [Qmap, Qx]; simp only [fstC_apply, sndC_apply, ← hsnd v])⟩
-/-! ### 3. Theorem `A0`: Generalized Voronets Equations and Transpositional Relations -/
+/-! ### 3. Theorem 4: Generalized Voronets Equations and Transpositional Relations -/
 
 section VoronetsW1
 variable (Φ : Fin s₁ → VoronetsFn s₁ s₂) (t : ℝ) (z vz : PhaseVec (s₁ + s₂))
-/-- Explicit inverse `[I, -B; 0, I]` of `W₁` for `voronetsFamily Φ` (Eq. `\eqref{45}`). -/
+/-- Explicit inverse `[I, -B; 0, I]` of `W₁` for `voronetsFamily Φ` (Eq. (69)). -/
 noncomputable def voronetsW1Inv : Matrix (Fin (s₁ + s₂)) (Fin (s₁ + s₂)) ℝ :=
   Matrix.of <| Fin.addCases
     (fun α ↦ Fin.addCases (fun β ↦ if β = α then 1 else 0)
@@ -600,7 +593,7 @@ end VoronetsW1
 section VoronetsA0Core
 variable {Φ : Fin s₁ → VoronetsFn s₁ s₂} {t : ℝ} {z vz : PhaseVec (s₁ + s₂)}
   {γ : ℝ → PhaseVec (s₁ + s₂)}
-/-- `W₁` is upper unitriangular, so `|W₁| = 1` (Theorem `A0`, Eq. `\eqref{45}`). -/
+/-- `W₁` is upper unitriangular, so `|W₁| = 1` (Theorem 4, Eq. (69)). -/
 theorem voronetsW1_det_eq_one
     (hΦ : ∀ α : Fin s₁, DifferentiableAt ℝ (fun vy' ↦ Φ α t (xPt z, yPt z, vy')) (yPt vz)) :
     (vJac (vFam Φ) t z vz).det = 1 := by
@@ -638,12 +631,12 @@ theorem voronetsW1_mul_voronetsW1Inv
       voronetsW1Inv_castAdd_natAdd, voronetsW1Inv_natAdd_natAdd, Matrix.one_apply, Fin.natAdd_inj,
       castAdd_ne_natAdd _ m, ↓reduceIte, zero_mul, Finset.sum_const_zero, zero_add]
     rw [Finset.sum_eq_single m] <;> simp +contextual [eq_comm]
-/-- Explicit inverse `W₁⁻¹ = voronetsW1Inv` (Eq. `\eqref{45}`). -/
+/-- Explicit inverse `W₁⁻¹ = voronetsW1Inv` (Eq. (69)). -/
 theorem voronetsW1_inv
     (hΦ : ∀ α : Fin s₁, DifferentiableAt ℝ (fun vy' ↦ Φ α t (xPt z, yPt z, vy')) (yPt vz)) :
     (vJac (vFam Φ) t z vz)⁻¹ = voronetsW1Inv Φ t z vz :=
   Matrix.inv_eq_right_inv (voronetsW1_mul_voronetsW1Inv hΦ)
-/-- **Equation `\eqref{46}`.** `W₁⁻¹ * Ω₁ = Ω₁`. -/
+/-- **Eq. (70).** `W₁⁻¹ * Ω₁ = Ω₁`. -/
 theorem voronetsW1_inv_mul_omega1
     (hΦ : ∀ α : Fin s₁, DifferentiableAt ℝ
       (fun vy' ↦ Φ α t (xPt (γ t), yPt (γ t), vy')) (yPt (deriv γ t))) :
@@ -651,7 +644,7 @@ theorem voronetsW1_inv_mul_omega1
   rw [voronetsW1_inv hΦ]; ext i j; rw [Matrix.mul_apply, Fin.sum_univ_add]
   refine Fin.addCases (fun _ ↦ ?_) (fun _ ↦ ?_) i <;> simp
 end VoronetsA0Core
-/-- **Equation `\eqref{Ra2}`.** Gauge equivalence of `extendedLagrangian` to `lam0 = 0`. -/
+/-- **Eq. (68).** Gauge equivalence of `extendedLagrangian` to `lam0 = 0`. -/
 theorem voronets_extendedLagrangian_lagrangianEquiv (L₀ : MechanicsFn s₁ s₂)
     (Φ : Fin s₁ → VoronetsFn s₁ s₂) (lam : Fin s₁ → ℝ → ℝ) (lam0 : Fin (s₁ + s₂) → ℝ) :
     LagrangianEquiv (extendedLagrangian (Nat.le_add_right s₁ s₂) L₀ (vFam Φ) lam lam0)

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alp Arslan Kıraç, "On the asymptotically
-   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v1),
+   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v2),
    https://arxiv.org/abs/1407.4994. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -21,7 +21,7 @@ import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
 /-!
-# Eigenfunction Fourier Expansions and Spectral Separation (`arXiv:1407.4994v1`)
+# Eigenfunction Fourier Expansions and Spectral Separation (`arXiv:1407.4994v2`)
 
 This module develops the unified signed-frequency `N : ℤ` (`N ≠ 0`) Fourier theory for normalized
 twisted Hill eigenfunctions `(y, y')` on `[0, a]`, covering inner-product algebra, Parseval's
@@ -42,7 +42,7 @@ axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.4994v1`): Sections 1–2 (Eq. (1.9),
+- `main.tex` (`arXiv:1407.4994v2`): Sections 1–2 (Eq. (1.9),
   Eq. (2.1), Eq. (2.2)).
 -/
 

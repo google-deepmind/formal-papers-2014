@@ -17,7 +17,7 @@ public import Papers.arxiv_1403_8109.StarsAndEdgeJoint
 
 This module formalizes Section 5.2 (the ladder graph `L_n = (P_n ∪ P_n) + {d_i d'_i : 2 ≤ i ≤ n-1}`
 in 1-indexed notation) from Johan Kok and Naduvath Sudev, *A Study on Sprout Graphs*
-(`arXiv:1403.8109v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+(`arXiv:1403.8109v2`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
 
@@ -34,7 +34,7 @@ In `Papers.arxiv_1403_8109`:
 
 ## Formalization Notes
 
-- Section 5.2 (`arXiv:1403.8109v1`, lines 597–599): the stated formula `2 * (n - 1) + n * (n - 2)`
+- Section 5.2 (`arXiv:1403.8109v2`, lines 597–599): the stated formula `2 * (n - 1) + n * (n - 2)`
   for `L_n` agrees at `n = 3, 4` (`7`, `14`) but exceeds the true minimum `5 * n - 6` for all
   `n ≥ 5` (e.g., `19 ≠ 23` at `n = 5`; see `ErrataCounterexamples.lean`).
 -/

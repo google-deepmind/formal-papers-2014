@@ -1,5 +1,7 @@
 # New Result and Some Open Problems on the Primitive Degree of Nonnegative Tensors (`arXiv:1408.3457v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization of Pingzhi Yuan, Zilong He, and Lihua You, *New result and some open problems on the primitive degree of nonnegative tensors* (`arXiv:1408.3457v1`, `New_result_and_som_open_problems_on_the_primitive_degree__of_Tensors.tex`).
 
 ## Formalization Notes

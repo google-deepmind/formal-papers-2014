@@ -13,10 +13,13 @@ module
 public import Papers.arxiv_1411_1817.VariationalAnalysis.BilinearForm
 public import Papers.arxiv_1411_1817.VariationalAnalysis.Sobolev
 public import TauCeti.Analysis.InnerProductSpace.LaxMilgram
+public import TauCeti.Analysis.Semigroups.Generation.Form
 
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.MeasureTheory.Integral.Prod
+import TauCeti.Analysis.Semigroups.CauchyProblem.Basic
 
 /-!
 # Variational Formulation, Lax–Milgram Well-Posedness, Minimization, and Exit-Time Moments
@@ -45,6 +48,14 @@ building on `VariationalAnalysis.Basic`, `VariationalAnalysis.Sobolev`,
   `exponential_decay_L1_of_coercive`, `integrableOn_moment_L1_of_coercive`,
   `ae_integrableOn_exitMoment_of_coercive`, `variationalMomentHierarchy`,
   `existsUnique_variationalMomentHierarchy`, and `variationalMoment_eq_of_backwardKolmogorovOp`.
+* **Parabolic semigroup from `IsCoercive B`**:
+  `denseRange_nonlocalEnergySpaceToLpOmega_of_degree_bound`,
+  `denseRange_nonlocalEnergySpaceToLpOmega_of_bound`, `nonlocalParabolicSemigroup`,
+  `nonlocalParabolicSemigroup_hasDerivWithinAt_norm_sq`,
+  `nonlocalParabolicSemigroup_exponential_decay_L2`,
+  `nonlocalParabolicSemigroup_exponential_decay_L1`,
+  `nonlocalParabolicSemigroup_integrableOn_moment_L1`, and
+  `nonlocalParabolicSemigroup_ae_integrableOn_exitMoment`.
 * **Concrete coercive benchmark witness and Section 9 formalization counterexamples**: formalized
   in `VariationalAnalysis.ContinuumWitness` (`benchVarOmega`, `benchVarOmegaI`, `benchVarBilinForm`,
   `benchVarU`, `benchVarBilinForm_symm`, `benchVarBilinForm_coercive`,
@@ -61,9 +72,12 @@ building on `VariationalAnalysis.Basic`, `VariationalAnalysis.Sobolev`,
 * Section 9, quadratic energy minimization for symmetric kernels $\gamma(x,y) = \gamma(y,x)$:
   `nonlocalQuadraticEnergy`, `isMinOn_nonlocalQuadraticEnergy_iff_variational`,
   `existsUnique_globalMinimizer_nonlocalQuadraticEnergy`, `isMinOn_nonlocalBilinForm_iff`.
-* Section 9, coercivity Rayleigh quotient $\sigma$, finiteness of exit-time moments, and weak
-  moment hierarchy: `rayleighQuotient`, `coercivityConstant`,
-  `isCoercive_iff_pos_coercivityConstant`, `exponential_decay_L2_of_coercive`,
+* Section 9, coercivity Rayleigh quotient $\sigma$, parabolic semigroup generation, finiteness of
+  exit-time moments, and weak moment hierarchy: `rayleighQuotient`, `coercivityConstant`,
+  `isCoercive_iff_pos_coercivityConstant`, `nonlocalParabolicSemigroup`,
+  `nonlocalParabolicSemigroup_exponential_decay_L2`,
+  `nonlocalParabolicSemigroup_integrableOn_moment_L1`,
+  `nonlocalParabolicSemigroup_ae_integrableOn_exitMoment`, `exponential_decay_L2_of_coercive`,
   `integrableOn_moment_L1_of_coercive`, `ae_integrableOn_exitMoment_of_coercive`,
   `existsUnique_variationalMomentHierarchy`.
 * Section 9, fractional Sobolev identification: re-exported from `VariationalAnalysis.Sobolev`.
@@ -78,11 +92,11 @@ building on `VariationalAnalysis.Basic`, `VariationalAnalysis.Sobolev`,
   $\frac{1}{2}a(u, v) - \int_\Omega u\,b\,dx$ instead of the quadratic functional
   $\frac{1}{2}a(v, v) - \ell(v)$ over $v \in V$; and line 548 (unnumbered display) writes
   $(u, v)_V$ instead of $(v, v)_V$ (over $v \in V \setminus \{0\}$) in the Rayleigh denominator.
-  Refuted on nonzero elements in `not_section9_raw_displays_sound` and documented in
-  `Papers/arxiv-1411.1817/README.md` (`## Formalization Notes`).
+  Refuted on nonzero elements in `not_section9_raw_displays_sound` and documented in `README.md`
+  (`## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -157,7 +171,7 @@ theorem nonlocalRhsFunctional_apply {Ω Ω_I : Set X} {μ : Measure X} {α : X �
     (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤) (b : Lp ℝ 2 (μ.restrict Ω))
     (q : NonlocalEnergySpace Ω Ω_I μ α) :
     nonlocalRhsFunctional hS_pos hS_lt b q =
-      ∫ x in Ω, (nonlocalEnergySpaceToLpOmega hS_pos hS_lt q : X → ℝ) x * b x ∂μ := rfl
+      ∫ x in Ω, (nonlocalEnergySpaceToLpOmega hS_pos hS_lt q : X → ℝ) x * b x ∂μ := by rfl
 
 /-- Dual operator-norm bound for `nonlocalRhsFunctional`. -/
 theorem norm_nonlocalRhsFunctional_le {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
@@ -372,13 +386,13 @@ def nonlocalQuadraticEnergy {V : Type*} [NormedAddCommGroup V] [InnerProductSpac
 /-- Unfolding equality for `nonlocalQuadraticEnergy`. -/
 theorem nonlocalQuadraticEnergy_def {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (ℓ : StrongDual ℝ V) (v : V) :
-    nonlocalQuadraticEnergy B ℓ v = (1 / 2 : ℝ) * B v v - ℓ v := rfl
+    nonlocalQuadraticEnergy B ℓ v = (1 / 2 : ℝ) * B v v - ℓ v := by rfl
 
 /-- Evaluation formula for `nonlocalQuadraticEnergy`. -/
 @[simp, grind =]
 theorem nonlocalQuadraticEnergy_apply {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (ℓ : StrongDual ℝ V) (v : V) :
-    nonlocalQuadraticEnergy B ℓ v = (1 / 2 : ℝ) * B v v - ℓ v := rfl
+    nonlocalQuadraticEnergy B ℓ v = (1 / 2 : ℝ) * B v v - ℓ v := by rfl
 
 /-- Exact energy difference identity for a symmetric bilinear form `B`:
 $J(v) - J(u) = \frac{1}{2} B(v - u, v - u) + (B(u, v - u) - \ell(v - u))$. -/
@@ -509,7 +523,7 @@ def rayleighQuotient {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V
 /-- Unfolding equality for `rayleighQuotient`. -/
 theorem rayleighQuotient_def {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (v : V) :
-    rayleighQuotient B v = B v v / ⟪v, v⟫_ℝ := rfl
+    rayleighQuotient B v = B v v / ⟪v, v⟫_ℝ := by rfl
 
 /-- Coercivity constant $\sigma = \inf_{v \in V \setminus \{0\}} \frac{a(v, v)}{(v, v)_V}$. -/
 def coercivityConstant {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
@@ -519,7 +533,7 @@ def coercivityConstant {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ
 /-- Unfolding equality for `coercivityConstant`. -/
 theorem coercivityConstant_def {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) :
-    coercivityConstant B = sInf {r : ℝ | ∃ v : V, v ≠ 0 ∧ r = rayleighQuotient B v} := rfl
+    coercivityConstant B = sInf {r : ℝ | ∃ v : V, v ≠ 0 ∧ r = rayleighQuotient B v} := by rfl
 
 /-- On any nontrivial real inner product space `V`, `IsCoercive B` holds if and only if
 $\sigma = \mathrm{coercivityConstant}\,B > 0$. -/
@@ -541,11 +555,13 @@ theorem isCoercive_iff_pos_coercivityConstant {V : Type*} [NormedAddCommGroup V]
         _ ≤ B v v := hc_le v
     exact lt_of_lt_of_le hc_pos (le_csInf hne hlow)
   · intro hpos
-    have hbdd : BddBelow S := by
-      by_contra hnb
-      rw [coercivityConstant_def] at hpos
-      rw [Real.sInf_of_not_bddBelow hnb] at hpos
-      exact lt_irrefl 0 hpos
+    have hbdd : BddBelow S := ⟨-‖B‖, by
+      rintro r ⟨v, hv, rfl⟩
+      have hvv_pos : 0 < ⟪v, v⟫_ℝ := real_inner_self_pos.mpr hv
+      rw [rayleighQuotient_def, le_div_iff₀ hvv_pos, real_inner_self_eq_norm_mul_norm]
+      have hle : |B v v| ≤ ‖B‖ * ‖v‖ * ‖v‖ := by
+        simpa [Real.norm_eq_abs] using B.le_opNorm₂ v v
+      linarith [(abs_le.mp hle).1]⟩
     refine ⟨coercivityConstant B, hpos, fun v ↦ ?_⟩
     by_cases hv : v = 0
     · subst hv; simp
@@ -712,31 +728,11 @@ theorem exponential_decay_L1_of_coercive
 /-- **Finiteness of all exit-time moments in $L^1(0, \infty; L^1(\Omega))$ from coercivity**:
 for every order $k \ge 1$, $(k : \mathbb{R}) t^{k - 1} \int_\Omega |u(x, t)|\,d\mu(x)$ is
 integrable on $(0, \infty)$. -/
-theorem integrableOn_moment_L1_of_coercive
-    {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
-    (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
-    {B : NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] ℝ}
-    {c : ℝ} (hc : 0 < c)
-    (hcoerc : ∀ v : NonlocalEnergySpace Ω Ω_I μ α, c * ‖v‖ * ‖v‖ ≤ B v v)
-    (u : ℝ → NonlocalEnergySpace Ω Ω_I μ α)
-    (hderiv : ∀ t ≥ (0 : ℝ),
-      HasDerivAt (fun s ↦ ‖nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u s)‖ ^ 2)
-        (-2 * B (u t) (u t)) t)
-    (hmeas : AEStronglyMeasurable
-      (fun t : ℝ ↦ ∫ x in Ω, |(nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u t) : X → ℝ) x| ∂μ)
-      (volume.restrict (Ioi 0)))
-    {k : ℕ} (hk : 1 ≤ k) :
-    IntegrableOn
-      (fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) *
-        ∫ x in Ω, |(nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u t) : X → ℝ) x| ∂μ)
+private lemma integrableOn_pow_mul_exp_neg {C₀ lam₀ : ℝ} (hC₀_nn : 0 ≤ C₀)
+    (hlam₀_pos : 0 < lam₀) {k : ℕ} (hk : 1 ≤ k) :
+    IntegrableOn (fun t : ℝ ↦ ((k : ℝ) * C₀) * (t ^ (k - 1) * Real.exp (-lam₀ * t)))
       (Ioi (0 : ℝ)) := by
-  have ha_pos : 0 < μ.real (Ω ∪ Ω_I) := ENNReal.toReal_pos hS_pos.ne' hS_lt.ne
-  set lam₀ := c * μ.real (Ω ∪ Ω_I)
-  have hlam₀_pos : 0 < lam₀ := mul_pos hc ha_pos
   have hhalf_pos : 0 < lam₀ / 2 := half_pos hlam₀_pos
-  set C₀ := Real.sqrt (μ.real Ω) * ‖nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u 0)‖
-  have hC₀_nn : 0 ≤ C₀ := mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)
   have hk_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hk
   let dom : ℝ → ℝ := fun t ↦ ((k : ℝ) * C₀) * (t ^ (k - 1) * Real.exp (-lam₀ * t))
   have hdom_cont : Continuous dom :=
@@ -769,15 +765,86 @@ theorem integrableOn_moment_L1_of_coercive
             (((lam₀ / 2) * t) ^ (k - 1) * Real.exp (-((lam₀ / 2) * t))) *
             Real.exp (-(lam₀ / 2) * t) := by
           rw [hsplit, hpow]; ring
-      _ ≤ ((k : ℝ) * C₀ / (lam₀ / 2) ^ (k - 1)) * 1 * Real.exp (-(lam₀ / 2) * t) := by
-          gcongr
+      _ ≤ ((k : ℝ) * C₀ / (lam₀ / 2) ^ (k - 1)) * 1 * Real.exp (-(lam₀ / 2) * t) := by gcongr
       _ = ((k : ℝ) * C₀ / (lam₀ / 2) ^ (k - 1)) * Real.exp (-(lam₀ / 2) * t) := by ring
-  have hdom : IntegrableOn dom (Ioi 0) :=
-    integrable_of_isBigO_exp_neg hhalf_pos hdom_cont.continuousOn hbigO
+  exact integrable_of_isBigO_exp_neg hhalf_pos hdom_cont.continuousOn hbigO
+
+private lemma ae_integrableOn_exitMoment_of_moment_L1
+    {X : Type*} [MeasurableSpace X] {Ω : Set X} {μ : Measure X} [SFinite μ]
+    (hΩ_lt : μ Ω < ⊤) {p : X → ℝ → ℝ}
+    (hp_meas : AEStronglyMeasurable (Function.uncurry p)
+      ((μ.restrict Ω).prod (volume.restrict (Ioi 0))))
+    (hp_slice_int : ∀ t > (0 : ℝ), Integrable (fun x ↦ p x t) (μ.restrict Ω))
+    {k : ℕ} (hk : 1 ≤ k)
+    (hL1_mom : IntegrableOn
+      (fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) * ∫ x in Ω, |p x t| ∂μ) (Ioi 0)) :
+    (∀ᵐ x ∂μ.restrict Ω,
+        IntegrableOn (fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) * p x t) (Ioi (0 : ℝ))) ∧
+      IntegrableOn (exitMoment p k) Ω μ := by
+  have : IsFiniteMeasure (μ.restrict Ω) := ⟨by simpa using hΩ_lt⟩
+  let g : X → ℝ → ℝ := fun x t ↦ (k : ℝ) * t ^ (k - 1) * p x t
+  have hg_meas : AEStronglyMeasurable (Function.uncurry g)
+      ((μ.restrict Ω).prod (volume.restrict (Ioi 0))) :=
+    ((measurable_const.mul (measurable_snd.pow_const (k - 1))).aestronglyMeasurable).mul hp_meas
+  have hk_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hk
+  have hswap_meas : AEStronglyMeasurable (fun z : ℝ × X ↦ g z.2 z.1)
+      ((volume.restrict (Ioi 0)).prod (μ.restrict Ω)) :=
+    hg_meas.comp_quasiMeasurePreserving
+      (Measure.measurePreserving_swap (μ := volume.restrict (Ioi 0))
+        (ν := μ.restrict Ω)).quasiMeasurePreserving
+  have hprod_swap : Integrable (fun z : ℝ × X ↦ g z.2 z.1)
+      ((volume.restrict (Ioi 0)).prod (μ.restrict Ω)) := by
+    refine (integrable_prod_iff hswap_meas).mpr ⟨?_, ?_⟩
+    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
+      simpa [g, mul_assoc] using (hp_slice_int t ht).const_mul ((k : ℝ) * t ^ (k - 1))
+    · have heq : (fun t : ℝ ↦ ∫ x, ‖g x t‖ ∂(μ.restrict Ω)) =ᵐ[volume.restrict (Ioi 0)]
+          fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) * ∫ x in Ω, |p x t| ∂μ := by
+        filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
+        have hc_nn : 0 ≤ (k : ℝ) * t ^ (k - 1) := mul_nonneg hk_pos.le (pow_nonneg ht.le _)
+        have hin : (fun x ↦ ‖g x t‖) = fun x ↦ ((k : ℝ) * t ^ (k - 1)) * |p x t| := by
+          ext x
+          dsimp only [g]
+          rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hc_nn]
+        rw [hin, integral_const_mul]
+      exact hL1_mom.congr heq.symm
+  have hprod_int : Integrable (Function.uncurry g)
+      ((μ.restrict Ω).prod (volume.restrict (Ioi 0))) :=
+    hprod_swap.swap.congr (Filter.Eventually.of_forall fun _ ↦ rfl)
+  refine ⟨((integrable_prod_iff hg_meas).mp hprod_int).1, ?_⟩
+  exact (hprod_int.integral_prod_left).congr (.of_forall fun x ↦ (exitMoment_apply p k x).symm)
+
+/-- **Finiteness of all exit-time moments in $L^1(0, \infty; L^1(\Omega))$ from coercivity**:
+for every order $k \ge 1$, $(k : \mathbb{R}) t^{k - 1} \int_\Omega |u(x, t)|\,d\mu(x)$ is
+integrable on $(0, \infty)$. -/
+theorem integrableOn_moment_L1_of_coercive
+    {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
+    (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    {B : NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] ℝ}
+    {c : ℝ} (hc : 0 < c)
+    (hcoerc : ∀ v : NonlocalEnergySpace Ω Ω_I μ α, c * ‖v‖ * ‖v‖ ≤ B v v)
+    (u : ℝ → NonlocalEnergySpace Ω Ω_I μ α)
+    (hderiv : ∀ t ≥ (0 : ℝ),
+      HasDerivAt (fun s ↦ ‖nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u s)‖ ^ 2)
+        (-2 * B (u t) (u t)) t)
+    (hmeas : AEStronglyMeasurable
+      (fun t : ℝ ↦ ∫ x in Ω, |(nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u t) : X → ℝ) x| ∂μ)
+      (volume.restrict (Ioi 0)))
+    {k : ℕ} (hk : 1 ≤ k) :
+    IntegrableOn
+      (fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) *
+        ∫ x in Ω, |(nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u t) : X → ℝ) x| ∂μ)
+      (Ioi (0 : ℝ)) := by
+  have ha_pos : 0 < μ.real (Ω ∪ Ω_I) := ENNReal.toReal_pos hS_pos.ne' hS_lt.ne
+  set lam₀ := c * μ.real (Ω ∪ Ω_I)
+  set C₀ := Real.sqrt (μ.real Ω) * ‖nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u 0)‖
+  have hdom := integrableOn_pow_mul_exp_neg (C₀ := C₀)
+    (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)) (mul_pos hc ha_pos) hk
   refine hdom.mono' ?_ ?_
   · exact ((continuous_const.mul (continuous_id.pow (k - 1))).aestronglyMeasurable).mul hmeas
   · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
     have ht_pos : 0 < t := ht
+    have hk_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hk
     have hL1 := exponential_decay_L1_of_coercive hS_pos hS_lt hc hcoerc u hderiv ht_pos.le
     dsimp only at hL1 ⊢
     rw [Real.norm_of_nonneg (mul_nonneg (mul_nonneg hk_pos.le (pow_nonneg ht_pos.le _))
@@ -785,7 +852,7 @@ theorem integrableOn_moment_L1_of_coercive
     calc (k : ℝ) * t ^ (k - 1) *
           ∫ x in Ω, |(nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u t) : X → ℝ) x| ∂μ
         ≤ (k : ℝ) * t ^ (k - 1) * (C₀ * Real.exp (-lam₀ * t)) := by gcongr
-      _ = dom t := by dsimp only [dom]; ring
+      _ = ((k : ℝ) * C₀) * (t ^ (k - 1) * Real.exp (-lam₀ * t)) := by ring
 
 /-- **Pointwise exit-time moment finiteness almost everywhere on $\Omega$**: if a jointly
 measurable kernel $p(x, t)$ represents `u t` on $\Omega$ for each $t > 0$ under coercivity, then
@@ -815,14 +882,6 @@ theorem ae_integrableOn_exitMoment_of_coercive
       IntegrableOn (exitMoment p k) Ω μ := by
   have hΩ_lt : μ Ω < ⊤ := lt_of_le_of_lt (measure_mono subset_union_left) hS_lt
   have : IsFiniteMeasure (μ.restrict Ω) := ⟨by simpa using hΩ_lt⟩
-  let g : X → ℝ → ℝ := fun x t ↦ (k : ℝ) * t ^ (k - 1) * p x t
-  have hg_meas : AEStronglyMeasurable (Function.uncurry g)
-      ((μ.restrict Ω).prod (volume.restrict (Ioi 0))) := by
-    have ht_meas : AEStronglyMeasurable (fun z : X × ℝ ↦ (k : ℝ) * z.2 ^ (k - 1))
-        ((μ.restrict Ω).prod (volume.restrict (Ioi 0))) :=
-      (measurable_const.mul (measurable_snd.pow_const (k - 1))).aestronglyMeasurable
-    exact ht_meas.mul hp_meas
-  have hk_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hk
   have hslice_meas : AEStronglyMeasurable
       (fun t : ℝ ↦ ∫ x in Ω, |p x t| ∂μ) (volume.restrict (Ioi 0)) := by
     have hm_abs : AEStronglyMeasurable (fun z : ℝ × X ↦ |p z.2 z.1|)
@@ -840,44 +899,13 @@ theorem ae_integrableOn_exitMoment_of_coercive
     filter_upwards [hp_rep t ht] with x hx
     rw [hx]
   have hL1_mom : IntegrableOn
-      (fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) * ∫ x in Ω, |p x t| ∂μ) (Ioi 0) := by
-    have h1 := integrableOn_moment_L1_of_coercive hS_pos hS_lt hc hcoerc u hderiv
-      (hslice_meas.congr hslice_eq) hk
-    refine h1.congr ?_
-    filter_upwards [hslice_eq] with t ht
-    rw [ht]
-  have hswap_meas : AEStronglyMeasurable (fun z : ℝ × X ↦ g z.2 z.1)
-      ((volume.restrict (Ioi 0)).prod (μ.restrict Ω)) :=
-    hg_meas.comp_quasiMeasurePreserving
-      (Measure.measurePreserving_swap (μ := volume.restrict (Ioi 0))
-        (ν := μ.restrict Ω)).quasiMeasurePreserving
-  have hprod_swap : Integrable (fun z : ℝ × X ↦ g z.2 z.1)
-      ((volume.restrict (Ioi 0)).prod (μ.restrict Ω)) := by
-    refine (integrable_prod_iff hswap_meas).mpr ⟨?_, ?_⟩
-    · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
-      have hint_u : Integrable (fun x ↦ (nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u t) : X → ℝ) x)
-          (μ.restrict Ω) :=
-        (Lp.memLp _).integrable one_le_two
-      have hint_p : Integrable (fun x ↦ p x t) (μ.restrict Ω) := hint_u.congr (hp_rep t ht).symm
-      simpa [g, mul_assoc] using hint_p.const_mul ((k : ℝ) * t ^ (k - 1))
-    · have heq : (fun t : ℝ ↦ ∫ x, ‖g x t‖ ∂(μ.restrict Ω)) =ᵐ[volume.restrict (Ioi 0)]
-          fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) * ∫ x in Ω, |p x t| ∂μ := by
-        filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
-        have ht_pos : 0 < t := ht
-        have hc_nn : 0 ≤ (k : ℝ) * t ^ (k - 1) := mul_nonneg hk_pos.le (pow_nonneg ht_pos.le _)
-        have hin : (fun x ↦ ‖g x t‖) = fun x ↦ ((k : ℝ) * t ^ (k - 1)) * |p x t| := by
-          ext x
-          dsimp only [g]
-          rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg hc_nn]
-        rw [hin, integral_const_mul]
-      exact hL1_mom.congr heq.symm
-  have hprod_int : Integrable (Function.uncurry g)
-      ((μ.restrict Ω).prod (volume.restrict (Ioi 0))) := by
-    have hsw := hprod_swap.swap
-    exact hsw.congr (Filter.Eventually.of_forall fun _ ↦ rfl)
-  refine ⟨((integrable_prod_iff hg_meas).mp hprod_int).1, ?_⟩
-  refine (hprod_int.integral_prod_left).congr (.of_forall fun x ↦ ?_)
-  exact (exitMoment_apply p k x).symm
+      (fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) * ∫ x in Ω, |p x t| ∂μ) (Ioi 0) :=
+    (integrableOn_moment_L1_of_coercive hS_pos hS_lt hc hcoerc u hderiv
+      (hslice_meas.congr hslice_eq) hk).congr
+      (hslice_eq.mono fun t ht ↦ congr_arg ((k : ℝ) * t ^ (k - 1) * ·) ht.symm)
+  refine ae_integrableOn_exitMoment_of_moment_L1 hΩ_lt hp_meas (fun t ht ↦ ?_) hk hL1_mom
+  exact ((Lp.memLp (nonlocalEnergySpaceToLpOmega hS_pos hS_lt (u t))).integrable
+    one_le_two).congr (hp_rep t ht).symm
 
 /-- Recursive Lax–Milgram exit-time moment hierarchy $w_0, w_1, w_2, \dots \in V$ solving
 $B(v, w_{k + 1}) = (k + 1) \int_\Omega v(x) w_k(x)\,d\mu(x)$ for all $v \in V$, corresponding
@@ -1001,6 +1029,432 @@ theorem variationalMoment_eq_of_backwardKolmogorovOp
   linarith
 
 end CoercivityAndExitMoments
+
+/-! ### Part 4: Constructive parabolic semigroup from `IsCoercive B` -/
+
+section ParabolicSemigroup
+
+open TauCeti.Semigroups
+
+private lemma abs_integral_abs_sub_integral_abs_le
+    {X : Type*} [MeasurableSpace X] {Ω : Set X} {μ : Measure X}
+    (hΩ_lt : μ Ω < ⊤) (g₁ g₂ : Lp ℝ 2 (μ.restrict Ω)) :
+    |∫ x in Ω, |g₁ x| ∂μ - ∫ x in Ω, |g₂ x| ∂μ| ≤ Real.sqrt (μ.real Ω) * ‖g₁ - g₂‖ := by
+  by_cases hΩ0 : μ Ω = 0
+  · simp [Measure.restrict_eq_zero.mpr hΩ0, Measure.real_def, hΩ0]
+  have : IsFiniteMeasure (μ.restrict Ω) := ⟨by simpa using hΩ_lt⟩
+  have h1 : Integrable (fun x ↦ |g₁ x|) (μ.restrict Ω) :=
+    ((Lp.memLp g₁).integrable one_le_two).abs
+  have h2 : Integrable (fun x ↦ |g₂ x|) (μ.restrict Ω) :=
+    ((Lp.memLp g₂).integrable one_le_two).abs
+  have hdiff : Integrable (fun x ↦ |g₁ x - g₂ x|) (μ.restrict Ω) :=
+    ((Lp.memLp (g₁ - g₂)).integrable one_le_two).abs.congr
+      (Lp.coeFn_sub g₁ g₂ |>.mono fun x hx ↦ by
+        simp only [Pi.sub_apply] at hx
+        dsimp only
+        rw [hx])
+  have h1_mem : MemLp (fun _ : X ↦ (1 : ℝ)) 2 (μ.restrict Ω) := memLp_const 1
+  have h1_norm : (eLpNorm (fun _ : X ↦ (1 : ℝ)) 2 (μ.restrict Ω)).toReal =
+      Real.sqrt (μ.real Ω) := by
+    have h2ne : (2 : ℝ≥0∞) ≠ 0 := two_ne_zero
+    rw [eLpNorm_const (1 : ℝ) h2ne (by simpa using hΩ0), Measure.restrict_apply_univ,
+      ENNReal.toReal_ofNat, eNorm_one, one_mul, ← ENNReal.toReal_rpow, ← Measure.real_def,
+      Real.sqrt_eq_rpow]
+  have hcs := integral_norm_mul_le_norm_Lp h1_mem (Lp.memLp (g₁ - g₂))
+  rw [h1_norm] at hcs
+  calc |∫ x in Ω, |g₁ x| ∂μ - ∫ x in Ω, |g₂ x| ∂μ|
+      = ‖∫ x in Ω, (|g₁ x| - |g₂ x|) ∂μ‖ := by
+        rw [integral_sub h1 h2, Real.norm_eq_abs]
+    _ ≤ ∫ x in Ω, ‖|g₁ x| - |g₂ x|‖ ∂μ := norm_integral_le_integral_norm _
+    _ ≤ ∫ x in Ω, |g₁ x - g₂ x| ∂μ := by
+        refine integral_mono_ae ((h1.sub h2).norm) hdiff (.of_forall fun x ↦ ?_)
+        dsimp only
+        rw [Real.norm_eq_abs]
+        exact abs_abs_sub_abs_le_abs_sub (g₁ x) (g₂ x)
+    _ = ∫ x in Ω, ‖(1 : ℝ)‖ * ‖(g₁ - g₂ : Lp ℝ 2 (μ.restrict Ω)) x‖ ∂μ := by
+        refine integral_congr_ae ?_
+        filter_upwards [Lp.coeFn_sub g₁ g₂] with x hx
+        simp only [Pi.sub_apply] at hx
+        rw [norm_one, one_mul, Real.norm_eq_abs, hx]
+    _ ≤ Real.sqrt (μ.real Ω) * (eLpNorm ((g₁ - g₂ : Lp ℝ 2 (μ.restrict Ω)) : X → ℝ) 2
+          (μ.restrict Ω)).toReal := hcs
+    _ = Real.sqrt (μ.real Ω) * ‖g₁ - g₂‖ := by simp only [Lp.norm_def]
+
+/-- Automatic `DenseRange` of `nonlocalEnergySpaceToLpOmega` when the kernel has bounded
+$L^2$-degree on `S × S` (via the continuous linear equivalence `nonlocalEnergySpaceEquivLp`). -/
+theorem denseRange_nonlocalEnergySpaceToLpOmega_of_degree_bound
+    {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
+    (hdisj : Disjoint Ω Ω_I) (hΩ : MeasurableSet Ω)
+    (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    (hα_meas : AEStronglyMeasurable (Function.uncurry α)
+      ((μ.restrict (Ω ∪ Ω_I)).prod (μ.restrict (Ω ∪ Ω_I))))
+    {C : ℝ} (hC : 0 ≤ C)
+    (hdeg1 : ∀ᵐ x ∂μ.restrict (Ω ∪ Ω_I),
+      ∫⁻ y in Ω ∪ Ω_I, ‖α x y‖ₑ ^ (2 : ℝ) ∂μ ≤ ENNReal.ofReal C)
+    (hdeg2 : ∀ᵐ y ∂μ.restrict (Ω ∪ Ω_I),
+      ∫⁻ x in Ω ∪ Ω_I, ‖α x y‖ₑ ^ (2 : ℝ) ∂μ ≤ ENNReal.ofReal C) :
+    DenseRange (nonlocalEnergySpaceToLpOmega (α := α) hS_pos hS_lt) := by
+  let e := nonlocalEnergySpaceEquivLp hdisj hΩ hS_pos hS_lt hα_meas hC hdeg1 hdeg2
+  refine Function.Surjective.denseRange fun u ↦ ⟨e.symm u, ?_⟩
+  rw [← nonlocalEnergySpaceEquivLp_apply hdisj hΩ hS_pos hS_lt hα_meas hC hdeg1 hdeg2]
+  exact e.apply_symm_apply u
+
+/-- Automatic `DenseRange` of `nonlocalEnergySpaceToLpOmega` when `‖α(x, y)‖ ≤ M` on `S × S`. -/
+theorem denseRange_nonlocalEnergySpaceToLpOmega_of_bound
+    {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
+    (hdisj : Disjoint Ω Ω_I) (hΩ : MeasurableSet Ω)
+    (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    (hS_meas : MeasurableSet (Ω ∪ Ω_I))
+    (hα_meas : AEStronglyMeasurable (Function.uncurry α)
+      ((μ.restrict (Ω ∪ Ω_I)).prod (μ.restrict (Ω ∪ Ω_I))))
+    {M : ℝ} (hM : 0 ≤ M) (hα_bdd : ∀ x ∈ Ω ∪ Ω_I, ∀ y ∈ Ω ∪ Ω_I, ‖α x y‖ ≤ M) :
+    DenseRange (nonlocalEnergySpaceToLpOmega (α := α) hS_pos hS_lt) := by
+  let e := nonlocalEnergySpaceEquivLpOfBound hdisj hΩ hS_pos hS_lt hS_meas hα_meas hM hα_bdd
+  refine Function.Surjective.denseRange fun u ↦ ⟨e.symm u, ?_⟩
+  rw [← nonlocalEnergySpaceEquivLpOfBound_apply hdisj hΩ hS_pos hS_lt hS_meas hα_meas hM hα_bdd]
+  exact e.apply_symm_apply u
+
+/-- **Strongly continuous contraction semigroup on $L^2(\Omega)$ generated by a coercive form $B$**:
+given `hB : IsCoercive B` on `V = NonlocalEnergySpace Ω Ω_I μ α` and dense embedding
+`J = nonlocalEnergySpaceToLpOmega hS_pos hS_lt : V →L[ℝ] L²(Ω)`, `IsCoercive.formSemigroup`
+constructs the parabolic evolution semigroup $e^{-t\mathcal{A}}$. -/
+def nonlocalParabolicSemigroup
+    {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H]
+    {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
+    (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    {B : NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] ℝ}
+    (hB : IsCoercive B)
+    (hJ : DenseRange (nonlocalEnergySpaceToLpOmega (α := α) hS_pos hS_lt)) :
+    ContractionSemigroup (Lp ℝ 2 (μ.restrict Ω)) :=
+  let : CompleteSpace (NonlocalEnergySpace Ω Ω_I μ α) :=
+    completeSpace_nonlocalEnergySpace hS_pos hS_lt
+  hB.formSemigroup hJ
+
+/-- **Derived $L^2(\Omega)$ energy dissipation identity on the generator domain**: for any initial
+datum $x_0$ in the generator domain of `nonlocalParabolicSemigroup`, the semigroup orbit
+$t \mapsto S(t)x_0$ lies in `V` at every $t \ge 0$ and satisfies
+$\frac{d}{dt}\|S(t)x_0\|_{L^2(\Omega)}^2 = -2\,B(u_t, u_t)$ within $[0, \infty)$. -/
+theorem nonlocalParabolicSemigroup_hasDerivWithinAt_norm_sq
+    {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H]
+    {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
+    (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    {B : NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] ℝ}
+    (hB : IsCoercive B)
+    (hJ : DenseRange (nonlocalEnergySpaceToLpOmega (α := α) hS_pos hS_lt))
+    (x₀ : (nonlocalParabolicSemigroup hS_pos hS_lt hB hJ).toStronglyContinuousSemigroup.domain)
+    {t : ℝ} (ht : 0 ≤ t) :
+    let S := nonlocalParabolicSemigroup hS_pos hS_lt hB hJ
+    ∃ u : NonlocalEnergySpace Ω Ω_I μ α,
+      nonlocalEnergySpaceToLpOmega hS_pos hS_lt u = S.realOperator t (x₀ : Lp ℝ 2 (μ.restrict Ω)) ∧
+      HasDerivWithinAt
+        (fun s : ℝ ↦ ‖S.realOperator s (x₀ : Lp ℝ 2 (μ.restrict Ω))‖ ^ 2)
+        (-2 * B u u) (Set.Ici 0) t := by
+  let : CompleteSpace (NonlocalEnergySpace Ω Ω_I μ α) :=
+    completeSpace_nonlocalEnergySpace hS_pos hS_lt
+  let J := nonlocalEnergySpaceToLpOmega (α := α) hS_pos hS_lt
+  let S := nonlocalParabolicSemigroup hS_pos hS_lt hB hJ
+  have hS_eq :
+      S.toStronglyContinuousSemigroup = (hB.formSemigroup hJ).toStronglyContinuousSemigroup :=
+  by rfl
+  have ht_dom_S : S.realOperator t (x₀ : Lp ℝ 2 (μ.restrict Ω)) ∈
+      S.toStronglyContinuousSemigroup.domain :=
+    S.toStronglyContinuousSemigroup.realOperator_mem_domain x₀.2
+  have ht_dom : S.realOperator t (x₀ : Lp ℝ 2 (μ.restrict Ω)) ∈ (hB.formGenerator J).domain := by
+    rw [← hB.formSemigroup_domain hJ]
+    exact ht_dom_S
+  obtain ⟨u, hu_eq, hu_var⟩ :=
+    hB.exists_apply_eq_forall_apply_eq_inner hJ ⟨S.realOperator t (x₀ : _), ht_dom⟩
+  have h_orb := S.toStronglyContinuousSemigroup.realOperator_hasDerivWithinAt_Ici x₀ ht
+  have hgen_eq :
+      S.toStronglyContinuousSemigroup.generator
+          ⟨S.realOperator t (x₀ : Lp ℝ 2 (μ.restrict Ω)), by
+            rw [S.toStronglyContinuousSemigroup.generator_domain]
+            exact ht_dom_S⟩ =
+        hB.formGenerator J ⟨S.realOperator t (x₀ : Lp ℝ 2 (μ.restrict Ω)), ht_dom⟩ :=
+    hB.formSemigroup_generator_apply hJ _ ht_dom
+  have h_sq := h_orb.norm_sq
+  rw [hgen_eq] at h_sq
+  have hderiv_eq :
+      2 * ⟪S.realOperator t (x₀ : Lp ℝ 2 (μ.restrict Ω)),
+          hB.formGenerator J ⟨S.realOperator t (x₀ : Lp ℝ 2 (μ.restrict Ω)), ht_dom⟩⟫_ℝ =
+        -2 * B u u := by
+    have hBuu := hu_var u
+    rw [hu_eq, inner_neg_left, real_inner_comm] at hBuu
+    linarith
+  exact ⟨u, hu_eq, hderiv_eq ▸ h_sq⟩
+
+/-- **Exponential $L^2(\Omega)$ survival decay for the constructed parabolic semigroup**: for any
+`hcoerc : ∀ v, c * ‖v‖ * ‖v‖ ≤ B v v` ($c > 0$), dense `J = nonlocalEnergySpaceToLpOmega`, and
+arbitrary initial datum `f : L²(Ω)`, the semigroup orbit satisfies
+$\|S(t)f\|_{L^2(\Omega)} \le e^{-\lambda_0 t} \|f\|_{L^2(\Omega)}$ for all $t \ge 0$, where
+$\lambda_0 = c\,\mu(\Omega \cup \Omega_{\mathcal{I}}) > 0$. -/
+theorem nonlocalParabolicSemigroup_exponential_decay_L2
+    {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H]
+    {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
+    (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    {B : NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] ℝ}
+    {c : ℝ} (hc : 0 < c)
+    (hcoerc : ∀ v : NonlocalEnergySpace Ω Ω_I μ α, c * ‖v‖ * ‖v‖ ≤ B v v)
+    (hJ : DenseRange (nonlocalEnergySpaceToLpOmega (α := α) hS_pos hS_lt))
+    (f : Lp ℝ 2 (μ.restrict Ω)) {t : ℝ} (ht : 0 ≤ t) :
+    let S := nonlocalParabolicSemigroup hS_pos hS_lt ⟨c, hc, hcoerc⟩ hJ
+    let lam₀ := c * μ.real (Ω ∪ Ω_I)
+    ‖S.realOperator t f‖ ^ 2 ≤ Real.exp (-2 * lam₀ * t) * ‖f‖ ^ 2 ∧
+      ‖S.realOperator t f‖ ≤ Real.exp (-lam₀ * t) * ‖f‖ := by
+  let : CompleteSpace (NonlocalEnergySpace Ω Ω_I μ α) :=
+    completeSpace_nonlocalEnergySpace hS_pos hS_lt
+  let hB : IsCoercive B := ⟨c, hc, hcoerc⟩
+  let J := nonlocalEnergySpaceToLpOmega (α := α) hS_pos hS_lt
+  let S := nonlocalParabolicSemigroup hS_pos hS_lt hB hJ
+  have ha_pos : 0 < μ.real (Ω ∪ Ω_I) := ENNReal.toReal_pos hS_pos.ne' hS_lt.ne
+  set lam₀ := c * μ.real (Ω ∪ Ω_I)
+  have hB_ge : ∀ v : NonlocalEnergySpace Ω Ω_I μ α, lam₀ * ‖J v‖ ^ 2 ≤ B v v := by
+    intro v
+    have hnorm := norm_nonlocalEnergySpaceToLpOmega_le hS_pos hS_lt v
+    have hsq : ‖J v‖ ^ 2 ≤ (μ.real (Ω ∪ Ω_I))⁻¹ * ‖v‖ ^ 2 := by
+      have h1 : ‖J v‖ ^ 2 ≤ ((μ.real (Ω ∪ Ω_I)) ^ (-1 / 2 : ℝ) * ‖v‖) ^ 2 :=
+        pow_le_pow_left₀ (norm_nonneg _) hnorm 2
+      have hr : ((μ.real (Ω ∪ Ω_I)) ^ (-1 / 2 : ℝ)) ^ 2 = (μ.real (Ω ∪ Ω_I))⁻¹ := by
+        rw [← Real.rpow_natCast _ 2, ← Real.rpow_mul ha_pos.le,
+          show (-1 / 2 : ℝ) * (2 : ℕ) = -1 by norm_num, Real.rpow_neg_one]
+      rw [mul_pow, hr] at h1
+      exact h1
+    calc lam₀ * ‖J v‖ ^ 2
+        ≤ (c * μ.real (Ω ∪ Ω_I)) * ((μ.real (Ω ∪ Ω_I))⁻¹ * ‖v‖ ^ 2) :=
+          mul_le_mul_of_nonneg_left hsq (mul_nonneg hc.le ha_pos.le)
+      _ = c * ‖v‖ * ‖v‖ := by field_simp [ha_pos.ne']
+      _ ≤ B v v := hcoerc v
+  have h_dom_decay : ∀ x₀ ∈ S.toStronglyContinuousSemigroup.domain,
+      ‖S.realOperator t x₀‖ ≤ Real.exp (-lam₀ * t) * ‖x₀‖ := by
+    intro x₀ hx₀
+    let x' : S.toStronglyContinuousSemigroup.domain := ⟨x₀, hx₀⟩
+    let E_L2 : ℝ → ℝ := fun s ↦ ‖S.realOperator s x₀‖ ^ 2
+    let Φ : ℝ → ℝ := fun s ↦ Real.exp (2 * lam₀ * s) * E_L2 s
+    let u_of : ℝ → NonlocalEnergySpace Ω Ω_I μ α := fun s ↦
+      if hs : 0 ≤ s then
+        (nonlocalParabolicSemigroup_hasDerivWithinAt_norm_sq hS_pos hS_lt hB hJ x' hs).choose
+      else 0
+    have hΦ_deriv : ∀ s ∈ Set.Ici (0 : ℝ),
+        HasDerivWithinAt Φ
+          (Real.exp (2 * lam₀ * s) * (2 * lam₀ * E_L2 s - 2 * B (u_of s) (u_of s)))
+          (Set.Ici 0) s := by
+      intro s hs
+      have hs' : 0 ≤ s := hs
+      have hspec :=
+        (nonlocalParabolicSemigroup_hasDerivWithinAt_norm_sq hS_pos hS_lt hB hJ x' hs').choose_spec
+      have hu_deriv : HasDerivWithinAt E_L2 (-2 * B (u_of s) (u_of s)) (Set.Ici 0) s := by
+        simp only [E_L2, u_of, hs', ↓reduceDIte]
+        exact hspec.2
+      have hexp : HasDerivWithinAt (fun r : ℝ ↦ Real.exp (2 * lam₀ * r))
+          (Real.exp (2 * lam₀ * s) * (2 * lam₀)) (Set.Ici 0) s :=
+        (((hasDerivAt_id' s).const_mul (2 * lam₀)).exp.hasDerivWithinAt).congr_deriv (by ring)
+      exact (hexp.mul hu_deriv).congr_deriv (by ring)
+    have hΦ_cont : ContinuousOn Φ (Set.Ici 0) :=
+      (((continuous_const.mul continuous_id).rexp).mul
+        ((S.toStronglyContinuousSemigroup.continuous_realOperator_apply x₀).norm.pow
+          2)).continuousOn
+    have hΦ_anti : AntitoneOn Φ (Set.Ici 0) := by
+      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0) hΦ_cont
+        (fun s hs ↦ (hΦ_deriv s (interior_subset hs)).mono interior_subset) fun s hs ↦ ?_
+      have hs' : 0 ≤ s := interior_subset hs
+      have hspec :=
+        (nonlocalParabolicSemigroup_hasDerivWithinAt_norm_sq hS_pos hS_lt hB hJ x'
+          hs').choose_spec
+      have hu_eq : J (u_of s) = S.realOperator s x₀ := by
+        simp only [u_of, hs', ↓reduceDIte]
+        exact hspec.1
+      have hle : 2 * lam₀ * E_L2 s - 2 * B (u_of s) (u_of s) ≤ 0 := by
+        have hBs := hB_ge (u_of s)
+        rw [hu_eq] at hBs
+        linarith
+      exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le hle
+    have hΦ_le : Φ t ≤ Φ 0 := hΦ_anti self_mem_Ici ht ht
+    have hexp_pos : 0 < Real.exp (2 * lam₀ * t) := Real.exp_pos _
+    have hE_sq : E_L2 t ≤ Real.exp (-2 * lam₀ * t) * E_L2 0 := by
+      simp only [Φ, mul_zero, Real.exp_zero, one_mul] at hΦ_le
+      calc E_L2 t = (Real.exp (2 * lam₀ * t))⁻¹ * (Real.exp (2 * lam₀ * t) * E_L2 t) := by
+            field_simp [hexp_pos.ne']
+        _ ≤ (Real.exp (2 * lam₀ * t))⁻¹ * E_L2 0 :=
+            mul_le_mul_of_nonneg_left hΦ_le (inv_nonneg.mpr hexp_pos.le)
+        _ = Real.exp (-2 * lam₀ * t) * E_L2 0 := by
+            rw [← Real.exp_neg, show -(2 * lam₀ * t) = -2 * lam₀ * t by ring]
+    have hE0 : E_L2 0 = ‖x₀‖ ^ 2 := by
+      simp [E_L2]
+    have hmul_sq : ‖S.realOperator t x₀‖ ^ 2 ≤ (Real.exp (-lam₀ * t) * ‖x₀‖) ^ 2 := by
+      rw [mul_pow, ← Real.exp_nat_mul, show (2 : ℕ) * (-lam₀ * t) = -2 * lam₀ * t by ring,
+        ← hE0]
+      exact hE_sq
+    exact (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.exp_pos _).le (norm_nonneg _))).mp hmul_sq
+  have h_dense : Dense (S.toStronglyContinuousSemigroup.domain : Set (Lp ℝ 2 (μ.restrict Ω))) := by
+    rw [show (S.toStronglyContinuousSemigroup.domain : Set (Lp ℝ 2 (μ.restrict Ω))) =
+        ((hB.formGenerator J).domain : Set (Lp ℝ 2 (μ.restrict Ω))) from
+      congrArg SetLike.coe (hB.formSemigroup_domain hJ)]
+    exact hB.dense_formGenerator_domain hJ
+  have h_closed : IsClosed {g : Lp ℝ 2 (μ.restrict Ω) |
+      ‖S.realOperator t g‖ ≤ Real.exp (-lam₀ * t) * ‖g‖} :=
+    isClosed_le (S.realOperator t).continuous.norm (continuous_const.mul continuous_norm)
+  have hf_norm : ‖S.realOperator t f‖ ≤ Real.exp (-lam₀ * t) * ‖f‖ := by
+    have hsub : (Set.univ : Set (Lp ℝ 2 (μ.restrict Ω))) ⊆
+        {g | ‖S.realOperator t g‖ ≤ Real.exp (-lam₀ * t) * ‖g‖} := by
+      rw [← h_dense.closure_eq]
+      exact h_closed.closure_subset_iff.mpr h_dom_decay
+    exact hsub (Set.mem_univ f)
+  have hf_sq : ‖S.realOperator t f‖ ^ 2 ≤ Real.exp (-2 * lam₀ * t) * ‖f‖ ^ 2 := by
+    have h1 : ‖S.realOperator t f‖ ^ 2 ≤ (Real.exp (-lam₀ * t) * ‖f‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) hf_norm 2
+    refine h1.trans_eq ?_
+    rw [mul_pow, ← Real.exp_nat_mul, show (2 : ℕ) * (-lam₀ * t) = -2 * lam₀ * t by ring]
+  exact ⟨hf_sq, hf_norm⟩
+
+/-- **Exponential $L^1(\Omega)$ survival decay for the constructed parabolic semigroup** under
+$\mu(\Omega) < \infty$. -/
+theorem nonlocalParabolicSemigroup_exponential_decay_L1
+    {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H]
+    {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
+    (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    {B : NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] ℝ}
+    {c : ℝ} (hc : 0 < c)
+    (hcoerc : ∀ v : NonlocalEnergySpace Ω Ω_I μ α, c * ‖v‖ * ‖v‖ ≤ B v v)
+    (hJ : DenseRange (nonlocalEnergySpaceToLpOmega (α := α) hS_pos hS_lt))
+    (f : Lp ℝ 2 (μ.restrict Ω)) {t : ℝ} (ht : 0 ≤ t) :
+    let S := nonlocalParabolicSemigroup hS_pos hS_lt ⟨c, hc, hcoerc⟩ hJ
+    let lam₀ := c * μ.real (Ω ∪ Ω_I)
+    ∫ x in Ω, |(S.realOperator t f : X → ℝ) x| ∂μ ≤
+      Real.sqrt (μ.real Ω) * ‖f‖ * Real.exp (-lam₀ * t) := by
+  by_cases hΩ0 : μ Ω = 0
+  · simp [Measure.restrict_eq_zero.mpr hΩ0, Measure.real_def, hΩ0]
+  have hΩ_lt : μ Ω < ⊤ := lt_of_le_of_lt (measure_mono subset_union_left) hS_lt
+  have : IsFiniteMeasure (μ.restrict Ω) := ⟨by simpa using hΩ_lt⟩
+  let S := nonlocalParabolicSemigroup hS_pos hS_lt ⟨c, hc, hcoerc⟩ hJ
+  let g := S.realOperator t f
+  have h1_mem : MemLp (fun _ : X ↦ (1 : ℝ)) 2 (μ.restrict Ω) := memLp_const 1
+  have h1_norm : (eLpNorm (fun _ : X ↦ (1 : ℝ)) 2 (μ.restrict Ω)).toReal =
+      Real.sqrt (μ.real Ω) := by
+    have h2ne : (2 : ℝ≥0∞) ≠ 0 := two_ne_zero
+    rw [eLpNorm_const (1 : ℝ) h2ne (by simpa using hΩ0), Measure.restrict_apply_univ,
+      ENNReal.toReal_ofNat, eNorm_one, one_mul, ← ENNReal.toReal_rpow, ← Measure.real_def,
+      Real.sqrt_eq_rpow]
+  have hcs := integral_norm_mul_le_norm_Lp h1_mem (Lp.memLp g)
+  rw [h1_norm] at hcs
+  have hL1 : ∫ x in Ω, |g x| ∂μ ≤ Real.sqrt (μ.real Ω) * ‖g‖ := by
+    calc ∫ x in Ω, |g x| ∂μ
+        = ∫ x in Ω, ‖(1 : ℝ)‖ * ‖g x‖ ∂μ :=
+          integral_congr_ae (.of_forall fun x ↦ by simp [Real.norm_eq_abs])
+      _ ≤ Real.sqrt (μ.real Ω) * (eLpNorm (g : X → ℝ) 2 (μ.restrict Ω)).toReal := hcs
+      _ = Real.sqrt (μ.real Ω) * ‖g‖ := by simp only [Lp.norm_def]
+  have hL2 := (nonlocalParabolicSemigroup_exponential_decay_L2 hS_pos hS_lt hc hcoerc hJ f ht).2
+  calc ∫ x in Ω, |g x| ∂μ
+      ≤ Real.sqrt (μ.real Ω) * ‖g‖ := hL1
+    _ ≤ Real.sqrt (μ.real Ω) * (Real.exp (-(c * μ.real (Ω ∪ Ω_I)) * t) * ‖f‖) := by gcongr
+    _ = Real.sqrt (μ.real Ω) * ‖f‖ * Real.exp (-(c * μ.real (Ω ∪ Ω_I)) * t) := by ring
+
+/-- **Finiteness of all exit-time moments in $L^1(0, \infty; L^1(\Omega))$ for the constructed
+parabolic semigroup**: for every order $k \ge 1$ and arbitrary $f \in L^2(\Omega)$,
+$(k : \mathbb{R}) t^{k - 1} \int_\Omega |(S(t)f)(x)|\,d\mu(x)$ is integrable on $(0, \infty)$
+(measurability is proved automatically from orbit continuity). -/
+theorem nonlocalParabolicSemigroup_integrableOn_moment_L1
+    {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H]
+    {Ω Ω_I : Set X} {μ : Measure X} {α : X → X → H}
+    (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    {B : NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] ℝ}
+    {c : ℝ} (hc : 0 < c)
+    (hcoerc : ∀ v : NonlocalEnergySpace Ω Ω_I μ α, c * ‖v‖ * ‖v‖ ≤ B v v)
+    (hJ : DenseRange (nonlocalEnergySpaceToLpOmega (α := α) hS_pos hS_lt))
+    (f : Lp ℝ 2 (μ.restrict Ω)) {k : ℕ} (hk : 1 ≤ k) :
+    let S := nonlocalParabolicSemigroup hS_pos hS_lt ⟨c, hc, hcoerc⟩ hJ
+    IntegrableOn
+      (fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) * ∫ x in Ω, |(S.realOperator t f : X → ℝ) x| ∂μ)
+      (Ioi (0 : ℝ)) := by
+  let S := nonlocalParabolicSemigroup hS_pos hS_lt ⟨c, hc, hcoerc⟩ hJ
+  have hΩ_lt : μ Ω < ⊤ := lt_of_le_of_lt (measure_mono subset_union_left) hS_lt
+  have hcont_L1 : Continuous (fun t : ℝ ↦ ∫ x in Ω, |(S.realOperator t f : X → ℝ) x| ∂μ) := by
+    have hcont_orb := S.toStronglyContinuousSemigroup.continuous_realOperator_apply f
+    refine continuous_iff_continuousAt.mpr fun t₀ ↦ Metric.continuousAt_iff.mpr fun ε hε ↦ ?_
+    set K : ℝ := Real.sqrt (μ.real Ω) + 1
+    have hK_pos : 0 < K := add_pos_of_nonneg_of_pos (Real.sqrt_nonneg _) zero_lt_one
+    obtain ⟨δ, hδ_pos, hδ⟩ := Metric.continuousAt_iff.mp (hcont_orb.continuousAt (x := t₀))
+      (ε / K) (div_pos hε hK_pos)
+    refine ⟨δ, hδ_pos, fun {t₁} ht ↦ ?_⟩
+    have hdist := abs_integral_abs_sub_integral_abs_le hΩ_lt
+      (S.realOperator t₁ f) (S.realOperator t₀ f)
+    have hd := hδ ht
+    rw [dist_eq_norm] at hd
+    rw [Real.dist_eq]
+    calc |∫ x in Ω, |(S.realOperator t₁ f : X → ℝ) x| ∂μ -
+          ∫ x in Ω, |(S.realOperator t₀ f : X → ℝ) x| ∂μ|
+        ≤ Real.sqrt (μ.real Ω) * ‖S.realOperator t₁ f - S.realOperator t₀ f‖ := hdist
+      _ ≤ K * ‖S.realOperator t₁ f - S.realOperator t₀ f‖ :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (norm_nonneg _)
+      _ < K * (ε / K) := mul_lt_mul_of_pos_left hd hK_pos
+      _ = ε := mul_div_cancel₀ ε hK_pos.ne'
+  have ha_pos : 0 < μ.real (Ω ∪ Ω_I) := ENNReal.toReal_pos hS_pos.ne' hS_lt.ne
+  set lam₀ := c * μ.real (Ω ∪ Ω_I)
+  set C₀ := Real.sqrt (μ.real Ω) * ‖f‖
+  have hdom := integrableOn_pow_mul_exp_neg (C₀ := C₀)
+    (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)) (mul_pos hc ha_pos) hk
+  refine hdom.mono' ?_ ?_
+  · exact ((continuous_const.mul (continuous_id.pow (k - 1))).mul hcont_L1).aestronglyMeasurable
+  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
+    have ht_pos : 0 < t := ht
+    have hk_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hk
+    have hL1 :=
+      nonlocalParabolicSemigroup_exponential_decay_L1 hS_pos hS_lt hc hcoerc hJ f ht_pos.le
+    dsimp only at hL1 ⊢
+    rw [Real.norm_of_nonneg (mul_nonneg (mul_nonneg hk_pos.le (pow_nonneg ht_pos.le _))
+      (integral_nonneg fun _ ↦ abs_nonneg _))]
+    calc (k : ℝ) * t ^ (k - 1) * ∫ x in Ω, |(S.realOperator t f : X → ℝ) x| ∂μ
+        ≤ (k : ℝ) * t ^ (k - 1) * (C₀ * Real.exp (-lam₀ * t)) := by gcongr
+      _ = ((k : ℝ) * C₀) * (t ^ (k - 1) * Real.exp (-lam₀ * t)) := by ring
+
+/-- **Pointwise exit-time moment finiteness almost everywhere on $\Omega$ for the constructed
+parabolic semigroup**: if a jointly measurable kernel $p(x, t)$ represents
+`S.realOperator t f` on $\Omega$ for each $t > 0$, then for $\mu|_\Omega$-a.e. $x \in \Omega$,
+$t \mapsto k\,t^{k - 1}\,|p(x, t)|$ is integrable on $(0, \infty)$ and `exitMoment p k` is
+`IntegrableOn` over $\Omega$. -/
+theorem nonlocalParabolicSemigroup_ae_integrableOn_exitMoment
+    {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H]
+    {Ω Ω_I : Set X} {μ : Measure X} [SFinite μ] {α : X → X → H}
+    (hS_pos : 0 < μ (Ω ∪ Ω_I)) (hS_lt : μ (Ω ∪ Ω_I) < ⊤)
+    {B : NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] NonlocalEnergySpace Ω Ω_I μ α →L[ℝ] ℝ}
+    {c : ℝ} (hc : 0 < c)
+    (hcoerc : ∀ v : NonlocalEnergySpace Ω Ω_I μ α, c * ‖v‖ * ‖v‖ ≤ B v v)
+    (hJ : DenseRange (nonlocalEnergySpaceToLpOmega (α := α) hS_pos hS_lt))
+    (f : Lp ℝ 2 (μ.restrict Ω))
+    {p : X → ℝ → ℝ}
+    (hp_meas : AEStronglyMeasurable (Function.uncurry p)
+      ((μ.restrict Ω).prod (volume.restrict (Ioi 0))))
+    (hp_rep : ∀ t > (0 : ℝ),
+      (fun x ↦ p x t) =ᵐ[μ.restrict Ω]
+        ((nonlocalParabolicSemigroup hS_pos hS_lt ⟨c, hc, hcoerc⟩ hJ).realOperator t f : X → ℝ))
+    {k : ℕ} (hk : 1 ≤ k) :
+    (∀ᵐ x ∂μ.restrict Ω,
+        IntegrableOn (fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) * p x t) (Ioi (0 : ℝ))) ∧
+      IntegrableOn (exitMoment p k) Ω μ := by
+  let S := nonlocalParabolicSemigroup hS_pos hS_lt ⟨c, hc, hcoerc⟩ hJ
+  have hΩ_lt : μ Ω < ⊤ := lt_of_le_of_lt (measure_mono subset_union_left) hS_lt
+  have : IsFiniteMeasure (μ.restrict Ω) := ⟨by simpa using hΩ_lt⟩
+  have hslice_eq : (fun t : ℝ ↦ ∫ x in Ω, |p x t| ∂μ) =ᵐ[volume.restrict (Ioi 0)]
+      fun t : ℝ ↦ ∫ x in Ω, |(S.realOperator t f : X → ℝ) x| ∂μ := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
+    refine integral_congr_ae ?_
+    filter_upwards [hp_rep t ht] with x hx
+    rw [hx]
+  have hL1_mom : IntegrableOn
+      (fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) * ∫ x in Ω, |p x t| ∂μ) (Ioi 0) :=
+    (nonlocalParabolicSemigroup_integrableOn_moment_L1 hS_pos hS_lt hc hcoerc hJ f hk).congr
+      (hslice_eq.mono fun t ht ↦ congr_arg ((k : ℝ) * t ^ (k - 1) * ·) ht.symm)
+  refine ae_integrableOn_exitMoment_of_moment_L1 hΩ_lt hp_meas (fun t ht ↦ ?_) hk hL1_mom
+  exact ((Lp.memLp (S.realOperator t f)).integrable one_le_two).congr (hp_rep t ht).symm
+
+end ParabolicSemigroup
 
 end Papers.arxiv_1411_1817
 

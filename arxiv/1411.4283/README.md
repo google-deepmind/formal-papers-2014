@@ -1,5 +1,7 @@
 # A Higher-Order Finite-Volume Discretization Method for Poisson's Equation in Cut Cell Geometries
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of D. Devendran, D. T. Graves, and H. Johansen, *A higher-order finite-volume
 discretization method for Poisson's equation in cut cell geometries* (`arXiv:1411.4283v1`), verified
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -20,11 +22,11 @@ cited without proof from Johansen and Colella [9] (`method.tex` lines 326–328)
 
 | Source Section | Lean Module | Contents |
 |:--- |:--- |:--- |
-| Section 2.1 (`method.tex` lines 6–110) | `Papers/arxiv-1411.4283/Defs.lean` | Gradient, divergence, Laplacian, $\nabla \cdot \nabla \phi = \Delta \phi$, regular Cartesian cells and faces, `BoundaryFace`, `CutCellVolume`, Gauss–Green flux-divergence identities, arbitrary-dimension `regularCutCellVolume`, volume/face averages, $\kappa_v, \alpha_f$, and exact moments $m^{\boldsymbol{p}}_v, m^{\boldsymbol{p}}_f, m^{\boldsymbol{p}}_{d,f}$. |
-| Section 2.1 & 3.5.1 (`method.tex`, `tests.tex`) | `Papers/arxiv-1411.4283/CurvedCutCell.lean` | Two-dimensional curved embedded-boundary cut-cell family `curvedGraphCutCell2D` bounded below a $C^1$ graph $y = \gamma(x)$, with proved Gauss–Green divergence identity and exact 1D integral volume formula. |
-| Section 2 (`method.tex` lines 46–47, 124–128, 160–162, 238) | `Papers/arxiv-1411.4283/Errata.lean` | Counterexamples and sharp amended identities for four Section 2 statement discrepancies (see `## Formalization Notes`). |
-| Sections 1, 2.2, 2.4 (`introduction.tex`, `method.tex` lines 112–282, 330–368) | `Papers/arxiv-1411.4283/FluxStencil.lean` | Moment linear system $A c = \Phi$, weighted least-squares coefficients $c = (WA)^\dagger W\Phi$, distance-weighted flux stencil $s = W(A^T W)^\dagger F$, adjoint duality $s \cdot \Phi = F \cdot c$, exact polynomial flux reproduction, $\|W^{-1} s\|_2$ minimization, path radii $R_n \in \{2, 3\}$, decaying weights $W_{ii}$, and discrete flux-divergence conservation. |
-| Sections 2.3, 3.3, 3.6 (`method.tex` lines 284–329, `tests.tex` lines 23–53, 530–535) | `Papers/arxiv-1411.4283/Truncation.lean` | Approximate-moment flux truncation bound $O(h^{P+D-2}) + O(h^R)$, $\kappa_v$-weighted Laplacian truncation bound $O(h^{P-2})$ for $R = P + D - 2$, 2D $L_1$ vs. $L_\infty$ norm scaling, discrete error norms, 2D/3D manufactured sine-product solutions, and concrete 1D, 2D, and parabolic cut-cell witnesses. |
+| Section 2.1 (`method.tex` lines 6–110) | `Papers/arxiv_1411_4283/Defs.lean` | Gradient, divergence, Laplacian, $\nabla \cdot \nabla \phi = \Delta \phi$, regular Cartesian cells and faces, `BoundaryFace`, `CutCellVolume`, Gauss–Green flux-divergence identities, arbitrary-dimension `regularCutCellVolume`, volume/face averages, $\kappa_v, \alpha_f$, and exact moments $m^{\boldsymbol{p}}_v, m^{\boldsymbol{p}}_f, m^{\boldsymbol{p}}_{d,f}$. |
+| Section 2.1 & 3.5.1 (`method.tex`, `tests.tex`) | `Papers/arxiv_1411_4283/CurvedCutCell.lean` | Two-dimensional curved embedded-boundary cut-cell family `curvedGraphCutCell2D` bounded below a $C^1$ graph $y = \gamma(x)$, with proved Gauss–Green divergence identity and exact 1D integral volume formula. |
+| Section 2 (`method.tex` lines 46–47, 124–128, 160–162, 238) | `Papers/arxiv_1411_4283/Errata.lean` | Counterexamples and sharp amended identities for four Section 2 statement discrepancies (see `## Formalization Notes`). |
+| Sections 1, 2.2, 2.4 (`introduction.tex`, `method.tex` lines 112–282, 330–368) | `Papers/arxiv_1411_4283/FluxStencil.lean` | Moment linear system $A c = \Phi$, weighted least-squares coefficients $c = (WA)^\dagger W\Phi$, distance-weighted flux stencil $s = W(A^T W)^\dagger F$, adjoint duality $s \cdot \Phi = F \cdot c$, exact polynomial flux reproduction, $\|W^{-1} s\|_2$ minimization, path radii $R_n \in \{2, 3\}$, decaying weights $W_{ii}$, and discrete flux-divergence conservation. |
+| Sections 2.3, 3.3, 3.6 (`method.tex` lines 284–329, `tests.tex` lines 23–53, 530–535) | `Papers/arxiv_1411_4283/Truncation.lean` | Approximate-moment flux truncation bound $O(h^{P+D-2}) + O(h^R)$, $\kappa_v$-weighted Laplacian truncation bound $O(h^{P-2})$ for $R = P + D - 2$, 2D $L_1$ vs. $L_\infty$ norm scaling, discrete error norms, 2D/3D manufactured sine-product solutions, and concrete 1D, 2D, and parabolic cut-cell witnesses. |
 | Umbrella re-export | `Papers/arxiv-1411.4283.lean` | Top-level entry point re-exporting all submodules under `Papers.arxiv_1411_4283`. |
 
 ## Formalization Notes
@@ -32,7 +34,7 @@ cited without proof from Johansen and Colella [9] (`method.tex` lines 326–328)
 The following minor typographical or indexing discrepancies appear in the compiled LaTeX source of
 D. Devendran, D. T. Graves, and H. Johansen, *A higher-order finite-volume discretization method
 for Poisson's equation in cut cell geometries* (`arXiv:1411.4283v1`). Counterexamples and repaired
-statements for the four Section 2 items are formalized in `Papers/arxiv-1411.4283/Errata.lean`.
+statements for the four Section 2 items are formalized in `Papers/arxiv_1411_4283/Errata.lean`.
 
 1. **Upper vs. lower grid-aligned face interval (`method.tex`, lines 46–47)**:
    - *Source text*: $\mathcal{A}_{\boldsymbol{i} + \frac{1}{2}\boldsymbol{e}^d} \equiv [\boldsymbol{i}h, (\boldsymbol{i} + \boldsymbol{u} - \boldsymbol{e}^d)h]$.

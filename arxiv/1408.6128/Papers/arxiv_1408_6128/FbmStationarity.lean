@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anhui Gu, "Random Attractors of Stochastic
    Lattice Dynamical Systems Driven by Fractional Brownian Motions and its Erratum",
-   arXiv:1408.6128 (v1), https://arxiv.org/abs/1408.6128, DOI:
+   arXiv:1408.6128 (v2), https://arxiv.org/abs/1408.6128, DOI:
    https://doi.org/10.1142/S0218127413500417. Original paper copyright (c) 2014 the author(s),
    licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -28,7 +28,7 @@ import Mathlib.Topology.ContinuousMap.Basic
 
 This module defines the Wiener shift flow `θ_t` on the canonical path space `FbmPathSpace` and
 establishes the stationary metric dynamical system structure `(FbmPathSpace, ℱ, ℙ, θ)` from
-Section 3 of Gu (2013/2014) (`arXiv:1408.6128v1`, Eqs. (3), (18), lines 295–313 and
+Section 3 of Gu (2013/2014) (`arXiv:1408.6128v2`, Eqs. (3), (18), lines 295–313 and
 558–563):
 
 * `Papers.«arxiv-1408.6128».wienerShift`, `Papers.«arxiv-1408.6128».wienerShift_zero`,

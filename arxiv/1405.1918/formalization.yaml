@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/1405.1918"
     source_category: "arxiv"
     arxiv: "1405.1918"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     venue: "arXiv math.CA (2014)"
 
 related_formalizations:

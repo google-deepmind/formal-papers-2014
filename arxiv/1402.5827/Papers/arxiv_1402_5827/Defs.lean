@@ -65,7 +65,7 @@ extended Lagrangian with multipliers, and Chetaev conditions on `EuclideanSpace 
   `∑ j, A t j ν * velPartial L ... j`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Function Matrix MeasureTheory Set
 open scoped ContDiff Interval Topology
@@ -77,7 +77,7 @@ variable {N M : ℕ}
 /-! ### 1. Coordinate Partial Derivatives on `EuclideanSpace ℝ (Fin N)` -/
 
 /-- Coordinate partial derivative `∂f/∂x_k` of `f : EuclideanSpace ℝ (Fin N) → ℝ` at `x`. -/
-noncomputable def partialDeriv
+@[expose] noncomputable def partialDeriv
     (f : EuclideanSpace ℝ (Fin N) → ℝ)
     (x : EuclideanSpace ℝ (Fin N)) (k : Fin N) : ℝ :=
   fderiv ℝ f x (EuclideanSpace.single k 1)
@@ -87,11 +87,11 @@ noncomputable def partialDeriv
 theorem partialDeriv_apply
     (f : EuclideanSpace ℝ (Fin N) → ℝ)
     (x : EuclideanSpace ℝ (Fin N)) (k : Fin N) :
-    partialDeriv f x k = fderiv ℝ f x (EuclideanSpace.single k 1) := rfl
+    partialDeriv f x k = fderiv ℝ f x (EuclideanSpace.single k 1) := by rfl
 
 /-- Position coordinate partial derivative `∂L/∂x_k` of a time-dependent Lagrangian
 `L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ` at `(t, x, v)`. -/
-noncomputable def posPartial
+@[expose] noncomputable def posPartial
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) (k : Fin N) : ℝ :=
   partialDeriv (fun y ↦ L t (y, v)) x k
@@ -100,18 +100,18 @@ noncomputable def posPartial
 theorem posPartial_def
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) :
-    posPartial L t x v = fun k ↦ partialDeriv (fun y ↦ L t (y, v)) x k := rfl
+    posPartial L t x v = fun k ↦ partialDeriv (fun y ↦ L t (y, v)) x k := by rfl
 
 /-- Evaluation of `posPartial`. -/
 @[simp, grind =]
 theorem posPartial_apply
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) (k : Fin N) :
-    posPartial L t x v k = fderiv ℝ (fun y ↦ L t (y, v)) x (EuclideanSpace.single k 1) := rfl
+    posPartial L t x v k = fderiv ℝ (fun y ↦ L t (y, v)) x (EuclideanSpace.single k 1) := by rfl
 
 /-- Velocity coordinate partial derivative `∂L/∂v_k` of a time-dependent Lagrangian
 `L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ` at `(t, x, v)`. -/
-noncomputable def velPartial
+@[expose] noncomputable def velPartial
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) (k : Fin N) : ℝ :=
   partialDeriv (fun u ↦ L t (x, u)) v k
@@ -120,14 +120,14 @@ noncomputable def velPartial
 theorem velPartial_def
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) :
-    velPartial L t x v = fun k ↦ partialDeriv (fun u ↦ L t (x, u)) v k := rfl
+    velPartial L t x v = fun k ↦ partialDeriv (fun u ↦ L t (x, u)) v k := by rfl
 
 /-- Evaluation of `velPartial`. -/
 @[simp, grind =]
 theorem velPartial_apply
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) (k : Fin N) :
-    velPartial L t x v k = fderiv ℝ (fun u ↦ L t (x, u)) v (EuclideanSpace.single k 1) := rfl
+    velPartial L t x v k = fderiv ℝ (fun u ↦ L t (x, u)) v (EuclideanSpace.single k 1) := by rfl
 
 /-- Position gradient vector `∂L/∂x : Fin N → ℝ`. -/
 noncomputable def posGrad
@@ -139,17 +139,17 @@ noncomputable def posGrad
 theorem posGrad_def
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) :
-    posGrad L t x v = fun k ↦ posPartial L t x v k := rfl
+    posGrad L t x v = fun k ↦ posPartial L t x v k := by rfl
 
 /-- Componentwise evaluation of `posGrad`. -/
 @[simp, grind =]
 theorem posGrad_apply
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) (k : Fin N) :
-    posGrad L t x v k = posPartial L t x v k := rfl
+    posGrad L t x v k = posPartial L t x v k := by rfl
 
 /-- Velocity gradient vector `∂L/∂v : Fin N → ℝ`. -/
-noncomputable def velGrad
+@[expose] noncomputable def velGrad
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) : Fin N → ℝ :=
   fun k ↦ velPartial L t x v k
@@ -158,14 +158,14 @@ noncomputable def velGrad
 theorem velGrad_def
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) :
-    velGrad L t x v = fun k ↦ velPartial L t x v k := rfl
+    velGrad L t x v = fun k ↦ velPartial L t x v k := by rfl
 
 /-- Componentwise evaluation of `velGrad`. -/
 @[simp, grind =]
 theorem velGrad_apply
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) (k : Fin N) :
-    velGrad L t x v k = velPartial L t x v k := rfl
+    velGrad L t x v k = velPartial L t x v k := by rfl
 
 /-- Expansion of a continuous linear functional on `EuclideanSpace ℝ (Fin N)` in the standard
 coordinate basis. -/
@@ -372,7 +372,7 @@ theorem continuousAt_posPartial
 
 /-- The coordinate Euler--Lagrange (Lagrangian) derivative
 `E_ν L = d/dt (∂L/∂v_ν) - ∂L/∂x_ν` evaluated along a curve `γ` at time `t`. -/
-noncomputable def eulerLagrange
+@[expose] noncomputable def eulerLagrange
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (γ : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) (ν : Fin N) : ℝ :=
   deriv (fun s ↦ velPartial L s (γ s) (deriv γ s) ν) t -
@@ -384,10 +384,10 @@ theorem eulerLagrange_def
     (γ : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) :
     eulerLagrange L γ t = fun ν ↦
       deriv (fun s ↦ velPartial L s (γ s) (deriv γ s) ν) t -
-        posPartial L t (γ t) (deriv γ t) ν := rfl
+        posPartial L t (γ t) (deriv γ t) ν := by rfl
 
 /-- Vector-valued Euler--Lagrange derivative `E L : Fin N → ℝ`. -/
-noncomputable def eulerLagrangeVec
+@[expose] noncomputable def eulerLagrangeVec
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (γ : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) : Fin N → ℝ :=
   fun ν ↦ eulerLagrange L γ t ν
@@ -396,14 +396,14 @@ noncomputable def eulerLagrangeVec
 theorem eulerLagrangeVec_def
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (γ : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) :
-    eulerLagrangeVec L γ t = fun ν ↦ eulerLagrange L γ t ν := rfl
+    eulerLagrangeVec L γ t = fun ν ↦ eulerLagrange L γ t ν := by rfl
 
 /-- Componentwise evaluation of `eulerLagrangeVec`. -/
 @[simp, grind =]
 theorem eulerLagrangeVec_apply
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (γ : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) (ν : Fin N) :
-    eulerLagrangeVec L γ t ν = eulerLagrange L γ t ν := rfl
+    eulerLagrangeVec L γ t ν = eulerLagrange L γ t ν := by rfl
 
 /-- `eulerLagrange` of the zero Lagrangian vanishes. -/
 @[simp]
@@ -646,7 +646,7 @@ theorem totalTimeDeriv_def (f : ℝ → EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (xv : EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N)) :
     totalTimeDeriv f t xv =
       deriv (fun s ↦ f s xv.1) t +
-        ∑ j : Fin N, partialDeriv (f t) xv.1 j * xv.2 j := rfl
+        ∑ j : Fin N, partialDeriv (f t) xv.1 j * xv.2 j := by rfl
 
 /-- Along a differentiable curve `γ`, `totalTimeDeriv f t (γ t, deriv γ t)` is the time
 derivative of `s ↦ f s (γ s)`. -/
@@ -814,7 +814,7 @@ theorem eulerLagrange_totalTimeDeriv_eq_zero
 
 /-- Two time-dependent Lagrangians `L₁` and `L₂` are gauge equivalent (`L₁ ≃ L₂`) if their
 difference is the total time derivative `df/dt` of a `C²` function `f(t, x)`. -/
-def LagrangianEquiv
+@[expose] def LagrangianEquiv
     (L₁ L₂ : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ) : Prop :=
   ∃ f : ℝ → EuclideanSpace ℝ (Fin N) → ℝ,
     ContDiff ℝ 2 (uncurry f) ∧
@@ -826,7 +826,7 @@ theorem lagrangianEquiv_def
     LagrangianEquiv L₁ L₂ =
       (∃ f : ℝ → EuclideanSpace ℝ (Fin N) → ℝ,
         ContDiff ℝ 2 (uncurry f) ∧
-          ∀ t x v, L₁ t (x, v) - L₂ t (x, v) = totalTimeDeriv f t (x, v)) := rfl
+          ∀ t x v, L₁ t (x, v) - L₂ t (x, v) = totalTimeDeriv f t (x, v)) := by rfl
 
 /-- Characterization of `LagrangianEquiv`. -/
 @[simp]
@@ -860,24 +860,24 @@ theorem eulerLagrange_eq_of_lagrangianEquiv
 /-! ### 4. Jet Variations, Transpositional Relations, and First Variation of Action -/
 
 /-- The transpositional defect `δv(t) - d(δx)/dt` of a jet variation `(δx, δv)` at time `t`. -/
-noncomputable def transpositionalDefect
+@[expose] noncomputable def transpositionalDefect
     (δx δv : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) : EuclideanSpace ℝ (Fin N) :=
   δv t - deriv δx t
 
 /-- Definitional formula for `transpositionalDefect`. -/
 theorem transpositionalDefect_def
     (δx δv : ℝ → EuclideanSpace ℝ (Fin N)) :
-    transpositionalDefect δx δv = fun t ↦ δv t - deriv δx t := rfl
+    transpositionalDefect δx δv = fun t ↦ δv t - deriv δx t := by rfl
 
 /-- Pointwise evaluation of `transpositionalDefect`. -/
 @[simp, grind =]
 theorem transpositionalDefect_apply
     (δx δv : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) :
-    transpositionalDefect δx δv t = δv t - deriv δx t := rfl
+    transpositionalDefect δx δv t = δv t - deriv δx t := by rfl
 
 /-- A jet variation `(δx, δv)` satisfies the linear transpositional relation
 `δv(t) - d(δx)/dt = A(t) δx(t)` at time `t`. -/
-def SatisfiesTranspositionalRel
+@[expose] def SatisfiesTranspositionalRel
     (A : ℝ → Matrix (Fin N) (Fin N) ℝ)
     (δx δv : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) : Prop :=
   ∀ j : Fin N, transpositionalDefect δx δv t j = (A t *ᵥ (δx t).ofLp) j
@@ -887,7 +887,7 @@ theorem satisfiesTranspositionalRel_def
     (A : ℝ → Matrix (Fin N) (Fin N) ℝ)
     (δx δv : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) :
     SatisfiesTranspositionalRel A δx δv t =
-      (∀ j : Fin N, transpositionalDefect δx δv t j = (A t *ᵥ (δx t).ofLp) j) := rfl
+      (∀ j : Fin N, transpositionalDefect δx δv t j = (A t *ᵥ (δx t).ofLp) j) := by rfl
 
 /-- Componentwise characterization of `SatisfiesTranspositionalRel`. -/
 @[simp]
@@ -900,7 +900,7 @@ theorem satisfiesTranspositionalRel_iff
 
 /-- Pointwise first variation `δL(t) = ∑_k (∂L/∂x_k δx_k + ∂L/∂v_k δv_k)` of a Lagrangian `L`
 along a curve `γ` and jet variation `(δx, δv)`. -/
-noncomputable def lagrangianVariation
+@[expose] noncomputable def lagrangianVariation
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (γ δx δv : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) : ℝ :=
   ∑ k : Fin N,
@@ -914,7 +914,7 @@ theorem lagrangianVariation_def
     lagrangianVariation L γ δx δv t =
       ∑ k : Fin N,
         (posPartial L t (γ t) (deriv γ t) k * δx t k +
-          velPartial L t (γ t) (deriv γ t) k * δv t k) := rfl
+          velPartial L t (γ t) (deriv γ t) k * δv t k) := by rfl
 
 /-- First variation `δF = ∫_{t₀}^{t₁} δL(t) dt` of the action functional along a jet variation
 `(δx, δv)`. -/
@@ -927,7 +927,7 @@ noncomputable def actionVariation
 theorem actionVariation_def
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (γ δx δv : ℝ → EuclideanSpace ℝ (Fin N)) (t₀ t₁ : ℝ) :
-    actionVariation L γ δx δv t₀ t₁ = ∫ t in t₀..t₁, lagrangianVariation L γ δx δv t := rfl
+    actionVariation L γ δx δv t₀ t₁ = ∫ t in t₀..t₁, lagrangianVariation L γ δx δv t := by rfl
 
 /-! ### 5. Modified Euler--Lagrange Operator `D_ν` -/
 
@@ -946,7 +946,7 @@ theorem modifiedEulerLagrange_def
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (γ : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) :
     modifiedEulerLagrange A L γ t = fun ν ↦
-      eulerLagrange L γ t ν - ∑ j : Fin N, A t j ν * velPartial L t (γ t) (deriv γ t) j := rfl
+      eulerLagrange L γ t ν - ∑ j : Fin N, A t j ν * velPartial L t (γ t) (deriv γ t) j := by rfl
 
 /-- Vector-valued modified Euler--Lagrange operator `D L : Fin N → ℝ`. -/
 noncomputable def modifiedEulerLagrangeVec
@@ -960,7 +960,7 @@ theorem modifiedEulerLagrangeVec_def
     (A : ℝ → Matrix (Fin N) (Fin N) ℝ)
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (γ : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) :
-    modifiedEulerLagrangeVec A L γ t = fun ν ↦ modifiedEulerLagrange A L γ t ν := rfl
+    modifiedEulerLagrangeVec A L γ t = fun ν ↦ modifiedEulerLagrange A L γ t ν := by rfl
 
 /-- Componentwise evaluation of `modifiedEulerLagrangeVec`. -/
 @[simp, grind =]
@@ -968,7 +968,7 @@ theorem modifiedEulerLagrangeVec_apply
     (A : ℝ → Matrix (Fin N) (Fin N) ℝ)
     (L : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (γ : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) (ν : Fin N) :
-    modifiedEulerLagrangeVec A L γ t ν = modifiedEulerLagrange A L γ t ν := rfl
+    modifiedEulerLagrangeVec A L γ t ν = modifiedEulerLagrange A L γ t ν := by rfl
 
 /-- Vector identity `D L = E L - Aᵀ (∂L/∂v)`. -/
 theorem modifiedEulerLagrangeVec_eq_sub_transpose_mulVec
@@ -1148,7 +1148,7 @@ theorem modifiedEulerLagrange_mul
 
 /-- The `N × N` velocity Jacobian matrix `W_{i j} = ∂L_i/∂v_j` of a family `Lfam` of `N`
 Lagrangian functions. -/
-noncomputable def velocityJacobian
+@[expose] noncomputable def velocityJacobian
     (Lfam : Fin N → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v : EuclideanSpace ℝ (Fin N)) : Matrix (Fin N) (Fin N) ℝ :=
   Matrix.of fun i j ↦ velPartial (Lfam i) t x v j
@@ -1170,7 +1170,7 @@ theorem velocityJacobian_apply
 
 /-- The `N × N` Euler--Lagrange matrix `Ω_{i j} = E_j L_i` of a family `Lfam` along a curve
 `γ` at time `t`. -/
-noncomputable def eulerLagrangeMatrix
+@[expose] noncomputable def eulerLagrangeMatrix
     (Lfam : Fin N → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (γ : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ) : Matrix (Fin N) (Fin N) ℝ :=
   Matrix.of fun i j ↦ eulerLagrange (Lfam i) γ t j
@@ -1245,7 +1245,7 @@ theorem transpose_mulVec_padMultipliers (hMN : M ≤ N)
 /-- The extended Lagrangian
 `L(t, x, v) = L₀(t, x, v) - ∑_{α < M} λ_α(t) L_α(t, x, v) - ∑_{M ≤ j < N} λ⁰_j L_j(t, x, v)`
 with time-dependent Lagrange multipliers `λ_α(t)` and auxiliary constants `λ⁰_j`. -/
-noncomputable def extendedLagrangian (hMN : M ≤ N)
+@[expose] noncomputable def extendedLagrangian (hMN : M ≤ N)
     (L₀ : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (Lfam : Fin N → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (lam : Fin M → ℝ → ℝ) (lam0 : Fin N → ℝ)
@@ -1289,7 +1289,7 @@ theorem extendedLagrangianVariation_def (hMN : M ≤ N)
 
 /-- The Chetaev condition for ideal (perfect) constraints:
 `∑_k (∂L_α/∂v_k) δx_k = 0` for all `α : Fin M`. -/
-def ChetaevCondition
+@[expose] def ChetaevCondition
     (Lc : Fin M → ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (t : ℝ) (x v w : EuclideanSpace ℝ (Fin N)) : Prop :=
   ∀ α : Fin M, ∑ k : Fin N, velPartial (Lc α) t x v k * w k = 0

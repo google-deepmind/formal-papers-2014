@@ -1,6 +1,8 @@
-# Better Bitmap Performance with Roaring Bitmaps (`arXiv:1402.6407v1`)
+# Better Bitmap Performance with Roaring Bitmaps (`arXiv:1402.6407v10`)
 
-Lean 4 (`v4.36.0`) formalization of the data structures, analytical space bounds, and bitmap algorithms from Samy Chambi, Daniel Lemire, Owen Kaser, and Robert Godin, *"Better bitmap performance with Roaring bitmaps"* (`arXiv:1402.6407v1`, DOI `10.1002/spe.2325`).
+> This formalization is of v10 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of the data structures, analytical space bounds, and bitmap algorithms from Samy Chambi, Daniel Lemire, Owen Kaser, and Robert Godin, *"Better bitmap performance with Roaring bitmaps"* (`arXiv:1402.6407v10`, DOI `10.1002/spe.2325`).
 
 All definitions and theorems live in `namespace Papers.arxiv_1402_6407`, re-exported by `Papers/arxiv_1402_6407.lean`, and are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
@@ -9,7 +11,7 @@ All definitions and theorems live in `namespace Papers.arxiv_1402_6407`, re-expo
 - **Title**: *Better bitmap performance with Roaring bitmaps*
 - **Author(s)**: Samy Chambi, Daniel Lemire, Owen Kaser, Robert Godin
 - **Copyright**: Copyright © 2014 Samy Chambi, Daniel Lemire, Owen Kaser, Robert Godin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1402.6407v1 (`arXiv:1402.6407v1`); DOI: https://doi.org/10.1002/spe.2325
+- **Source**: https://arxiv.org/abs/1402.6407v10 (`arXiv:1402.6407v10`); DOI: https://doi.org/10.1002/spe.2325
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Formalization License**: Apache License 2.0 (`Apache-2.0`) (https://www.apache.org/licenses/LICENSE-2.0)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -60,4 +62,4 @@ All Lean identifiers below live in `namespace Papers.arxiv_1402_6407`.
 
 ## Formalization Notes
 
-- **Section 2 density-ratio wording (`main.tex:299`, `arXiv:1402.6407v1`):** In Section 2, the source prose writes *"we assume that the density typically exceeds 0.1% or that $n/|S| > 0.001$"*. The fraction $n/|S|$ is the inverse of the density $|S|/n$: for every positive universe size $n$ and every non-empty subset $S \subseteq \mathrm{Fin}\, n$, we have $|S| \le n$ and therefore $n/|S| \ge 1 > 0.001$ unconditionally (proved in `Papers.arxiv_1402_6407.inverse_density_trivially_gt_one_thousandth`, with an explicit witness at $n = 1{,}000{,}000$, $|S| = 1$ in `Papers.arxiv_1402_6407.density_ratio_inversion_witness`). The intended density threshold exceeding $0.1\%$ is $|S|/n > 0.001$ (equivalently $n < 1000\,|S|$), characterized in `Papers.arxiv_1402_6407.density_gt_one_thousandth_iff`. Because this is an informal modeling assumption in Section 2 rather than a hypothesis of any algorithm or space-bound theorem, no downstream result is affected.
+- **Section 2 density-ratio wording (`main.tex:299`, `arXiv:1402.6407v10`):** In Section 2, the source prose writes *"we assume that the density typically exceeds 0.1% or that $n/|S| > 0.001$"*. The fraction $n/|S|$ is the inverse of the density $|S|/n$: for every positive universe size $n$ and every non-empty subset $S \subseteq \mathrm{Fin}\, n$, we have $|S| \le n$ and therefore $n/|S| \ge 1 > 0.001$ unconditionally (proved in `Papers.arxiv_1402_6407.inverse_density_trivially_gt_one_thousandth`, with an explicit witness at $n = 1{,}000{,}000$, $|S| = 1$ in `Papers.arxiv_1402_6407.density_ratio_inversion_witness`). The intended density threshold exceeding $0.1\%$ is $|S|/n > 0.001$ (equivalently $n < 1000\,|S|$), characterized in `Papers.arxiv_1402_6407.density_gt_one_thousandth_iff`. Because this is an informal modeling assumption in Section 2 rather than a hypothesis of any algorithm or space-bound theorem, no downstream result is affected.

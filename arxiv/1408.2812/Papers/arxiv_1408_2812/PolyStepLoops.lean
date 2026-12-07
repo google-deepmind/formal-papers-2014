@@ -43,8 +43,7 @@ simultaneous conjugacy verification on connected components `compSubgraph I.grap
 ## Source correspondence
 
 - `homoReconf.tex` (`arXiv:1408.2812` v2, March 2017):
-  Section 7, lines 671–695 (Fact 7.1, `\label{fact:fundCycle}`, and Fact 7.2,
-  `\label{fact:topoEquivAlgo}`).
+  Section 7, lines 671–695 (Fact 7.1 and Fact 7.2).
 -/
 
 public section

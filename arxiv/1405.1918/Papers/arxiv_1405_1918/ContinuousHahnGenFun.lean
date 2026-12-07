@@ -28,7 +28,7 @@ import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric
 # Generalized Continuous Hahn Generating Functions (`arXiv:1405.1918`)
 
 Formalizes Section 4 generating functions for `Polynomial.continuousHahnPoly` from
-`arXiv:1405.1918v1` under standard Lean axioms, plus the counterexample for `a.re + b.re = 1 / 2`
+`arXiv:1405.1918v2` under standard Lean axioms, plus the counterexample for `a.re + b.re = 1 / 2`
 in Theorem 4.3: `hasSum_chPoly_genFun_one` (Eq. (4.10)), `hasSum_chPoly_genFun_three`
 (Eq. (4.12)), `hasSum_ch_genFun_one`, `ch_genFun_one` (Theorem 4.3,
 guarded by `a.re + b.re ≠ 1 / 2`), `not_ch_genFun_one_re_sum_eq_half` (`a = b = 1/4, c = 5/4`),

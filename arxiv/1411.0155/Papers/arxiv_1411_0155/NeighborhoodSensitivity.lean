@@ -18,7 +18,7 @@ import Mathlib.Tactic.Ring
 # Neighborhood Delay Sensitivity Along Perturbed Trajectories
 
 Repairs the neighborhood-of-`0` claims of Proposition `\ref{5.1}` from R. B. Vinter,
-*Multifunctions of Bounded Variation* (`arXiv:1411.0155v1`, `CC0 1.0`), building on
+*Multifunctions of Bounded Variation* (`arXiv:1411.0155v3`, `CC0 1.0`), building on
 `Papers.«arxiv-1411.0155».OneSidedSensitivity`:
 
 1. Congruence of `partialVarMeasure` under agreement of `m` and `x̄` on `[S, T]`

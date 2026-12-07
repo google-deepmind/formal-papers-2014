@@ -18,7 +18,7 @@ import Mathlib.Algebra.Polynomial.Derivative
 /-!
 # Continuous Hahn Limit Relation, Connection Formulas, and Bounds (`arXiv:1405.1918`)
 
-Formalizes the first half of Section 4 of `arXiv:1405.1918v1` under standard Lean axioms:
+Formalizes the first half of Section 4 of `arXiv:1405.1918v2` under standard Lean axioms:
 `tendsto_wilsonPolyC_div_eq_continuousHahnPoly` (Eq. (4.1)), `ch_connect_general`
 (Eq. (4.3)), `terminating_whipple_sum` (Eq. (4.6)), `chConnCoeff`,
 `chConnCoeff_def`, `chConnCoeff_of_lt`, `chConnCoeff_of_odd`, `chConnCoeff_add_two_mul`,

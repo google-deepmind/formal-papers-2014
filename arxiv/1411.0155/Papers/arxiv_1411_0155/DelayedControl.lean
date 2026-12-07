@@ -17,7 +17,7 @@ import Mathlib.Tactic.Positivity
 # Delayed Controls, State/Costate ODEs, Bounded Variation, and Adjoint Linearization
 
 Formalizes the first half of Section 5 of R. B. Vinter, *Multifunctions of Bounded Variation*
-(`arXiv:1411.0155v1`, `CC0 1.0`):
+(`arXiv:1411.0155v3`, `CC0 1.0`):
 
 1. Clamped time-delayed (and advanced) controls `Papers.«arxiv-1411.0155».delayedControl`
    (`u^h`), outward shift semigroup identities (for same-sign shifts and for controls constant

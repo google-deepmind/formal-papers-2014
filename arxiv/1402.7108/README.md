@@ -1,12 +1,14 @@
 # On Certain 2-Categories Admitting Localisation by Bicategories of Fractions
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of David Michael Roberts, *On certain 2-categories admitting localisation by
-bicategories of fractions* (`arXiv:1402.7108v2`).
+bicategories of fractions* (`arXiv:1402.7108v4`).
 
 ## Formalization Notes
 
 Source: David Michael Roberts, *On certain 2-categories admitting localisation by bicategories of
-fractions*, `arXiv:1402.7108v2` (`main.tex`, published in *Applied
+fractions*, `arXiv:1402.7108v4` (`anafunctors2short.tex`, staged as `main.tex`; published in *Applied
 Categorical Structures* 24(4), 2016, pp. 373–384, DOI `10.1007/s10485-015-9400-4`).
 
 None.
@@ -21,7 +23,7 @@ or proof.)
 
 - **Title**: On certain 2-categories admitting localisation by bicategories of fractions
 - **Author**: David Michael Roberts
-- **Source**: <https://arxiv.org/abs/1402.7108> (`arXiv:1402.7108v2`, compiled TeX source
+- **Source**: <https://arxiv.org/abs/1402.7108> (`arXiv:1402.7108v4`, compiled TeX source
   matching the published version in *Applied Categorical Structures*, Vol. 24, Issue 4 (2016),
   pp. 373–384; DOI: <https://doi.org/10.1007/s10485-015-9400-4>)
 - **Copyright / Dedication**: Public-domain dedication by the author under CC0 1.0 (as declared in

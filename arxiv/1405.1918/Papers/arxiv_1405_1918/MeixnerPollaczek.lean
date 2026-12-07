@@ -52,7 +52,7 @@ definite integrals of Section 6, under standard Lean axioms.
 
 ## Source correspondence
 
-* `higher.tex` (`arXiv:1405.1918v1`):
+* `higher.tex` (`arXiv:1405.1918v2`):
   * Lemma 5.1 (Eq. (5.2), L1011–1017) and bound (Eq. (5.8),
     L1096): `mpConnCoeff`, `mp_connect`, `norm_mpConnCoeff_sum_le`.
   * Lemma 5.2 (Eq. (5.3), L1042–1048): `norm_meixnerPollaczekPoly_le`,

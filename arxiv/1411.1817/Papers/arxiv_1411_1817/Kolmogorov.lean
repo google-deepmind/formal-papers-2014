@@ -84,7 +84,7 @@ connecting Sections 5–6 (`ConvectionDiffusion`) and Section 8 (`ExitTime`).
   where $\boldsymbol{\alpha}(x, y) \ne 0$ (`not_effectiveKernel_symm_iff_antisym_drift`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -112,7 +112,7 @@ theorem forwardKolmogorovOp_def (μ : Measure X) (S : Set X) (μ_field : X → X
     (θ : X → X → H →L[ℝ] H) (α : X → X → H) (u : X → ℝ) :
     forwardKolmogorovOp μ S μ_field θ α u = fun x ↦
       nonlocalDivOn μ S α (fun a b ↦ u a • μ_field a b) x -
-        nonlocalDivOn μ S α (fun a b ↦ θ a b (nonlocalGrad α u a b)) x := rfl
+        nonlocalDivOn μ S α (fun a b ↦ θ a b (nonlocalGrad α u a b)) x := by rfl
 
 /-- Pointwise evaluation formula for `forwardKolmogorovOp`. -/
 @[grind =]
@@ -120,7 +120,7 @@ theorem forwardKolmogorovOp_apply (μ : Measure X) (S : Set X) (μ_field : X →
     (θ : X → X → H →L[ℝ] H) (α : X → X → H) (u : X → ℝ) (x : X) :
     forwardKolmogorovOp μ S μ_field θ α u x =
       nonlocalDivOn μ S α (fun a b ↦ u a • μ_field a b) x -
-        nonlocalDivOn μ S α (fun a b ↦ θ a b (nonlocalGrad α u a b)) x := rfl
+        nonlocalDivOn μ S α (fun a b ↦ θ a b (nonlocalGrad α u a b)) x := by rfl
 
 /-- `forwardKolmogorovOp` vanishes on `0`. -/
 @[simp, grind =]
@@ -225,7 +225,7 @@ theorem backwardKolmogorovOp_def (μ : Measure X) (S : Set X) (μ_field : X → 
     (θ : X → X → H →L[ℝ] H) (α : X → X → H) (v : X → ℝ) :
     backwardKolmogorovOp μ S μ_field θ α v = fun x ↦
       (∫ y in S, ⟪μ_field x y, nonlocalGrad α v x y⟫_ℝ ∂μ) -
-        nonlocalDivOn μ S α (fun a b ↦ θ a b (nonlocalGrad α v a b)) x := rfl
+        nonlocalDivOn μ S α (fun a b ↦ θ a b (nonlocalGrad α v a b)) x := by rfl
 
 /-- Pointwise evaluation formula for `backwardKolmogorovOp`. -/
 @[grind =]
@@ -233,7 +233,7 @@ theorem backwardKolmogorovOp_apply (μ : Measure X) (S : Set X) (μ_field : X �
     (θ : X → X → H →L[ℝ] H) (α : X → X → H) (v : X → ℝ) (x : X) :
     backwardKolmogorovOp μ S μ_field θ α v x =
       (∫ y in S, ⟪μ_field x y, nonlocalGrad α v x y⟫_ℝ ∂μ) -
-        nonlocalDivOn μ S α (fun a b ↦ θ a b (nonlocalGrad α v a b)) x := rfl
+        nonlocalDivOn μ S α (fun a b ↦ θ a b (nonlocalGrad α v a b)) x := by rfl
 
 /-- `backwardKolmogorovOp` vanishes on `0`. -/
 @[simp, grind =]
@@ -784,7 +784,8 @@ theorem not_effectiveKernel_symm_iff_antisym_drift :
     rw [effectiveKernel_eq_of_symm hθ_symm, horth x y, sub_zero]
     simp only [θ, ContinuousLinearMap.id_apply, real_inner_self_eq_norm_sq]
     positivity
-  have hfr_ker : IsFiniteRangeKernel (effectiveKernel θ μ_field α) 1 := ⟨one_pos, fun x y hd ↦ by
+  have hfr_ker : IsFiniteRangeKernel (effectiveKernel θ μ_field α) 1 :=
+    isFiniteRangeKernel_iff.mpr ⟨one_pos, fun x y hd ↦ by
     rw [effectiveKernel_eq_of_symm hθ_symm, hfr_α x y hd]
     simp⟩
   have hop_eq : ∀ (μ : Measure E) (S : Set E) (u : E → ℝ) (x : E),
@@ -844,6 +845,7 @@ theorem isExitDensitySolution_of_forwardKolmogorovOp {μ : Measure X} {Ω Ω_d :
         θ y x (nonlocalGrad α (fun z ↦ u z t) y x), α x y⟫_ℝ)
       (μ.restrict (Ω ∪ Ω_d))) :
     IsExitDensitySolution μ Ω Ω_d (effectiveKernel θ μ_field α) u₀ u := by
+  rw [isExitDensitySolution_iff]
   refine ⟨hu₀_nn, hu₀_int, fun t ht x hx ↦ ?_, hvol, hinit⟩
   rw [← forwardKolmogorovOp_eq_confinedMasterOp μ (Ω ∪ Ω_d) hα μ_field θ (hadv t ht x hx)
     (hdiff t ht x hx)]
@@ -865,6 +867,7 @@ theorem isBackwardExitSurvivalSolution_of_backwardKolmogorovOp {μ : Measure X} 
       Integrable (fun y ↦ (p x t - p y t) * ⟪α x y, θ x y (α x y)⟫_ℝ)
         (μ.restrict (Ω ∪ Ω_d))) :
     IsBackwardExitSurvivalSolution μ Ω Ω_d (effectiveKernel θ μ_field α) p := by
+  rw [isBackwardExitSurvivalSolution_iff]
   refine ⟨fun t ht x hx ↦ ?_, hvol, hinit⟩
   rw [← backwardKolmogorovOp_eq_backwardMasterOp μ (Ω ∪ Ω_d) hα μ_field hθ (hadv t ht x hx)
     (hdiff t ht x hx)]
@@ -980,12 +983,12 @@ def benchSignKernel (x y : ℝ) : ℝ :=
 
 /-- Unfolding equality for `benchSignKernel`. -/
 theorem benchSignKernel_def (x y : ℝ) :
-    benchSignKernel x y = if |x - y| < 1 then Real.sign (y - x) else 0 := rfl
+    benchSignKernel x y = if |x - y| < 1 then Real.sign (y - x) else 0 := by rfl
 
 /-- Evaluation formula for `benchSignKernel`. -/
 @[simp, grind =]
 theorem benchSignKernel_apply (x y : ℝ) :
-    benchSignKernel x y = if |x - y| < 1 then Real.sign (y - x) else 0 := rfl
+    benchSignKernel x y = if |x - y| < 1 then Real.sign (y - x) else 0 := by rfl
 
 /-- Half-identity constant diffusivity tensor field $\Theta(x, y) = \frac{1}{2} I$ on `ℝ`. -/
 def benchDiffusivity (_ _ : ℝ) : ℝ →L[ℝ] ℝ :=
@@ -993,7 +996,7 @@ def benchDiffusivity (_ _ : ℝ) : ℝ →L[ℝ] ℝ :=
 
 /-- Unfolding equality for `benchDiffusivity`. -/
 theorem benchDiffusivity_def (x y : ℝ) :
-    benchDiffusivity x y = (1 / 2 : ℝ) • ContinuousLinearMap.id ℝ ℝ := rfl
+    benchDiffusivity x y = (1 / 2 : ℝ) • ContinuousLinearMap.id ℝ ℝ := by rfl
 
 /-- Evaluation formula for `benchDiffusivity`. -/
 @[simp, grind =]
@@ -1010,18 +1013,20 @@ theorem isAntisymKernel_benchSignKernel : IsAntisymKernel benchSignKernel := fun
 
 /-- `benchSignKernel` has finite jump range `1`. -/
 theorem isFiniteRangeKernel_benchSignKernel : IsFiniteRangeKernel benchSignKernel 1 :=
-  ⟨one_pos, fun x y hd ↦ by
+  isFiniteRangeKernel_iff.mpr ⟨one_pos, fun x y hd ↦ by
     rw [Real.dist_eq] at hd
     simp [benchSignKernel_apply, ite_eq_right (not_lt.mpr hd)]⟩
 
 private lemma benchKernel_eq (x y : ℝ) :
-    benchKernel x y = if |x - y| < 1 then 1 else 0 := rfl
+    benchKernel x y = if |x - y| < 1 then 1 else 0 := by rw [benchKernel_apply]
 
 private lemma benchExitDensity_eq (x t : ℝ) :
-    benchExitDensity x t = if x ∈ Ioo (0 : ℝ) 1 then Real.exp (-t) else 0 := rfl
+    benchExitDensity x t = if x ∈ Ioo (0 : ℝ) 1 then Real.exp (-t) else 0 := by
+  rw [benchExitDensity_apply]
 
 private lemma benchMoment_eq (k : ℕ) (x : ℝ) :
-    benchMoment k x = if x ∈ Ioo (0 : ℝ) 1 then (k.factorial : ℝ) else 0 := rfl
+    benchMoment k x = if x ∈ Ioo (0 : ℝ) 1 then (k.factorial : ℝ) else 0 := by
+  rw [benchMoment_apply]
 
 /-- Off the diagonal $x \ne y$, `effectiveKernel benchDiffusivity 0 benchSignKernel x y` agrees
 identically with `benchKernel x y`. -/
@@ -1165,12 +1170,14 @@ theorem benchExitDensity_kolmogorov_witness :
   have hsol_base := benchExitDensity_isSolution
   have hid_base := benchExitDensity_identities
   have hsol_fwd : IsExitDensitySolution volume Ω Ω_d γ_eff benchInitDensity benchExitDensity := by
-    rcases hsol_base.2.1 with ⟨h1, h2, h3, h4, h5⟩
+    rcases (isExitDensitySolution_iff _ _ _ _ _ _).mp hsol_base.2.1 with ⟨h1, h2, h3, h4, h5⟩
+    rw [isExitDensitySolution_iff]
     refine ⟨h1, h2, fun t ht x hx ↦ ?_, h4, h5⟩
     have hderiv := h3 t ht x hx
     rwa [← confinedMasterOp_effectiveKernel_bench_eq] at hderiv
   have hsol_bwd : IsBackwardExitSurvivalSolution volume Ω Ω_d γ_eff benchExitDensity := by
-    rcases hsol_base.2.2 with ⟨h1, h2, h3⟩
+    rcases (isBackwardExitSurvivalSolution_iff _ _ _ _ _).mp hsol_base.2.2 with ⟨h1, h2, h3⟩
+    rw [isBackwardExitSurvivalSolution_iff]
     refine ⟨fun t ht x hx ↦ ?_, h2, h3⟩
     have hderiv := h1 t ht x hx
     rwa [← backwardMasterOp_effectiveKernel_bench_eq] at hderiv
@@ -1184,8 +1191,9 @@ theorem benchExitDensity_kolmogorov_witness :
         (volume.restrict (Ω ∪ Ω_d)) := by
     intro t x
     rw [hS_eq]
-    have hm : Measurable (fun z : ℝ ↦ benchExitDensity z t) :=
-      Measurable.ite measurableSet_Ioo measurable_const measurable_const
+    have hm : Measurable (fun z : ℝ ↦ benchExitDensity z t) := by
+      simp_rw [benchExitDensity_eq]
+      exact Measurable.ite measurableSet_Ioo measurable_const measurable_const
     refine bench_slice_integrable x hm (C := Real.exp (-t)) fun y _ ↦ ?_
     rw [benchExitDensity_eq]
     split_ifs
@@ -1217,8 +1225,9 @@ theorem benchExitDensity_kolmogorov_witness :
         (volume.restrict (Ω ∪ Ω_d)) := by
     intro k x
     rw [hS_eq]
-    have hm : Measurable (benchMoment k) :=
-      Measurable.ite measurableSet_Ioo measurable_const measurable_const
+    have hm : Measurable (benchMoment k) := by
+      simp_rw [funext (benchMoment_eq k)]
+      exact Measurable.ite measurableSet_Ioo measurable_const measurable_const
     refine (bench_slice_integrable x hm (C := (k.factorial : ℝ)) fun y _ ↦ ?_).2
     rw [benchMoment_eq]
     split_ifs

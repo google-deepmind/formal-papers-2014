@@ -79,7 +79,7 @@ Hermitian symmetry reduction from Sections 1–3 of Junyi Zhu and Yonghui Kuang,
 - Section 2: `laxJ`, `laxJtilde`, `flipMatrix`, `diagPart`, `semiOffPart`, `cornerPart`,
   `potentialMatrix`, `diagPart_eq_zero_and_flipMatrix_conj_eq_iff`,
   `temporalOp_const_eq_of_dressing`, `laxSpatialOp`, `laxTemporalOp`.
-- Section 3 (`\label{c8a}`–`\label{c13}`, line 215 of `cusp_LSW.tex` in `arXiv:1406.6749`):
+- Section 3 (Eqs. (3.6a)–(3.11), `cusp_LSW.tex:174-215`, `arXiv:1406.6749`):
   `hierarchyU1`, `hierarchyU2`, `hierarchyU2DerivX`, `IsCoupledLSWSolutionOn`,
   `zeroCurvature_iff_coupledLSW`, `isCoupledLSWSolutionOn_iff_isLongShortWaveSolutionOn`,
   `potentialMatrix_conjTranspose_eq_neg_metricMatrix_conj_iff`.
@@ -648,7 +648,7 @@ theorem potentialMatrix_smul (c u v w : ℂ) :
   apply fin3_matrix_ext <;> simp [mul_left_comm]
 
 /-- Equality of `potentialMatrix`es reduces to equality of their three scalar coordinates. -/
-@[simp, grind =]
+@[grind =]
 theorem potentialMatrix_eq_iff (u₁ v₁ w₁ u₂ v₂ w₂ : ℂ) :
     potentialMatrix u₁ v₁ w₁ = potentialMatrix u₂ v₂ w₂ ↔
       u₁ = u₂ ∧ v₁ = v₂ ∧ w₁ = w₂ := by
@@ -664,7 +664,7 @@ theorem potentialMatrix_eq_iff (u₁ v₁ w₁ u₂ v₂ w₂ : ℂ) :
     rfl
 
 /-- A `potentialMatrix` vanishes if and only if all three scalar parameters vanish. -/
-@[simp, grind =]
+@[grind =]
 theorem potentialMatrix_eq_zero_iff (u v w : ℂ) :
     potentialMatrix u v w = 0 ↔ u = 0 ∧ v = 0 ∧ w = 0 := by
   rw [← potentialMatrix_zero, potentialMatrix_eq_iff]

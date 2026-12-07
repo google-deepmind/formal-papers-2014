@@ -43,7 +43,7 @@ Hsu-Shiue specialization.
 
 ## Source correspondence
 
-- `arXiv:1410.0742v1`, `main.tex` Section 4 (Proposition 9, Theorem 10, Corollary 11 / Eq. (13),
+- `arXiv:1410.0742v4`, `main.tex` Section 4 (Proposition 9, Theorem 10, Corollary 11 / Eq. (13),
   Theorem 12 / Eq. (14), `L352-405`), under standard Lean axioms.
 -/
 

@@ -30,12 +30,11 @@ Lean axioms.
 
 ## Source correspondence
 
-* Section 5: Euclidean & symmetric-part identities (Eq. (8)),
-  mollified Dirac-delta limits (Eqs. (9a)–(9b)), divergence/adjoint/Green
-  identities (Eqs. (10a)–(12)), and zero-collar identities.
-* Section 6: `effectiveKernel`, `nonlocalFlux`, `nonlocalConvDiffOp`
-  (Eqs. (14a)–(14c)), factor-of-2 master-equation bridge, mass
-  conservation, `effectiveBalanceIntegrand`, and four-way balance-law equivalence.
+* Section 5: Euclidean & symmetric-part identities (Eq. (8): `nonlocalDiv_euclidean_apply`,
+  `nonlocalDivOn_euclidean_apply`, `nonlocalGrad_euclidean_apply`), mollified Dirac-delta limits
+  (Eqs. (9a)–(9b)), divergence/adjoint/Green identities (Eqs. (10a)–(12)), zero-collar identities.
+* Section 6: `effectiveKernel`, `nonlocalFlux`, `nonlocalConvDiffOp` (Eqs. (14a)–(14c)),
+  factor-of-2 master-equation bridge, mass conservation, `effectiveBalanceIntegrand`, and TFAE.
 
 ## Formalization notes
 
@@ -49,7 +48,7 @@ Lean axioms.
   `asymmetric_effectiveKernel_satisfies_balance_yet_oneSided_fails`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -68,18 +67,18 @@ theorem nonlocalDiv_euclidean_apply {n : ℕ}
     (α f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
     (x : EuclideanSpace ℝ (Fin n)) :
     nonlocalDiv (volume : Measure (EuclideanSpace ℝ (Fin n))) α f x =
-      ∫ y, ⟪f x y + f y x, α x y⟫_ℝ ∂volume := rfl
+      ∫ y, ⟪f x y + f y x, α x y⟫_ℝ ∂volume := by rfl
 /-- Pointwise evaluation of `nonlocalDivOn` on `EuclideanSpace ℝ (Fin n)`. -/
 theorem nonlocalDivOn_euclidean_apply {n : ℕ} (S : Set (EuclideanSpace ℝ (Fin n)))
     (α f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
     (x : EuclideanSpace ℝ (Fin n)) :
     nonlocalDivOn (volume : Measure (EuclideanSpace ℝ (Fin n))) S α f x =
-      ∫ y in S, ⟪f x y + f y x, α x y⟫_ℝ ∂volume := rfl
+      ∫ y in S, ⟪f x y + f y x, α x y⟫_ℝ ∂volume := by rfl
 /-- Pointwise evaluation of `nonlocalGrad` on `EuclideanSpace ℝ (Fin n)`. -/
 theorem nonlocalGrad_euclidean_apply {n : ℕ}
     (α : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
     (u : EuclideanSpace ℝ (Fin n) → ℝ) (x y : EuclideanSpace ℝ (Fin n)) :
-    nonlocalGrad α u x y = -((u y - u x) • α x y) := rfl
+    nonlocalGrad α u x y = -((u y - u x) • α x y) := by rfl
 
 section
 variable {X H : Type*} [MeasurableSpace X] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -113,13 +112,14 @@ def mollifiedAntisymKernel {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
 
 /-- Definitional expansion of `mollifiedAntisymKernel`. -/
 theorem mollifiedAntisymKernel_def {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [CompleteSpace E] (η : E → ℝ) : mollifiedAntisymKernel η = fun x y ↦ -gradient η (y - x) := rfl
+    [CompleteSpace E] (η : E → ℝ) :
+    mollifiedAntisymKernel η = fun x y ↦ -gradient η (y - x) := by rfl
 
 /-- Pointwise evaluation of `mollifiedAntisymKernel`. -/
 @[simp, grind =]
 theorem mollifiedAntisymKernel_apply {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] (η : E → ℝ) (x y : E) :
-    mollifiedAntisymKernel η x y = -gradient η (y - x) := rfl
+    mollifiedAntisymKernel η x y = -gradient η (y - x) := by rfl
 
 private theorem gradient_neg_of_even {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [CompleteSpace E] {η : E → ℝ} (hη : Differentiable ℝ η) (heven : ∀ z, η (-z) = η z)
@@ -460,7 +460,8 @@ theorem setIntegral_compl_nonlocalDiv_eq_interactionDomain_of_noCrossing [OpensM
   have hS : MeasurableSet S := measurableSet_union_interactionDomain_of_pos Ω hlam
   have hcompl_eq : Ωᶜ = interactionDomain Ω lam ∪ Sᶜ := by
     ext x; simp only [mem_compl_iff, mem_union, S]
-    refine ⟨fun hx ↦ ?_, fun h hxΩ ↦ h.elim (fun hxI ↦ hxI.2 hxΩ) (fun hxS ↦ hxS (Or.inl hxΩ))⟩
+    refine ⟨fun hx ↦ ?_, fun h hxΩ ↦
+      h.elim (fun hxI ↦ (mem_interactionDomain_iff.mp hxI).2 hxΩ) (fun hxS ↦ hxS (Or.inl hxΩ))⟩
     by_cases hxS : x ∈ Ω ∪ interactionDomain Ω lam
     · exact hxS.elim (fun hxΩ ↦ (hx hxΩ).elim) Or.inl
     · exact Or.inr hxS
@@ -537,7 +538,8 @@ theorem setIntegral_interactionDomain_mul_nonlocalDivOn_nonlocalGrad_eq_zero (μ
     ∫ x in interactionDomain Ω lam,
       v x * nonlocalDivOn μ (Ω ∪ interactionDomain Ω lam) α (nonlocalGrad α u) x ∂μ = 0 := by
   refine setIntegral_eq_zero_of_forall_eq_zero fun x hx ↦ ?_
-  rw [Function.notMem_support.mp fun hsupp ↦ hx.2 (hv hsupp), zero_mul]
+  rw [Function.notMem_support.mp fun hsupp ↦ (mem_interactionDomain_iff.mp hx).2 (hv hsupp),
+    zero_mul]
 
 /-- Zero-collar identity when `tsupport v ⊆ Ω`. -/
 theorem setIntegral_interactionDomain_mul_nonlocalDivOn_nonlocalGrad_eq_zero_of_tsupport
@@ -568,8 +570,9 @@ end
 private def hatKernel (x y : ℝ) : ℝ := max 0 (1 - |x - y|) * (y - x)
 private lemma hatKernel_antisym : PDE.IsAntisymKernel hatKernel := fun _ _ ↦ by
   dsimp only [hatKernel]; rw [abs_sub_comm]; ring
-private lemma hatKernel_finiteRange : IsFiniteRangeKernel hatKernel 1 := ⟨one_pos, fun x y hd ↦ by
-  rw [Real.dist_eq] at hd; simp [hatKernel, max_eq_left (by linarith : 1 - |x - y| ≤ 0)]⟩
+private lemma hatKernel_finiteRange : IsFiniteRangeKernel hatKernel 1 :=
+  isFiniteRangeKernel_iff.mpr ⟨one_pos, fun x y hd ↦ by
+    rw [Real.dist_eq] at hd; simp [hatKernel, max_eq_left (by linarith : 1 - |x - y| ≤ 0)]⟩
 private lemma hatKernel_continuous : Continuous (Function.uncurry hatKernel) :=
   (continuous_const.max (continuous_const.sub (continuous_fst.sub continuous_snd).abs)).mul
     (continuous_snd.sub continuous_fst)
@@ -792,11 +795,11 @@ def effectiveKernel (x y : X) : ℝ := ⟪α x y, (θ x y + θ y x) (α x y)⟫_
 
 /-- Definitional expansion of `effectiveKernel`. -/
 theorem effectiveKernel_def : effectiveKernel θ μ_field α =
-    fun x y ↦ ⟪α x y, (θ x y + θ y x) (α x y)⟫_ℝ - ⟪μ_field x y, α x y⟫_ℝ := rfl
+    fun x y ↦ ⟪α x y, (θ x y + θ y x) (α x y)⟫_ℝ - ⟪μ_field x y, α x y⟫_ℝ := by rfl
 
 /-- Pointwise evaluation of `effectiveKernel`. -/
 @[simp, grind =] theorem effectiveKernel_apply (x y : X) : effectiveKernel θ μ_field α x y =
-    ⟪α x y, (θ x y + θ y x) (α x y)⟫_ℝ - ⟪μ_field x y, α x y⟫_ℝ := rfl
+    ⟪α x y, (θ x y + θ y x) (α x y)⟫_ℝ - ⟪μ_field x y, α x y⟫_ℝ := by rfl
 
 /-- Symmetric-diffusivity simplification of `effectiveKernel` carrying the factor of $2$. -/
 theorem effectiveKernel_eq_of_symm {θ : X → X → H →L[ℝ] H} (hθ : ∀ a b, θ a b = θ b a)
@@ -814,12 +817,12 @@ u)(x, y)$. -/
 def nonlocalFlux (u : X → ℝ) (x y : X) : H := u x • μ_field x y - θ x y (nonlocalGrad α u x y)
 
 /-- Definitional expansion of `nonlocalFlux`. -/
-theorem nonlocalFlux_def (u : X → ℝ) :
-    nonlocalFlux μ_field θ α u = fun x y ↦ u x • μ_field x y - θ x y (nonlocalGrad α u x y) := rfl
+theorem nonlocalFlux_def (u : X → ℝ) : nonlocalFlux μ_field θ α u =
+    fun x y ↦ u x • μ_field x y - θ x y (nonlocalGrad α u x y) := by rfl
 
 /-- Pointwise evaluation of `nonlocalFlux`. -/
 @[simp, grind =] theorem nonlocalFlux_apply (u : X → ℝ) (x y : X) :
-    nonlocalFlux μ_field θ α u x y = u x • μ_field x y - θ x y (nonlocalGrad α u x y) := rfl
+    nonlocalFlux μ_field θ α u x y = u x • μ_field x y - θ x y (nonlocalGrad α u x y) := by rfl
 
 /-- `nonlocalFlux` vanishes on `0`. -/
 theorem nonlocalFlux_zero (x y : X) : nonlocalFlux μ_field θ α 0 x y = 0 := by simp
@@ -855,13 +858,13 @@ def nonlocalConvDiffOp (u : X → ℝ) (x : X) : ℝ :=
   nonlocalDivOn μ S α (nonlocalFlux μ_field θ α u) x
 
 /-- Definitional expansion of `nonlocalConvDiffOp`. -/
-theorem nonlocalConvDiffOp_def (u : X → ℝ) :
-    nonlocalConvDiffOp μ S μ_field θ α u = nonlocalDivOn μ S α (nonlocalFlux μ_field θ α u) := rfl
+theorem nonlocalConvDiffOp_def (u : X → ℝ) : nonlocalConvDiffOp μ S μ_field θ α u =
+    nonlocalDivOn μ S α (nonlocalFlux μ_field θ α u) := by rfl
 
 /-- Pointwise evaluation of `nonlocalConvDiffOp`. -/
 @[simp, grind =] theorem nonlocalConvDiffOp_apply (u : X → ℝ) (x : X) :
     nonlocalConvDiffOp μ S μ_field θ α u x =
-      nonlocalDivOn μ S α (nonlocalFlux μ_field θ α u) x := rfl
+      nonlocalDivOn μ S α (nonlocalFlux μ_field θ α u) x := by rfl
 
 /-- `nonlocalConvDiffOp` vanishes on `0`. -/
 theorem nonlocalConvDiffOp_zero (x : X) : nonlocalConvDiffOp μ S μ_field θ α 0 x = 0 := by simp
@@ -997,10 +1000,12 @@ theorem not_nonlocalConvDiffOp_eq_confinedMasterOp_paper_display :
   let μ_field : ℝ → ℝ → ℝ := fun _ _ ↦ 0; let u : ℝ → ℝ := fun x ↦ x
   let γ_paper : ℝ → ℝ → ℝ := fun x y ↦ ⟪α x y, θ x y (α x y)⟫_ℝ - ⟪μ_field x y, α x y⟫_ℝ
   have hα : IsAntisymKernel α := fun x y ↦ by dsimp only [α]; rw [abs_sub_comm]; split_ifs <;> ring
-  have hfin_α : IsFiniteRangeKernel α 4 := ⟨by norm_num, fun x y hdist ↦ by
-    dsimp only [α]; rw [Real.dist_eq] at hdist; exact ite_eq_right (not_lt.mpr hdist)⟩
+  have hfin_α : IsFiniteRangeKernel α 4 :=
+    isFiniteRangeKernel_iff.mpr ⟨by norm_num, fun x y hdist ↦ by
+      dsimp only [α]; rw [Real.dist_eq] at hdist; exact ite_eq_right (not_lt.mpr hdist)⟩
   have hfin_eff : IsFiniteRangeKernel (effectiveKernel θ μ_field α) 4 :=
-    ⟨by norm_num, fun x y hdist ↦ by rw [effectiveKernel_apply, hfin_α.2 x y hdist]; simp⟩
+    isFiniteRangeKernel_iff.mpr ⟨by norm_num, fun x y hdist ↦ by
+      rw [effectiveKernel_apply, (isFiniteRangeKernel_iff.mp hfin_α).2 x y hdist]; simp⟩
   have hθ : ∀ a b, θ a b = θ b a := fun _ _ ↦ rfl
   have hcube : ∫ y in Ioo (-1 : ℝ) 2, y ^ 3 ∂volume = 15 / 4 := by
     rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le (by norm_num),
@@ -1077,8 +1082,10 @@ theorem hasDerivAt_setIntegral_nonlocalConvDiffOp_eq_zero {μ : Measure X} [SFin
         (Function.uncurry fun a b ↦
           u t₀ b * effectiveKernel θ μ_field α b a - u t₀ a * effectiveKernel θ μ_field α a b)
         ((μ.restrict S).prod (μ.restrict S)) := by rwa [Measure.prod_restrict]
-    exact hprod.integral_prod_left.congr (.of_forall fun x ↦
-      (nonlocalConvDiffOp_eq_confinedMasterOp μ S hα μ_field θ (u t₀) x).symm)
+    exact hprod.integral_prod_left.congr (.of_forall fun x ↦ by
+      dsimp only [Function.uncurry]
+      rw [← confinedMasterOp_apply,
+        ← nonlocalConvDiffOp_eq_confinedMasterOp μ S hα μ_field θ (u t₀) x])
   have hderiv := (hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ.restrict S)
     (F := u) (F' := fun t x ↦ nonlocalConvDiffOp μ S μ_field θ α (u t) x)
     hI hu_meas hu_int hint_S.aestronglyMeasurable
@@ -1159,12 +1166,13 @@ def effectiveBalanceIntegrand (x y : X) : ℝ :=
 
 /-- Definitional expansion of `effectiveBalanceIntegrand`. -/
 theorem effectiveBalanceIntegrand_def : effectiveBalanceIntegrand θ μ_field α u =
-    fun x y ↦ u y * effectiveKernel θ μ_field α y x - u x * effectiveKernel θ μ_field α x y := rfl
+    fun x y ↦ u y * effectiveKernel θ μ_field α y x - u x * effectiveKernel θ μ_field α x y :=
+  by rfl
 
 /-- Pointwise evaluation of `effectiveBalanceIntegrand`. -/
 @[simp, grind =] theorem effectiveBalanceIntegrand_apply (x y : X) :
     effectiveBalanceIntegrand θ μ_field α u x y =
-      u y * effectiveKernel θ μ_field α y x - u x * effectiveKernel θ μ_field α x y := rfl
+      u y * effectiveKernel θ μ_field α y x - u x * effectiveKernel θ μ_field α x y := by rfl
 
 /-- `effectiveBalanceIntegrand` is antisymmetric in $(x, y)$. -/
 theorem effectiveBalanceIntegrand_antisym (x y : X) : effectiveBalanceIntegrand θ μ_field α u x y =
@@ -1176,8 +1184,9 @@ theorem setIntegral_effectiveBalanceIntegrand_eq_nonlocalConvDiffOp [MeasurableS
     (μ : Measure X) (S : Set X) {α : X → X → H} (hα : IsAntisymKernel α) (μ_field : X → X → H)
     (θ : X → X → H →L[ℝ] H) (u : X → ℝ) (x : X) :
     ∫ y in S, effectiveBalanceIntegrand θ μ_field α u x y ∂μ =
-      nonlocalConvDiffOp μ S μ_field θ α u x :=
-  (nonlocalConvDiffOp_eq_confinedMasterOp μ S hα μ_field θ u x).symm
+      nonlocalConvDiffOp μ S μ_field θ α u x := by
+  simpa only [effectiveBalanceIntegrand_apply, ← confinedMasterOp_apply] using
+    (nonlocalConvDiffOp_eq_confinedMasterOp μ S hα μ_field θ u x).symm
 end
 section
 variable {X H : Type*} [TopologicalSpace X] [SecondCountableTopology X] [T2Space X]
@@ -1321,7 +1330,7 @@ theorem balance_item4_holds_while_item1_fails :
   let u : ℝ → ℝ := fun _ ↦ 1
   let ψ : ℝ → ℝ → ℝ := fun x y ↦
     ⟪nonlocalFlux μ_field θ α u x y + nonlocalFlux μ_field θ α u y x, α x y⟫_ℝ
-  have hfr : IsFiniteRangeKernel α 2 := ⟨by norm_num, fun x y hd ↦ by
+  have hfr : IsFiniteRangeKernel α 2 := isFiniteRangeKernel_iff.mpr ⟨by norm_num, fun x y hd ↦ by
     rw [Real.dist_eq] at hd; by_cases hx : x ∈ Icc (0 : ℝ) 1
     · have hy : y ∉ Icc (0 : ℝ) 1 := fun hy ↦ by
         have habs : |x - y| ≤ 1 :=
@@ -1482,8 +1491,6 @@ theorem asymmetric_effectiveKernel_satisfies_balance_yet_oneSided_fails :
     (htfae_bal.out 1 4).mp hbal1, fun h1 ↦ hnot_gain2 ((htfae_gain.out 1 2).mp h1), hnot_gain2,
     fun h3 ↦ hnot_gain2 ((htfae_gain.out 3 2).mp h3), fun _ _ _ hΩ₂ hdisj ↦
       setIntegral_union hdisj hΩ₂ hgain_left.integrableOn hgain_left.integrableOn⟩
-
 end NonlocalConvectionDiffusion
-
 end Papers.arxiv_1411_1817
 end

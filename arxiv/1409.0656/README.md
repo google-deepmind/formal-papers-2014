@@ -1,5 +1,7 @@
 # A Note on the Number of Edges of the Jaco Graph, $J_n(1), n \in \mathbb{N}$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Johan Kok and Vivian Mukungunugwa, *"A note on the number of edges of the
 Jaco Graph, $J_n(1), n \in \mathbb{N}$"*, `arXiv:1409.0656v1`.
 

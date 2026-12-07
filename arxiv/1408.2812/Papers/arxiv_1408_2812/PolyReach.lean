@@ -54,7 +54,7 @@ and proves Corollary 8.2 (`homReconfLanguage_inP` and `looplessHomReconfLanguage
 ## Source correspondence
 
 - `homoReconf.tex` (`arXiv:1408.2812` v2, March 2017):
-  Section 8, lines 813–859 (Theorem 8.1 `\label{thm:realizableEnumeration}` and Corollary 8.2,
+  Section 8, lines 813–859 (Theorem 8.1 and Corollary 8.2,
   uniform $H$-Coloring Reachability $\in \mathrm{P}$).
 -/
 

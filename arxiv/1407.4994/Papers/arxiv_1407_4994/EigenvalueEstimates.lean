@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alp Arslan Kıraç, "On the asymptotically
-   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v1),
+   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v2),
    https://arxiv.org/abs/1407.4994. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -17,9 +17,9 @@ import Papers.arxiv_1407_4994.EigenfunctionTailSums
 import TauCeti.Analysis.Fourier.FourierCoeffOn
 
 /-!
-# Single-Series Comparisons and First-Stage Eigenvalue Estimates (`arXiv:1407.4994v1`)
+# Single-Series Comparisons and First-Stage Eigenvalue Estimates (`arXiv:1407.4994v2`)
 
-This module proves the first half of Section 3 of `arXiv:1407.4994v1`: denominator-comparison bounds
+This module proves the first half of Section 3 of `arXiv:1407.4994v2`: denominator-comparison bounds
 Eq. (3.2), Eq. (3.3), Eq. (3.9), Eq. (3.12), and Eq. (3.13) for the single
 perturbation series `seriesCoeffA` and `seriesCoeffB`, and **Lemma 3** (Eq. (3.1))
 establishing the `O(ρ(m))` eigenvalue localization for periodic Hill eigenvalues
@@ -42,7 +42,7 @@ establishing the `O(ρ(m))` eigenvalue localization for periodic Hill eigenvalue
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.4994v1`): Section 3, Lemma 3 (
+- `main.tex` (`arXiv:1407.4994v2`): Section 3, Lemma 3 (
   Eq. (3.1), Eq. (3.2), Eq. (3.3), Eq. (3.9), Eq. (3.12), Eq. (3.13), Eq. (3.14),
   Eq. (3.15)), and Section 4 Remark 1.
 

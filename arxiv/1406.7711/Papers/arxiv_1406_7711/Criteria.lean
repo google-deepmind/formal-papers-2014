@@ -46,7 +46,7 @@ point estimators on statistical models.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`):
+From `main.tex` (`arXiv:1406.7711v3`):
 - Definition 1.1 (L197–214) & Remark 1.4 (L245–248): `IsQualitativelyRobustAt`,
   `IsAsymptoticallyRobustAt`, `IsFiniteSampleRobustAt`, `isQualitativelyRobust_iff_forall_at`,
   `isAsymptoticallyRobust_iff_forall_at`, `isFiniteSampleRobust_iff_forall_at`.

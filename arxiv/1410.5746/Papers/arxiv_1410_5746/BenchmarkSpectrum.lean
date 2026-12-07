@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeremy E. Kozdon, Lucas C. Wilcox, "Stable
-   Coupling of Nonconforming, High-Order Finite Difference Methods", arXiv:1410.5746v2,
-   https://arxiv.org/abs/1410.5746v2, DOI: https://doi.org/10.1137/15M1022823. Public domain
+   Coupling of Nonconforming, High-Order Finite Difference Methods", arXiv:1410.5746v3,
+   https://arxiv.org/abs/1410.5746v3, DOI: https://doi.org/10.1137/15M1022823. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -28,7 +28,7 @@ import Mathlib.Tactic.Ring
 
 Formalization of the analytical, geometric, and spectral results of Section 5 from Jeremy E. Kozdon
 and Lucas C. Wilcox, *Stable Coupling of Nonconforming, High-Order Finite Difference Methods*
-(`arXiv:1410.5746v2`, CC0 1.0):
+(`arXiv:1410.5746v3`, CC0 1.0):
 
 1. **Exact 2D acoustic wave benchmark solution** (Section 5, Eqs. (5.1)--(5.5), lines 1761--1795):
    wavenumbers $k_1 = \pi/2$, $k_2 = \pi$, dispersion relation $\omega(k) = k\sqrt{2}$,
@@ -82,7 +82,7 @@ All declarations reside in `namespace Papers.arxiv_1410_5746`:
 
 ## Source correspondence
 
-- `sbp_projection.tex` (`arXiv:1410.5746v2`):
+- `sbp_projection.tex` (`arXiv:1410.5746v3`):
   - Section 3 (Eq. (3.1), Eq. (3.8), lines 530--635) & Section 5 (Eqs. (5.1)--(5.5),
     lines 1761--1795): standing-wave benchmark fields, initial/boundary conditions, and PDEs.
   - Section 5.1 (Eqs. (5.6)--(5.9), lines 1796--2016): curvilinear block transforms, Jacobians,
@@ -96,7 +96,7 @@ All declarations reside in `namespace Papers.arxiv_1410_5746`:
 ## Formalization Notes
 
 - **Section 5.2, Eqs. (5.10)--(5.11) (`sbp_projection.tex`, lines 2027--2036,
-  `arXiv:1410.5746v2`)**: The printed equations apply $(\xi \pm 1)/2$ to the first argument $\xi_1$
+  `arXiv:1410.5746v3`)**: The printed equations apply $(\xi \pm 1)/2$ to the first argument $\xi_1$
   of $x_i^{(R)}$, which maps the right-top west face $\xi_1 = -1$ to
   $x_1^{(R)}(0, 0) = 1/2 \neq 0 = x_1^{(L)}(1, 0)$
   (`rightBlockX1_firstArg_halving_ne_leftBlockX1`). Applying $(\xi_2 \pm 1)/2$ to the second

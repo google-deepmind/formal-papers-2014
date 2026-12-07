@@ -1,5 +1,7 @@
 # Inequalities for Lorentz Polynomials (`arXiv:1406.2843`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Tamás Erdélyi, *"Inequalities for Lorentz Polynomials"*
 (`arXiv:1406.2843v1`, June 2014), proved unconditionally under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
@@ -45,7 +47,7 @@ and a sharp equivalence theorem.
   $\mathcal{B}_d(c, c)$ has the form $(\sum_{j=0}^d (-1)^j a_j)(X - c)^d$ and therefore vanishes at
   $x = c$, whereas $\mathcal{B}_d(a, b)$ contains polynomials that are strictly positive on
   $(a, b)$ (for example $X + 1 \in \mathcal{B}_1(-1, 1)$ at $c = u = 0$, where $(X + 1)(0) = 1$).
-* **Formalized witnesses and sharp characterization** (`Papers/arxiv-1406.2843/LorentzCone.lean`):
+* **Formalized witnesses and sharp characterization** (`Papers/arxiv_1406_2843/LorentzCone.lean`):
   * Counterexample at $a = -1, c = u = 0, b = 1, d = 1$:
     `Papers.arxiv_1406_2843.not_lorentzCone_subset_singleton`.
   * Non-degenerate subinterval inclusion ($a \le c < u \le b$):
@@ -77,7 +79,7 @@ and a sharp equivalence theorem.
      in Theorem 2.1 only for $f = 0$ and never holds in Theorem 2.2 (so the necessary direction in
      Theorem 2.2 holds vacuously for finite $p < \infty$, and holds as an equivalence at
      $p = \infty$).
-* **Formalized witnesses and sharp characterizations** (`Papers/arxiv-1406.2843/Nikolskii.lean`):
+* **Formalized witnesses and sharp characterizations** (`Papers/arxiv_1406_2843/Nikolskii.lean`):
   * Odd-degree $p = \infty$ witness ($d = 1, q = 1, p = \infty, f = 1 - X$) and finite-$p$ strict
     witnesses ($d = n = 1, q = 1, p = 2, f = X + 1$):
     `Papers.arxiv_1406_2843.one_sub_X_nikolskii_top_eq_and_not_pow_X_pm_one`,
@@ -104,7 +106,7 @@ and a sharp equivalence theorem.
   satisfy $f' \in \mathcal{B}_{d - 1}(-1, 1)$ and $\|f'\|_\infty = d \|f\|_\infty$ (for example, at
   $d = 2$, $f(x) = (x + 1)^2 - 2$ has $f'(x) = 2(x + 1) \in \mathcal{B}_1(-1, 1)$, $\|f\|_\infty = 2$,
   and $\|f'\|_\infty = 4 = 2 \|f\|_\infty$).
-* **Formalized witness and sharp characterization** (`Papers/arxiv-1406.2843/Markov.lean`):
+* **Formalized witness and sharp characterization** (`Papers/arxiv_1406_2843/Markov.lean`):
   * Counterexample at $d = 2$ ($f = (X + 1)^2 - 2$ vs $(X + 1)^2$):
     `Papers.arxiv_1406_2843.pow_X_add_one_sub_two_markov_eq_and_not_pow_X_pm_one`.
   * Sharp equivalences:
@@ -125,7 +127,7 @@ and a sharp equivalence theorem.
   $[-|c| 2^{n - 1}, |c| 2^{n - 1}]$ and achieves $\|f'\|_\infty = n \|f\|_\infty$ for every
   $n \ge 1$. For instance, at $n = 3$, $f(x) = (1 - x)^3 - 4$ has $f'(x) = -3(1 - x)^2$ (whose only
   zero is $1$), $\|f\|_\infty = 4$, and $\|f'\|_\infty = 12 = 3 \|f\|_\infty$.
-* **Formalized witness and sharp characterization** (`Papers/arxiv-1406.2843/Markov.lean`):
+* **Formalized witness and sharp characterization** (`Papers/arxiv_1406_2843/Markov.lean`):
   * Odd-degree cubic witness ($n = 3$, $f = (1 - X)^3 - 4$ vs $(X - 1)^3 - 4$):
     `Papers.arxiv_1406_2843.one_sub_X_cube_sub_four_markov_eq_and_not_pow_X_pm_one_sub`.
   * Sharp equivalence across all $n \in \mathbb{N}$:
@@ -148,7 +150,7 @@ and a sharp equivalence theorem.
     f(x) = c((x - 1)^2 - 4) = c(x + 1)(x - 3) \qquad (0 \ne c \in \mathbb{R})$$
   are monotone on $[-1, 1]$, have all their zeros in $\{-3, 1\}$ or $\{-1, 3\} \subseteq
   \mathbb{R} \setminus (-1, 1)$, and satisfy $\|f'\|_\infty = 4|c| = \frac{2}{2} \|f\|_\infty$.
-* **Formalized witness and sharp characterizations** (`Papers/arxiv-1406.2843/Markov.lean`):
+* **Formalized witness and sharp characterizations** (`Papers/arxiv_1406_2843/Markov.lean`):
   * Quadratic witness at $n = 2$ ($f = (X + 3)(X - 1)$):
     `Papers.arxiv_1406_2843.quadratic_monotone_exterior_markov_eq_and_not_pow_X_pm_one`.
   * Exact equivalence for $n \ne 2$:
@@ -238,9 +240,9 @@ custom axioms or external megatheorems:
 
 | Paper section / result (`arXiv:1406.2843v1`) | Lean module |
 |:--- |:--- |
-| Section 1–2 cones & classes, Lemmas 3.1, 3.2, 3.3, and `sSup` Lemma 3.4 | `Papers/arxiv-1406.2843/LorentzCone.lean` |
-| Section 1–2 $L^p([-1, 1])$ & uniform norms and extremal polynomial evaluations | `Papers/arxiv-1406.2843/Norms.lean` |
-| Lemma 3.4 (`iccLpNorm`), Theorems 2.1 and 2.2, and equality characterizations | `Papers/arxiv-1406.2843/Nikolskii.lean` |
-| Theorems 2.3, 2.4, and 2.5, equality characterizations, and witnesses | `Papers/arxiv-1406.2843/Markov.lean` |
+| Section 1–2 cones & classes, Lemmas 3.1, 3.2, 3.3, and `sSup` Lemma 3.4 | `Papers/arxiv_1406_2843/LorentzCone.lean` |
+| Section 1–2 $L^p([-1, 1])$ & uniform norms and extremal polynomial evaluations | `Papers/arxiv_1406_2843/Norms.lean` |
+| Lemma 3.4 (`iccLpNorm`), Theorems 2.1 and 2.2, and equality characterizations | `Papers/arxiv_1406_2843/Nikolskii.lean` |
+| Theorems 2.3, 2.4, and 2.5, equality characterizations, and witnesses | `Papers/arxiv_1406_2843/Markov.lean` |
 | Umbrella re-export | `Papers/arxiv-1406.2843.lean` |
 | Statement discrepancies & formalization notes | `## Formalization Notes` |

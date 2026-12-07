@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos R. Handy, Daniel Vrinceanu, Rahul
    Gupta, "A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the
-   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v2 (17 Feb 2014),
+   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v1 (17 Feb 2014),
    https://arxiv.org/abs/1402.5868, DOI: https://doi.org/10.1088/1751-8113/47/29/295203.
    Original paper copyright (c) 2014 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -14,10 +14,11 @@ module
 
 public import PaperLib.Analysis.OrthogonalPolynomials.MomentProjection.Basic
 public import PaperLib.Analysis.OrthogonalPolynomials.MomentProjection.Quantization
-public import Papers.arxiv_1402_5868.OppqGeneral
 public import Papers.arxiv_1402_5868.SexticPsi
 public import Papers.arxiv_1402_5868.SexticBessis
 public import Papers.arxiv_1402_5868.SexticConfig
+
+import Papers.arxiv_1402_5868.OppqGeneral
 
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Function.JacobianOneDim
@@ -91,7 +92,7 @@ $V(x) = g x^6 + b x^4 + m x^2$:
 ## Source correspondence
 
 Section 5 and Section 5.1, Eqs. (48)--(63) (with Section 4.1 Eq. (38), Section 4.2 Table 7,
-Section 4.3 Eq. (44), and Section 5 Table 8) of `arXiv:1402.5868v2`:
+Section 4.3 Eq. (44), and Section 5 Table 8) of `arXiv:1402.5868v1`:
 
 * Eqs. (48)--(51): `bessisPhiWeight`, `bessisPhiWeight_orthogonal`, `bessisOrthonormalCoeff`.
 * Eq. (52): `bessis_non_qes_moment_eq`, `bessis_opposite_parity_moment_eq`,
@@ -104,7 +105,7 @@ Section 4.3 Eq. (44), and Section 5 Table 8) of `arXiv:1402.5868v2`:
 
 ## Formalization notes
 
-In Section 5.1, Eq. (54) of `arXiv:1402.5868v2` (`main.tex` line 848) writes
+In Section 5.1, Eq. (54) of `arXiv:1402.5868v1` (`main.tex` line 848) writes
 $C_1(\rho + 1) = m - b^2 / (4g) + \sqrt{g}(4\rho + 3 + \sigma_*)$, omitting the factor of $2$ in
 $2\sigma_*$ present in Section 4.1 Eq. (38) and Section 4.3 Eq. (44). This formalization uses the
 exact Eq. (38)/(44) coefficient
@@ -113,7 +114,7 @@ In Section 5, Eq. (52) (`main.tex` line 817) also writes $\Xi_{N;i}^{(N)}$ in pl
 $\Xi_{\sigma;i}^{(N)}$; our OPPQ identities use the parity-indexed basis coefficients.
 -/
 
-@[expose] public section
+public section
 
 open Finset Filter MeasureTheory Polynomial Real
 open scoped Matrix Topology
@@ -125,6 +126,7 @@ namespace Papers.arxiv_1402_5868
 /-- The Bessis half-line weight
 `W_σ(ξ) = ξ ^ ((σ : ℝ) - 1 / 2) * sexticAsymp g b 2 (Real.sqrt ξ)` in the squared coordinate
 `ξ = x ^ 2`. -/
+@[expose]
 noncomputable def bessisPhiWeight (g b : ℝ) (σ : ℕ) (ξ : ℝ) : ℝ :=
   ξ ^ ((σ : ℝ) - 1 / 2) * sexticAsymp g b 2 (Real.sqrt ξ)
 
@@ -167,6 +169,7 @@ theorem bessisPhiWeight_orthogonal {g b : ℝ} {σ : ℕ}
 
 /-- Coefficient `Ξ_{σ;i}^{(j)}` of `ξ ^ i` in the `j`-th orthonormal polynomial for the Bessis
 half-line weight `bessisPhiWeight g b σ` on `Set.Ioi 0`. -/
+@[expose]
 noncomputable def bessisOrthonormalCoeff (g b : ℝ) (σ j i : ℕ) : ℝ :=
   (Polynomial.orthonormalPoly
     (Polynomial.gramSchmidtMonicPoly (Set.Ioi (0 : ℝ)) (bessisPhiWeight g b σ))
@@ -384,7 +387,12 @@ theorem bessis_approach_one_moment_recurrence {g b : ℝ} {Ψ : ℝ → ℝ}
               bessisParityMoment g b Ψ σ_star i := by
   intro q hq
   have hO := (bessisPhiWeight_orthogonal (b := b) hg hσ).isOrthonormalOn_orthonormalPoly
-  have hrec := qes_moment_recurrence hO (bessisHalfLinePhi_eq_mul_weight hform) hdeg
+  have hΦm : MeasureTheory.AEStronglyMeasurable (bessisHalfLinePhi g b σ_star Ψ)
+      (MeasureTheory.volume.restrict (Set.Ioi (0 : ℝ))) := by
+    have h0 :=
+      (bessisParityMoment_eq_halfLine_integral_of_qes_form hg hσ hform 0).2.aestronglyMeasurable
+    simpa only [pow_zero, one_mul] using h0
+  have hrec := qes_moment_recurrence hO hΦm (bessisHalfLinePhi_eq_mul_weight hform) hdeg
     (n_star + q) (by omega)
   have hmom : ∀ k : ℕ,
       ∫ ξ in Set.Ioi (0 : ℝ), ξ ^ k * bessisHalfLinePhi g b σ_star Ψ ξ =
@@ -400,6 +408,7 @@ theorem bessis_approach_one_moment_recurrence {g b : ℝ} {Ψ : ℝ → ℝ}
 
 /-- First tail-moment multiplier sequence `N_{E,σ_*}(n_* + 1 + k, n_* + 1)` expressing the
 `v_{σ_*}(n_* + 1)` component of `v_{σ_*}(n_* + 1 + k)` for `k : ℕ`. -/
+@[expose]
 noncomputable def bessisTailPolyA (g b m : ℝ) (n_star σ_star : ℕ) : ℕ → ℝ[X]
   | 0 => 1
   | 1 =>
@@ -467,6 +476,7 @@ theorem bessisTailPolyA_def (g b m : ℝ) (n_star σ_star k : ℕ) :
 
 /-- Second tail-moment multiplier sequence `N_{E,σ_*}(n_* + 1 + k, n_*)` expressing the
 `v_{σ_*}(n_*)` component of `v_{σ_*}(n_* + 1 + k)` for `k : ℕ`. -/
+@[expose]
 noncomputable def bessisTailPolyB (g b m : ℝ) (n_star σ_star : ℕ) : ℕ → ℝ[X]
   | 0 => 0
   | 1 =>
@@ -529,6 +539,7 @@ theorem bessisTailPolyB_def (g b m : ℝ) (n_star σ_star k : ℕ) :
 /-- Two-column polynomial moment-reduction matrix `M_{E,σ_*}(i, ℓ)` expressing every
 parity moment `v_{σ_*}(i)` as `M_{E,σ_*}(i, 0) * v_{σ_*}(0) +
 M_{E,σ_*}(i, n_* + 1) * v_{σ_*}(n_* + 1)` under `IsSexticQesParams g b m n_star σ_star`. -/
+@[expose]
 noncomputable def bessisMomentPolyMatrix (g b m : ℝ) (n_star σ_star i : ℕ)
     (ℓ : Fin 2) : ℝ[X] :=
   if i ≤ n_star then

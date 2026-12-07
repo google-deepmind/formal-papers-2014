@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada and Sajad Salami,
-"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
 https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -63,17 +63,17 @@ representative bound over a linearly ordered field with `α₁ < α₂ < α₃`.
 
 ## Source correspondence
 
-* `main.tex`, `\label{C}` (Knapp, Theorem 4.2, lines 215–225):
+* `main.tex`, Theorem 2.3 (Knapp, Theorem 4.2, lines 215–225):
   `exists_two_nsmul_eq_some_splitCubicCurve_iff` and
   `exists_two_nsmul_eq_some_splitCubicCurve_numberField_iff`.
-* `main.tex`, proof of `\label{p1}` (lines 305–322): `2`-torsion structure
+* `main.tex`, proof of Proposition 3.1 (lines 305–322): `2`-torsion structure
   (`two_nsmul_eq_zero_splitCubicCurve_iff`,
   `twoTorsionSplitCubicCurveAddEquiv`), ordered-field exclusion of `(α₁, 0)` and
   `(α₂, 0)` from `2 • E(F)` (`not_exists_two_nsmul_eq_rootPoint₁`,
   `not_exists_two_nsmul_eq_rootPoint₂`), and `4`-torsion fibers above `(α₃, 0)`
   (`two_nsmul_eq_rootPoint₃_iff`,
   `two_nsmul_eq_rootPoint₃_iff_of_sq`).
-* `main.tex`, proof of `\label{th2}` (lines 348–360): `2`-torsion coset normalization and
+* `main.tex`, proof of Theorem 1.2 (lines 348–360): `2`-torsion coset normalization and
   duplication abscissa formulas (`exists_add_twoTorsion_abscissa_ge`,
   `xCoord_two_nsmul_some_sub_first`,
   `xCoord_two_nsmul_some_sub_second`,
@@ -82,7 +82,7 @@ representative bound over a linearly ordered field with `α₁ < α₂ < α₃`.
 
 ## Formalization notes
 
-* In `main.tex` (arXiv:1412.3258v1), line 354 states that translating a non-`2`-torsion point `P`
+* In `main.tex` (arXiv:1412.3258v2), line 354 states that translating a non-`2`-torsion point `P`
   by `E_{n,θ}[2](K)` achieves `x > [(r + s) + √(2r(r - s))] n`. Translating across `(α₃, 0)` with
   `α₁ = -(r + s)n`, `α₂ = 0`, `α₃ = (r - s)n` inverts `x - α₃` around `(α₃ - α₁)(α₃ - α₂)`, which
   yields the sharp lower bound `(x - α₃) ^ 2 ≥ (α₃ - α₁)(α₃ - α₂)` with `x > α₃`, i.e.,

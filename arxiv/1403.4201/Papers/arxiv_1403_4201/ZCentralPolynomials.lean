@@ -14,9 +14,9 @@ public import Papers.arxiv_1403_4201.MainResult
 public import Papers.arxiv_1403_4201.ZpCentralBasic
 
 /-!
-# Section 9: $\mathbb{Z}$-Graded Central Polynomials of $M_n(K)$ (`arXiv:1403.4201v1`)
+# Section 9: $\mathbb{Z}$-Graded Central Polynomials of $M_n(K)$ (`arXiv:1403.4201v6`)
 
-Formalizes Section 9 (`main.tex:1326-1384`) of Fonseca (*arXiv:1403.4201v1*):
+Formalizes Section 9 (`main.tex:1326-1384`) of Fonseca (*arXiv:1403.4201v6*):
 1. **Lemma 9.1 (`\label{felipe20}`, `main.tex:1332-1360`)**:
    `evalGenericMatrix_intCanonical_diag_of_ne_zero`, `evalGenericMatrix_intCanonical_diag_inj`,
    and `evalGenericMatrix_intCanonical_entry_inj`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alp Arslan Kıraç, "On the asymptotically
-   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v1),
+   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v2),
    https://arxiv.org/abs/1407.4994. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -19,11 +19,11 @@ import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.NumberTheory.ZetaValues
 
 /-!
-# Reciprocal Product Tail Bounds (`arXiv:1407.4994v1`)
+# Reciprocal Product Tail Bounds (`arXiv:1407.4994v2`)
 
 This module proves summability and explicit asymptotic bounds for the reciprocal-product sums
 `∑_{m₁ ≠ 0, N} |m₁ (N - m₁)|⁻¹` and `∑_{m₁ ≠ 0, N} |m₁ (N - m₁)|⁻²` appearing in Section 2 of
-`arXiv:1407.4994v1`, under standard Lean axioms.
+`arXiv:1407.4994v2`, under standard Lean axioms.
 
 ## Main declarations
 
@@ -32,7 +32,7 @@ This module proves summability and explicit asymptotic bounds for the reciprocal
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.4994v1`): Section 2, Eq. (2.10).
+- `main.tex` (`arXiv:1407.4994v2`): Section 2, Eq. (2.10).
 -/
 
 public section

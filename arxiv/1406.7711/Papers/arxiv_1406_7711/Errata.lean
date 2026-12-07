@@ -37,7 +37,7 @@ import TauCeti.Probability.Distributions.Gaussian.Smooth
 
 This module establishes formal, standard-Lean-axiom counterexamples and disproofs for the five
 source-text discrepancies in Henryk Zähle, *"A definition of qualitative robustness for general
-point estimators, and examples"* (`arXiv:1406.7711v1`):
+point estimators, and examples"* (`arXiv:1406.7711v3`):
 
 1. **Mizera (2010) Lemma 4 global supremum failure on `ℝ`** (proof of Theorem 3.5(i),
    `main.tex` L490): `mizera_global_sup_prohorov_fails` and

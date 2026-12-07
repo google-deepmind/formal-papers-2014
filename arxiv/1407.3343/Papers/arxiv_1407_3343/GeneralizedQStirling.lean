@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -26,7 +26,7 @@ Lagrange interpolation formulas for $A^{\mathbf{v}, \mathbf{w}}_{n, k}$ and $S_{
 Médicis--Leroux $\hat{c}_q[n, k]$ and $\hat{S}_q[n, k]$ expansions (Corollary 3, Eq. (12)), dual
 orthogonality relations (Corollary 4), vertical/diagonal recurrences (Corollary 6, Eqs. (16)--(18)),
 and the Gaussian $q$-binomial expansion (Corollary 8) from Section 2 of Corcino, Celeste, and
-Gonzales (`arXiv:1407.3343v1`).
+Gonzales (`arXiv:1407.3343v7`).
 
 ## Main declarations
 

@@ -1,5 +1,7 @@
 # Common Coupled Fixed Point Theorems for Maps in a $T_0$-ultra-quasi-metric Space (`arXiv:1412.1362v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Common Coupled Fixed Point Theorems for Maps in a $T_0$-ultra-quasi-metric Space*
@@ -12,7 +14,7 @@
 
 ## Scope & Axiom Summary
 
-This formalization covers all definitions, propositions, theorems, corollaries, and examples from Section 2 through Section 4 of `main.tex` (`arXiv:1412.1362v1`). Every declaration in this formalization (both in `Papers/arxiv-1412.1362/` and its upstream `PaperLib.Topology.QuasiMetric.*` prerequisites) is proved exclusively under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero external axioms.
+This formalization covers all definitions, propositions, theorems, corollaries, and examples from Section 2 through Section 4 of `main.tex` (`arXiv:1412.1362v1`). Every declaration in this formalization (both in `Papers/arxiv_1412_1362/` and its upstream `PaperLib.Topology.MetricSpace.QuasiMetric.*` prerequisites) is proved exclusively under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero external axioms.
 
 Because several main theorem statements and intermediate proof steps in `arXiv:1412.1362v1` require strengthened or repaired hypotheses as written, those results are formalized in sharpened/repaired form alongside compiling counterexamples verifying each original discrepancy (detailed in [Formalization Notes](#formalization-notes)):
 1. Replacing the vacuous asymmetric guard $0 < \min\{d(x, y), d(y, x)\}$ by $x \ne y$ (and noting the exact coincidence-point form of the auxiliary separation inequality).
@@ -24,19 +26,43 @@ Because several main theorem statements and intermediate proof steps in `arXiv:1
 
 ### Supporting `PaperLib` Modules
 
-- `PaperLib.Topology.QuasiMetric.UltraQuasiMetric`: `Metric.IsUltraQuasiPseudometric`, `Metric.IsT0UltraQuasiMetric`, `Metric.IsSupContinuous`, `Metric.IsMixedBinaryIntersection`, `Metric.IsQSphericallyComplete` (including Künzi–Otafudu Lemma 9, Propositions 2 and 3), and Bonsangue's space `Metric.bonsangueDist` on $\mathbb{R}_{\ge 0}$.
-- `PaperLib.Topology.QuasiMetric.QuasiHausdorff`: point-set distances `Metric.distPtSet` and `Metric.distSetPt`, joincompact subsets `Metric.IsJoinCompact` / `Metric.JoinCompacts` ($2^X_j$), join-biclosed subsets `Metric.IsJoinBiClosed` / `Metric.JoinBiClosedCompacts` ($S_{\mathrm{cl}}$), Hausdorff ultra-quasi-pseudometric `Metric.quasiHausdorffDist`, Künzi–Ryser $T_0$-separation on $S_{\mathrm{cl}}$, and failure of $T_0$-separation on `JoinCompacts bonsangueDist`.
+- `PaperLib.Topology.MetricSpace.QuasiMetric.Basic` / `PaperLib.Topology.MetricSpace.QuasiMetric.HyperconvexHull`: closed balls `PaperLib.Metric.closedForwardBall`, `PaperLib.Metric.closedBackwardBall`, and bicompleteness `PaperLib.Metric.IsBicomplete`.
+- `PaperLib.Topology.MetricSpace.QuasiMetric.UltraQuasiMetric`: `PaperLib.Metric.IsUltraQuasiPseudometric`, `PaperLib.Metric.IsT0UltraQuasiMetric`, `PaperLib.Metric.IsSupContinuous`, `PaperLib.Metric.IsMixedBinaryIntersection`, `PaperLib.Metric.IsQSphericallyComplete` (including Künzi–Otafudu Lemma 9 and Propositions 2–3), and Bonsangue's space `PaperLib.Metric.bonsangueDist` on $\mathbb{R}_{\ge 0}$.
+- `PaperLib.Topology.MetricSpace.QuasiMetric.QuasiHausdorff`: point-set distances `PaperLib.Metric.distPtSet` and `PaperLib.Metric.distSetPt`, joincompact subsets `PaperLib.Metric.IsJoinCompact` / `PaperLib.Metric.JoinCompacts` ($2^X_j$), join-biclosed subsets `PaperLib.Metric.IsJoinBiClosed` / `PaperLib.Metric.JoinBiClosedCompacts` ($S_{\mathrm{cl}}$), Hausdorff ultra-quasi-pseudometric `PaperLib.Metric.quasiHausdorffDist`, Künzi–Ryser $T_0$-separation on $S_{\mathrm{cl}}$, and failure of $T_0$-separation on `JoinCompacts bonsangueDist`.
 
 ### Paper Modules (`Papers.arxiv_1412_1362`)
 
 | Module | Contents | Source Reference |
 | :--- | :--- | :--- |
-| [Defs.lean](Papers/arxiv_1412_1362/Defs.lean) | Contraction predicates (`IsSingleJungckContraction`, `IsFiveTermJungckContraction`, `IsMultiAgyingiContraction`, `IsMultiJungckContraction`), literal `0 < min` predicates, coincidental commutativity, `IsRaoSeparationCondition`, `IsRaoCoincidenceSeparation`, `IsSymmAttainableRadius` | `main.tex:99, 105-108, 202-210, 238, 241, 248-255, 277, 312` |
+| [Defs.lean](Papers/arxiv_1412_1362/Defs.lean) | Contraction predicates (`IsSingleJungckContraction`, `IsFiveTermJungckContraction`, `IsMultiAgyingiContraction`, `IsMultiJungckContraction`), literal `0 < min` predicates, coincidental commutativity, `IsRaoSeparationCondition`, `IsRaoCoincidenceSeparation`, `IsSymmAttainableRadius` | `main.tex:99, 105-108, 202-210, 238, 241, 247-255, 277, 312` |
 | [SingleValued.lean](Papers/arxiv_1412_1362/SingleValued.lean) | Repaired single-valued coincidence, common fixed point, and uniqueness theorems; five-term and $f = \mathrm{id}$ corollaries; non-vacuity witness `singleValued_hypotheses_nonvacuous` | `main.tex:93-95, 101-213` |
 | [MultiValuedFixedPt.lean](Papers/arxiv_1412_1362/MultiValuedFixedPt.lean) | Agyingi's multi-valued fixed point existence theorem (`multivalued_agyingi_fixedPt_repaired`) without `IsSymmAttainableRadius` | `main.tex:237-239, 364` |
-| [MultiValued.lean](Papers/arxiv_1412_1362/MultiValued.lean) | Repaired multi-valued coincidence, common fixed point, and uniqueness theorems; surjective specialization; non-vacuity witness `multiValued_hypotheses_nonvacuous` | `main.tex:243-260, 264-364` |
-| [Errata.lean](Papers/arxiv_1412_1362/Errata.lean) | Compiling counterexamples and structural disproofs for every discrepancy in [Formalization Notes](#formalization-notes) | `main.tex:93-95, 101-139, 201-205, 233-254, 273-360` |
-| [Papers/arxiv-1412.1362.lean](Papers/arxiv_1412_1362/) | Root export module for `Papers.arxiv_1412_1362` | — |
+| [MultiValued.lean](Papers/arxiv_1412_1362/MultiValued.lean) | Repaired multi-valued coincidence, common fixed point, and uniqueness theorems; surjective specialization; non-vacuity witness `multiValued_hypotheses_nonvacuous` | `main.tex:243-362` |
+| [Errata.lean](Papers/arxiv_1412_1362/Errata.lean) | Compiling counterexamples and structural disproofs for every discrepancy in [Formalization Notes](#formalization-notes) | `main.tex:93-95, 101-139, 201-205, 233-255, 273-360` |
+
+### Compiled Source Correspondence
+
+| Compiled TeX Item | Source Span | Lean Declaration(s) |
+| :--- | :--- | :--- |
+| Definition 2.1 | `main.tex:52-63` | `PaperLib.Metric.IsUltraQuasiPseudometric`, `PaperLib.Metric.IsT0UltraQuasiMetric`, `PaperLib.Metric.instIsUltrametricDistSymmetrized` |
+| Example 2.2 | `main.tex:65-67` | `PaperLib.Metric.bonsangueDist`, `PaperLib.Metric.symmetrizeDist_bonsangueDist_eq`, `PaperLib.Metric.isQSphericallyComplete_bonsangueDist` |
+| Definition 2.3 | `main.tex:69-71` | `PaperLib.Metric.IsSupContinuous`, `PaperLib.Metric.closedForwardBall`, `PaperLib.Metric.closedBackwardBall` |
+| Lemma 2.4 | `main.tex:73` | `PaperLib.Metric.closedForwardBall_inter_closedBackwardBall_nonempty_iff` |
+| Definition 2.5 | `main.tex:75` | `PaperLib.Metric.IsMixedBinaryIntersection` |
+| Definition 2.6 | `main.tex:77` | `PaperLib.Metric.IsQSphericallyComplete` |
+| Proposition 2.7 | `main.tex:81-85` | `PaperLib.Metric.isQSphericallyComplete_dualPremetric_iff`, `PaperLib.Metric.IsQSphericallyComplete.sphericallyCompleteSpace_symmetrized` |
+| Definition 2.8 | `main.tex:87` | `PaperLib.Metric.IsBicomplete`, `PaperLib.Metric.isBicomplete_iff_isWeakComplete` |
+| Proposition 2.9 | `main.tex:89` | `PaperLib.Metric.IsQSphericallyComplete.isBicomplete` |
+| Theorem 2.10 | `main.tex:93-95` | `Papers.arxiv_1412_1362.theorem1_agyingi_and_corollary_id` (literal guard refuted in `erratum_min_guard_fixedPt_false`, `erratum_min_guard_unique_false`) |
+| Definition 3.1 | `main.tex:99` | `Papers.arxiv_1412_1362.CoincidentallyCommuteAt` |
+| Theorem 3.2 (Eqs. (1)–(2)) | `main.tex:101-199` | `Papers.arxiv_1412_1362.mainresult_repaired`, `mainresult_of_surjective`, `coincidence_of_singleJungck`, `commonFixedPt_and_unique_of_coincidence` |
+| Corollary 3.3 (Eq. (5)) | `main.tex:201-211` | `Papers.arxiv_1412_1362.IsFiveTermJungckContraction.isSingleJungckContraction`, `corollary_fiveTerm`, `corollary_fiveTerm_of_surjective` |
+| Corollary 3.4 | `main.tex:213` | `Papers.arxiv_1412_1362.theorem1_agyingi_and_corollary_id` |
+| Definition 4.1 | `main.tex:223-233` | `PaperLib.Metric.distPtSet`, `distSetPt`, `quasiHausdorffDist`, `JoinCompacts`, `JoinBiClosedCompacts` (`erratum_joinCompacts_not_t0`) |
+| Theorem 4.2 | `main.tex:237-239` | `Papers.arxiv_1412_1362.multivalued_agyingi_fixedPt_repaired` (non-uniqueness in `erratum_agyingi_multi_nonunique`) |
+| Definition 4.3 | `main.tex:241` | `Papers.arxiv_1412_1362.IsMultiCoincidentallyCommutingAt` |
+| Theorem 4.4 (Eqs. (6)–(9)) | `main.tex:243-362` | `Papers.arxiv_1412_1362.multivalued_jungck_repaired`, `multivalued_jungck_of_surjective`, `multivalued_coincidence_repaired`, `multivalued_commonFixedPt_and_unique_of_coincidence` |
+| Remark 4.5 | `main.tex:364` | `Papers.arxiv_1412_1362.multivalued_agyingi_fixedPt_repaired` |
 
 ## Formalization Notes
 

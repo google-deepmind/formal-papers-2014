@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anhui Gu, "Random Attractors of Stochastic
    Lattice Dynamical Systems Driven by Fractional Brownian Motions and its Erratum",
-   arXiv:1408.6128 (v1), https://arxiv.org/abs/1408.6128, DOI:
+   arXiv:1408.6128 (v2), https://arxiv.org/abs/1408.6128, DOI:
    https://doi.org/10.1142/S0218127413500417. Original paper copyright (c) 2014 the author(s),
    licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
 This module establishes the `θ_t`-invariant full-measure subspace `\bar{\Omega} ⊆ FbmPathSpace`
 and the tempered positive random variable `ρ₀ : FbmPathSpace → ℝ` satisfying
-`‖W(t, ω)‖ ≤ ρ₀(ω) (1 + t²)` for all `t ∈ ℝ` and `ω ∈ \bar{\Omega}` (`arXiv:1408.6128v1`,
+`‖W(t, ω)‖ ≤ ρ₀(ω) (1 + t²)` for all `t ∈ ℝ` and `ω ∈ \bar{\Omega}` (`arXiv:1408.6128v2`,
 Section 3, Lemma 1, Eq. (16), lines 521–540):
 
 * `Papers.«arxiv-1408.6128».subquadraticGrowthSet`: `\bar{\Omega}` of paths with at most

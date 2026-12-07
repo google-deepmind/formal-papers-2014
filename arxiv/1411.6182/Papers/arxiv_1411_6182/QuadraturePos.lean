@@ -16,7 +16,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Papers.arxiv_1411_6182.EigenvalueBounds
 
-import all Papers.arxiv_1411_6182.Equations
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -1147,9 +1146,7 @@ theorem tendsto_euclSol_norm_at_pi_sq {κ : ℝ} (hκ : 0 < κ) :
 theorem spectrumCurvePos_eq {κ : ℝ} (hκ : 0 < κ) : spectrumCurvePos κ =
     (fun lam ↦ (lam, euclAmp κ lam)) '' Set.Ioo (8 * constB ^ 2) (π ^ 2) := by
   ext ⟨lam, y⟩
-  change (0 < lam ∧ ∃ u : ContDiffIcc 2 0 1 ℝ,
-      IsNodalCurvatureSol κ .pos 1 lam u ∧ y = ‖u.derivMap 0‖) ↔
-    (lam, y) ∈ (fun lam ↦ (lam, euclAmp κ lam)) '' Set.Ioo (8 * constB ^ 2) (π ^ 2)
+  rw [spectrumCurvePos_def, mem_spectrumCurve_iff]
   simp only [Set.mem_image]
   constructor
   · rintro ⟨_, u, hu, rfl⟩
@@ -1218,7 +1215,7 @@ theorem euclSingularLimit_zero (κ : ℝ) : euclSingularLimit κ 0 = 0 := by
 theorem euclSingularLimit_one (κ : ℝ) : euclSingularLimit κ 1 = 0 := by
   simp [euclSingularLimit, euclPhase_one ⟨zero_le_one, le_rfl⟩]
 
-theorem euclSingularLimit_half (κ : ℝ) :
+theorem euclSingularLimit_half {κ : ℝ} (_hκ : 0 < κ) :
     euclSingularLimit κ (1 / 2) = 1 / (2 * constB * Real.sqrt κ) := by
   simp only [euclSingularLimit, (by norm_num : (1 / 2 : ℝ) ∈ Set.Icc 0 1), ↓reduceIte,
     euclPhase_half ⟨zero_le_one, le_rfl⟩, Real.sin_pi_div_two, mul_one]
@@ -1390,7 +1387,7 @@ theorem lemma_3_1 {κ : ℝ} (hκ : 0 < κ) :
     euclSol_deriv_zero_strictAntiOn hκ, euclSol_deriv_zero_differentiableOn hκ,
     tendsto_euclSol_deriv_zero_at_eight_constB_sq hκ, tendsto_euclSol_at_eight_constB_sq hκ,
     fun ha hab hb ↦ euclSingularLimit_isCurvatureODEOn hκ ha hab hb,
-    euclSingularLimit_zero κ, euclSingularLimit_one κ, euclSingularLimit_half κ,
+    euclSingularLimit_zero κ, euclSingularLimit_one κ, euclSingularLimit_half hκ,
     tendsto_deriv_euclSingularLimit_zero hκ, tendsto_deriv_euclSingularLimit_one hκ⟩
   have hu := euclSol_isNodalCurvatureSol hκ hlam
   refine ⟨hu, (isNodalCurvatureSol_pos_one_of_pos hu.to_sol fun y hy ↦ ?_).1⟩

@@ -793,8 +793,8 @@ private lemma awInvPair_left_inv {m k : ℕ} (hm : 2 ≤ m) (x : awRecDomain m k
 
 /-! ### Explicit bijection, bijective recurrence, and concrete verification -/
 
-/-- Explicit nine-case combinatorial bijection between `awRecDomain m k` and `awFinset (m + 1) k`
-for `2 ≤ m`. -/
+/-- Table 1 (`main.tex:344-394`): explicit nine-case combinatorial bijection between
+`awRecDomain m k` and `awFinset (m + 1) k` for `2 ≤ m`. -/
 def awRecEquiv {m k : ℕ} (hm : 2 ≤ m) :
     awRecDomain m k ≃ { π : Perm (Fin (m + 1)) // π ∈ awFinset (m + 1) k } where
   toFun x := ⟨awToFunPerm hm x, awToFunPerm_mem hm x⟩
@@ -830,8 +830,8 @@ private lemma card_lt_subtype_add {m : ℕ} (A : Perm (Fin m)) :
     exact lt_or_ge (A i) i
   rw [← Finset.card_union_of_disjoint hdisj, hunion, Finset.card_univ, Fintype.card_fin]
 
-/-- Bijective proof of the Eulerian two-term recurrence for `awFinset` when `3 ≤ n`, obtained
-directly from `Fintype.card_congr (awRecEquiv ...)`. -/
+/-- Theorem 3.4 (`main.tex:315-320`, Eq. (11)): bijective proof of the Eulerian two-term recurrence
+for `awFinset` when `3 ≤ n`, obtained directly from `Fintype.card_congr (awRecEquiv ...)`. -/
 theorem card_awFinset_rec_bijective {n k : ℕ} (hn : 3 ≤ n) :
     k * (awFinset (n - 1) k).card + (n + 1 - k) * (awFinset (n - 1) (k - 1)).card =
       (awFinset n k).card := by

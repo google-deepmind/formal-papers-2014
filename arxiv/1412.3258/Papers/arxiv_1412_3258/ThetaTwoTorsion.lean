@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada and Sajad Salami,
-"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
 https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ This module formalizes the `m`-twist identification `E_{n,θ}^m = E_{mn,θ}` and
 splitting over `ℚ(√m)`, the explicit `2`-torsion points and group isomorphism
 `E_{n,θ}[2](F) ≃+ ZMod 2 × ZMod 2` over any characteristic-zero field `F`, and the squarefree-core
 identities for `2r`, `r - s`, and `2r(r - s)` underlying the quadratic torsion classification in
-`arXiv:1412.3258v1`.
+`arXiv:1412.3258v2`.
 
 ## Main declarations
 
@@ -39,12 +39,12 @@ identities for `2r`, `r - s`, and `2r(r - s)` underlying the quadratic torsion c
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`):
+`main.tex` (`arXiv:1412.3258v2`):
 
-* Section 2, `\label{rem1}` (lines 272–278): `shortQuadTwist_thetaCongruentCurve`,
+* Section 2, Remark 2.6 (lines 272–278): `shortQuadTwist_thetaCongruentCurve`,
   `shortQuadTwistThetaPointAddEquiv`, `shortQuadTwistThetaTorsionAddEquiv`,
   `rank_baseChange_thetaCongruentCurve_eq_add`.
-* Section 3, proof of `\label{p1}` (lines 306–319): `thetaTwoTorsionZero`, `thetaTwoTorsionNeg`,
+* Section 3, proof of Proposition 3.1 (lines 306–319): `thetaTwoTorsionZero`, `thetaTwoTorsionNeg`,
   `thetaTwoTorsionPos`, `two_nsmul_eq_zero_thetaCongruentCurve_iff`,
   `twoTorsionThetaCongruentCurveAddEquiv`, `sqfreeCore_mul_eq_of_sqfreeCore_eq_one_left`,
   `sqfreeCore_mul_eq_of_sqfreeCore_prod`, `not_both_sqfreeCore_eq_m`.

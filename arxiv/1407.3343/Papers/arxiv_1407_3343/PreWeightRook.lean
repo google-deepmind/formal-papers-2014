@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Tactic
 # Real-Parameter $q$-Analogues, Pre-Weight Rook Model, and Modified Rule
 
 This module formalizes the real-parameter extension of the generalized $q$-Stirling numbers and
-rook models from Section 5 of Corcino, Celeste, and Gonzales (`arXiv:1407.3343v1`).
+rook models from Section 5 of Corcino, Celeste, and Gonzales (`arXiv:1407.3343v7`).
 
 ## Main declarations
 

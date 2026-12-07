@@ -1,14 +1,16 @@
-# Multifunctions of Bounded Variation (`arXiv:1411.0155v1`)
+# Multifunctions of Bounded Variation (`arXiv:1411.0155v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-The notes below record the compiled mathematical discrepancies encountered while formalizing R. B. Vinter, *Multifunctions of Bounded Variation, Preliminary Version I* (`arXiv:1411.0155v1`, `main.tex`, compiled lines 1–2365). Each discrepancy has a formally verified counterexample in Lean 4 on genuine carriers satisfying all stated hypotheses: Propositions 3.2 and 4.3 admit clean local hypothesis repairs, whereas Proposition 5.1(b)–(c) holds verbatim at `h = 0` but is refuted on every neighborhood of `0` and is rescued on a neighborhood only under stronger hypotheses (evaluation along `x^h` and locally constant endpoint controls).
+The notes below record the compiled mathematical discrepancies encountered while formalizing R. B. Vinter, *Multifunctions of Bounded Variation, Preliminary Version I* (`arXiv:1411.0155v3`, `main.tex`, compiled lines 1–2365). Each discrepancy has a formally verified counterexample in Lean 4 on genuine carriers satisfying all stated hypotheses: Propositions 3.2 and 4.3 admit clean local hypothesis repairs, whereas Proposition 5.1(b)–(c) holds verbatim at `h = 0` but is refuted on every neighborhood of `0` and is rescued on a neighborhood only under stronger hypotheses (evaluation along `x^h` and locally constant endpoint controls).
 
 ---
 
 ### 1. Proposition 3.2 (Eq. (3.4)): Boundary Equality `\delta' = \bar{\delta}` and Uniform Continuity
 
-- **Source location**: `main.tex:578-602` (`arXiv:1411.0155v1`), Proposition 3.2 and Eq. (3.4); proof displays (3.5) (`main.tex:635-636`) and (3.6) (`main.tex:654`).
+- **Source location**: `main.tex:578-602` (`arXiv:1411.0155v3`), Proposition 3.2 and Eq. (3.4); proof displays (3.5) (`main.tex:635-636`) and (3.6) (`main.tex:654`).
 - **Source statement**: For compact sets `A_1 \subseteq A \subset \mathbb{R}^k`, continuous `\bar{x}`, `F` satisfying `(C1)`–`(C2)` with `\eta_A^{\bar{\delta}}(T) < \infty`, and `0 < \delta' \le \delta \le \bar{\delta}`, Eq. (3.4) states
   `η_{A_1}(t) - η_{A_1}(s) ≤ η_{A_1}^{δ'}(t) - η_{A_1}^{δ'}(s) ≤ η_A^δ(t) - η_A^δ(s)`.
   Moreover, Eqs. (3.5) and (3.6) write `2 \gamma(c \epsilon)` as if `\bar{x}` were `c`-Lipschitz rather than merely continuous on `[S, T]`.
@@ -23,7 +25,7 @@ The notes below record the compiled mathematical discrepancies encountered while
 
 ### 2. Proposition 4.3 (Eq. (4.8)): Monotonicity of the Continuity Modulus `\theta_{\bar{x}}`
 
-- **Source location**: `main.tex:210` (modulus definition), `main.tex:1211-1254` (Proposition 4.3), and `main.tex:1345` (proof estimate), in `arXiv:1411.0155v1`.
+- **Source location**: `main.tex:210` (modulus definition), `main.tex:1211-1254` (Proposition 4.3), and `main.tex:1345` (proof estimate), in `arXiv:1411.0155v3`.
 - **Source statement**: Section 1 (`main.tex:210`) defines a modulus of continuity as any function `\theta : [0, \infty) \to [0, \infty)` satisfying `\lim_{s \downarrow 0} \theta(s) = 0`, without requiring monotonicity. Proposition 4.3 assumes `\theta_{\bar{x}}(|b - a|) \le \delta` and bounds `| \int_{[a, b]} d_t m(t, \bar{x}(t)) - (m(b, \xi) - m(a, \xi)) |` using `\theta_{\bar{x}}(|b - a|) (\tilde{\eta}^\delta(b) - \tilde{\eta}^\delta(a))` plus endpoint jumps, invoking `|\bar{x}(t_i^j) - \xi| \le \theta_{\bar{x}}(|t_i^j - t|) \le \theta_{\bar{x}}(|b - a|)` at `main.tex:1345`.
 - **Counterexample**: For `[S, T] = [a, b] = [0, 2]`, `m(t, x) = (t x) e_0`, `\bar{x}(t) = 1 - |t - 1|` (`tentTraj`), `\xi = \bar{x}(0) = 0`, `\delta = 1`, and the non-monotone modulus `nonMonotoneModulus r = max 0 (min r (2 - r))`, `\bar{x}` satisfies `|\bar{x}(u) - \bar{x}(v)| \le \theta(|u - v|)` on `[0, 2]` and `\lim_{s \downarrow 0} \theta(s) = 0`, yet `\theta(|2 - 0|) = 0 \le 1` makes the right-hand side of Proposition 4.3 equal `0`, while `\| d_t m([0, 2]) - (m(2, 0) - m(0, 0)) \| \ge 1/4 > 0`.
   - Lean theorem: `Papers.arxiv_1411_0155.counterexample_prop4_3_nonmonotone_modulus` in [PartialVariationEstimate.lean](Papers/arxiv_1411_0155/PartialVariationEstimate.lean).
@@ -34,7 +36,7 @@ The notes below record the compiled mathematical discrepancies encountered while
 
 ### 3. Proposition 5.1(b)–(c) (Eqs. (5.6)–(5.8)): Behavior Away from `h = 0`
 
-- **Source location**: `main.tex:1594-1638` (`arXiv:1411.0155v1`), Proposition 5.1(b)–(c) and Eqs. (5.6)–(5.8).
+- **Source location**: `main.tex:1594-1638` (`arXiv:1411.0155v3`), Proposition 5.1(b)–(c) and Eqs. (5.6)–(5.8).
 - **Source statement**: Under `(S1)`–`(S3)` and `(BV)`, Proposition 5.1 asserts that for all `h` in a neighborhood of `0`, the one-sided derivatives `\lim_{h' \downarrow h}` (Eq. (5.6)) and `\lim_{h' \uparrow h}` (Eq. (5.7)) of `h' \mapsto J(u^{h'})` equal `-\int_{[S,T)} p_h^T(t) d_t m^h(t, \bar{x}(t))` and `-\int_{(S,T]} p_h^T(t) d_t m^h(t, \bar{x}(t))` respectively, and that if `\bar{u}` is continuous at `S` and `T`, then `h' \mapsto J(u^{h'})` is differentiable at every `h` in a neighborhood of `0` with derivative `-\int_{[S,T]} p_h^T(t) d_t m^h(t, \bar{x}(t))` (Eq. (5.8)).
 - **Note on `h = 0`**: At `h = 0`, where `x^0 = \bar{x}` and clamping has no effect, Proposition 5.1(b)–(c) holds exactly as stated (`OneSidedSensitivity.lean`: `hasDerivWithinAt_controlCost_Ici_zero`, `hasDerivWithinAt_controlCost_Iic_zero`, `hasDerivAt_controlCost_zero`).
 - **Two counterexamples for `h ≠ 0`**:
@@ -52,7 +54,7 @@ The notes below record the compiled mathematical discrepancies encountered while
 - **Title**: *Multifunctions of Bounded Variation, Preliminary Version I*
 - **Author(s)**: R. B. Vinter
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1411.0155 (`arXiv:1411.0155v1`, 2014-11-01); arXiv math.OC (2014)
+- **Source**: https://arxiv.org/abs/1411.0155 (`arXiv:1411.0155v3`, 2014-11-01); arXiv math.OC (2014)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -63,7 +65,7 @@ This directory formalizes R. B. Vinter's *Multifunctions of Bounded Variation, P
 
 All definitions, propositions, examples, counterexamples, and adjusted formulations are formalized under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) in `namespace Papers.arxiv_1411_0155`, using canonical carriers from `Mathlib` and two existing `PaperLib` leaves (`PaperLib.Analysis.ODE.Caratheodory` and `PaperLib.MeasureTheory.Measure.SignedRieszMarkov`).
 
-Three compiled propositions admit edge-case counterexamples as literally stated in `arXiv:1411.0155v1`; each is explicitly disproved by a formal counterexample on genuine Euclidean/metric carriers and proved under its sharp amended hypotheses alongside all downstream results (see `## Formalization Notes`):
+Three compiled propositions admit edge-case counterexamples as literally stated in `arXiv:1411.0155v3`; each is explicitly disproved by a formal counterexample on genuine Euclidean/metric carriers and proved under its sharp amended hypotheses alongside all downstream results (see `## Formalization Notes`):
 
 1. **Proposition 3.2 (Eq. (3.4))**: requires `0 < \delta' < \bar{\delta}` (rather than `\delta' \le \delta \le \bar{\delta}`), proved in `toReal_cumVarDelta_sub_le_of_subset` and `cumVarDelta_sub_le_of_subset`, with boundary counterexample at `\delta' = \delta = \bar{\delta}` (`counterexample_prop_simple_eq_deltaBar`).
 2. **Proposition 4.3 (Eq. (4.8))**: requires a nondecreasing modulus (`MonotoneOn \theta (Ici 0)`), proved in `norm_partialVarMeasure_Icc_sub_le` alongside canonical monotone modulus `canonicalModulus`, with non-monotone counterexample `counterexample_prop4_3_nonmonotone_modulus`.

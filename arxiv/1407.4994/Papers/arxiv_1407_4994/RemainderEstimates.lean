@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alp Arslan Kıraç, "On the asymptotically
-   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v1),
+   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v2),
    https://arxiv.org/abs/1407.4994. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -15,10 +15,10 @@ public import Papers.arxiv_1407_4994.ZeroPotentialDoubleSums
 import Papers.arxiv_1407_4994.EigenfunctionTailSums
 
 /-!
-# Refined `O(ρ(m) m⁻¹)` Perturbation Remainder Estimates (`arXiv:1407.4994v1`)
+# Refined `O(ρ(m) m⁻¹)` Perturbation Remainder Estimates (`arXiv:1407.4994v2`)
 
 This module proves **Lemma 4** (Eq. (3.16), `main.tex:397–487`) of
-`arXiv:1407.4994v1`: for high-frequency normalized twisted Hill eigenpairs satisfying Lemma 3's
+`arXiv:1407.4994v2`: for high-frequency normalized twisted Hill eigenpairs satisfying Lemma 3's
 `O(ρ(|N|))` eigenvalue localization, the second-iterate remainder `seriesRemR` decays as
 `O(ρ(|N|) / |N|)`, yielding `R(m) = O(ρ(m) m⁻¹)` and repaired `R'(m) = O(ρ(m) m⁻¹)` for both
 periodic (`N = ±(2m+2)`) and antiperiodic (`N = ±(2m+1)`, Section 4 Remark 1) eigenvalues, under
@@ -34,7 +34,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.4994v1`): Section 3, Lemma 4
+- `main.tex` (`arXiv:1407.4994v2`): Section 3, Lemma 4
   (Eqs. (3.16)–(3.19)), and Section 4 Remark 1.
 
 ## Formalization notes

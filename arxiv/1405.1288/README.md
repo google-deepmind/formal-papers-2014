@@ -1,7 +1,9 @@
-# Formalization of `arXiv:1405.1288v1`: *Some remarks on $P$, $P_0$, $B$ and $B_0$ tensors*
+# Formalization of `arXiv:1405.1288v3`: *Some remarks on $P$, $P_0$, $B$ and $B_0$ tensors*
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 This directory contains a complete, `sorry`-free Lean 4 formalization of the paper
-*Some remarks on $P$, $P_0$, $B$ and $B_0$ tensors* by Pingzhi Yuan and Lihua You (`arXiv:1405.1288v1`).
+*Some remarks on $P$, $P_0$, $B$ and $B_0$ tensors* by Pingzhi Yuan and Lihua You (`arXiv:1405.1288v3`).
 
 ## Source & Attribution
 
@@ -10,7 +12,7 @@ This directory contains a complete, `sorry`-free Lean 4 formalization of the pap
   University)
 - **Copyright**: Copyright © 2014 Pingzhi Yuan, Lihua You (retained by the authors under the CC BY
   3.0 license)
-- **Source**: <https://arxiv.org/abs/1405.1288v1> (`arXiv:1405.1288v1`, arXiv TeX source:
+- **Source**: <https://arxiv.org/abs/1405.1288v3> (`arXiv:1405.1288v3`, arXiv TeX source:
   `BPtensor20140516.tex`)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (`CC BY 3.0`),
   <https://creativecommons.org/licenses/by/3.0/> (legal code:
@@ -21,7 +23,7 @@ This directory contains a complete, `sorry`-free Lean 4 formalization of the pap
 - **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_1405_1288.lean`,
   `Papers/arxiv_1405_1288/Section*.lean`, and `Papers/arxiv_1405_1288/README.md`) is an
   AI-generated adapted work translating the definitions, theorems, and proofs of
-  `arXiv:1405.1288v1` into Lean 4. No endorsement by or affiliation with the original authors or
+  `arXiv:1405.1288v3` into Lean 4. No endorsement by or affiliation with the original authors or
   copyright holders is implied.
 
 ## Mathematical Scope

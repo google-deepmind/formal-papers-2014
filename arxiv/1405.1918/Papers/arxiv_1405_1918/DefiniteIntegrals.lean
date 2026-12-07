@@ -27,7 +27,7 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Order
 # Section 6 Definite Integrals (`arXiv:1405.1918`)
 
 Formalizes all ten definite integral corollaries in Section 6 of Baeder–Cohl–Volkmer
-(`arXiv:1405.1918v1`, Corollaries 6.1–6.10) using the weighted-$L^2$
+(`arXiv:1405.1918v2`, Corollaries 6.1–6.10) using the weighted-$L^2$
 orthogonality extraction infrastructure from `PaperLib.MeasureTheory.Integral.OrthogonalSeries`
 under standard Lean axioms.
 
@@ -46,7 +46,7 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-* `higher.tex` (`arXiv:1405.1918v1`), Section 6 (L1233–1522):
+* `higher.tex` (`arXiv:1405.1918v2`), Section 6 (L1233–1522):
   * Corollary 6.1 (Eq. (6.2), L1233–1249): `integral_wilson_one`.
   * Corollary 6.2 (Eq. (6.4), L1292–1307): `integral_wilson_two`.
   * Corollary 6.3 (L1326–1336): `integral_cdh_one`.

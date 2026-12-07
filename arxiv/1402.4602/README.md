@@ -1,5 +1,7 @@
 # New Quantitative Deformation Lemma and New Mountain Pass Theorem (`arXiv:1402.4602`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Liang Ding, Fode Zhang, and Shiqing Zhang, *New Quantitative Deformation Lemma and New Mountain Pass Theorem* (`arXiv:1402.4602`, submitted 2014-02-19, updated 2014-08-21).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of Liang Ding, Fode Zhang, and Shiqing Zhang, *New Quantita
 - **Title**: *New Quantitative Deformation Lemma and New Mountain Pass Theorem*
 - **Author(s)**: Liang Ding, Fode Zhang, Shiqing Zhang
 - **Copyright**: Copyright © 2014 Liang Ding, Fode Zhang, Shiqing Zhang (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1402.4602 (`arXiv:1402.4602`, submitted 2014-02-19, updated 2014-08-21); arXiv math.FA (2014)
+- **Source**: https://arxiv.org/abs/1402.4602 (`arXiv:1402.4602v2`, submitted 2014-02-19, updated 2014-08-21); arXiv math.FA (2014)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

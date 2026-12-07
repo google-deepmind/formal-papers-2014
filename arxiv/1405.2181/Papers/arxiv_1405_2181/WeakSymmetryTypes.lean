@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Ryszard Deszcz, Marian
-   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v1,
+   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v2,
    https://arxiv.org/abs/1405.2181, DOI: https://doi.org/10.5486/PMD.2015.7057. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -17,11 +17,11 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricc
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
 /-!
-# Weak Symmetry of Types I–III and Weakly `Z`-Symmetric Tensors (`arXiv:1405.2181v1`)
+# Weak Symmetry of Types I–III and Weakly `Z`-Symmetric Tensors (`arXiv:1405.2181v2`)
 
 Formalizes the algebraic polarization lemmas, general `(0, k)` weak-symmetry hierarchy (Types I,
 II, III), index-symmetry reductions, and `(0, 2)` weak `Z`-symmetry theorems of Section 3
-(`main.tex`, lines 325–438) of `arXiv:1405.2181v1` under standard Lean axioms:
+(`main.tex`, lines 325–438) of `arXiv:1405.2181v2` under standard Lean axioms:
 
 - **Source correspondence**:
   - Lemma 3.1 (`main.tex:328-334`):

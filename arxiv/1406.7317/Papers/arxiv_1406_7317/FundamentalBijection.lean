@@ -1013,8 +1013,9 @@ theorem posOfMax_eq_fundamentalBijection_last {n : ℕ} (hn : 1 ≤ n) (π : Per
   have h := posOfMax_fundamentalInvFun hn (fundamentalBijection n π)
   rwa [← fundamentalBijection_symm_apply, Equiv.symm_apply_apply] at h
 
-/-- For `1 ≤ n`, the inverse fundamental bijection `f⁻¹` gives an equivalence between permutations
-on `Fin n` with `k` ascents and `weakExcFinset n (k + 1)`. -/
+/-- Proposition 2.2 (`main.tex:104-106`): for `1 ≤ n`, the inverse fundamental bijection `f⁻¹`
+gives an equivalence between permutations on `Fin n` with `k` ascents and `weakExcFinset n (k + 1)`.
+-/
 def ascentsEquivWeakExc {n : ℕ} (hn : 1 ≤ n) (k : ℕ) :
     {w : Perm (Fin n) // w.ascentCount = k} ≃
       {π : Perm (Fin n) // π ∈ weakExcFinset n (k + 1)} where
@@ -1066,8 +1067,9 @@ private lemma nextInCycle_of_wrap {n : ℕ} (w : Perm (Fin n)) (i : Fin n)
   · exact absurd (h h'.1) h'.2
   · rfl
 
-/-- Verification on the `n = 7` example $\pi = 5243716 \in \Omega_7$: $f(\pi) = 2437615$,
-$Q_7(\pi) = 5$, $\pi$ has $3$ ascents, and $f^{-1}(\pi) = 6453271 \in W_{7,4}$. -/
+/-- Example 1 (`main.tex:108-110`): verification on the `n = 7` example
+$\pi = 5243716 \in \Omega_7$: $f(\pi) = 2437615$, $Q_7(\pi) = 5$, $\pi$ has $3$ ascents, and
+$f^{-1}(\pi) = 6453271 \in W_{7,4}$. -/
 theorem fundamentalBijection_example_fin7 :
     let π := ofWord ([4, 1, 3, 2, 6, 0, 5] : List (Fin 7)) (by decide)
     let fπ := ofWord ([1, 3, 2, 6, 5, 0, 4] : List (Fin 7)) (by decide)

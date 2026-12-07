@@ -25,7 +25,7 @@ import TauCeti.Probability.Independence.InfinitePi
 This module develops the foundational definitions and results for Section 8 (the exit-time
 problem) of Nathanial Burch, Marta D'Elia, and R. B. Lehoucq, *The exit-time problem for a Markov
 jump process* (`arXiv:1411.1817v1`, Eur. Phys. J. Spec. Top. 223, 3257–3271, 2014) under standard
-Lean axioms. It is re-exported by `Papers.«arxiv-1411.1817».ExitTime`.
+Lean axioms. It is re-exported by `Papers.arxiv_1411_1817.ExitTime`.
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ Lean axioms. It is re-exported by `Papers.«arxiv-1411.1817».ExitTime`.
   `confinedMasterOp_union_eq_add_source`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -84,13 +84,13 @@ def generalizedExitTime (X : ℝ → Ω_prob → E) (Ω_d : Set E) (ω : Ω_prob
 /-- Unfolding equality for `generalizedExitTime`. -/
 theorem generalizedExitTime_def (X : ℝ → Ω_prob → E) (Ω_d : Set E) (ω : Ω_prob) :
     generalizedExitTime X Ω_d ω =
-      sInf { r : ℝ≥0∞ | ∃ t : ℝ, 0 ≤ t ∧ r = ENNReal.ofReal t ∧ X t ω ∈ Ω_d } := rfl
+      sInf { r : ℝ≥0∞ | ∃ t : ℝ, 0 ≤ t ∧ r = ENNReal.ofReal t ∧ X t ω ∈ Ω_d } := by rfl
 
 /-- Evaluation formula for `generalizedExitTime`. -/
 @[grind =]
 theorem generalizedExitTime_apply (X : ℝ → Ω_prob → E) (Ω_d : Set E) (ω : Ω_prob) :
     generalizedExitTime X Ω_d ω =
-      sInf { r : ℝ≥0∞ | ∃ t : ℝ, 0 ≤ t ∧ r = ENNReal.ofReal t ∧ X t ω ∈ Ω_d } := rfl
+      sInf { r : ℝ≥0∞ | ∃ t : ℝ, 0 ≤ t ∧ r = ENNReal.ofReal t ∧ X t ω ∈ Ω_d } := by rfl
 
 /-- Upper bound on `generalizedExitTime` from a single hitting time $t \ge 0$ with
 $X_t(\omega) \in \Omega_d$. -/
@@ -200,12 +200,12 @@ def pathEvalX [TopologicalSpace E] (t : ℝ) (ω : C(ℝ≥0, E)) : E :=
 
 /-- Unfolding equality for `pathEvalX`. -/
 theorem pathEvalX_def [TopologicalSpace E] (t : ℝ) (ω : C(ℝ≥0, E)) :
-    pathEvalX t ω = ω (Real.toNNReal t) := rfl
+    pathEvalX t ω = ω (Real.toNNReal t) := by rfl
 
 /-- Evaluation formula for `pathEvalX`. -/
 @[simp, grind =]
 theorem pathEvalX_apply [TopologicalSpace E] (t : ℝ) (ω : C(ℝ≥0, E)) :
-    pathEvalX t ω = ω (Real.toNNReal t) := rfl
+    pathEvalX t ω = ω (Real.toNNReal t) := by rfl
 
 /-- On $C(\mathbb{R}_{\ge 0}, E)$, `generalizedExitTime pathEvalX Ω_d ω` equals the infimum over
 nonnegative times $s \in \mathbb{R}_{\ge 0}$ where $\omega(s) \in \Omega_d$. -/
@@ -337,7 +337,7 @@ theorem isPureJumpPathFamily_def {E Ω_prob : Type*} [MeasurableSpace E] [Measur
       ((∀ x, IsProbabilityMeasure (prob x)) ∧
        (∀ x, ∀ᵐ ω ∂prob x, X 0 ω = x) ∧
        (∀ t ≥ 0, ∀ ω, X t ω = X 0 ω ∨ ∃ n : ℕ, X t ω = jumpState n ω) ∧
-       (∀ x n, Measurable (jumpState n) ∧ (prob x).map (jumpState n) ≪ μ)) := rfl
+       (∀ x n, Measurable (jumpState n) ∧ (prob x).map (jumpState n) ≪ μ)) := by rfl
 
 /-- Characterization equivalence for `IsPureJumpPathFamily`. -/
 @[simp, grind =]
@@ -348,7 +348,7 @@ theorem isPureJumpPathFamily_iff {E Ω_prob : Type*} [MeasurableSpace E] [Measur
       (∀ x, IsProbabilityMeasure (prob x)) ∧
       (∀ x, ∀ᵐ ω ∂prob x, X 0 ω = x) ∧
       (∀ t ≥ 0, ∀ ω, X t ω = X 0 ω ∨ ∃ n : ℕ, X t ω = jumpState n ω) ∧
-      (∀ x n, Measurable (jumpState n) ∧ (prob x).map (jumpState n) ≪ μ) := Iff.rfl
+      (∀ x n, Measurable (jumpState n) ∧ (prob x).map (jumpState n) ≪ μ) := by rfl
 
 /-- Almost-sure boundary avoidance for pure-jump path families: if $x \notin \partial \Omega$
 and $\mu(\partial \Omega) = 0$, then almost surely $X_t \notin \partial \Omega$ simultaneously
@@ -417,7 +417,7 @@ theorem isFiniteRangeStepJumpPath_def {E Ω_prob : Type*} [PseudoMetricSpace E]
          ∀ n t, jumpTime n ω ≤ t → t < jumpTime (n + 1) ω → X t ω = jumpState n ω) ∧
        (∀ x, ∀ᵐ ω ∂prob x,
          dist (jumpState 0 ω) (X 0 ω) < lam ∧
-           ∀ n, dist (jumpState (n + 1) ω) (jumpState n ω) < lam)) := rfl
+           ∀ n, dist (jumpState (n + 1) ω) (jumpState n ω) < lam)) := by rfl
 
 /-- Characterization equivalence for `IsFiniteRangeStepJumpPath`. -/
 @[simp, grind =]
@@ -436,7 +436,7 @@ theorem isFiniteRangeStepJumpPath_iff {E Ω_prob : Type*} [PseudoMetricSpace E]
         ∀ n t, jumpTime n ω ≤ t → t < jumpTime (n + 1) ω → X t ω = jumpState n ω) ∧
       (∀ x, ∀ᵐ ω ∂prob x,
         dist (jumpState 0 ω) (X 0 ω) < lam ∧
-          ∀ n, dist (jumpState (n + 1) ω) (jumpState n ω) < lam) := Iff.rfl
+          ∀ n, dist (jumpState (n + 1) ω) (jumpState n ω) < lam) := by rfl
 
 private lemma step_eval_lt_of_firstExit {E : Type*} {X : ℝ → E} {jumpTime : ℕ → ℝ}
     {jumpState : ℕ → E} {Ω : Set E} (hx : X 0 ∈ Ω)
@@ -557,7 +557,7 @@ def unifJumpMeasure : Measure ℝ :=
 
 /-- Unfolding equality for `unifJumpMeasure`. -/
 theorem unifJumpMeasure_def :
-    unifJumpMeasure = truncAlphaStableApproxMeasure 2 (-1) 1 1 := rfl
+    unifJumpMeasure = truncAlphaStableApproxMeasure 2 (-1) 1 1 := by rfl
 
 private lemma truncAlphaStableApprox_unif_eq (y : ℝ) :
     truncAlphaStableApprox 2 (-1) 1 1 y =
@@ -921,13 +921,13 @@ def backwardMasterOp [MeasurableSpace E] (μ : Measure E) (S : Set E) (γ : E �
 /-- Unfolding equality for `backwardMasterOp`. -/
 theorem backwardMasterOp_def [MeasurableSpace E] (μ : Measure E) (S : Set E) (γ : E → E → ℝ)
     (w : E → ℝ) (x : E) :
-    backwardMasterOp μ S γ w x = ∫ y in S, (w y - w x) * γ x y ∂μ := rfl
+    backwardMasterOp μ S γ w x = ∫ y in S, (w y - w x) * γ x y ∂μ := by rfl
 
 /-- Evaluation formula for `backwardMasterOp`. -/
 @[simp, grind =]
 theorem backwardMasterOp_apply [MeasurableSpace E] (μ : Measure E) (S : Set E) (γ : E → E → ℝ)
     (w : E → ℝ) (x : E) :
-    backwardMasterOp μ S γ w x = ∫ y in S, (w y - w x) * γ x y ∂μ := rfl
+    backwardMasterOp μ S γ w x = ∫ y in S, (w y - w x) * γ x y ∂μ := by rfl
 
 /-- The backward master operator vanishes on the zero function. -/
 theorem backwardMasterOp_zero [MeasurableSpace E] (μ : Measure E) (S : Set E) (γ : E → E → ℝ)
@@ -1083,7 +1083,7 @@ theorem isExitDensitySolution_def {E : Type*} [MeasurableSpace E] (μ : Measure 
        (∀ t ≥ 0, ∀ x ∈ Ω,
          HasDerivAt (fun s ↦ u x s) (confinedMasterOp μ (Ω ∪ Ω_d) γ (fun y ↦ u y t) x) t) ∧
        (∀ t ≥ 0, ∀ x ∈ Ω_d, u x t = 0) ∧
-       (∀ x ∈ Ω, u x 0 = u₀ x)) := rfl
+       (∀ x ∈ Ω, u x 0 = u₀ x)) := by rfl
 
 /-- Characterization equivalence for `IsExitDensitySolution`. -/
 @[simp, grind =]
@@ -1095,7 +1095,7 @@ theorem isExitDensitySolution_iff {E : Type*} [MeasurableSpace E] (μ : Measure 
       (∀ t ≥ 0, ∀ x ∈ Ω,
         HasDerivAt (fun s ↦ u x s) (confinedMasterOp μ (Ω ∪ Ω_d) γ (fun y ↦ u y t) x) t) ∧
       (∀ t ≥ 0, ∀ x ∈ Ω_d, u x t = 0) ∧
-      (∀ x ∈ Ω, u x 0 = u₀ x) := Iff.rfl
+      (∀ x ∈ Ω, u x 0 = u₀ x) := by rfl
 
 /-- Initial density nonnegativity $u_0(x) \ge 0$ on $\Omega$ for `IsExitDensitySolution`. -/
 theorem IsExitDensitySolution.init_nonneg {E : Type*} [MeasurableSpace E] {μ : Measure E}
@@ -1165,7 +1165,7 @@ theorem hasInhomNeumannSource_def [MeasurableSpace E] (μ : Measure E)
     (Ω Ω_I Ω_d : Set E) (γ : E → E → ℝ) (u : E → ℝ → ℝ) (g : E → ℝ) :
     HasInhomNeumannSource μ Ω Ω_I Ω_d γ u g =
       (∀ t ≥ 0, ∀ x ∈ Ω,
-        ∫ y in Ω_I \ Ω_d, (u y t * γ y x - u x t * γ x y) ∂μ = g x) := rfl
+        ∫ y in Ω_I \ Ω_d, (u y t * γ y x - u x t * γ x y) ∂μ = g x) := by rfl
 
 /-- Characterization equivalence for `HasInhomNeumannSource`. -/
 @[simp, grind =]
@@ -1173,7 +1173,7 @@ theorem hasInhomNeumannSource_iff [MeasurableSpace E] (μ : Measure E)
     (Ω Ω_I Ω_d : Set E) (γ : E → E → ℝ) (u : E → ℝ → ℝ) (g : E → ℝ) :
     HasInhomNeumannSource μ Ω Ω_I Ω_d γ u g ↔
       ∀ t ≥ 0, ∀ x ∈ Ω,
-        ∫ y in Ω_I \ Ω_d, (u y t * γ y x - u x t * γ x y) ∂μ = g x := Iff.rfl
+        ∫ y in Ω_I \ Ω_d, (u y t * γ y x - u x t * γ x y) ∂μ = g x := by rfl
 
 /-- Splitting the full confined operator on $\Omega \cup \Omega_{\mathcal{I}}$ into the
 mixed Dirichlet/Neumann operator on $\Omega \cup \Omega_d$ plus the inhomogeneous Neumann

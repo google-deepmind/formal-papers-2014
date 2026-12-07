@@ -63,7 +63,7 @@ Baeder–Cohl–Volkmer (`arXiv:1405.1918`) under standard Lean axioms.
 
 ## Source correspondence
 
-* `higher.tex` (`arXiv:1405.1918v1`), Section 6 (L1318–1383):
+* `higher.tex` (`arXiv:1405.1918v2`), Section 6 (L1318–1383):
   continuous dual Hahn orthogonality `(9.3.2)` and $L^2$ prerequisites for Corollaries 6.3,
   6.4, and 6.5.
 -/

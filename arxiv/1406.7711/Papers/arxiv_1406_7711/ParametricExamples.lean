@@ -35,7 +35,7 @@ import TauCeti.Probability.Distributions.Poisson.Basic
 # Classical Parametric Examples (Bernoulli, Poisson, Exponential, Gaussian)
 
 This module formalizes Examples 3.14 and 3.17 of Subsection 3.2 of Henryk Zähle, *"A definition of
-qualitative robustness for general point estimators, and examples"* (`arXiv:1406.7711v1`), verifying
+qualitative robustness for general point estimators, and examples"* (`arXiv:1406.7711v3`), verifying
 finite-sample, asymptotic, and qualitative `(dist, prohorovDist)`-robustness as well as exact
 Fisher information, exponential-family structure, and Cramér–Rao efficiency for the four
 classical i.i.d. models:
@@ -48,7 +48,7 @@ classical i.i.d. models:
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`, Subsection 3.2):
+From `main.tex` (`arXiv:1406.7711v3`, Subsection 3.2):
 - Example 3.14 (L738–745): `finiteSampleRobust_bernoulli_mle`, `finiteSampleRobust_poisson_mle`,
   `finiteSampleRobust_expScale_mle`, `finiteSampleRobust_expRate_sampleMean`,
   `finiteSampleRobust_gaussian_mle`.

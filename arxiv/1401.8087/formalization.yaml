@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1401.8087"
     source_category: "arxiv"
     arxiv: "1401.8087"
-    arxiv_version: "v3"
+    arxiv_version: "v4"
     submitted_date: "2014-01-31"
     updated_date: "2015-08-21"
     doi: "10.1007/s11222-015-9598-x"

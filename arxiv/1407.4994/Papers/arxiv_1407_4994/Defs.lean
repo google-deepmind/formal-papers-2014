@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alp Arslan Kıraç, "On the asymptotically
-   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v1),
+   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v2),
    https://arxiv.org/abs/1407.4994. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Fourier.FourierCoeffOn
 
 /-!
-# Definitions, Scaling Bridge, and Uniform Riemann–Lebesgue Corollary (`arXiv:1407.4994v1`)
+# Definitions, Scaling Bridge, and Uniform Riemann–Lebesgue Corollary (`arXiv:1407.4994v2`)
 
 This module sets up the `[0, a]` Hill problem `-y'' + q(x) y = λ y` (`a > 0`, `q ∈ L¹[0, a]`)
 via canonical unit-interval scaling to `PaperLib.Analysis.ODE.Hill`, defines the `[0, a]`
@@ -43,7 +43,7 @@ hypotheses Eq. (1.5), Eq. (1.6), Eq. (1.7), and the perturbation series
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.4994v1`): Sections 1–3,
+- `main.tex` (`arXiv:1407.4994v2`): Sections 1–3,
   including Eq. (1.1), Eq. (1.2), Lemma 1, Eq. (1.4), Eq. (1.5), Eq. (1.6),
   Eq. (1.7), Eq. (2.5), Eq. (2.8), Eq. (2.7), Eq. (2.9), and Eq. (3.6).
 

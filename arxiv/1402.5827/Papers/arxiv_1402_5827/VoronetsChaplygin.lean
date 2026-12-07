@@ -68,13 +68,13 @@ local notation "vJY" => voronetsPosYPartial
 local notation "vJV" => voronetsVelYPartial
 local notation "vFam" => voronetsFamily
 local notation "vCon" => voronetsConstraints
-/-- Modified Euler--Lagrange equations `\eqref{210}` for `voronetsFamily Φ`. -/
+/-- Modified Euler--Lagrange equations (Eq. (12)) for `voronetsFamily Φ`. -/
 noncomputable abbrev voronetsModELagEq (A : ℝ → Matrix (Fin (s₁ + s₂)) (Fin (s₁ + s₂)) ℝ)
     (L₀ : MechanicsFn s₁ s₂) (Φ : Fin s₁ → VoronetsFn s₁ s₂) (lam : Fin s₁ → ℝ → ℝ)
     (γ : ℝ → PhaseVec (s₁ + s₂)) (t : ℝ) : Prop :=
   ∀ ν : Fin (s₁ + s₂), modifiedEulerLagrange A L₀ γ t ν = ∑ α : Fin s₁, deriv (lam α) t *
     vPart (vFam Φ (Fin.castLE (Nat.le_add_right s₁ s₂) α)) t (γ t) (deriv γ t) ν
-/-- Split `x`/`y`-block Voronets equations `\eqref{48}` with multiplier derivative `dlam`. -/
+/-- Split `x`/`y`-block Voronets equations (Eq. (18)) with multiplier derivative `dlam`. -/
 noncomputable abbrev voronetsSplitEq48 (L₀ : MechanicsFn s₁ s₂) (Φ : Fin s₁ → VoronetsFn s₁ s₂)
     (dlam : Fin s₁ → ℝ) (γ : ℝ → PhaseVec (s₁ + s₂)) (t : ℝ) : Prop :=
   (∀ j : Fin s₁, eLag L₀ γ t (cAdd s₂ j) = (∑ α : Fin s₁,
@@ -83,14 +83,14 @@ noncomputable abbrev voronetsSplitEq48 (L₀ : MechanicsFn s₁ s₂) (Φ : Fin 
   (∀ k : Fin s₂, eLag L₀ γ t (nAdd s₁ k) = ∑ α : Fin s₁,
     (eLag (vFam Φ (cAdd s₂ α)) γ t (nAdd s₁ k) * vPart L₀ t (γ t) (deriv γ t) (cAdd s₂ α) +
       dlam α * vPart (vFam Φ (cAdd s₂ α)) t (γ t) (deriv γ t) (nAdd s₁ k)))
-/-- Nonholonomic Euler--Lagrange equation `\eqref{Ra3}`/`\eqref{C48}` for `Ltilde` along `γ`. -/
+/-- Nonholonomic Euler--Lagrange equation (Eqs. (19)/(20)) for `Ltilde` along `γ`. -/
 noncomputable abbrev voronetsNonholonomicEq (Ltilde : MechanicsFn s₁ s₂)
     (Φ : Fin s₁ → VoronetsFn s₁ s₂) (γ : ℝ → PhaseVec (s₁ + s₂)) (t : ℝ) : Prop :=
   ∀ k : Fin s₂, eLag Ltilde γ t (nAdd s₁ k) = ∑ α : Fin s₁,
     eLag Ltilde γ t (cAdd s₂ α) * vPart (vFam Φ (cAdd s₂ α)) t (γ t) (deriv γ t) (nAdd s₁ k)
 local notation "vNhEq" => voronetsNonholonomicEq
-/-- **Theorem `A0`, Eq. `\eqref{48}`.** Under `W₁ A = Ω₁`, `A(t) = Ω₁` and `\eqref{210}` splits
-into the `x`-block and `y`-block equations `\eqref{48}`. -/
+/-- **Theorem 4, Eq. (18).** Under `W₁ A = Ω₁`, `A(t) = Ω₁` and Eq. (12) splits
+into the `x`-block and `y`-block equations (Eq. (18)). -/
 theorem theorem_A0_eq_48 {A : ℝ → Matrix (Fin (s₁ + s₂)) (Fin (s₁ + s₂)) ℝ}
     {L₀ : MechanicsFn s₁ s₂} {Φ : Fin s₁ → VoronetsFn s₁ s₂} {lam : Fin s₁ → ℝ → ℝ}
     {γ : ℝ → PhaseVec (s₁ + s₂)} {t : ℝ}
@@ -119,14 +119,14 @@ theorem theorem_A0_eq_48 {A : ℝ → Matrix (Fin (s₁ + s₂)) (Fin (s₁ + s�
 section VoronetsRHSDefs
 variable (L₀ Ltilde : MechanicsFn s₁ s₂) (Φ : Fin s₁ → VoronetsFn s₁ s₂)
   (γ : ℝ → PhaseVec (s₁ + s₂)) (t : ℝ) (z vz : PhaseVec (s₁ + s₂)) (zv : PhasePt (s₁ + s₂))
-/-- Right-hand side of the multiplier-eliminated Voronets equations `\eqref{Pa3}`. -/
+/-- Right-hand side of the multiplier-eliminated Voronets equations (Eq. (19)). -/
 noncomputable abbrev voronetsPa3RHS (k : Fin s₂) : ℝ :=
   ∑ α : Fin s₁, (eLag (vFam Φ (cAdd s₂ α)) γ t (nAdd s₁ k) *
       vPart L₀ t (γ t) (deriv γ t) (cAdd s₂ α) +
     (eLag L₀ γ t (cAdd s₂ α) - ∑ β : Fin s₁, eLag (vFam Φ (cAdd s₂ β)) γ t (cAdd s₂ α) *
         vPart L₀ t (γ t) (deriv γ t) (cAdd s₂ β)) *
       vPart (vFam Φ (cAdd s₂ α)) t (γ t) (deriv γ t) (nAdd s₁ k))
-/-- **Theorem `A0`, Eq. `\eqref{Pa3}`.** Eliminating `dlam` from Eq. `\eqref{48}`. -/
+/-- **Theorem 4, Eq. (19).** Eliminating `dlam` from Eq. (18). -/
 theorem theorem_A0_eq_Pa3 :
     (∃ dlam : Fin s₁ → ℝ, voronetsSplitEq48 L₀ Φ dlam γ t) ↔
       ∀ k : Fin s₂, eLag L₀ γ t (nAdd s₁ k) = voronetsPa3RHS L₀ Φ γ t k :=
@@ -145,7 +145,7 @@ noncomputable def voronetsVelSubst : PhaseVec (s₁ + s₂) :=
     voronetsVelSubst Φ t z vz (nAdd s₁ k) = yPt vz k := by unfold voronetsVelSubst; simp
 @[simp] theorem sndCoords_voronetsVelSubst : yPt (voronetsVelSubst Φ t z vz) = yPt vz := by
   ext k; simp
-/-- Restriction `Θ = L₀|_{L_1 = ... = L_{s₁} = 0}` (`\eqref{4488}`). -/
+/-- Restriction `Θ = L₀|_{L_1 = ... = L_{s₁} = 0}` (Eq. (72)). -/
 noncomputable def voronetsRestricted : MechanicsFn s₁ s₂ :=
   fun t zv ↦ L₀ t (zv.1, voronetsVelSubst Φ t zv.1 zv.2)
 @[simp, grind =] theorem voronetsRestricted_apply :
@@ -153,13 +153,13 @@ noncomputable def voronetsRestricted : MechanicsFn s₁ s₂ :=
 /-- Constrained Lagrangian `L^*(t, (x, y), (vx, vy)) = L̃(t, (x, y), (Φ(t, x, y, vy), vy))`. -/
 noncomputable abbrev voronetsConstrainedLagrangian : MechanicsFn s₁ s₂ :=
   voronetsRestricted Ltilde Φ
-/-- Constrained momentum `Ψ_α = (∂L̃/∂ẋ_α)|_{ẋ = Φ}` (`\eqref{C48}`). -/
+/-- Constrained momentum `Ψ_α = (∂L̃/∂ẋ_α)|_{ẋ = Φ}` (Eq. (20)). -/
 noncomputable def voronetsMomentum (α : Fin s₁) : ℝ :=
   vPart Ltilde t z (voronetsVelSubst Φ t z vz) (cAdd s₂ α)
 @[simp, grind =] theorem voronetsMomentum_apply (α : Fin s₁) :
     voronetsMomentum Ltilde Φ t z vz α =
       vPart Ltilde t z (voronetsVelSubst Φ t z vz) (cAdd s₂ α) := by rfl
-/-- Right-hand side of the generalized Voronets equations `\eqref{C48}`. -/
+/-- Right-hand side of the generalized Voronets equations (Eq. (20)). -/
 noncomputable abbrev voronetsEquationRHS (k : Fin s₂) : ℝ :=
   (∑ α : Fin s₁, (deriv (fun s ↦ vJV (Φ α) s (xPt (γ s)) (yPt (γ s)) (yPt (deriv γ s)) k) t -
       (vJY (Φ α) t (xPt (γ t)) (yPt (γ t)) (yPt (deriv γ t)) k +
@@ -214,12 +214,30 @@ theorem contDiffAt_voronetsRestricted {n : ℕ∞ω}
   exact ContDiffAt.comp pt hL₀
     (contDiffAt_fst.prodMk ((contDiffAt_fst.comp pt contDiffAt_snd).prodMk hvsub))
 /-- `voronetsRestricted` is independent of `ẋ_α`: `∂Θ/∂ẋ_α = 0`. -/
-theorem velPartial_voronetsRestricted_castAdd (L₀ : MechanicsFn s₁ s₂)
-    (Φ : Fin s₁ → VoronetsFn s₁ s₂) (t : ℝ) (z vz : PhaseVec (s₁ + s₂)) (α : Fin s₁) :
-    vPart (vRes L₀ Φ) t z vz (cAdd s₂ α) = 0 :=
-  fderiv_sndCoords_single_castAdd (g := fun vy ↦
-    L₀ t (z, joinCoords (WithLp.toLp 2 fun β ↦ Φ β t (xPt z, yPt z, vy)) vy)) (fun _ ↦ rfl) vz α
-/-- Chain rule for `∂Θ/∂ẏ_k` (`\eqref{488}`--`\eqref{4488}`). -/
+theorem velPartial_voronetsRestricted_castAdd {L₀ : MechanicsFn s₁ s₂}
+    {Φ : Fin s₁ → VoronetsFn s₁ s₂} {t : ℝ} {z vz : PhaseVec (s₁ + s₂)}
+    (hL₀ : DifferentiableAt ℝ (fun u ↦ L₀ t (z, u)) (vSub Φ t z vz))
+    (hΦ : ∀ α : Fin s₁, DifferentiableAt ℝ (fun vy' ↦ Φ α t (xPt z, yPt z, vy')) (yPt vz))
+    (α : Fin s₁) :
+    vPart (vRes L₀ Φ) t z vz (cAdd s₂ α) = 0 := by
+  have hsub : DifferentiableAt ℝ (fun vy ↦
+      joinCoords (WithLp.toLp 2 fun β ↦ Φ β t (xPt z, yPt z, vy)) vy) (yPt vz) := by
+    have hsum : (fun vy ↦ joinCoords (WithLp.toLp 2 fun β ↦ Φ β t (xPt z, yPt z, vy)) vy) =
+        fun vy ↦ (∑ β : Fin s₁, inlS s₁ s₂ β (Φ β t (xPt z, yPt z, vy))) + inrC s₁ s₂ vy := by
+      ext vy i; exact Fin.addCases
+        (fun _ ↦ by simp [inlS_apply, Finset.sum_apply, EuclideanSpace.single, Pi.single_apply,
+          Fin.castAdd_inj])
+        (fun m ↦ by simp [inlS_apply, Finset.sum_apply, EuclideanSpace.single,
+          natAdd_ne_castAdd _ m]) i
+    rw [hsum]
+    exact (DifferentiableAt.fun_sum fun β _ ↦ (inlS s₁ s₂ β).differentiableAt.comp (yPt vz)
+      (hΦ β)).add (inrC s₁ s₂).differentiableAt
+  exact fderiv_sndCoords_single_castAdd (g := fun vy ↦
+    L₀ t (z, joinCoords (WithLp.toLp 2 fun β ↦ Φ β t (xPt z, yPt z, vy)) vy)) (fun _ ↦ rfl)
+    (DifferentiableAt.comp (yPt vz) (g := fun u ↦ L₀ t (z, u))
+      (f := fun vy ↦ joinCoords (WithLp.toLp 2 fun β ↦ Φ β t (xPt z, yPt z, vy)) vy)
+      hL₀ hsub) α
+/-- Chain rule for `∂Θ/∂ẏ_k` (Eqs. (71)--(72)). -/
 theorem velPartial_voronetsRestricted_natAdd
     (hL₀ : DifferentiableAt ℝ (fun u ↦ L₀ t (z, u)) (vSub Φ t z vz))
     (hΦ : ∀ α : Fin s₁, DifferentiableAt ℝ (fun vy' ↦ Φ α t (xPt z, yPt z, vy')) (yPt vz))
@@ -265,7 +283,7 @@ private lemma fderiv_comp_pos_vel {g : PhaseVec (s₁ + s₂) → PhaseVec (s₁
   change fderiv ℝ (L₀ t) (z, g z) (w, fderiv ℝ g z w) =
     fderiv ℝ (L₀ t) (z, g z) (w, 0) + fderiv ℝ (L₀ t) (z, g z) (0, fderiv ℝ g z w)
   rw [← map_add]; congr 1; ext <;> simp
-/-- Chain rule for `∂Θ/∂z_j` (`\eqref{488}`--`\eqref{4488}`). -/
+/-- Chain rule for `∂Θ/∂z_j` (Eqs. (71)--(72)). -/
 theorem posPartial_voronetsRestricted
     (hL₀ : DifferentiableAt ℝ (uncurry L₀) (t, (z, vSub Φ t z vz)))
     (hΦ : ∀ α : Fin s₁, DifferentiableAt ℝ (uncurry (Φ α)) (t, (xPt z, yPt z, yPt vz)))
@@ -287,7 +305,7 @@ theorem posPartial_voronetsRestricted
     rw [hS.1 α, posPartial_apply, fderiv_voronetsFamily_pos (hΦ α)]; simp [f]
   simp only [h1, hS.2, mul_zero, Finset.sum_const_zero, add_zero, sub_eq_add_neg,
     ← Finset.sum_neg_distrib]; congr 1; exact Finset.sum_congr rfl fun _ _ ↦ by ring
-/-- **Theorem `A0`, Eq. `\eqref{488}`.** Along a `C²` curve `γ`, `\eqref{Pa3}` ↔ `\eqref{488}`. -/
+/-- **Theorem 4, Eq. (71).** Along a `C²` curve `γ`, Eq. (19) ↔ Eq. (71). -/
 theorem theorem_A0_eq_488 (hγ : ContDiffAt ℝ 2 γ t)
     (hL₀ : ContDiffAt ℝ 2 (uncurry L₀) (t, (γ t, deriv γ t)))
     (hΦ : ∀ α : Fin s₁,
@@ -324,8 +342,8 @@ theorem theorem_A0_eq_488 (hγ : ContDiffAt ℝ 2 γ t)
     Finset.sum_neg_distrib, neg_mul]
   have hcomm (α : Fin s₁) := mul_comm (vF α t) (deriv (vL (cAdd s₂ α)) t)
   dsimp only [vL, vF] at hcomm; simp only [hcomm]; constructor <;> intro h <;> linarith
-/-- **Theorem `A0`, Eq. `\eqref{4488}`.** Along a constrained `C²` curve `γ`, `\eqref{Pa3}` ↔
-`\eqref{4488}` for `Θ = voronetsRestricted L₀ Φ`. -/
+/-- **Theorem 4, Eq. (72).** Along a constrained `C²` curve `γ`, Eq. (19) ↔ Eq. (72)
+for `Θ = voronetsRestricted L₀ Φ`. -/
 theorem theorem_A0_eq_4488 (hγ : ContDiffAt ℝ 2 γ t)
     (hL₀ : ContDiffAt ℝ 2 (uncurry L₀) (t, (γ t, deriv γ t)))
     (hΦ : ∀ α : Fin s₁,
@@ -353,8 +371,8 @@ theorem theorem_A0_eq_4488 (hγ : ContDiffAt ℝ 2 γ t)
   rw [eulerLagrange_def]; dsimp only
   rw [hev_vel.deriv_eq, posPartial_voronetsRestricted hdLt hdΦt (nAdd s₁ k), hvt]
   simp_rw [posPartial_voronetsRestricted hdLt hdΦt (cAdd s₂ _), hvt]
-/-- **Theorem `A0`, Eq. `\eqref{C48}` (Voronets reduction).** `L₀ = L̃ - L^*` makes `\eqref{Pa3}`
-hold identically and gives equivalence to the generalized Voronets equations `\eqref{C48}`. -/
+/-- **Theorem 4, Eq. (20) (Voronets reduction).** `L₀ = L̃ - L^*` makes Eq. (19)
+hold identically and gives equivalence to the generalized Voronets equations (Eq. (20)). -/
 theorem theorem_A0_eq_C48 (hγ : ContDiffAt ℝ 2 γ t)
     (hLtilde : ContDiffAt ℝ 2 (uncurry Ltilde) (t, (γ t, deriv γ t)))
     (hΦ : ∀ α : Fin s₁,
@@ -381,13 +399,25 @@ theorem theorem_A0_eq_C48 (hγ : ContDiffAt ℝ 2 γ t)
     dsimp only [L₀, Lstar]
     rw [velPartial_sub (differentiableAt_vel_of_uncurry (hLtilde.differentiableAt two_ne_zero))
       (differentiableAt_vel_of_uncurry (hLstar.differentiableAt two_ne_zero)),
-      velPartial_voronetsRestricted_castAdd, sub_zero, voronetsMomentum_apply, hvt]
+      velPartial_voronetsRestricted_castAdd
+        (hvt.symm ▸ differentiableAt_vel_of_uncurry (hLtilde.differentiableAt two_ne_zero))
+        (fun β ↦ differentiableAt_voronets_vy ((hΦ β).differentiableAt two_ne_zero)),
+      sub_zero, voronetsMomentum_apply, hvt]
   have hEL0_x (α) : eLag L₀ γ t (cAdd s₂ α) =
       eLag Ltilde γ t (cAdd s₂ α) + pPart Lstar t (γ t) (deriv γ t) (cAdd s₂ α) := by
+    have hev_vLstar : (fun s ↦ vPart Lstar s (γ s) (deriv γ s) (cAdd s₂ α)) =ᶠ[𝓝 t]
+        fun _ ↦ (0 : ℝ) := by
+      filter_upwards [hconstr, (continuousAt_phaseJet hγ).eventually (hLtilde.eventually (by simp)),
+        eventually_all.mpr fun β ↦ (continuousAt_voronetsJet hγ).eventually
+          ((hΦ β).eventually (by simp))] with s hc hsL hsΦ
+      have hvs := voronetsVelSubst_eq_self_of_constraints hc
+      exact velPartial_voronetsRestricted_castAdd
+        (hvs.symm ▸ differentiableAt_vel_of_uncurry (hsL.differentiableAt two_ne_zero))
+        (fun β ↦ differentiableAt_voronets_vy ((hsΦ β).differentiableAt two_ne_zero)) α
     rw [eulerLagrange_sub hγ hLtilde hLstar (cAdd s₂ α),
       show eLag Lstar γ t (cAdd s₂ α) = -pPart Lstar t (γ t) (deriv γ t) (cAdd s₂ α) by
-        rw [eulerLagrange_def]; dsimp only [Lstar, voronetsConstrainedLagrangian]
-        simp only [velPartial_voronetsRestricted_castAdd, deriv_const, zero_sub], sub_neg_eq_add]
+        rw [eulerLagrange_def]; simp only [hev_vLstar.deriv_eq, deriv_const, zero_sub],
+      sub_neg_eq_add]
   have hk := hPa3 k; rw [eulerLagrange_sub hγ hLtilde hLstar (nAdd s₁ k)] at hk
   dsimp only [voronetsPa3RHS, voronetsEquationRHS] at hk ⊢
   simp only [hvL₀, hEL0_x,
@@ -414,8 +444,8 @@ theorem voronets_chetaevCondition_iff {Φ : Fin s₁ → VoronetsFn s₁ s₂} {
   simp only [velPartial_voronetsFamily_castAdd_castAdd (hΦ α), ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, fstCoords_apply, sndCoords_apply]
   constructor <;> intro h <;> linarith
-/-- **Theorem `A0`, Eq. `\eqref{49}` (transpositional relations).** Under `W₁ A = Ω₁` and
-Chetaev's condition, `SatisfiesTranspositionalRel A δz δvz t` gives Eq. `\eqref{49}` (with
+/-- **Theorem 4, Eq. (21) (transpositional relations).** Under `W₁ A = Ω₁` and
+Chetaev's condition, `SatisfiesTranspositionalRel A δz δvz t` gives Eq. (21) (with
 `- ∑_j E_j(L_α) ∂L_j/∂ẏ_k = + ∑_j E_j(L_α) ∂Φ_j/∂ẏ_k`) and `δẏ_m - (δy_m)' = 0`. -/
 theorem theorem_A0_eq_49 {A : ℝ → Matrix (Fin (s₁ + s₂)) (Fin (s₁ + s₂)) ℝ}
     {Φ : Fin s₁ → VoronetsFn s₁ s₂} {γ δz δvz : ℝ → PhaseVec (s₁ + s₂)} {t : ℝ}
@@ -461,8 +491,8 @@ theorem theorem_A0_eq_49 {A : ℝ → Matrix (Fin (s₁ + s₂)) (Fin (s₁ + s�
           (fun m ↦ (h2 m).trans (hrow_y m).symm) i⟩, fun α k ↦ by
       rw [← Finset.sum_neg_distrib]; exact Finset.sum_congr rfl fun j _ ↦ by
         rw [velPartial_voronetsFamily_castAdd_natAdd (hΦ j) k]; ring⟩
-/-- **Theorem `A0` (`\label{A0}`, combined statement).** Packages `|W₁| = 1`, `A(t) = Ω₁`,
-Eq. `\eqref{48}`, and the Voronets reduction `\eqref{C48}`. -/
+/-- **Theorem 4 (combined statement).** Packages `|W₁| = 1`, `A(t) = Ω₁`,
+Eq. (18), and the Voronets reduction (Eq. (20)). -/
 theorem theorem_A0 {A : ℝ → Matrix (Fin (s₁ + s₂)) (Fin (s₁ + s₂)) ℝ}
     {L₀ Ltilde : MechanicsFn s₁ s₂} {Φ : Fin s₁ → VoronetsFn s₁ s₂} {lam : Fin s₁ → ℝ → ℝ}
     {γ : ℝ → PhaseVec (s₁ + s₂)} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t)
@@ -479,7 +509,7 @@ theorem theorem_A0 {A : ℝ → Matrix (Fin (s₁ + s₂)) (Fin (s₁ + s₂)) �
   have hdΦ := fun α ↦ differentiableAt_voronets_vy ((hΦ α).differentiableAt two_ne_zero)
   obtain ⟨hA, h48⟩ := theorem_A0_eq_48 (L₀ := L₀) (lam := lam) hdΦ hWA
   exact ⟨voronetsW1_det_eq_one hdΦ, hA, h48, (theorem_A0_eq_C48 hγ hLtilde hΦ hconstr).2⟩
-/-- **Counterexample to the printed sign in Eqs. `\eqref{44}` and `\eqref{49}`.**
+/-- **Counterexample to the printed sign in Eqs. (67) and (21).**
 `Φ_0 = x_0 + vy_0`, `γ(s) = (1, -s)`, `δz = (1, 1)`, `δvz = (1, 0)` witness the sign reversal. -/
 theorem theorem_A0_eq_44_49_printed_sign_counterexample :
     ∃ (Φ : Fin 1 → VoronetsFn 1 1) (A : ℝ → Matrix (Fin (1 + 1)) (Fin (1 + 1)) ℝ)
@@ -556,9 +586,9 @@ theorem theorem_A0_eq_44_49_printed_sign_counterexample :
     by rw [Fin.sum_univ_one, hvel01]; simp [δz, e₀, EuclideanSpace.single],
     by rw [Fin.sum_univ_one, Fin.sum_univ_one, hdef, hEL00, hvel01, hEL01]
        simp [δvz, δz, e₀, EuclideanSpace.single]; norm_num⟩
-/-! ### 4. Proposition `aa1`: Rheonomic Affine and Classical Voronets Equations -/
+/-! ### 4. Proposition 5: Rheonomic Affine and Classical Voronets Equations -/
 /-- Rheonomic affine Voronets constraint `Φ_α = ∑_m a_{α m}(t, x, y) ẏ_m + a₀_α(t, x)`
-(Eq. `\eqref{Vor}`). -/
+(Eq. (22)). -/
 noncomputable def voronetsAffineConstraint
     (a : Fin s₁ → Fin s₂ → ℝ → PhaseVec s₁ × PhaseVec s₂ → ℝ)
     (a₀ : Fin s₁ → ℝ → PhaseVec s₁ → ℝ) : Fin s₁ → VoronetsFn s₁ s₂ :=
@@ -578,7 +608,7 @@ theorem voronetsVelYPartial_voronetsAffineConstraint (α : Fin s₁) (t : ℝ)
     (L.hasFDerivAt.add_const (a₀ α t x)).fderiv]
   simp [L, PiLp.proj_apply, EuclideanSpace.single, eq_comm]
 end VoronetsAffine
-/-- Classical Voronets right-hand side (Eq. `\eqref{Vor}`) without the `∂a₀/∂x_ν` correction. -/
+/-- Classical Voronets right-hand side (Eq. (22)) without the `∂a₀/∂x_ν` correction. -/
 noncomputable abbrev voronetsClassicalRHS (Ltilde : MechanicsFn s₁ s₂)
     (a : Fin s₁ → Fin s₂ → ℝ → PhaseVec s₁ × PhaseVec s₂ → ℝ)
     (a₀ : Fin s₁ → ℝ → PhaseVec s₁ → ℝ) (γ : ℝ → PhaseVec (s₁ + s₂)) (t : ℝ) (k : Fin s₂) : ℝ :=
@@ -627,8 +657,8 @@ theorem voronetsPosXPartial_voronetsAffineConstraint
   rw [show (fun x' ↦ (∑ m, a α m t (x', y) * vy m) + a₀ α t x') =
     (fun x' ↦ ∑ m, a α m t (x', y) * vy m) + a₀ α t from rfl,
     ((hasFDerivAt_sum_mul_const (c := vy) ha).add ha₀.hasFDerivAt).fderiv]; simp [mul_comm]
-/-- **Proposition `aa1` (rheonomic affine specialization, `\label{aa1}`, Eq. `\eqref{Vor}`).**
-For `Φ_α = ∑_m a_{α m}(t, x, y) ẏ_m + a₀_α(t, x)`, Eq. `\eqref{C48}` carries the extra affine
+/-- **Proposition 5 (rheonomic affine specialization, Eq. (22)).**
+For `Φ_α = ∑_m a_{α m}(t, x, y) ẏ_m + a₀_α(t, x)`, Eq. (20) carries the extra affine
 term `- ∑_α (∑_ν (∂a₀_α/∂x_ν) a_{ν k}) Ψ_α`. -/
 theorem proposition_aa1_rheonomic {Ltilde : MechanicsFn s₁ s₂} {γ : ℝ → PhaseVec (s₁ + s₂)}
     (hγ : ContDiffAt ℝ 2 γ t) (hLtilde : ContDiffAt ℝ 2 (uncurry Ltilde) (t, (γ t, deriv γ t)))
@@ -664,7 +694,7 @@ theorem proposition_aa1_rheonomic {Ltilde : MechanicsFn s₁ s₂} {γ : ℝ →
       ← add_assoc, sub_add_eq_sub_sub]
     congr 4; exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
   · exact Finset.sum_congr rfl fun _ _ ↦ by rw [voronetsVelYPartial_voronetsAffineConstraint]
-/-- **Proposition `aa1` (classical Voronets equations, `a₀ = 0`, L2922).** -/
+/-- **Proposition 5 (classical Voronets equations, `a₀ = 0`, `main.tex:2922`).** -/
 theorem proposition_aa1_classical {Ltilde : MechanicsFn s₁ s₂} {γ : ℝ → PhaseVec (s₁ + s₂)}
     (hγ : ContDiffAt ℝ 2 γ t) (hLtilde : ContDiffAt ℝ 2 (uncurry Ltilde) (t, (γ t, deriv γ t)))
     (ha : ∀ α m, ContDiffAt ℝ 2 (uncurry (a α m)) (t, (xPt (γ t), yPt (γ t))))
@@ -675,7 +705,7 @@ theorem proposition_aa1_classical {Ltilde : MechanicsFn s₁ s₂} {γ : ℝ →
     by simp [partialDeriv_apply]
   simpa [hzero] using proposition_aa1_rheonomic hγ hLtilde ha (fun _ ↦ contDiffAt_const) hconstr
 end VoronetsAffineTheorems
-/-- **Counterexample to the omitted `∂a₀/∂x_ν` term in Proposition `aa1`.**
+/-- **Counterexample to the omitted `∂a₀/∂x_ν` term in Proposition 5.**
 `L̃ = (ẋ_0² + ẏ_0²)/2`, `ẋ_0 = ẏ_0 + x_0`, `γ(s) = (2 e^{s/2}, -2 e^{s/2})`. -/
 theorem proposition_aa1_omitted_term_counterexample :
     ∃ (Ltilde : MechanicsFn 1 1) (a : Fin 1 → Fin 1 → ℝ → PhaseVec 1 × PhaseVec 1 → ℝ)
@@ -751,14 +781,14 @@ theorem proposition_aa1_omitted_term_counterexample :
     rw [partialDeriv_apply, show a₀ 0 0 = ⇑P0 from rfl, P0.hasFDerivAt.fderiv]
     simp [P0, PiLp.proj_apply, EuclideanSpace.single]
   rw [Fin.sum_univ_one, Fin.sum_univ_one, hpa₀, hΨ0]; simp [a]
-/-! ### 5. Proposition `aa2`: Generalized and Classical Chaplygin Systems -/
+/-! ### 5. Proposition 6: Generalized and Classical Chaplygin Systems -/
 /-- Generalized Chaplygin constraint `Φ_α(t, y, vy)` independent of `x` (Section 8.1). -/
 noncomputable def chaplyginConstraint (Φc : Fin s₁ → ℝ → PhasePt s₂ → ℝ) :
     Fin s₁ → VoronetsFn s₁ s₂ := fun α t q ↦ Φc α t (q.2.1, q.2.2)
 /-- Generalized Chaplygin Lagrangian `L̃(t, y, v)` independent of `x` (Section 8.1). -/
 noncomputable def genChaplyginLagrangian (Lc : ℝ → PhaseVec s₂ × PhaseVec (s₁ + s₂) → ℝ) :
     MechanicsFn s₁ s₂ := fun t zv ↦ Lc t (yPt zv.1, zv.2)
-/-- Classical Chaplygin linear constraint `Φ_α(y, vy) = ∑_r a_{α r}(y) vy_r` (`\eqref{Ch2}`). -/
+/-- Classical Chaplygin linear constraint `Φ_α(y, vy) = ∑_r a_{α r}(y) vy_r` (Eq. (24)). -/
 noncomputable def chaplyginLinearConstraint (a : Fin s₁ → Fin s₂ → PhaseVec s₂ → ℝ) :
     Fin s₁ → VoronetsFn s₁ s₂ :=
   chaplyginConstraint fun α _ yvy ↦ ∑ r : Fin s₂, a α r yvy.1 * yvy.2 r
@@ -776,15 +806,37 @@ variable (Φc : Fin s₁ → ℝ → PhasePt s₂ → ℝ) (Lc : ℝ → PhaseVe
 theorem voronetsPosXPartial_chaplyginConstraint (α : Fin s₁) (x : PhaseVec s₁)
     (y vy : PhaseVec s₂) (ν : Fin s₁) : vJX (cCon Φc α) t x y vy ν = 0 := by
   rw [voronetsPosXPartial_apply]; simp [chaplyginConstraint_apply]
-theorem posPartial_genChaplyginLagrangian_castAdd (ν : Fin s₁) :
+theorem posPartial_genChaplyginLagrangian_castAdd {Lc : ℝ → PhaseVec s₂ × PhaseVec (s₁ + s₂) → ℝ}
+    {t : ℝ} {z vz : PhaseVec (s₁ + s₂)}
+    (hLc : DifferentiableAt ℝ (fun y ↦ Lc t (y, vz)) (yPt z)) (ν : Fin s₁) :
     pPart (cLag Lc) t z vz (cAdd s₂ ν) = 0 :=
-  fderiv_sndCoords_single_castAdd (g := fun y ↦ Lc t (y, vz)) (fun _ ↦ rfl) z ν
-theorem posPartial_chaplyginConstrained_castAdd (ν : Fin s₁) :
+  fderiv_sndCoords_single_castAdd (g := fun y ↦ Lc t (y, vz)) (fun _ ↦ rfl) hLc ν
+theorem posPartial_chaplyginConstrained_castAdd {Φc : Fin s₁ → ℝ → PhasePt s₂ → ℝ}
+    {Lc : ℝ → PhaseVec s₂ × PhaseVec (s₁ + s₂) → ℝ} {t : ℝ} {z vz : PhaseVec (s₁ + s₂)}
+    (hLc : DifferentiableAt ℝ (uncurry Lc)
+      (t, (yPt z, joinCoords (WithLp.toLp 2 fun α ↦ Φc α t (yPt z, yPt vz)) (yPt vz))))
+    (hΦc : ∀ α : Fin s₁, DifferentiableAt ℝ (fun y ↦ Φc α t (y, yPt vz)) (yPt z))
+    (ν : Fin s₁) :
     pPart (vCLag (cLag Lc) (cCon Φc)) t z vz (cAdd s₂ ν) = 0 := by
   rw [show vCLag (cLag Lc) (cCon Φc) = cLag fun s yv ↦ Lc s
       (yv.1, joinCoords (WithLp.toLp 2 fun α ↦ Φc α s (yv.1, yPt yv.2)) (yPt yv.2)) by
-    ext s ⟨_, _⟩; simp [voronetsConstrainedLagrangian, voronetsVelSubst],
-    posPartial_genChaplyginLagrangian_castAdd]
+    ext s ⟨_, _⟩; simp [voronetsConstrainedLagrangian, voronetsVelSubst]]
+  refine posPartial_genChaplyginLagrangian_castAdd ?_ ν
+  have hsub : DifferentiableAt ℝ (fun y ↦
+      joinCoords (WithLp.toLp 2 fun α ↦ Φc α t (y, yPt vz)) (yPt vz)) (yPt z) := by
+    have hsum : (fun y ↦ joinCoords (WithLp.toLp 2 fun α ↦ Φc α t (y, yPt vz)) (yPt vz)) =
+        fun y ↦ (∑ α : Fin s₁, inlS s₁ s₂ α (Φc α t (y, yPt vz))) + inrC s₁ s₂ (yPt vz) := by
+      ext y i; exact Fin.addCases
+        (fun _ ↦ by simp [inlS_apply, Finset.sum_apply, EuclideanSpace.single, Pi.single_apply,
+          Fin.castAdd_inj])
+        (fun m ↦ by simp [inlS_apply, Finset.sum_apply, EuclideanSpace.single,
+          natAdd_ne_castAdd _ m]) i
+    rw [hsum]
+    exact (DifferentiableAt.fun_sum fun α _ ↦ (inlS s₁ s₂ α).differentiableAt.comp (yPt z)
+      (hΦc α)).add (differentiableAt_const _)
+  exact DifferentiableAt.comp (yPt z) (g := uncurry Lc)
+    (f := fun y ↦ (t, (y, joinCoords (WithLp.toLp 2 fun α ↦ Φc α t (y, yPt vz)) (yPt vz))))
+    hLc ((differentiableAt_const t).prodMk (differentiableAt_id.prodMk hsub))
 end ChaplyginDefs
 section ChaplyginTheorems
 variable {Φc : Fin s₁ → ℝ → PhasePt s₂ → ℝ} {Lc : ℝ → PhaseVec s₂ × PhaseVec (s₁ + s₂) → ℝ}
@@ -800,7 +852,7 @@ theorem contDiffAt_genChaplyginLagrangian {n : ℕ∞ω} {z vz : PhaseVec (s₁ 
   ContDiffAt.comp (t, (z, vz)) hLc (contDiffAt_fst.prodMk
     (((sndC s₁ s₂).contDiff.comp (contDiff_fst.comp contDiff_snd)).contDiffAt.prodMk
       (contDiffAt_snd.comp (t, (z, vz)) contDiffAt_snd)))
-/-- **Equation `\eqref{5000}`.** First `s₁` columns of `Ω₁` vanish for Chaplygin constraints. -/
+/-- **Eq. (74).** First `s₁` columns of `Ω₁` vanish for Chaplygin constraints. -/
 theorem chaplygin_omega1_castAdd_eq_zero (hγ : ContDiffAt ℝ 2 γ t)
     (hΦc : ∀ α : Fin s₁, ContDiffAt ℝ 1 (uncurry (Φc α)) (t, (yPt (γ t), yPt (deriv γ t))))
     (i : Fin (s₁ + s₂)) (ν : Fin s₁) : elMat (vFam (cCon Φc)) γ t i (cAdd s₂ ν) = 0 := by
@@ -808,11 +860,12 @@ theorem chaplygin_omega1_castAdd_eq_zero (hγ : ContDiffAt ℝ 2 γ t)
   refine Fin.addCases (fun α ↦ ?_) (fun m ↦ eulerLagrange_voronetsFamily_natAdd _ _ _ m _) i
   rw [eulerLagrange_voronetsFamily_castAdd_castAdd hγ (contDiffAt_chaplyginConstraint (hΦc α)) ν,
     voronetsPosXPartial_chaplyginConstraint]
-/-- **Equations `\eqref{4000}` and `\eqref{449}`.** Generalized Chaplygin specialization of
-`\eqref{48}` (`d/dt(∂L₀/∂ẋ_j) = λ̇_j`) and `\eqref{49}`. -/
+/-- **Eqs. (75) and (76).** Generalized Chaplygin specialization of
+Eq. (18) (`d/dt(∂L₀/∂ẋ_j) = λ̇_j`) and Eq. (21). -/
 theorem chaplygin_eq_4000_and_449 {A : ℝ → Matrix (Fin (s₁ + s₂)) (Fin (s₁ + s₂)) ℝ}
     {L₀c : ℝ → PhaseVec s₂ × PhaseVec (s₁ + s₂) → ℝ} {lam : Fin s₁ → ℝ → ℝ}
     {δz δvz : ℝ → PhaseVec (s₁ + s₂)} (hγ : ContDiffAt ℝ 2 γ t)
+    (hL₀c : DifferentiableAt ℝ (fun y ↦ L₀c t (y, deriv γ t)) (yPt (γ t)))
     (hΦc : ∀ α : Fin s₁, ContDiffAt ℝ 1 (uncurry (Φc α)) (t, (yPt (γ t), yPt (deriv γ t))))
     (hWA : vJac (vFam (cCon Φc)) t (γ t) (deriv γ t) * A t = elMat (vFam (cCon Φc)) γ t)
     (hChet : ChetaevCondition (vCon (cCon Φc)) t (γ t) (deriv γ t) (δz t)) :
@@ -834,15 +887,14 @@ theorem chaplygin_eq_4000_and_449 {A : ℝ → Matrix (Fin (s₁ + s₂)) (Fin (
     simpa [eulerLagrangeMatrix_apply] using chaplygin_omega1_castAdd_eq_zero hγ hΦc (cAdd s₂ α) j
   have hEL_L0x (j : Fin s₁) : eLag L₀ γ t (cAdd s₂ j) =
       deriv (fun s ↦ vPart L₀ s (γ s) (deriv γ s) (cAdd s₂ j)) t := by
-    rw [eulerLagrange_def]; dsimp only [L₀]; rw [posPartial_genChaplyginLagrangian_castAdd,
-      sub_zero]
+    rw [eulerLagrange_def]; dsimp only [L₀]
+    rw [posPartial_genChaplyginLagrangian_castAdd hL₀c, sub_zero]
   refine ⟨(theorem_A0_eq_48 (L₀ := L₀) (lam := lam) hdΦ hWA).2.trans (by
       dsimp only [voronetsSplitEq48]
       simp only [hELx0, zero_mul, Finset.sum_const_zero, zero_add, hEL_L0x]; rfl),
     (theorem_A0_eq_49 hdΦ hWA hChet).1.trans (by
       simp only [hELx0, zero_mul, Finset.sum_const_zero, neg_zero, zero_add]; rfl)⟩
-/-- **Proposition `aa2` (generalized Chaplygin equations, `\label{aa2}`, Eqs. `\eqref{50}`,
-`\eqref{001}`).** -/
+/-- **Proposition 6 (generalized Chaplygin equations, Eqs. (23), (78)).** -/
 theorem proposition_aa2_generalized (hγ : ContDiffAt ℝ 2 γ t)
     (hLc : ContDiffAt ℝ 2 (uncurry Lc) (t, (yPt (γ t), deriv γ t)))
     (hΦc : ∀ α : Fin s₁, ContDiffAt ℝ 2 (uncurry (Φc α)) (t, (yPt (γ t), yPt (deriv γ t))))
@@ -860,14 +912,22 @@ theorem proposition_aa2_generalized (hγ : ContDiffAt ℝ 2 γ t)
       -∑ α : Fin s₁, eLag (vFam Φ (cAdd s₂ α)) γ t (nAdd s₁ k) *
         vMom Ltilde Φ t (γ t) (deriv γ t) α) := by
   intro Ltilde Φ; have hΦ := fun α ↦ contDiffAt_chaplyginConstraint (x := xPt (γ t)) (hΦc α)
+  have hvt : joinCoords (WithLp.toLp 2 fun α ↦ Φc α t (yPt (γ t), yPt (deriv γ t)))
+      (yPt (deriv γ t)) = deriv γ t :=
+    voronetsVelSubst_eq_self_of_constraints hconstr.self_of_nhds
+  have hdΦc (α : Fin s₁) : DifferentiableAt ℝ (fun y ↦ Φc α t (y, yPt (deriv γ t))) (yPt (γ t)) :=
+    DifferentiableAt.comp (yPt (γ t)) (g := uncurry (Φc α))
+      (f := fun y ↦ (t, (y, yPt (deriv γ t))))
+      ((hΦc α).differentiableAt two_ne_zero)
+      ((differentiableAt_const t).prodMk (differentiableAt_id.prodMk (differentiableAt_const _)))
   refine ⟨(theorem_A0_eq_C48 hγ (contDiffAt_genChaplyginLagrangian hLc) hΦ hconstr).2.trans
     (forall_congr' fun k ↦ by dsimp only [voronetsEquationRHS, Φ, Ltilde]; simp only [
-      voronetsPosXPartial_chaplyginConstraint, posPartial_chaplyginConstrained_castAdd,
+      voronetsPosXPartial_chaplyginConstraint,
+      posPartial_chaplyginConstrained_castAdd (hvt.symm ▸ hLc.differentiableAt two_ne_zero) hdΦc,
       zero_mul, Finset.sum_const_zero, add_zero]), fun k ↦ by
       rw [← Finset.sum_neg_distrib]; refine Finset.sum_congr rfl fun α _ ↦ ?_
       rw [eulerLagrange_voronetsFamily_castAdd_natAdd hγ ((hΦ α).of_le one_le_two) k]; ring⟩
-/-- **Proposition `aa2` (classical Chaplygin equations, `\label{aa2}`, Eqs. `\eqref{Ch2}`,
-`\eqref{Chh2}`).** -/
+/-- **Proposition 6 (classical Chaplygin equations, Eqs. (24), (25)).** -/
 theorem proposition_aa2_classical {a : Fin s₁ → Fin s₂ → PhaseVec s₂ → ℝ}
     (hγ : ContDiffAt ℝ 2 γ t) (hLc : ContDiffAt ℝ 2 (uncurry Lc) (t, (yPt (γ t), deriv γ t)))
     (ha : ∀ j r, ContDiffAt ℝ 2 (a j r) (yPt (γ t)))
@@ -895,10 +955,18 @@ theorem proposition_aa2_classical {a : Fin s₁ → Fin s₂ → PhaseVec s₂ �
       ((ha j k).differentiableAt two_ne_zero).hasFDerivAt.comp_hasDerivAt t hy_deriv
     rw [show (fun s ↦ ac j k s (xPt (γ s), yPt (γ s))) = fun s ↦ a j k (yPt (γ s)) from rfl,
       hcomp.deriv, clm_apply_eq_sum_single]; rfl
+  have hvt : joinCoords (WithLp.toLp 2 fun α ↦ ∑ r : Fin s₂, a α r (yPt (γ t)) *
+      yPt (deriv γ t) r) (yPt (deriv γ t)) = deriv γ t :=
+    voronetsVelSubst_eq_self_of_constraints hconstr.self_of_nhds
+  have hd_lin (α : Fin s₁) : DifferentiableAt ℝ
+      (fun y ↦ ∑ r : Fin s₂, a α r y * yPt (deriv γ t) r) (yPt (γ t)) :=
+    DifferentiableAt.fun_sum fun r _ ↦
+      ((ha α r).differentiableAt two_ne_zero).mul_const _
   have htail : ∑ ν : Fin s₁, pPart (vCLag Ltilde Φ) t (γ t) (deriv γ t) (cAdd s₂ ν) *
       ac ν k t (xPt (γ t), yPt (γ t)) = 0 := Finset.sum_eq_zero fun ν _ ↦ by
     dsimp only [Ltilde, Φ, chaplyginLinearConstraint]
-    rw [posPartial_chaplyginConstrained_castAdd, zero_mul]
+    rw [posPartial_chaplyginConstrained_castAdd (hvt.symm ▸ hLc.differentiableAt two_ne_zero)
+      hd_lin, zero_mul]
   dsimp only [voronetsClassicalRHS]; rw [← hΦ_eq, htail, add_zero]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   have hac_x (r ν) : ∂coord (fun x' ↦ ac j r t (x', yPt (γ t))) (xPt (γ t)) ν = 0 := by
@@ -907,7 +975,7 @@ theorem proposition_aa2_classical {a : Fin s₁ → Fin s₂ → PhaseVec s₂ �
     show ∀ r, ∂coord (fun y' ↦ ac j r t (xPt (γ t), y')) (yPt (γ t)) k =
       ∂coord (a j r) (yPt (γ t)) k from fun _ ↦ rfl, ← Finset.sum_sub_distrib, Finset.sum_mul]
   exact Finset.sum_congr rfl fun _ _ ↦ by dsimp [Ltilde]; ring
-/-- **Equation `\eqref{bbb}` (Chaplygin multiplier integration).** On a preconnected open `I`,
+/-- **Eq. (79) (Chaplygin multiplier integration).** On a preconnected open `I`,
 `d/dt(∂L₀/∂ẋ_j) = λ̇_j` gives `λ_j(s) = ∂L̃/∂ẋ_j(s) + C_j` along `γ` (`∂L^*/∂ẋ_j = 0`). -/
 theorem chaplygin_extendedLagrangian_eq_bbb {I : Set ℝ} (hI_open : IsOpen I)
     (hI_conn : IsPreconnected I) {lam : Fin s₁ → ℝ → ℝ} {lam0 : Fin (s₁ + s₂) → ℝ}
@@ -942,10 +1010,17 @@ theorem chaplygin_extendedLagrangian_eq_bbb {I : Set ℝ} (hI_open : IsOpen I)
       ((contDiffAt_velPartial (L := L₀) (hγ s hs) ((hLs_cd s hs).1.sub (hLs_cd s hs).2)
         (cAdd s₂ j)).differentiableAt one_ne_zero).differentiableWithinAt)
       fun s hs ↦ (hdlam s hs j).symm
-    exact ⟨c, fun s hs ↦ (hc hs).trans (by dsimp only; obtain ⟨hLt, hLs⟩ := hLs_cd s hs; rw [
-      velPartial_sub (differentiableAt_vel_of_uncurry (hLt.differentiableAt two_ne_zero))
+    exact ⟨c, fun s hs ↦ (hc hs).trans (by
+      dsimp only; obtain ⟨hLt, hLs⟩ := hLs_cd s hs
+      have hvs := voronetsVelSubst_eq_self_of_constraints (hconstr s hs)
+      rw [velPartial_sub (differentiableAt_vel_of_uncurry (hLt.differentiableAt two_ne_zero))
         (differentiableAt_vel_of_uncurry (hLs.differentiableAt two_ne_zero)),
-      velPartial_voronetsRestricted_castAdd, sub_zero])⟩
+        velPartial_voronetsRestricted_castAdd
+          (hvs.symm ▸ differentiableAt_vel_of_uncurry (hLt.differentiableAt two_ne_zero))
+          (fun α ↦ differentiableAt_voronets_vy
+            ((contDiffAt_chaplyginConstraint (x := xPt (γ s)) (hΦc α s hs)).differentiableAt
+              two_ne_zero)),
+        sub_zero])⟩
   choose C hC using hex; refine ⟨C, fun s hs j ↦ hC j s hs, fun s hs zv ↦ ?_⟩
   rw [extendedLagrangian_def]; congr 1
   · congr 1; exact Finset.sum_congr rfl fun j _ ↦ by

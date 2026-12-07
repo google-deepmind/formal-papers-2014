@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1411.0155"
     source_category: "arxiv"
     arxiv: "1411.0155"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2014-11-01"
 
 classification:

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Tactic
 This module formalizes the classical Bell reduction, the shifted-staircase and staircase
 column-decomposition fiber sums, and the recurrence and addition identities for generalized
 $q$-Stirling numbers of the second kind and generalized $q$-Bell numbers from Section 4 of
-Corcino, Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
+Corcino, Celeste, and Gonzales (`arXiv:1407.3343v7`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -41,16 +41,16 @@ Corcino, Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard Lean
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.3343v1`): Section 4, lines 409--410,
+- `main.tex` (`arXiv:1407.3343v7`): Section 4, lines 409--410,
   437--478 (Eqs. (32)--(34), Theorem 16 Eqs. (35)--(36)), and 511--523 (Theorem 18
   Eqs. (37)--(38)).
 
 ## Formalization Notes
 
-- In Theorem 16 (`main.tex:454-460`, `arXiv:1407.3343v1`), Eq. (35) requires $1 \le n, 1 \le k$
+- In Theorem 16 (`main.tex:454-460`, `arXiv:1407.3343v7`), Eq. (35) requires $1 \le n, 1 \le k$
   and Eq. (36) requires $1 \le n$: at $n = 0$, $S_{s,h,q}[0, 0] = B_{s,h,q}[0] = 1$ while
   $r \le n - 1$ is empty (`genQBell_bsum_zero_counterexample`).
-- In Eq. (33) (`main.tex:440`, `arXiv:1407.3343v1`), $S(m, j)$ omits the $(s, h)$ subscript
+- In Eq. (33) (`main.tex:440`, `arXiv:1407.3343v7`), $S(m, j)$ omits the $(s, h)$ subscript
   (`S_{s,h}(m, j)`, matching `S_{s,h,q}[m, j]` in Eq. (38) at $q = 1$); using
   `Nat.stirlingSecond m j` fails at $(s, h) = (2, 1)$, $(n, m) = (0, 3)$ where $7 \ne 5$
   (`genQBell_one_add_classical_stirling_counterexample`).

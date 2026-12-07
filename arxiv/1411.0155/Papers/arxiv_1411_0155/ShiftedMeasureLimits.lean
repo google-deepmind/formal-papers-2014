@@ -19,7 +19,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes the Fubini, subinterval discrepancy, and dominated-convergence measure-limit lemmas
 (Eqs. (`\ref{C1}`)–(`\ref{F1}`)) from Section 5 of R. B. Vinter, *Multifunctions of Bounded
-Variation* (`arXiv:1411.0155v1`, `CC0 1.0`):
+Variation* (`arXiv:1411.0155v3`, `CC0 1.0`):
 
 - `Papers.«arxiv-1411.0155».tendsto_inv_mul_integral_sub_partialVarMeasure_right`: limit of
   `h⁻¹ ∫_{[S, T]} ⟪p(t), m(max(t - h, S), x̄(t)) - m(t, x̄(t))⟫ dt` as `h ↓ 0`.

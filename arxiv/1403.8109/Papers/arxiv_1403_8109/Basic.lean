@@ -26,7 +26,7 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 # Foundations of Sprout Graphs
 
 This module formalizes Section 2 of Johan Kok and Naduvath Sudev, *A Study on Sprout Graphs*
-(`arXiv:1403.8109v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+(`arXiv:1403.8109v2`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 index patterns (`IndexPattern`, `toIndexPattern`, `shiftIndexPattern`, `concatIndexPattern`,
 `ofEquivFinSum`), sprout digraphs and timelines (`sproutDigraph`, `sproutMaxTime`, `sproutTimeLine`,
 `sproutingDigraph`), adult and initiator vertices (`IsAdultVertex`, `IsInitiatorVertex`,

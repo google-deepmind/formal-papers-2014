@@ -9,11 +9,11 @@ public import Papers.arxiv_1412_0027.Defs
 import Mathlib.Analysis.Complex.Order
 
 /-!
-# Counterexamples for Statement Discrepancies in `arXiv:1412.0027v2`
+# Counterexamples for Statement Discrepancies in `arXiv:1412.0027v3`
 
 Formal counterexamples on genuine `Complex`, `Matrix`, and `TauCeti.modelSpace` carriers
 satisfying every standing hypothesis of Tran Duc-Anh, *Une note sur l'article de S. Takahashi*
-(`main.tex`, `arXiv:1412.0027v2`, submitted `2014-11-28`, revised
+(`main.tex`, `arXiv:1412.0027v3`, submitted `2014-11-28`, revised
 `2015-09-03`, public domain `CC0 1.0`), documenting three statement discrepancies together with the
 corresponding repaired checks (see `README.md`, `## Formalization Notes`).
 

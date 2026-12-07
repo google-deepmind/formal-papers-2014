@@ -32,7 +32,7 @@ import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 /-!
 # $\bar\partial$-Dressing Method, Lax Pair Derivation, and Asymptotic Hierarchy
 
-Formalizes Sections 2–3 (`\label{b1}`–`\label{b31}`, `\label{c4}`–`\label{c13}`) of
+Formalizes Sections 2–3 (Eqs. (2.1)–(2.11), Eqs. (3.2)–(3.11)) of
 Junyi Zhu and Yonghui Kuang, *Cusp solitons to the long-short waves equation and the
 $\bar\partial$-dressing method* (`arXiv:1406.6749`) under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
@@ -63,13 +63,13 @@ $\bar\partial$-dressing method* (`arXiv:1406.6749`) under standard Lean axioms (
 
 ## Source correspondence
 
-- `\label{b1}`, `\label{b2}`: `matConjWirtinger`, `matCauchyTransform`,
+- Eqs. (2.1), (2.2): `matConjWirtinger`, `matCauchyTransform`,
   `matConjWirtinger_one_add_matCauchyTransform`, `tendsto_one_add_matCauchyTransform_cobounded`,
   `dbar_eq_mul_eq_zero_of_isUnit`.
-- `\label{b14}`, `\label{b31}`:
+- Eqs. (2.3), (2.11):
   `dbar_spatial_lax_of_isUnit`, `dbar_product_derivX_eq`, `dbar_temporal_lax_of_isUnit`,
   `dbar_temporal_lax_eq_laxTemporalOp`, `laxPair_xt_eq_tx_implies_zeroCurvature`.
-- `\label{c1}`, `\label{c4}`–`\label{c8c}`, `\label{c9}`–`\label{c13}`:
+- Eqs. (3.1), (3.2)–(3.6c), (3.7)–(3.11):
   `dressedPotential`, `dressedPotential_derivX_eq`,
   `matMomentBracket_conjWirtinger_sq_smul_dressedPotential`,
   `dbar_Qt_eq_comm_matMomentBracket_conjWirtinger`, `hierarchy_coeffs_of_asymptotic_ode`,

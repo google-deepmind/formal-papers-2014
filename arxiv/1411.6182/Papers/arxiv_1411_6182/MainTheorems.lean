@@ -16,7 +16,7 @@ public import Papers.arxiv_1411_6182.QuadratureNeg
 public import Papers.arxiv_1411_6182.QuadraturePos
 public import Papers.arxiv_1411_6182.Rescaling
 
-import all Papers.arxiv_1411_6182.Equations
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
@@ -48,7 +48,7 @@ Corresponds to `main.tex` (`arXiv:1411.6182v1`):
 
 ## Formalization notes
 
-See `Papers/arxiv-1411.6182/README.md` (`## Formalization Notes`). Statement discrepancies in
+See `README.md` (`## Formalization Notes`). Statement discrepancies in
 Theorem 1.1, Theorem 1.2, and Theorem 3.2 are explicitly disproved
 (`theorem_3_2_left_endpoint_counterexample`, `theorem_1_1_neg_sign_deriv_not_strictAntiOn`,
 `theorem_1_2_neg_sign_deriv_not_strictMonoOn`, `theorem_1_2_neg_sign_limit_deriv_erratum`) and
@@ -369,10 +369,7 @@ theorem spectrumCurve_eucl_eq {κ : ℝ} {ν : Sign} {n : ℕ} (hκ : 0 < κ) (h
       Set.Ioo (8 * (n : ℝ) ^ 2 * constB ^ 2) ((n : ℝ) ^ 2 * π ^ 2) := by
   have hn2 : (0 : ℝ) < (n : ℝ) ^ 2 := pow_pos (Nat.cast_pos.mpr hn) 2
   ext ⟨lam, y⟩
-  change (0 < lam ∧ ∃ u : ContDiffIcc 2 0 1 ℝ,
-      IsNodalCurvatureSol κ ν n lam u ∧ y = ‖u.derivMap 0‖) ↔
-    (lam, y) ∈ (fun lam ↦ (lam, nodalEuclAmp κ n lam)) ''
-      Set.Ioo (8 * (n : ℝ) ^ 2 * constB ^ 2) ((n : ℝ) ^ 2 * π ^ 2)
+  rw [mem_spectrumCurve_iff]
   simp only [Set.mem_image]
   constructor
   · rintro ⟨_, u, hu, rfl⟩
@@ -1045,9 +1042,7 @@ theorem spectrumCurve_mink_eq {κ : ℝ} {ν : Sign} {n : ℕ} (hκ : κ < 0) (h
       (fun lam ↦ (lam, nodalMinkAmp κ n lam)) '' Set.Ioi ((n : ℝ) ^ 2 * π ^ 2) := by
   have hn2 : (0 : ℝ) < (n : ℝ) ^ 2 := pow_pos (Nat.cast_pos.mpr hn) 2
   ext ⟨lam, y⟩
-  change (0 < lam ∧ ∃ u : ContDiffIcc 2 0 1 ℝ,
-      IsNodalCurvatureSol κ ν n lam u ∧ y = ‖u.derivMap 0‖) ↔
-    (lam, y) ∈ (fun lam ↦ (lam, nodalMinkAmp κ n lam)) '' Set.Ioi ((n : ℝ) ^ 2 * π ^ 2)
+  rw [mem_spectrumCurve_iff]
   simp only [Set.mem_image]
   constructor
   · rintro ⟨_, u, hu, rfl⟩
@@ -1439,6 +1434,7 @@ theorem nodalClass_eq_naiveNodalSet_of_isCurvatureSol {κ lam : ℝ} {ν : Sign}
     {u : ContDiffIcc 2 0 1 ℝ} (hsol : IsCurvatureSol κ lam u) (hne : u ≠ 0) :
     toC1Zero u hsol.bc_left hsol.bc_right ∈ nodalClass ν n ↔
       toC1Zero u hsol.bc_left hsol.bc_right ∈ naiveNodalSet ν n := by
+  rw [mem_naiveNodalSet_iff]
   constructor
   · intro h
     obtain ⟨hn, hsimp, hcard, hδ⟩ := mem_nodalClass_iff.mp h

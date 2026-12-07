@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada, Sajad Salami, "On
-   $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+   $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
    https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -23,9 +23,9 @@ import Papers.arxiv_1412_3258.ThetaTwoTorsion
 import Papers.arxiv_1412_3258.TwoDivisibility
 
 /-!
-# Theorem 1.4 (`\label{th3}`): Combined-Triangle Criterion, Explicit Formulas, and Repairs
+# Theorem 1.4: Combined-Triangle Criterion, Explicit Formulas, and Repairs
 
-This module formalizes Theorem 1.4 (`\label{th3}`) of `arXiv:1412.3258v1`, together with the
+This module formalizes Theorem 1.4 of `arXiv:1412.3258v2`, together with the
 explicit curve-addition and radical formulas from Case 1 of Section 3 and sharp repairs removing
 the false `V < W` and `n ∈ {1, 2}` gaps:
 
@@ -56,12 +56,12 @@ the false `V < W` and `n ∈ {1, 2}` gaps:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`):
-* Section 1 & Section 3, `\label{th3}` (lines 182–191, 451–527).
+`main.tex` (`arXiv:1412.3258v2`):
+* Section 1 & Section 3, Theorem 1.4 (lines 182–191, 451–527).
 
 ## Formalization notes
 
-* **Case 1 formula slips in `\label{th3}` (lines 461–471)**:
+* **Case 1 formula slips in Theorem 1.4 (lines 461–471)**:
   the printed expression for `b` on line 467 carries an extraneous `√m` factor (`b √m` rather
   than `b`), and `b ≠ 0` and `W₂² ≠ m W₁²` require `U₁ < V₁`, `U₂ < V₂`, and distinct abscissas
   (`exists_triangle_add_of_rat_triangles`). (The `V < W` and `n ∈ {1, 2}` counterexamples are
@@ -76,7 +76,7 @@ open WeierstrassCurve
 
 open WeierstrassCurve.Affine
 
-/-! ### Theorem 1.4 (`\label{th3}`): forward direction, explicit formulas, and sharp repairs -/
+/-! ### Theorem 1.4: forward direction, explicit formulas, and sharp repairs -/
 
 section Theorem1_4
 
@@ -661,7 +661,7 @@ lemma xCoord_not_mem_rat_iff_galois_two_nsmul_ne_zero
     · exact hminus (by rw [hsub, heq, sub_self])
     · exact hplus (by rw [hadd, hneg, add_neg_cancel])
 
-/-- **Universal Galois characterization of Theorem 1.4 (`\label{th3}`)(1) without `V < W`**:
+/-- **Universal Galois characterization of Theorem 1.4(1) without `V < W`**:
 for any rational-cosine pair `(r, s)`, `0 < n`, and squarefree `m > 1` with `σ` generating
 `Gal(ℚ(√m)/ℚ)`, there exists a `(ℚ(√m), θ, n)`-triangle `(U, V, W)` with `0 < U ≤ V`,
 `W ∉ ℚ`, and `W √m ∉ ℚ` if and only if there exists `P ∈ E_{n,θ}(ℚ(√m))` such that both
@@ -706,7 +706,7 @@ theorem exists_triangle_not_mem_rat_iff_galois_two_nsmul_ne_zero
     obtain ⟨hW_rat, hW_surd⟩ := not_mem_rat_and_mul_ratSqrtGen_of_sq_not_mem_rat hm hW2_not
     exact ⟨_, _, W, (isThetaTriangle_iff.mp hT).1, hUV_le, hT, hW_rat, hW_surd⟩
 
-/-- **Sufficient condition for Theorem 1.4 (`\label{th3}`)(1) without `V < W`**: if `E_{n,θ}(ℚ)`
+/-- **Sufficient condition for Theorem 1.4(1) without `V < W`**: if `E_{n,θ}(ℚ)`
 contains a point `P₁` with `4 • P₁ ≠ 0` and `m * n` is `θ`-congruent over `ℚ` (with `gcd(m, n) = 1`
 and `m * n ∉ {2, 3, 6}`), then there exists a `(ℚ(√m), θ, n)`-triangle `(U, V, W)` with
 `0 < U ≤ V`, `W ∉ ℚ`, and `W √m ∉ ℚ`. -/
@@ -781,7 +781,7 @@ theorem exists_lt_triangle_not_mem_rat_of_four_nsmul_ne_zero_of_s_nonpos
     exists_triangle_not_mem_rat_of_four_nsmul_ne_zero hrs hn hnsq hm hmsq hcop hmn h4 hmn_cong
   exact ⟨U, V, W, hU, hUV, hT.lt_of_s_nonpos hrs hs, hT, hW1, hW2⟩
 
-/-- **Theorem 1.4 (`\label{th3}`) repaired for squarefree `n ∉ {1, 2}` (without `V < W`)**:
+/-- **Theorem 1.4 repaired for squarefree `n ∉ {1, 2}` (without `V < W`)**:
 for any rational-cosine pair `(r, s)`, squarefree `n ∉ {1, 2}`, and squarefree `m > 1` with
 `gcd(m, n) = 1` and `m * n ∉ {2, 3, 6}`, there exists a `(ℚ(√m), θ, n)`-triangle `(U, V, W)` with
 `0 < U ≤ V`, `W ∉ ℚ`, and `W √m ∉ ℚ` if and only if both `n` and `m * n` are `θ`-congruent
@@ -818,7 +818,7 @@ theorem exists_triangle_not_mem_rat_iff_of_not_mem_one_two
     exact exists_triangle_not_mem_rat_of_four_nsmul_ne_zero hrs hn hnsq hm hmsq hcop hmn
       ⟨P₁, h4P₁⟩ hmn_cong
 
-/-- **Theorem 1.4 (`\label{th3}`) repaired with `0 < U ≤ V < W` for `s ≤ 0` and `n ∉ {1, 2}`**:
+/-- **Theorem 1.4 repaired with `0 < U ≤ V < W` for `s ≤ 0` and `n ∉ {1, 2}`**:
 for obtuse or right angles (`s ≤ 0`) and squarefree `n ∉ {1, 2}`, the verbatim equivalence holds
 with strict `0 < U ≤ V < W`. -/
 theorem exists_lt_triangle_not_mem_rat_iff_of_s_nonpos_of_not_mem_one_two
@@ -838,7 +838,7 @@ theorem exists_lt_triangle_not_mem_rat_iff_of_s_nonpos_of_not_mem_one_two
       (exists_triangle_not_mem_rat_iff_of_not_mem_one_two hrs hn hnsq hn_not hm hmsq hcop hmn).mpr h
     exact ⟨U, V, W, hU, hUV, hT.lt_of_s_nonpos hrs hs, hT, hW1, hW2⟩
 
-/-- Joint intended-domain inhabitation witness for Theorem 1.4 (`\label{th3}`) repairs and explicit
+/-- Joint intended-domain inhabitation witness for Theorem 1.4 repairs and explicit
 addition formulas at `(r, s, n, m) = (2, -1, 19, 6)` (Example 4.4, proved under standard Lean
 axioms). -/
 theorem nonvacuity_th3_repairs :

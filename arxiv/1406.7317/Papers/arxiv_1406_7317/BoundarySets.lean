@@ -72,16 +72,17 @@ open Equiv.Perm
 
 /-! ### Boundary-order subsets `awFinset` and `bwFinset` -/
 
-/-- The finset $AW_{n,k}$ of permutations in `weakExcFinset n k` with `π 0 < π (n - 1)`
-(empty when `n = 0` or `n = 1`). -/
+/-- Definition 3.1 (`main.tex:291-293`): the finset $AW_{n,k}$ of permutations in
+`weakExcFinset n k` with `π 0 < π (n - 1)` (empty when `n = 0` or `n = 1`). -/
 def awFinset (n k : ℕ) : Finset (Perm (Fin n)) :=
   if h : 0 < n then
     (weakExcFinset n k).filter fun π ↦
       π ⟨0, h⟩ < π ⟨n - 1, Nat.sub_lt h Nat.zero_lt_one⟩
   else ∅
 
-/-- The finset $BW_{n,k} = W_{n,k} \setminus AW_{n,k}$ of permutations in `weakExcFinset n k`
-with `π (n - 1) ≤ π 0` (equivalently `π (n - 1) < π 0` when `2 ≤ n`; empty when `n = 0`). -/
+/-- Definition 3.1 (`main.tex:291-293`): the finset $BW_{n,k} = W_{n,k} \setminus AW_{n,k}$ of
+permutations in `weakExcFinset n k` with `π (n - 1) ≤ π 0` (equivalently `π (n - 1) < π 0` when
+`2 ≤ n`; empty when `n = 0`). -/
 def bwFinset (n k : ℕ) : Finset (Perm (Fin n)) :=
   if 0 < n then weakExcFinset n k \ awFinset n k else ∅
 
@@ -308,7 +309,8 @@ private lemma weakExcedanceCount_mul_endSwap {n : ℕ} (hn : 2 ≤ n) (π : Perm
   dsimp only [p₁]
   omega
 
-/-- For `2 ≤ n` and any `k : ℕ`, `eulerianCoeff n k 1 = 2 * |AW_{n, k+1}|`. -/
+/-- Theorem 3.2 (part (1), `main.tex:295-301`): for `2 ≤ n` and any `k : ℕ`,
+`eulerianCoeff n k 1 = 2 * |AW_{n, k+1}|`. -/
 theorem eulerianCoeff_one_eq_two_mul_card_awFinset {n k : ℕ} (hn : 2 ≤ n) :
     eulerianCoeff n k 1 = 2 * ((awFinset n (k + 1)).card : ℤ) := by
   have hn1 : 1 ≤ n := by omega
@@ -422,7 +424,8 @@ theorem eulerianCoeff_one_eq_two_mul_card_awFinset {n k : ℕ} (hn : 2 ≤ n) :
   change (S₁.card : ℤ) + (S₂.card : ℤ) = 2 * ((awFinset n (k + 1)).card : ℤ)
   omega
 
-/-- For `2 ≤ n` and any `k : ℕ`, `eulerianCoeff n k (n - 1) = 2 * |BW_{n, k}|`. -/
+/-- Theorem 3.2 (part (2), `main.tex:295-301`): for `2 ≤ n` and any `k : ℕ`,
+`eulerianCoeff n k (n - 1) = 2 * |BW_{n, k}|`. -/
 theorem eulerianCoeff_pred_eq_two_mul_card_bwFinset {n k : ℕ} (hn : 2 ≤ n) :
     eulerianCoeff n k (n - 1) = 2 * ((bwFinset n k).card : ℤ) := by
   have hn1 : 1 ≤ n := by omega
@@ -548,7 +551,8 @@ theorem card_awFinset_one {n : ℕ} (hn : 2 ≤ n) : (awFinset n 1).card = 0 := 
 
 /-! ### Symmetry between `awFinset` and `bwFinset` -/
 
-/-- For `2 ≤ n` and `1 ≤ k ≤ n`, `|AW_{n,k}| = |BW_{n, n+1-k}|`. -/
+/-- Theorem 3.3 (`main.tex:308-310`): for `2 ≤ n` and `1 ≤ k ≤ n`,
+`|AW_{n,k}| = |BW_{n, n+1-k}|`. -/
 theorem card_awFinset_eq_card_bwFinset {n k : ℕ} (hn : 2 ≤ n) (hk1 : 1 ≤ k) (hkn : k ≤ n) :
     (awFinset n k).card = (bwFinset n (n + 1 - k)).card := by
   have h1 := eulerianCoeff_one_eq_two_mul_card_awFinset (k := k - 1) hn
@@ -724,7 +728,8 @@ private lemma eulerianCoeff_succ_succ_one {r : ℕ} (hr : 1 ≤ r) (s : ℕ) :
   simp_rw [hplus] at hpascal ⊢
   linarith
 
-/-- For `3 ≤ n` and any `k : ℕ`, `|AW_{n,k}|` satisfies the traditional Eulerian recurrence
+/-- Theorem 3.4 (`main.tex:315-320`, Eq. (11)): for `3 ≤ n` and any `k : ℕ`, `|AW_{n,k}|` satisfies
+the traditional Eulerian recurrence
 `k * |AW_{n-1, k}| + (n + 1 - k) * |AW_{n-1, k-1}| = |AW_{n, k}|`. -/
 theorem card_awFinset_rec {n k : ℕ} (hn : 3 ≤ n) :
     k * (awFinset (n - 1) k).card + (n + 1 - k) * (awFinset (n - 1) (k - 1)).card =
@@ -762,7 +767,8 @@ theorem card_awFinset_rec {n k : ℕ} (hn : 3 ≤ n) :
         card_awFinset_of_gt hnm1 hgt3]
       simp
 
-/-- For `3 ≤ n` and any `k : ℕ`, `|BW_{n,k}|` satisfies the traditional Eulerian recurrence
+/-- Theorem 3.4 (`main.tex:315-320`, Eq. (12)): for `3 ≤ n` and any `k : ℕ`, `|BW_{n,k}|` satisfies
+the traditional Eulerian recurrence
 `k * |BW_{n-1, k}| + (n + 1 - k) * |BW_{n-1, k-1}| = |BW_{n, k}|`. -/
 theorem card_bwFinset_rec {n k : ℕ} (hn : 3 ≤ n) :
     k * (bwFinset (n - 1) k).card + (n + 1 - k) * (bwFinset (n - 1) (k - 1)).card =
@@ -816,9 +822,9 @@ private lemma bwFinset_fin3_vals :
       ofWord ([2, 0, 1] : List (Fin 3)) (by decide) ∈ bwFinset 3 1 := by
   decide
 
-/-- Concrete evaluation for `n = 4, k = 2`, checking `|BW_{3,2}| = 2`, `|BW_{3,1}| = 1`,
-`|BW_{4,2}| = 7`, `|AW_{4,3}| = 7`, and explicit membership of all seven permutations
-`{3142, 3412, 3421, 4132, 4213, 4312, 4321}` in `bwFinset 4 2`. -/
+/-- Example 3 (`main.tex:464-491`): concrete evaluation for `n = 4, k = 2`, checking
+`|BW_{3,2}| = 2`, `|BW_{3,1}| = 1`, `|BW_{4,2}| = 7`, `|AW_{4,3}| = 7`, and explicit membership of
+all seven permutations `{3142, 3412, 3421, 4132, 4213, 4312, 4321}` in `bwFinset 4 2`. -/
 theorem example3_fin4 :
     (bwFinset 3 2).card = 2 ∧
       (bwFinset 3 1).card = 1 ∧

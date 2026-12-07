@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pingzhi Yuan, Lihua You,
-   "Some remarks on P, P_0, B and B_0 tensors", arXiv:1405.1288v1,
-   https://arxiv.org/abs/1405.1288v1. Original paper copyright (c) 2014 the author(s),
+   "Some remarks on P, P_0, B and B_0 tensors", arXiv:1405.1288v3,
+   https://arxiv.org/abs/1405.1288v3. Original paper copyright (c) 2014 the author(s),
    licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -15,7 +15,7 @@ public import PaperLib.LinearAlgebra.StructuredTensor.BTensor
 # Section 3: Relationship Between $B$ ($B_0$) and $P$ ($P_0$) Tensors
 
 Formalization of Section 3 of Pingzhi Yuan and Lihua You, *Some remarks on $P$, $P_0$, $B$ and $B_0$
-tensors* (`arXiv:1405.1288v1`).
+tensors* (`arXiv:1405.1288v3`).
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ tensors* (`arXiv:1405.1288v1`).
 
 ## Source correspondence
 
-* `BPtensor20140516.tex` (`arXiv:1405.1288v1`), Section 3:
+* `BPtensor20140516.tex` (`arXiv:1405.1288v3`), Section 3:
   - Proposition 3.1 -> `prop31Tensor`, `prop31_b`, `prop31_b0`
   - Remark 3.2 -> `rem32_order_two_b`, `rem32_order_two_b0`, `rem32_three_le`
   - Theorem 3.3 (citing Song–Qi Theorem 8) -> `thm33_b`, `thm33_b0`

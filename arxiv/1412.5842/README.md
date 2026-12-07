@@ -1,5 +1,7 @@
 # Identifying Codes on Directed De Bruijn Graphs (`arXiv:1412.5842v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of Debra Boutin, Victoria Horan Goliber, and Mikko Pelto,
 *Identifying Codes on Directed De Bruijn Graphs* (`arXiv:1412.5842v3`, revised 2017-06-22; active
 TeX source `DirIDCodes_VHG_20170612.tex`, lines 1–696), proved under standard Lean axioms

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada and Sajad Salami,
-"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
 https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -13,16 +13,16 @@ public import Papers.arxiv_1412_3258.FujiwaraTorsion
 public import Papers.arxiv_1412_3258.QuadraticTwist
 public import Papers.arxiv_1412_3258.ThetaTwoTorsion
 public import Papers.arxiv_1412_3258.TriangleClassification
-public import Papers.arxiv_1412_3258.TwoDivisibility
 
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.FinCases
+import Papers.arxiv_1412_3258.TwoDivisibility
 
 /-!
 # Torsion Subgroup Classification of `E_{n,θ}` over Real Quadratic Fields `ℚ(√m)`
 
-This module formalizes Proposition 3.1 (`\label{p1}`) of `arXiv:1412.3258v1`, classifying the
+This module formalizes Proposition 3.1 of `arXiv:1412.3258v2`, classifying the
 torsion subgroup `T_{n,θ}(ℚ(√m))` of the `θ`-congruent elliptic curve `E_{n,θ}` over a real
 quadratic field `ℚ(√m)` (`m > 1` squarefree, `gcd(m, n) = 1`, `mn ∉ {2, 3, 6}`), together with
 intended-domain inhabitation witnesses for Cases (1) and (2) and counterexamples documenting the
@@ -51,9 +51,9 @@ two statement discrepancies in the printed proposition.
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`):
+`main.tex` (`arXiv:1412.3258v2`):
 
-* Section 3, `\label{p1}` (lines 283–322): `thetaFourTorsionCase1Add`,
+* Section 3, Proposition 3.1 (lines 283–322): `thetaFourTorsionCase1Add`,
   `thetaFourTorsionCase1Sub`, `thetaFourTorsionCase2Add`, `thetaFourTorsionCase2Sub`,
   `torsion_thetaCongruentCurve_ratSqrtSubfield_case1`,
   `torsion_thetaCongruentCurve_ratSqrtSubfield_case2`,
@@ -63,11 +63,11 @@ two statement discrepancies in the printed proposition.
 
 ## Formalization notes
 
-1. **Printed `(nh)^2 ± nd√m` abscissa in `\label{p1}`(1) (lines 293–294)**:
+1. **Printed `(nh)^2 ± nd√m` abscissa in Proposition 3.1(1) (lines 293–294)**:
    halving `((r - s)n, 0)` yields abscissa `x = (r - s)n ± nd√m = d^2 m / h^2 ± nd√m` rather than
    `(nh)^2 ± nd√m` (since `2rn = (nh)^2` whereas `(r - s)n = d^2 m / h^2`). Refuted at
    `(r, s, n, m) = (8, 3, 1, 5)` (`exists_counterexample_prop31_case1_printed_xcoord`).
-2. **Unstated rational `2`-torsion hypothesis in `\label{p1}` (lines 287–303 vs. line 312)**:
+2. **Unstated rational `2`-torsion hypothesis in Proposition 3.1 (lines 287–303 vs. line 312)**:
    the proof assumes `T_{n,θ}(ℚ) ≅ ZMod 2 × ZMod 2` on line 312, which can fail when
    `n ∈ {1, 2, 3, 6}` even if `mn ∉ {2, 3, 6}` and `m ≠ sqf(2r(r - s))`. Refuted at
    `(r, s, n, m) = (2, 1, 1, 5)` via `(3, 6) ∈ T_{1,π/3}(ℚ(√5)) \ E_{1,π/3}[2](ℚ(√5))`
@@ -996,7 +996,7 @@ end QuadraticTorsionClassification
 
 section CounterexamplesAndInhabitation
 
-/-- Intended-domain inhabitation witness for Case (1) of `\label{p1}`: at
+/-- Intended-domain inhabitation witness for Case (1) of Proposition 3.1: at
 `(r, s, n, m) = (8, 3, 1, 5)`, all hypotheses of
 `torsion_thetaCongruentCurve_ratSqrtSubfield_case1` hold simultaneously (`m = 5 = sqf(80)`,
 `n = 1 = sqf(16)`, `T_{1,θ}(ℚ) ⊆ E[2]`), yielding `T_{1,θ}(ℚ(√5)) ≃+ ZMod 2 × ZMod 4`. -/
@@ -1074,8 +1074,8 @@ theorem nonvacuity_prop31_case1 :
     hm_eq, hn_eq, hcase1.2⟩
 
 /-- Counterexample (proved under standard Lean axioms) to the printed `(nh)^2 ± nd√m` abscissa in
-`\label{p1}`(1) (lines 293–294): at `(r, s, n, m) = (8, 3, 1, 5)`, all Case (1) conditions hold and
-`thetaFourTorsionCase1Add` gives an explicit order-`4` point over `ℚ(√5)` at abscissa
+Proposition 3.1(1) (lines 293–294): at `(r, s, n, m) = (8, 3, 1, 5)`, all Case (1) conditions
+hold and `thetaFourTorsionCase1Add` gives an explicit order-`4` point over `ℚ(√5)` at abscissa
 `(r - s)n + nd√m = 5 + 4√5`, whereas the printed abscissa `(nh)^2 + nd√m = 16 + 4√5` admits no
 point on `E_{1,θ}(ℚ(√5))`. -/
 theorem exists_counterexample_prop31_case1_printed_xcoord :
@@ -1212,7 +1212,7 @@ theorem exists_counterexample_prop31_case1_printed_xcoord :
   rw [q.reduced] at h41_gcd
   omega
 
-/-- Intended-domain inhabitation witness for Case (2) of `\label{p1}`: at
+/-- Intended-domain inhabitation witness for Case (2) of Proposition 3.1: at
 `(r, s, n, m) = (5, 1, 1, 10)`, all hypotheses of
 `torsion_thetaCongruentCurve_ratSqrtSubfield_case2` hold simultaneously (`m = 10 = sqf(40)`,
 `n = 1 = sqf(4)`, `T_{1,θ}(ℚ) ⊆ E[2]`), yielding `T_{1,θ}(ℚ(√10)) ≃+ ZMod 2 × ZMod 4`. -/
@@ -1273,7 +1273,7 @@ theorem nonvacuity_prop31_case2 :
   exact ⟨5, 1, 1, 10, hrs, by decide, squarefree_one, by decide, hmsq, by decide, by decide, hQ,
     hm_eq, hn_eq, hcase2.2⟩
 
-/-- Counterexample to `\label{p1}`(3) when the rational `2`-torsion condition `T_{n,θ}(ℚ) ⊆ E[2]`
+/-- Counterexample to Proposition 3.1(3) when the rational `2`-torsion condition `T_{n,θ}(ℚ) ⊆ E[2]`
 (used on line 312 of the proof) is omitted from the statement: at `(r, s, n, m) = (2, 1, 1, 5)`,
 all printed hypotheses hold (`m = 5 > 1` squarefree, `n = 1` squarefree, `gcd(5, 1) = 1`,
 `5 * 1 ∉ {2, 3, 6}`, `m = 5 ≠ 1 = sqf(2r(r - s))`), yet `(3, 6) ∈ E_{1,π/3}(ℚ(√5))` has finite

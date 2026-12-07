@@ -42,7 +42,7 @@ Type II generalized Stirling numbers, Bell polynomials, and the repaired $(VU)^n
 
 ## Source correspondence
 
-- `arXiv:1410.0742v1`, `main.tex` Section 4 (`L328-341`, `L344`) and Proposition 9 (`L358`),
+- `arXiv:1410.0742v4`, `main.tex` Section 4 (`L328-341`, `L344`) and Proposition 9 (`L358`),
   under standard Lean axioms.
 
 ## Formalization notes

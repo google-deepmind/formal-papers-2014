@@ -32,7 +32,7 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Order
 # Section 6 Definite Integral Counterexamples (`arXiv:1405.1918`)
 
 Formalizes concrete counterexamples to every unguarded or misprinted definite integral statement in
-Section 6 of Baeder–Cohl–Volkmer (`arXiv:1405.1918v1`, Corollaries 6.1–6.7)
+Section 6 of Baeder–Cohl–Volkmer (`arXiv:1405.1918v2`, Corollaries 6.1–6.7)
 under standard Lean axioms, verifying that every hypothesis added or formula repaired in
 `Papers/arxiv-1405.1918/DefiniteIntegrals.lean` is necessary.
 

@@ -20,7 +20,7 @@ import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 This module formalizes Section 5.1 (sprouting of wheel graphs `W_{n+1} = C_n + K_1`, modeled
 via `SimpleGraph.wheelGraph n`) from Johan Kok and Naduvath Sudev, *A Study on Sprout Graphs*
-(`arXiv:1403.8109v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+(`arXiv:1403.8109v2`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
 

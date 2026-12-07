@@ -41,19 +41,19 @@ examples (including a concrete non-`(2,1)` witness on `InternalCategory Type`).
 
 ## Source correspondence
 
-- Definition 2.1 (`arXiv:1402.7108v2`, `main.tex`, Section 2):
+- Definition 2.1 (`arXiv:1402.7108v4`, `main.tex`, Section 2):
   `Papers.arxiv_1402_7108.IsFFOneArrow`, `Papers.arxiv_1402_7108.IsTwoSite`.
-- Definition 2.2 (`arXiv:1402.7108v2`, `main.tex`, Section 2):
+- Definition 2.2 (`arXiv:1402.7108v4`, `main.tex`, Section 2):
   `Papers.arxiv_1402_7108.IsLocallySplit`, `Papers.arxiv_1402_7108.weakEquivalences`,
   `Papers.arxiv_1402_7108.le_weakEquivalences`,
   `Papers.arxiv_1402_7108.isCofinalIn_weakEquivalences`.
-- Example 2.3 (`arXiv:1402.7108v2`, `main.tex`, Section 2):
+- Example 2.3 (`arXiv:1402.7108v4`, `main.tex`, Section 2):
   `Papers.arxiv_1402_7108.isTwoSite_internalCover`,
   `Papers.arxiv_1402_7108.isTwoSite_internalGroupoidCover`,
   `Papers.arxiv_1402_7108.hasBicategoryOfFractions_internalCover_weakEquivalences`,
   `Papers.arxiv_1402_7108.hasBicategoryOfFractions_internalGroupoidCover_weakEquivalences`,
   `Papers.arxiv_1402_7108.exists_nonInvertible_twoCell_internalCategory_twoSite`.
-- Theorem 3.1 and Eq. (2.1) (`arXiv:1402.7108v2`, `main.tex`, Section 3):
+- Theorem 3.1 and Eq. (2.1) (`arXiv:1402.7108v4`, `main.tex`, Section 3):
   `Papers.arxiv_1402_7108.hasBicategoryOfFractions_weakEquivalences`.
 -/
 

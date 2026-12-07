@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Halit Orhan,
    "(\alpha,\beta,\lambda,\delta,m,\Omega)_p-Neighborhood for some families of analytic
-   and multivalent functions", arXiv:1404.0886 (v1), https://arxiv.org/abs/1404.0886.
+   and multivalent functions", arXiv:1404.0886 (v2), https://arxiv.org/abs/1404.0886.
    Original paper copyright (c) 2014 Halit Orhan, licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -24,7 +24,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 # Coefficient-Series Criteria and Converse Bounds for Multivalent Sălăgean Neighborhoods
 
 Formalizes Section 2 (lines 221–564) of Halit Orhan, *$(\alpha,\beta,\lambda,\delta,m,\Omega)_p$-
-Neighborhood for some families of analytic and multivalent functions* (`arXiv:1404.0886v1`), at
+Neighborhood for some families of analytic and multivalent functions* (`arXiv:1404.0886v2`), at
 natural generality (`0 ≤ lam`, arbitrary `α, β : ℝ`, omitting unused range restrictions).
 
 ## Main declarations
@@ -51,7 +51,7 @@ All declarations live in `namespace Papers.«arxiv-1404.0886»`:
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:1404.0886v1`, Section 2, lines 221–564):
+In `main.tex` (`arXiv:1404.0886v2`, Section 2, lines 221–564):
 
 - Theorem 2.1 (Eq. 2.1): `mem_derivNeighborhood_of_tsum_le`; Remark 2.2 (Eq. 2.2):
   `mem_derivNeighborhood_zero_of_tsum_le`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Henrik Forssell, Håkon Robbestad Gylterud, David I. Spivak, "Type theoretical databases",
-arXiv:1406.6268v1 (2014-06-24), https://arxiv.org/abs/1406.6268, DOI: 10.1093/logcom/exaa009.
+arXiv:1406.6268v3 (2014-06-24), https://arxiv.org/abs/1406.6268, DOI: 10.1093/logcom/exaa009.
 Original paper copyright (c) 2014 the authors, licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical statements and
@@ -18,7 +18,7 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Basic
 
 Formalization of the dependent product `Ξ_J G` and tuplified dependent product `Π_J G` from
 Section 2.3 (Lemmas 4–5, lines 488–536) and Appendix Part 1 (Lemma 9, lines 1269–1296) of Forssell,
-Gylterud, and Spivak, *Type theoretical databases* (`arXiv:1406.6268v1`, `database-model.tex`).
+Gylterud, and Spivak, *Type theoretical databases* (`arXiv:1406.6268v3`, `database-model.tex`).
 
 ## Main declarations
 

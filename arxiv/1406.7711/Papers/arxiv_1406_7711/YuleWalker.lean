@@ -28,7 +28,7 @@ import TauCeti.Probability.Independence.InfinitePi
 
 This module formalizes Lemma 3.21 and Theorem 3.19 of Subsection 3.3
 (`main.tex` L850–853, L916–996) of Henryk Zähle, *"A definition of qualitative robustness for
-general point estimators, and examples"* (`arXiv:1406.7711v1`), building on
+general point estimators, and examples"* (`arXiv:1406.7711v3`), building on
 `Papers.«arxiv-1406.7711».LinearProcess` and the uniform sample autocovariance LLN (`Lemma 3.20`)
 in `Papers.«arxiv-1406.7711».SampleAutocov`:
 
@@ -48,7 +48,7 @@ in `Papers.«arxiv-1406.7711».SampleAutocov`:
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`, Subsection 3.3):
+From `main.tex` (`arXiv:1406.7711v3`, Subsection 3.3):
 - Lemma 3.21 (L916–973):
   `linearProcessLaw_prefixProj_continuous`, `continuousOn_linearProcessLaw_prefixProj`.
 - Theorem 3.19 (L851–853, L977–995):

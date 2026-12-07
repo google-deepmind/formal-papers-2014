@@ -51,8 +51,7 @@ uniformly across all `LoopGraph`s.
 
 - `homoReconf.tex` (`arXiv:1408.2812v2`, March 2017):
   Footnote 1 (line 134, loops-allowed MNP generalization), Section 2 (line 170, loopless standing
-  hypotheses), Section 7 (line 698, max-exponent primitive root; lines 702–707, Fact 7.3,
-  `\label{fact:commuteRoot}`).
+  hypotheses), Section 7 (line 698, max-exponent primitive root; lines 702–707, Fact 7.3).
 -/
 
 public section
@@ -406,8 +405,8 @@ theorem repaired_primitiveRoot_characterization {C : Pi1 H v} (hC : C ≠ 1) :
   · exact Or.inr ⟨h2, (hasPaperMaxExponentRoot_iff_isPrimitiveRoot_of_two_le_core h2).mpr
       (isPrimitiveRoot_primitiveRoot hC)⟩
 
-/-- Minimal-length commutation criterion (Fact 7.3, `homoReconf.tex:702–707`,
-`\label{fact:commuteRoot}`): two closed reduced walks commute iff one is trivial or their
+/-- Minimal-length commutation criterion (Fact 7.3, `homoReconf.tex:702–707`):
+two closed reduced walks commute iff one is trivial or their
 minimal-length primitive roots coincide up to inversion. -/
 theorem fact_commuteRoot_repaired (C₁ C₂ : Pi1 H v) :
     C₁ * C₂ = C₂ * C₁ ↔ C₁ = 1 ∨ C₂ = 1 ∨ primitiveRoot C₁ = primitiveRoot C₂ ∨

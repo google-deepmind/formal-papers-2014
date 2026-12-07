@@ -50,12 +50,12 @@ a classical Chaplygin system, proved under standard Lean axioms.
   `chaplygin_nonlinear_constraint_sqrt`.
 - Constraints `l₁, l₂, l₃`, auxiliary frame `L₄, L₅`, Jacobian `W₁`, `det W₁ = 1`,
   Euler--Lagrange matrix `Ω₁`, transpositional matrix `A = W₁⁻¹ Ω₁`, and transpositional relations
-  `\eqref{449}`: `chaplyginL1`--`chaplyginL5`, `chaplyginConstraintFam`, `chaplyginW1`,
+  Eq. (76): `chaplyginL1`--`chaplyginL5`, `chaplyginConstraintFam`, `chaplyginW1`,
   `velocityJacobian_chaplyginConstraintFam`, `det_chaplyginW1`, `chaplyginW1_inv_eq`,
   `chaplyginA`, `eulerLagrangeMatrix_chaplyginConstraintFam`, `chaplyginW1_inv_mul_omega1`,
   `chaplyginTranspositionalRel_iff`, `chaplyginTranspositionalRel_row1_printed_ne`.
 - Reduced Lagrangian `L* = L̃|_{l=0}`, momenta `Ψ_α`, and exact generalized Chaplygin equations
-  `\eqref{001}` for both literal (`σ = ρ`) and physical (`σ = -ρ`) constraints:
+  Eq. (78) for both literal (`σ = ρ`) and physical (`σ = -ρ`) constraints:
   `chaplyginConstraintVel`, `chaplyginReducedLagrangian`, `chaplyginReducedLagrangian_eq`,
   `chaplyginReducedLagrangian_literal`, `chaplyginReducedLagrangian_physical`,
   `velPartial_chaplyginLagrangian_on_constraints`, `chaplyginRHS`, `chaplyginEquations_iff`,

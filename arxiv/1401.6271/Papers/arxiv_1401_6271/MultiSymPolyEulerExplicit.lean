@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hassan Jolany and Roberto B. Corcino,
-   "More Properties on Multi Poly-Euler Polynomials", arXiv:1401.6271 (v1),
+   "More Properties on Multi Poly-Euler Polynomials", arXiv:1401.6271 (v3),
    https://arxiv.org/abs/1401.6271, Boletin de la Sociedad Matematica Mexicana 21(2) (2015),
    149-162, doi:10.1007/s40590-015-0061-y. Original paper copyright (c) 2014 Hassan Jolany and
    Roberto B. Corcino, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 This module proves the exact finite explicit formula `multiSymPolyEuler_eq_repaired` for
 `multiSymPolyEuler r' m n x y a b c` (`𝒟_n^{(m)}(x, y; a, b, c)` of order `r = r' + 1`,
 Theorem 3.7 of Hassan Jolany and Roberto B. Corcino,
-*More Properties on Multi Poly-Euler Polynomials*, `arXiv:1401.6271v1`), obtained from the
+*More Properties on Multi Poly-Euler Polynomials*, `arXiv:1401.6271v3`), obtained from the
 double generating function `multiSymPolyEulerDoubleSeries_eq` by truncating both
 `((1 + e^T)⁻¹)^{r'}` (at degree `n - l` in `e^T - 1`) and
 `∏_{i=0}^{r'-1} (1 - (e^T - 1)(e^{(i+1)U} - 1))⁻¹` (at degree `min n m`).
@@ -39,7 +39,7 @@ double generating function `multiSymPolyEulerDoubleSeries_eq` by truncating both
 ## Source correspondence
 
 Corresponds to Theorem 3.7 (lines 489–497) of
-`main.tex` (`arXiv:1401.6271v1`).
+`main.tex` (`arXiv:1401.6271v3`).
 -/
 
 public section

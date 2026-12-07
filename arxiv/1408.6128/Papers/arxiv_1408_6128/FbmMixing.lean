@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Anhui Gu, "Random Attractors of Stochastic
    Lattice Dynamical Systems Driven by Fractional Brownian Motions and its Erratum",
-   arXiv:1408.6128 (v1), https://arxiv.org/abs/1408.6128, DOI:
+   arXiv:1408.6128 (v2), https://arxiv.org/abs/1408.6128, DOI:
    https://doi.org/10.1142/S0218127413500417. Original paper copyright (c) 2014 the author(s),
    licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Measure.Portmanteau
 
 This module proves that for Hurst parameter `1 / 2 < H < 1`, every nontrivial Wiener shift
 `θ_t` (`t ≠ 0`) on `(FbmPathSpace, ℱ, ℙ)` is strongly mixing and ergodic, establishing that
-`(FbmPathSpace, ℱ, ℙ, θ)` is an ergodic metric dynamical system (`arXiv:1408.6128v1`, Section 3,
+`(FbmPathSpace, ℱ, ℙ, θ)` is an ergodic metric dynamical system (`arXiv:1408.6128v2`, Section 3,
 lines 305–307):
 
 * `Papers.«arxiv-1408.6128».tendsto_fbmCov_increment_shift_atTop`: asymptotic covariance decay

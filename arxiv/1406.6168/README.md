@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1406.6168`: *Total Irregularity and $f_t$-Irregularity of Linear Jaco Graphs*
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) of Johan Kok's paper *Total Irregularity and
 $f_t$-Irregularity of Linear Jaco Graphs* (`arXiv:1406.6168`), with zero megatheorems and zero
@@ -198,7 +200,7 @@ proof of the sharp amended statement.
 
 - **Title**: *Total Irregularity and $f_t$-Irregularity of Linear Jaco Graphs*
 - **Author**: Johan Kok
-- **Source**: https://arxiv.org/abs/1406.6168 (`arXiv:1406.6168`; submitted `2014-06-24`,
+- **Source**: https://arxiv.org/abs/1406.6168 (`arXiv:1406.6168v3`; submitted `2014-06-24`,
   formalized from the staged LaTeX source `main.tex` updated `2016-01-12` citing Kok, Susanth, and
   Kalayathankal 2015 `[6]`)
 - **Copyright**: Copyright © 2014–2016 Johan Kok. Retained source open-access notice (`main.tex`,

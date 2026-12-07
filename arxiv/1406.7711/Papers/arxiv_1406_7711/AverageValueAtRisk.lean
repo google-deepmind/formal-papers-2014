@@ -26,7 +26,7 @@ import TauCeti.Probability.Distributions.Dirac
 
 This module formalizes Subsection 3.1.3 (Example 3.9 and Lemma 3.10, `main.tex` L608–650) of
 Henryk Zähle, *"A definition of qualitative robustness for general point estimators, and examples"*
-(`arXiv:1406.7711v1`) under standard Lean axioms:
+(`arXiv:1406.7711v3`) under standard Lean axioms:
 
 1. **Convolution stability and $L^1$-Wasserstein subadditivity**:
    `convPowerProba_mem_psiProbSet_psiPow_one`, `wassersteinEDist_one_conv_le`,
@@ -58,7 +58,7 @@ Henryk Zähle, *"A definition of qualitative robustness for general point estima
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`):
+From `main.tex` (`arXiv:1406.7711v3`):
 - Example 3.9 (L614–632): `isPsiRobust_avarCollectiveEst_of_subset`.
 - Lemma 3.10 (L636–650): `convPowerProba_mem_psiProbSet_psiPow_one`,
   `wassersteinEDist_one_conv_le`, `wassersteinOneDist_convPowerProba_le`,

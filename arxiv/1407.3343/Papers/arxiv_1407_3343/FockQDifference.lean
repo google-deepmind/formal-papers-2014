@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ $Q$-difference operators $\Delta_Q^k$ and inversion of signed $Q$-falling factor
 explicit alternating-sum formulas for the word normal-ordering coefficients
 $S^{\mathbf{r}, \mathbf{s}}_{s,h,q}[k]$, and the resulting explicit formulas for
 $S_{s,h,q}[n, k]$ ($s \neq 1 \land s \neq 0$) and $S_{0,h,q}[n, k]$ from Section 3 of Corcino,
-Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
+Celeste, and Gonzales (`arXiv:1407.3343v7`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -57,13 +57,13 @@ Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.3343v1`), Section 3 (lines 371--399):
+- `main.tex` (`arXiv:1407.3343v7`), Section 3 (lines 371--399):
   - Theorem 12 and Eqs. (29)--(30) (lines 371--388).
   - Corollary 13 (lines 390--398).
 
 ## Formalization Notes
 
-- In Corollary 13 (`main.tex:390-394`, `arXiv:1407.3343v1`), the hypothesis is printed
+- In Corollary 13 (`main.tex:390-394`, `arXiv:1407.3343v7`), the hypothesis is printed
   as `"For s \neq 1 or s \neq 0"` (a tautology satisfied by every $s$) rather than the conjunction
   $s \neq 1 \land s \neq 0$; at $s = 1$ the denominator factor $[1 - s]_q^k$ vanishes for
   $k \ge 1$, and at $s = 0$ both $j / s$ and $[s]_q^n$ degenerate (treated separately in lines

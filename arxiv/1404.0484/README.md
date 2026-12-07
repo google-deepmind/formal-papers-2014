@@ -1,5 +1,7 @@
 # Characteristics of Finite Jaco Graphs, $J_n(1), n \in \mathbb{N}$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of `arXiv:1404.0484v1` under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
@@ -201,6 +203,6 @@ See `## Formalization Notes` for statement discrepancies and formalization notes
 | Source section (`main.tex`) | Lean module | Contents |
 |:--- |:--- |:--- |
 | Umbrella | `Papers/arxiv-1404.0484.lean` | Public re-export of all paper modules |
-| Section 1 (lines 52–97) | `Papers/arxiv-1404.0484/Defs.lean` | Definitions 1.1–1.7, Properties 1–3, Lemmas 1.1–1.2, Corollary 1.3 |
-| Section 2, Part I (lines 98–198, 286) | `Papers/arxiv-1404.0484/FisherAlgorithm.lean` | Fisher Algorithm, Prop. 2.1, Lemma 2.2 (Open Problem 2), Thm. 2.3, Prop. 2.4, Cor. 2.5–2.6, Prop. 2.7–2.8, Thm. 2.9 |
-| Section 2, Part II & Section 3 (lines 199–288) | `Papers/arxiv-1404.0484/Zeckendorf.lean` | Conjectured Thm. 2.10 (Open Problem 3), Thm. 2.11–2.12, Lemma 2.13, Thm. 2.14–2.15, Thm. 3.1, Prop. 3.2, Open Problem 1 |
+| Section 1 (lines 52–97) | `Papers/arxiv_1404_0484/Defs.lean` | Definitions 1.1–1.7, Properties 1–3, Lemmas 1.1–1.2, Corollary 1.3 |
+| Section 2, Part I (lines 98–198, 286) | `Papers/arxiv_1404_0484/FisherAlgorithm.lean` | Fisher Algorithm, Prop. 2.1, Lemma 2.2 (Open Problem 2), Thm. 2.3, Prop. 2.4, Cor. 2.5–2.6, Prop. 2.7–2.8, Thm. 2.9 |
+| Section 2, Part II & Section 3 (lines 199–288) | `Papers/arxiv_1404_0484/Zeckendorf.lean` | Conjectured Thm. 2.10 (Open Problem 3), Thm. 2.11–2.12, Lemma 2.13, Thm. 2.14–2.15, Thm. 3.1, Prop. 3.2, Open Problem 1 |

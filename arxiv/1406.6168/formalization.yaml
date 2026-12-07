@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1406.6168"
     source_category: "arxiv"
     arxiv: "1406.6168"
+    arxiv_version: "v3"
     submitted_date: "2014-06-24"
     updated_date: "2016-01-12"
 

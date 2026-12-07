@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 # Rook Model Definitions for Generalized Stirling and Bell Numbers
 
 Core definitions and foundational APIs for the modified Goldman-Haglund rook model on Ferrers
-boards (`arXiv:1410.0742v1`, Section 2 and Section 4).
+boards (`arXiv:1410.0742v4`, Section 2 and Section 4).
 
 ## Main declarations
 
@@ -44,7 +44,7 @@ boards (`arXiv:1410.0742v1`, Section 2 and Section 4).
 
 ## Source correspondence
 
-- `arXiv:1410.0742v1`, `main.tex` Section 2 (L128-183, Remark 1), Figures 1-3 (L464-525), and
+- `arXiv:1410.0742v4`, `main.tex` Section 2 (L128-183, Remark 1), Figures 1-3 (L464-525), and
   Section 4 definition of `J^{c,d}_n` (L344).
 
 ## Formalization notes

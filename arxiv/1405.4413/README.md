@@ -1,5 +1,7 @@
 # Geometric Series as Nontermination Arguments for Linear Lasso Programs (`arXiv:1405.4413`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jan Leike and Matthias Heizmann, *Geometric Series as Nontermination Arguments for Linear Lasso Programs* (`arXiv:1405.4413`), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -17,10 +19,10 @@ Lean 4 formalization of Jan Leike and Matthias Heizmann, *Geometric Series as No
 
 All declarations live in `namespace Papers.arxiv_1405_4413`, exported through `Papers/arxiv-1405.4413.lean`. Polyhedral geometry reuses `TauCeti.IsConvexPolyhedron` from `TauCeti.Analysis.Convex.Polyhedron.Basic`.
 
-- `Papers/arxiv-1405.4413/Defs.lean`: Linear transition relations (`LinearTransition`), linear lasso and linear loop programs (`LinearLassoProgram`, `IsLoopProgram`), infinite and bounded executions (`IsInfiniteExecution`, `IsBoundedExecution`, `IsBoundedExecutionWithNorm`), fixed points (`IsFixedPoint`), recurrence sets (`IsRecurrenceSet`), geometric nontermination arguments (`GeometricNonterminationArgument`, `exec`), and convexity/closedness of transition polyhedra via `TauCeti.IsConvexPolyhedron`.
-- `Papers/arxiv-1405.4413/Soundness.lean`: Theorem 1 (`soundness`), Examples 1–2 (`ex:running`, `ex:difficult`), and Subsection 5.2 (integer vs. real nontermination).
-- `Papers/arxiv-1405.4413/BoundedExecutions.lean`: Norm equivalence on `ℝ^n` (`exists_norm_bounds_of_seminorm`), Lemma 1 (`fixedPoint_iff_exists_boundedExecution` and `fixedPoint_iff_exists_boundedExecutionWithNorm`), the bounded-execution Corollary (`exists_geometricArgument_of_boundedExecution`), and Example 3 (`ex:strict`).
-- `Papers/arxiv-1405.4413/RecurrenceSets.lean`: Recurrence-set soundness (`IsRecurrenceSet.exists_infiniteExecution`), the Subsection 5.1 orbit recurrence-set Lemma (`isRecurrenceSet_orbitSet`), and polyhedral recurrence sets (`isRecurrenceSet_rayPolyhedron`, `exists_polyhedral_recurrenceSet`, `isRecurrenceSet_boundedRayPolyhedron`).
+- `Papers/arxiv_1405_4413/Defs.lean`: Linear transition relations (`LinearTransition`), linear lasso and linear loop programs (`LinearLassoProgram`, `IsLoopProgram`), infinite and bounded executions (`IsInfiniteExecution`, `IsBoundedExecution`, `IsBoundedExecutionWithNorm`), fixed points (`IsFixedPoint`), recurrence sets (`IsRecurrenceSet`), geometric nontermination arguments (`GeometricNonterminationArgument`, `exec`), and convexity/closedness of transition polyhedra via `TauCeti.IsConvexPolyhedron`.
+- `Papers/arxiv_1405_4413/Soundness.lean`: Theorem 1 (`soundness`), Examples 1–2 (`ex:running`, `ex:difficult`), and Subsection 5.2 (integer vs. real nontermination).
+- `Papers/arxiv_1405_4413/BoundedExecutions.lean`: Norm equivalence on `ℝ^n` (`exists_norm_bounds_of_seminorm`), Lemma 1 (`fixedPoint_iff_exists_boundedExecution` and `fixedPoint_iff_exists_boundedExecutionWithNorm`), the bounded-execution Corollary (`exists_geometricArgument_of_boundedExecution`), and Example 3 (`ex:strict`).
+- `Papers/arxiv_1405_4413/RecurrenceSets.lean`: Recurrence-set soundness (`IsRecurrenceSet.exists_infiniteExecution`), the Subsection 5.1 orbit recurrence-set Lemma (`isRecurrenceSet_orbitSet`), and polyhedral recurrence sets (`isRecurrenceSet_rayPolyhedron`, `exists_polyhedral_recurrenceSet`, `isRecurrenceSet_boundedRayPolyhedron`).
 
 ## Source-to-Lean Correspondence
 

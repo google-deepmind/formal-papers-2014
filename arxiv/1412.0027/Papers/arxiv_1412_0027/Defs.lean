@@ -17,11 +17,11 @@ import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
-# Nevanlinna–Pick–Carathéodory Interpolation and the Takahashi Matrix (`arXiv:1412.0027v2`)
+# Nevanlinna–Pick–Carathéodory Interpolation and the Takahashi Matrix (`arXiv:1412.0027v3`)
 
 Definitions and foundational analytic results from Sections 1 and 2 of Tran Duc-Anh,
 *Une note sur l'article de S. Takahashi* (`main.tex`,
-`arXiv:1412.0027v2`, submitted `2014-11-28`, revised `2015-09-03`, public domain `CC0 1.0`).
+`arXiv:1412.0027v3`, submitted `2014-11-28`, revised `2015-09-03`, public domain `CC0 1.0`).
 In Eq. (1) (line 121 of `main.tex`), the prescribed coefficients `c_{ij}` from lines 116–117 are
 restored into `HasClosedDiskInterpolation` and `HasDiskInterpolation`, and both closed-disk and
 open-disk codomains are formalized and linked by the maximum modulus dichotomy (see `README.md`,

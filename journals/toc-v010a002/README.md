@@ -1,5 +1,7 @@
 # A Regularity Lemma and Low-Weight Approximators for Low-Degree Polynomial Threshold Functions
 
+> This formalization is of the published version of the paper (DOI `10.4086/toc.2014.v010a002`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of *A Regularity Lemma and Low-Weight Approximators for Low-Degree Polynomial Threshold Functions* by Ilias Diakonikolas, Rocco A. Servedio, Li-Yang Tan, and Andrew Wan (*Theory of Computing*, Vol. 10 (2014), Article 2, pp. 27–53).
 
 All definitions, facts, claims, lemmas, and theorems of the paper — including Carbery–Wright Gaussian polynomial anti-concentration (Theorem 2.4), the Mossel–O'Donnell–Oleszkiewicz invariance principle in Kolmogorov distance (Theorem 2.5), the regularity lemma for degree-$d$ PTFs (Theorem 1.1), low-weight integer-coefficient approximators (Theorem 1.2), and matching $\widetilde{\Omega}(n^d)$ / $\Omega(n^{d-1})$ weight lower bounds (Theorems 4.3–4.5) — are proved strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and zero megatheorem axioms.

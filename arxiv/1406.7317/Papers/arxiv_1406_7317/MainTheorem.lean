@@ -927,7 +927,8 @@ private def survivalEquiv {n k j : ℕ} (hn : 1 ≤ n) (hj : j ≤ n) :
           exact congrArg Sum.inr
             (Subtype.ext (Equiv.symm_apply_apply (fundamentalBijection n) π.1)) }
 
-/-- Combinatorial interpretation of `eulerianCoeff n k j`: for `1 ≤ n`, `j ≤ n`, and `k : ℕ`,
+/-- Theorem 2.4 (`main.tex:169-216`, Eq. (8)–(10)): combinatorial interpretation of
+`eulerianCoeff n k j`: for `1 ≤ n`, `j ≤ n`, and `k : ℕ`,
 `eulerianCoeff n k j = |{π ∈ W_{n,k+1} | j < Q_n(π)}| + |{π ∈ W_{n,k} | Q_n(π) ≤ j}|`. -/
 theorem eulerianCoeff_eq_card_weakExcFinset {n k j : ℕ} (hn : 1 ≤ n) (hj : j ≤ n) :
     eulerianCoeff n k j =
@@ -1133,8 +1134,9 @@ theorem posOfMax_revComplementInvolution {n : ℕ} (hn : 1 ≤ n) (π : Perm (Fi
   rw [hmul, hpm]
   omega
 
-/-- For `1 ≤ n`, `1 ≤ k ≤ n`, and `1 ≤ j ≤ n`, the involution `revComplementInvolution n`
-bijects `{π ∈ W_{n,k} | Q_n(π) = j}` onto `{π ∈ W_{n,n+1-k} | Q_n(π) = n+1-j}`. -/
+/-- Lemma 2.6 (`main.tex:230-236`): for `1 ≤ n`, `1 ≤ k ≤ n`, and `1 ≤ j ≤ n`, the involution
+`revComplementInvolution n` bijects `{π ∈ W_{n,k} | Q_n(π) = j}` onto
+`{π ∈ W_{n,n+1-k} | Q_n(π) = n+1-j}`. -/
 theorem card_weakExcFinset_filter_posOfMax_eq {n k j : ℕ} (hn : 1 ≤ n)
     (hk1 : 1 ≤ k) (hkn : k ≤ n) (hj1 : 1 ≤ j) (hjn : j ≤ n) :
     ((weakExcFinset n k).filter fun π ↦ posOfMax π = j).card =
@@ -1192,8 +1194,9 @@ private lemma card_weakExcFinset_filter_posOfMax_eq_of_le {n k j : ℕ} (hn : 1 
         omega
       rw [hleft, hright]
 
-/-- Factorial row-sum identity `∑ k ∈ Finset.range (n + 1), eulerianCoeff n k j = (n.factorial : ℤ)`
-for `1 ≤ n` and `j ≤ n`. -/
+/-- Theorem 2.5 (part 1, `main.tex:221-227`): factorial row-sum identity
+`∑ k ∈ Finset.range (n + 1), eulerianCoeff n k j = (n.factorial : ℤ)` for `1 ≤ n` and `j ≤ n`.
+-/
 theorem sum_eulerianCoeff_eq_factorial {n j : ℕ} (hn : 1 ≤ n) (hj : j ≤ n) :
     ∑ k ∈ Finset.range (n + 1), eulerianCoeff n k j = (n.factorial : ℤ) := by
   have hstep : ∀ k ∈ Finset.range (n + 1),
@@ -1290,8 +1293,8 @@ private lemma card_filter_le_eq_sum_Icc {n k j : ℕ} (hn : 1 ≤ n) :
   have hm₂ := (Finset.mem_filter.mp h2).2
   exact hne (hm₁.symm.trans hm₂)
 
-/-- Reflection symmetry `eulerianCoeff n k j = eulerianCoeff n (n - k) (n - j)` for `1 ≤ n`,
-`k ≤ n`, and `j ≤ n`. -/
+/-- Theorem 2.5 (part 2, `main.tex:221-227`): reflection symmetry
+`eulerianCoeff n k j = eulerianCoeff n (n - k) (n - j)` for `1 ≤ n`, `k ≤ n`, and `j ≤ n`. -/
 theorem eulerianCoeff_symm {n k j : ℕ} (hn : 1 ≤ n) (hk : k ≤ n) (hj : j ≤ n) :
     eulerianCoeff n k j = eulerianCoeff n (n - k) (n - j) := by
   rw [eulerianCoeff_eq_card_weakExcFinset hn hj,
@@ -1344,8 +1347,8 @@ theorem eulerianCoeff_symm {n k j : ℕ} (hn : 1 ≤ n) (hk : k ≤ n) (hj : j �
   push_cast
   ring
 
-/-- Explicit alternating binomial sum symmetry for `eulerianCoeff n k j` when `1 ≤ n`, `k ≤ n`,
-and `j ≤ n`. -/
+/-- Section 2 Remark (`main.tex:263-275`, Eq. (7)): explicit alternating binomial sum symmetry
+for `eulerianCoeff n k j` when `1 ≤ n`, `k ≤ n`, and `j ≤ n`. -/
 theorem eulerianCoeff_symm_sum {n k j : ℕ} (hn : 1 ≤ n) (hk : k ≤ n) (hj : j ≤ n) :
     ∑ i ∈ Finset.range (k + 1),
         (-1 : ℤ) ^ i * ((k + 1 - i : ℕ) : ℤ) ^ (n - j) * ((k - i : ℕ) : ℤ) ^ j *

@@ -75,37 +75,38 @@ All declarations reside in `Papers.arxiv_1406_6749`:
 ## Source correspondence
 
 * `cusp_LSW.tex` (Section 4, lines 275–479):
-  - `\label{d7}` (lines 277–283) -> `solitonG`, `solitonGtilde`, `solitonH`, `solitonHtilde`
-  - `\label{d12}` (lines 324–332) -> `dotProduct_inv_mulVec_eq_det_sub_div`,
+  - Eq. (4.7) context (`cusp_LSW.tex:277-283`) -> `solitonG`, `solitonGtilde`, `solitonH`,
+    `solitonHtilde`
+  - Eq. (4.12) (`cusp_LSW.tex:324-332`) -> `dotProduct_inv_mulVec_eq_det_sub_div`,
     `trace_inv_mul_vecMulVec_eq_det_sub_div`
-  - `\label{d18}` (lines 367–369) -> `det_one_add_eq_sum_principalMinor_orderEmb`,
+  - Eq. (4.15) (`cusp_LSW.tex:367-369`) -> `det_one_add_eq_sum_principalMinor_orderEmb`,
     `det_one_add_eq_sum_range_principalMinor_orderEmb`
-  - `\label{d19}` (lines 372–375) -> `det_submatrix_mul_eq_sum_fin_orderEmb`
-  - `\label{d21}` (lines 381–389) ->
+  - Eq. (4.16) (`cusp_LSW.tex:372-375`) -> `det_submatrix_mul_eq_sum_fin_orderEmb`
+  - Eq. (4.17) (`cusp_LSW.tex:381-389`) ->
     `det_submatrix_solitonHtilde_mul_det_submatrix_solitonH`,
     `det_one_add_solitonHtilde_mul_solitonH_eq`
-  - `\label{d22}` (lines 391–393) -> `det_one_add_solitonHtilde_mul_solitonH`
-  - `\label{d23}` (lines 395–400) -> `prependCol`, `prependRow`, `prependCol_mul_prependRow`
-  - `\label{d24}` (lines 401–404) -> `det_submatrix_prependCol_mul_prependRow_split`
-  - `\label{d25}` (lines 405–418) -> `det_one_add_mul_add_vecMulVec_sub`,
+  - Eq. (4.18) (`cusp_LSW.tex:391-393`) -> `det_one_add_solitonHtilde_mul_solitonH`
+  - Eq. (4.19) (`cusp_LSW.tex:395-400`) -> `prependCol`, `prependRow`, `prependCol_mul_prependRow`
+  - Eq. (4.20) (`cusp_LSW.tex:401-404`) -> `det_submatrix_prependCol_mul_prependRow_split`
+  - Eq. (4.21) (`cusp_LSW.tex:405-418`) -> `det_one_add_mul_add_vecMulVec_sub`,
     `det_submatrix_prependCol_solitonHtilde_mul_det_submatrix_prependRow_solitonH`,
     `det_one_add_solitonHtilde_mul_solitonH_add_vecMulVec_sub`
-  - `\label{d27}` (lines 424–433) ->
+  - Eq. (4.23) (`cusp_LSW.tex:424-433`) ->
     `det_submatrix_prependCol_solitonH_mul_det_solitonHtilde_row`,
     `det_one_add_solitonH_mul_solitonHtilde_add_vecMulVec_sub`
 
 ## Formalization Notes
 
-* In `cusp_LSW.tex` line 376, `\tilde{H}` is printed as `(\tilde{G} - G) H`, whereas `(\ref{d8})`
-  (line 287) and `(\ref{d19})` (line 373) use `\tilde{H} = \tilde{G} - G` (distinct from
-  `\tilde{M} = (\tilde{G} - G) H` in line 301).
-* In `(\ref{d21})` (line 384) and `(\ref{d25})` (line 413), the printed prefactors are `(-2)^\nu`
-  and `(-2)^{\nu - 1}` respectively; evaluating the Cauchy–Binet minor products directly gives
-  `+2^\nu` and `+2^{\nu - 1}` (matching the paper's `N = 1` and `N = 2` formulas in `(\ref{d13})`
-  and lines 449–455).
-* In `(\ref{d27})` (lines 427–431), the printed minor-product factors repeat the
+* In `cusp_LSW.tex:376`, `\tilde{H}` is printed as `(\tilde{G} - G) H`, whereas Eq. (4.8)
+  (`cusp_LSW.tex:287`) and Eq. (4.16) (`cusp_LSW.tex:373`) use `\tilde{H} = \tilde{G} - G`
+  (distinct from `\tilde{M} = (\tilde{G} - G) H` at `cusp_LSW.tex:301`).
+* In Eq. (4.17) (`cusp_LSW.tex:384`) and Eq. (4.21) (`cusp_LSW.tex:413`), the printed prefactors
+  are `(-2)^\nu` and `(-2)^{\nu - 1}` respectively; evaluating the Cauchy–Binet minor products
+  directly gives `+2^\nu` and `+2^{\nu - 1}` (matching the paper's `N = 1` and `N = 2` formulas
+  in Eq. (4.13) and `cusp_LSW.tex:449-455`).
+* In Eq. (4.23) (`cusp_LSW.tex:427-431`), the printed minor-product factors repeat the
   `(k_l - k_{l'})(\bar{k}_m - \bar{k}_{m'}) / (k_l - \bar{k}_m)` product structure from
-  `(\ref{d25})` with sign `(-1)^{\nu - 1} 2^\nu`, whereas the bordered `H`-minor has dimensions
+  Eq. (4.21) with sign `(-1)^{\nu - 1} 2^\nu`, whereas the bordered `H`-minor has dimensions
   `\nu \times (\nu - 1)` and the `\tilde{H}`-minor uses the `(k_{n_0}, k_{r_2}, \dots, k_{r_\nu})`
   row tuple, yielding `det_submatrix_prependCol_solitonH_mul_det_solitonHtilde_row`
   with prefactor `+2^\nu`.
@@ -837,7 +838,7 @@ private lemma det_submatrix_solitonH_eq {N ν : ℕ} {k l : Fin N → ℂ} (h : 
     Matrix.det_cauchySubMatrix (x := fun a ↦ k (J a)) (y := fun b ↦ l (R_emb b))
       (fun a b ↦ hsub (J a) (R_emb b)), prod_neg_eq]
 
-/-- **Soliton Cauchy minor product for `\label{d21}`**: for order embeddings
+/-- **Soliton Cauchy minor product for Eq. (4.17)**: for order embeddings
 `J R_emb : Fin ν ↪o Fin N`, under nonvanishing denominator guards `k n - l j ≠ 0` and
 `k n + l j ≠ 0`, the product of the `(J, R_emb)` minor of `solitonHtilde k l g` and the
 `(R_emb, J)` minor of `solitonH k l h` equals the closed-form rational product. -/
@@ -903,7 +904,7 @@ theorem det_submatrix_solitonHtilde_mul_det_submatrix_solitonH {N ν : ℕ}
             (k (J a) ^ 2 - l (R_emb b) ^ 2) * (k (J a) - l (R_emb b))) := by
         rw [hpow, Finset.prod_mul_distrib, hnum_eq, hden_eq]
 
-/-- **Full determinant expansion for `\label{d21}`**:
+/-- **Full determinant expansion for Eq. (4.17)**:
 `(1 + solitonHtilde k l g * solitonH k l h).det` in terms of Cauchy minor products over
 `1 ≤ ν ≤ N` and order embeddings `J R_emb : Fin ν ↪o Fin N`. -/
 theorem det_one_add_solitonHtilde_mul_solitonH_eq {N : ℕ} {k l : Fin N → ℂ} (g h : Fin N → ℂ)
@@ -1007,7 +1008,7 @@ private lemma det_submatrix_prependRow_solitonH_eq {N μ : ℕ} {k l : Fin N →
     simp only [Fin.cons_zero, one_mul, Fin.cons_succ, prod_neg_eq]
   rw [hscale]
 
-/-- **Soliton Cauchy minor product for `\label{d25}`**: for `J : Fin (μ + 1) ↪o Fin N` and
+/-- **Soliton Cauchy minor product for Eq. (4.21)**: for `J : Fin (μ + 1) ↪o Fin N` and
 `R' : Fin μ ↪o Fin N`, under `k n - l j ≠ 0` and `k n + l j ≠ 0`, the `0`-augmented minor product
 of `prependCol g (solitonHtilde k l g)` and `prependRow (fun _ ↦ 1) (solitonH k l h)`
 equals the closed-form rational product. -/
@@ -1083,7 +1084,7 @@ theorem det_submatrix_prependCol_solitonHtilde_mul_det_submatrix_prependRow_soli
             (k (J a) ^ 2 - l (R' b) ^ 2) * (k (J a) - l (R' b))) := by
         rw [hpow, Finset.prod_mul_distrib, hk_num, hl_num, hden_eq]
 
-/-- **Full bordered numerator expansion for `\label{d25}`**:
+/-- **Full bordered numerator expansion for Eq. (4.21)**:
 `(1 + solitonHtilde k l g * solitonH k l h + Matrix.vecMulVec g (fun _ ↦ 1)).det - (1 + ...).det`
 in terms of Cauchy minor products over `μ < N`, `J : Fin (μ + 1) ↪o Fin N`, and
 `R' : Fin μ ↪o Fin N`. -/
@@ -1241,7 +1242,7 @@ private lemma det_solitonHtilde_row_eq {N μ : ℕ} {k l : Fin N → ℂ} (g : F
   rw [hrow, hB]
   ring
 
-/-- **Soliton Cauchy minor product for `\label{d27}`**: for `J : Fin (μ + 1) ↪o Fin N`,
+/-- **Soliton Cauchy minor product for Eq. (4.23)**: for `J : Fin (μ + 1) ↪o Fin N`,
 `n₀ : Fin N`, and `R' : Fin μ ↪o Fin N`, under `k n - l j ≠ 0` and `k n + l j ≠ 0`, the product
 of the `0`-augmented `solitonH` minor `M₁` and the `(n₀, R')`-row `solitonHtilde` minor `M₂`
 equals the closed-form rational product. -/
@@ -1307,7 +1308,7 @@ theorem det_submatrix_prependCol_solitonH_mul_det_solitonHtilde_row {N μ : ℕ}
           ((numL * numK) / den₁) * ((numX₂ * numL₂) / den₂) := by
         rw [hsign, one_mul, hprod_hl]
 
-/-- **Full bordered numerator expansion for `\label{d27}`**:
+/-- **Full bordered numerator expansion for Eq. (4.23)**:
 `(1 + solitonH k l h * solitonHtilde k l g + Matrix.vecMulVec h e).det - (1 + ...).det`
 with `e j = (∑ n, g n / (k n - l j)) - ∑ n, g n / (k n + l j)` in terms of Cauchy minor products
 over `μ < N`, `J : Fin (μ + 1) ↪o Fin N`, `n₀ : Fin N`, and `R' : Fin μ ↪o Fin N`. -/

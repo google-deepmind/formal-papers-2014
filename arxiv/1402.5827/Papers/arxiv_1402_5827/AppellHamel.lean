@@ -1173,10 +1173,10 @@ theorem appellHamelDeterminacy_iff_modifiedEq (a g dlam : ℝ)
         Matrix.one_mulVec, neg_add_cancel]⟩
   exact ⟨hiff1, hiff2, hiff1.trans (appellHamelModifiedEq_iff_classicalEq hv).1⟩
 
-/-- **Appell--Hamel Equivalence Corollary (pointwise).** Along any `C²` curve `γ` with `L₁ = 0`
-and `0 < ẋ² + ẏ²`, the first modified vakonomic equation (`W₁ A₁ = Ω₁`), the classical multiplier
-equation, and (when `ẏ ≠ 0`) the second modified equation (`modifiedEulerLagrange A₂`, with
-`W₂ A₂ = Ω₂`) are equivalent. -/
+/-- **Corollary 20 (Appell--Hamel equivalence, Eq. (42), `main.tex:1855--1863`, pointwise).**
+Along any `C²` curve `γ` with `L₁ = 0` and `0 < ẋ² + ẏ²`, the first modified vakonomic equation
+(`W₁ A₁ = Ω₁`), the classical multiplier equation, and (when `ẏ ≠ 0`) the second modified equation
+(`modifiedEulerLagrange A₂`, with `W₂ A₂ = Ω₂`) are equivalent. -/
 theorem appellHamel_equivalence_pointwise (a g : ℝ) {A₁ A₂ : ℝ → Matrix (Fin 3) (Fin 3) ℝ}
     {γ : ℝ → EuclideanSpace ℝ (Fin 3)} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t)
     (hv : 0 < deriv γ t 0 ^ 2 + deriv γ t 1 ^ 2)
@@ -1244,10 +1244,11 @@ theorem appellHamel_equivalence_pointwise (a g : ℝ) {A₁ A₂ : ℝ → Matri
         simpa only [Fin.sum_univ_one] using hd k) ν
       simpa only [Fin.sum_univ_one] using hm⟩⟩
 
-/-- **Appell--Hamel Equivalence Corollary (interval version).** On `[t₀, t₁]` (`t₀ < t₁`) with
-`0 < ẋ² + ẏ²`, `ẏ ≠ 0`, `L₁ = 0`, `W₁ A₁ = Ω₁`, and `W₂ A₂ = Ω₂`, `C¹` solutions of both modified
-systems (`modifiedEulerLagrange A₁` and `modifiedEulerLagrange A₂`), continuous classical multiplier
-solutions, and `AppellHamelReducedEq` are equivalent (`λ̇ = λ̃' = μ = g/(1+a²)`). -/
+/-- **Corollary 20 (Appell--Hamel equivalence, Eq. (42), `main.tex:1855--1863`, interval version).**
+On `[t₀, t₁]` (`t₀ < t₁`) with `0 < ẋ² + ẏ²`, `ẏ ≠ 0`, `L₁ = 0`, `W₁ A₁ = Ω₁`, and `W₂ A₂ = Ω₂`,
+`C¹` solutions of both modified systems (`modifiedEulerLagrange A₁` and `modifiedEulerLagrange A₂`),
+continuous classical multiplier solutions, and `AppellHamelReducedEq` are equivalent
+(`λ̇ = λ̃' = μ = g/(1+a²)`). -/
 theorem appellHamel_equivalence_Icc (a g : ℝ) {A₁ A₂ : ℝ → Matrix (Fin 3) (Fin 3) ℝ}
     {γ : ℝ → EuclideanSpace ℝ (Fin 3)} {t₀ t₁ : ℝ} (ht : t₀ < t₁)
     (hγ : ∀ t ∈ Icc t₀ t₁, ContDiffAt ℝ 2 γ t)

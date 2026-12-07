@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada and Sajad Salami,
-"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
 https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -9,9 +9,11 @@ mathematical statements and proofs translated and formalized in Lean 4; no endor
 the original authors is implied. See README.md. -/
 
 public import Mathlib.GroupTheory.OrderOfElement
+public import PaperLib.AlgebraicGeometry.EllipticCurve.SplitTwoDescent
 public import Papers.arxiv_1412_3258.Defs
-public import Papers.arxiv_1412_3258.TwoDivisibility
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
 import Papers.arxiv_1412_3258.QuadraticTwist
+import Papers.arxiv_1412_3258.TwoDivisibility
 
 /-!
 # Point-Triangle Bijection, Fujiwara's Order-Greater-Than-2 Criterion, and Classification of
@@ -21,7 +23,7 @@ This module establishes the explicit correspondence between `(F, θ, n)`-triangl
 non-`2`-torsion points on the `θ`-congruent number elliptic curve `E_{n,θ}` over any linearly
 ordered field `F`, derives Fujiwara's point-of-order-greater-than-`2` characterization of
 `θ`-congruent numbers over `ℚ`, and classifies all `(ℚ(√m), θ, n)`-triangles into four
-Galois/rationality types whenever `n` is not `θ`-congruent over `ℚ` (`arXiv:1412.3258v1`).
+Galois/rationality types whenever `n` is not `θ`-congruent over `ℚ` (`arXiv:1412.3258v2`).
 
 ## Main declarations
 
@@ -60,26 +62,26 @@ Galois/rationality types whenever `n` is not `θ`-congruent over `ℚ` (`arXiv:1
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`):
+`main.tex` (`arXiv:1412.3258v2`):
 
-* Section 2, `\label{fuj1}` Part (1) (lines 233–234):
+* Section 2, Theorem 2.4 Part (1) (lines 233–234):
   `isThetaCongruentOver_iff_exists_two_nsmul_ne_zero`,
   `isThetaCongruentOver_rat_iff_exists_two_nsmul_ne_zero`,
   `isThetaCongruentOver_rat_iff_exists_order_gt_two`.
-* Section 3, Proof of `\label{th1}` (lines 326–335):
+* Section 3, Proof of Theorem 1.1 (lines 326–335):
   `thetaTriangleToDoublePoint`, `doublePointToThetaTriangle`,
   `thetaTriangleDoublePointEquiv`.
-* Section 1 and Section 3, `\label{th2}` (lines 139–151 and 347–409):
+* Section 1 and Section 3, Theorem 1.2 (lines 139–151 and 347–409):
   `isThetaTriangle_type_classification`,
   `isThetaTriangle_type_classification_of_isThetaTriangle`,
   `setOf_isThetaTriangle_le_lt_subset_types`.
-* Section 3, Case 2 of `\label{th3}` (lines 493–516):
+* Section 3, Case 2 of Theorem 1.4 (lines 493–516):
   `mem_rat_or_mul_ratSqrtGen_mem_rat_of_not_isThetaCongruentOver_mul`.
 
 ## Formalization notes
 
-* In `main.tex` (`arXiv:1412.3258v1`), the set `S` in the proof of `\label{th1}` (line 327) and the
-  hypothesis of `\label{th2}` (line 143) include the condition `V < W` alongside `0 < U ≤ V`. For
+* In `main.tex` (`arXiv:1412.3258v2`), the set `S` in the proof of Theorem 1.1 (line 327) and the
+  hypothesis of Theorem 1.2 (line 143) include the condition `V < W` alongside `0 < U ≤ V`. For
   acute angles with `cos θ ≥ 1 / 2` such as `θ = π / 3` (`(r, s) = (2, 1)`, illustrated in
   Section 4, lines 548–599, e.g. `(3, 4, √13)` on line 573), `W ≤ V` holds whenever `U ≤ V`
   (`IsThetaTriangle.le_of_r_le_two_mul_s`). Dropping `V < W` generalizes both the
@@ -835,7 +837,7 @@ theorem thetaTriangleDoublePointEquiv_symm_real_apply
 
 end PointTriangleEquiv
 
-/-! ### Fujiwara's criterion (`\label{fuj1}`, Part (1)) -/
+/-! ### Fujiwara's criterion (Theorem 2.4, Part (1)) -/
 
 section FujiwaraCriterion
 
@@ -898,7 +900,7 @@ theorem isThetaCongruentOver_rat_iff_exists_order_gt_two
 
 end FujiwaraCriterion
 
-/-! ### Classification of `(ℚ(√m), θ, n)`-triangles (`\label{th2}` and Case 2 of `\label{th3}`) -/
+/-! ### Classification of `(ℚ(√m), θ, n)`-triangles (Theorem 1.2 and Case 2 of Theorem 1.4) -/
 
 section QuadraticTriangleClassification
 

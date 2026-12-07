@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos R. Handy, Daniel Vrinceanu, Rahul
    Gupta, "A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the
-   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v2 (17 Feb 2014),
+   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v1 (17 Feb 2014),
    https://arxiv.org/abs/1402.5868, DOI: https://doi.org/10.1088/1751-8113/47/29/295203.
    Original paper copyright (c) 2014 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -59,7 +59,7 @@ $V_{\mathrm{BD}}(x) = b x^{-2} + m x^2 + x^6$ on $(0, \infty)$.
 
 ## Source correspondence
 
-Section 7, Eqs. (67)--(74) of `arXiv:1402.5868v2` (Handy, Vrinceanu, Gupta, 2014):
+Section 7, Eqs. (67)--(74) of `arXiv:1402.5868v1` (Handy, Vrinceanu, Gupta, 2014):
 * Eqs. (67)--(68): `bdCouplingB`, `bdCouplingM`, `bdIndicialGamma`, `bdPotential`,
   `bdIndicialGamma_sq_sub`, `bdIndicialGamma_gt_neg_half`.
 * Eqs. (69)--(70): `bdHillCoeff`, `bdHillPoly`, `bd_qes_param_iff`, `bdHillCoeff_truncate`,
@@ -69,12 +69,12 @@ Section 7, Eqs. (67)--(74) of `arXiv:1402.5868v2` (Handy, Vrinceanu, Gupta, 2014
 
 ## Formalization notes
 
-In Section 7, Eq. (69) of `arXiv:1402.5868v2` (`main.tex` line 1016), the numerator of
+In Section 7, Eq. (69) of `arXiv:1402.5868v1` (`main.tex` line 1016), the numerator of
 $c_{i+1}(E)$ prints lowercase $-e\,c_i(E)$ instead of $-E\,c_i(E)$; `bdHillCoeff` and
 `bdHillPoly` use the exact energy variable $E$.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Polynomial Set
 open scoped Topology
@@ -84,6 +84,7 @@ namespace Papers.arxiv_1402_5868
 /-! ### 1. Bender–Dunne Hamiltonian, Indicial Exponent & QES Constraint -/
 
 /-- The centrifugal coupling parameter `b = (4 * s - 1) * (4 * s - 3) / 4`. -/
+@[expose]
 noncomputable def bdCouplingB (s : ℝ) : ℝ :=
   (4 * s - 1) * (4 * s - 3) / 4
 
@@ -99,6 +100,7 @@ theorem bdCouplingB_apply (s : ℝ) :
   rfl
 
 /-- The quadratic coupling parameter `m = -(4 * s + 4 * J - 2)`. -/
+@[expose]
 def bdCouplingM (s J : ℝ) : ℝ :=
   -(4 * s + 4 * J - 2)
 
@@ -114,6 +116,7 @@ theorem bdCouplingM_apply (s J : ℝ) :
   rfl
 
 /-- The indicial exponent `γ = 2 * s - 1 / 2`. -/
+@[expose]
 noncomputable def bdIndicialGamma (s : ℝ) : ℝ :=
   2 * s - 1 / 2
 
@@ -129,6 +132,7 @@ theorem bdIndicialGamma_apply (s : ℝ) :
   rfl
 
 /-- The Bender–Dunne sextic potential `V_BD(x) = b / x^2 + m * x^2 + x^6`. -/
+@[expose]
 noncomputable def bdPotential (b m x : ℝ) : ℝ :=
   b / x ^ 2 + m * x ^ 2 + x ^ 6
 
@@ -166,6 +170,7 @@ theorem bd_qes_param_iff (s J : ℝ) (n₀ : ℕ) :
 /-! ### 2. Hill Representation Power Series & Truncation -/
 
 /-- The `i`-th configuration-space Hill power-series coefficient `c_i(E)`. -/
+@[expose]
 noncomputable def bdHillCoeff (γ m E : ℝ) : ℕ → ℝ
   | 0 => 1
   | 1 => -E / (4 * γ + 2)
@@ -210,6 +215,7 @@ theorem bdHillCoeff_add_two (γ m E : ℝ) (i : ℕ) :
   rfl
 
 /-- The `i`-th Hill coefficient viewed as a polynomial in the energy variable `E`. -/
+@[expose]
 noncomputable def bdHillPoly (γ m : ℝ) : ℕ → ℝ[X]
   | 0 => 1
   | 1 => C ((4 * γ + 2)⁻¹) * (-X)
@@ -772,6 +778,7 @@ theorem bd_enhanced_moment_eq {γ m E : ℝ} {Ft : ℝ → ℝ}
 
 /-- Monic three-term polynomial recurrence `P 0 = 1`, `P 1 = X`,
 `P (k + 2) = X * P (k + 1) - C (β k) * P k`. -/
+@[expose]
 noncomputable def monicThreeTerm (β : ℕ → ℝ) : ℕ → ℝ[X]
   | 0 => 1
   | 1 => X

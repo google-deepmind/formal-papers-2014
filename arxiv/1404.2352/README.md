@@ -1,20 +1,10 @@
 # Low-complexity Decoding is Asymptotically Optimal in the SIMO MAC
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Mainak Chowdhury and Andrea Goldsmith**, *"Low-complexity Decoding is Asymptotically Optimal in the SIMO MAC"*, `arXiv:1404.2352v1` (2014).
 
-**Summary of results:** All sound definitions, Theorem 1 (ML decoding exponential block-error decay on the genuine channel-and-noise probability space), Lemma 1, Lemma 3, Definition 1, Sections VI.A–VI.C, and the repaired Lemma 4 are formalized and proved under standard Lean axioms. For the randomized interval-search-and-quantize (r-ISQ) decoder, **Theorem 2**, **Theorem 3**, **Theorem 4** (Section VI.E), **Theorem 5**, and the **Section VI.D $O(n^{-\gamma})$ per-user error rate claim** are **refuted** under all standing hypotheses of `arXiv:1404.2352v1` (for both box-constrained and affine-subspace r-ISQ, under every valid tie-breaking selector, whenever $m \le n / 4{,}000{,}000$), with public zero-`sorry` formal disproofs and a simultaneous standing-hypothesis non-vacuity witness proved under standard Lean axioms in `Papers/arxiv_1404_2352/RISQRefutation.lean`. See `## Refuted Key Results` and `## Formalization Notes` below.
-
-## Refuted Key Results
-
-All refutation theorems below are proved under standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`) in `Papers/arxiv_1404_2352/RISQRefutation.lean`, together with the simultaneous standing-hypothesis non-vacuity witness `Papers.arxiv_1404_2352.risq_standing_hypotheses_nonvacuous`:
-
-- **Theorem 2 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:294-300`, `arXiv:1404.2352v1`)**: refuted for box-constrained r-ISQ by `Papers.arxiv_1404_2352.disproof_thm_main_risq_block_error` and for affine-subspace r-ISQ by `Papers.arxiv_1404_2352.disproof_thm_main_risq_affine_block_error` (for every $\sigma > 0$, every valid tie-breaking selector, and every BPSK codeword sequence, $P_e^{1/8} \le 2^{-d n \log n}$ fails at exact antenna ratio $m = \frac{1}{8{,}000{,}000} n$ because $P_e^{1/8} \ge 1/2$ for all sufficiently large $n$).
-- **Theorem 3 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:320-325`, `arXiv:1404.2352v1`)**: refuted for both box-constrained and affine-subspace r-ISQ by `Papers.arxiv_1404_2352.disproof_thm_main2_risq_per_user_error` (at exact ratio $m = q + 1$, $n = 8{,}000{,}000 (q + 1)$, the per-user symbol error probability stays $\ge 1/10$ for every valid selector, codeword sequence, and user index $j$, and does not tend to $0$).
-- **Theorem 4 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:756-760`, `arXiv:1404.2352v1`)**: refuted for both r-ISQ variants under $\alpha_n = (\log n)^{-\xi}$ ($\xi > 0$) by `Papers.arxiv_1404_2352.disproof_thm4_vanishing_alpha_per_user_error`.
-- **Theorem 5 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:769-775`, `arXiv:1404.2352v1`)**: refuted for both r-ISQ variants under $\alpha_n = (\log n)^{-\xi}$ ($0 < \xi < 1$) by `Papers.arxiv_1404_2352.disproof_thm_mainseq_risq_block_error`.
-- **Section VI.D per-user rate claim (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:302-305,750-752`, `arXiv:1404.2352v1`)**: refuted ($P_e \le n^{-\gamma}$ for $\gamma > 0$) for both r-ISQ variants at exact ratio $m = \frac{1}{8{,}000{,}000} n$ by `Papers.arxiv_1404_2352.disproof_section6d_sublinear_risq_rate`.
-
-Downstream r-ISQ claims depending on refuted Theorem 2 / Theorem 3 / Theorem 4 / Theorem 5 / Lemma 2 / line-550 surjectivity (namely positive r-ISQ decoding error-decay bounds for Theorems 2, 3, 4, and 5, the Section VI.A / VI.B / VI.C r-ISQ generalizations of Theorems 2–3 to general fading, general constellations, and finite-blocklength constellations, and the Section VI.D $O(n^{-\gamma})$ per-user r-ISQ error-rate claim) are superseded by the disproofs above. All sound channel-matrix, Berry–Esseen, constellation-quantizer, and tail-probability ingredients in Sections IV, V, VI.A, VI.B–C, VI.D, and VI.E are formalized and proved.
+**Summary of results:** All sound definitions, Theorem 1 (ML decoding exponential block-error decay on the genuine channel-and-noise probability space), Lemma 1, Lemma 3, Definition 1, Sections VI.A–VI.C, and the repaired Lemma 4 are formalized and proved under standard Lean axioms. For the randomized interval-search-and-quantize (r-ISQ) decoder, **Theorem 2**, **Theorem 3**, **Theorem 4** (Section VI.E), **Theorem 5**, and the **Section VI.D $O(n^{-\gamma})$ per-user error rate claim** are **refuted** under all standing hypotheses of `arXiv:1404.2352v1` (for both box-constrained and affine-subspace r-ISQ, under every valid tie-breaking selector, whenever $m \le n / 4{,}000{,}000$), with public zero-`sorry` formal disproofs and a simultaneous standing-hypothesis non-vacuity witness proved under standard Lean axioms in `Papers/arxiv_1404_2352/RISQRefutation.lean`. See `## Formalization Notes` below.
 
 ## Formalization Notes
 
@@ -26,10 +16,10 @@ The notes below record mathematical discrepancies identified in the compiled LaT
 
 #### Source statements (`arXiv:1404.2352v1`)
 
-- **Theorem 2 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:294`)**: claims that under r-ISQ decoding (the unnumbered r-ISQ display and Eq. (21), `reliable_uncoded_transmission_low_complexity_decoder_journal.tex:272,541`) with $m = \alpha n$, $\alpha > 0$, and any constant $k > 0$, there exists $d > 0$ such that $P_e^k \le 2^{-d n \log n}$ for all sufficiently large $n$.
-- **Theorem 3 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:320`)**: claims that the per-user symbol error probability of the r-ISQ decoder vanishes as $n \to \infty$ for every fixed $\alpha > 0$.
-- **Section VI.D (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:302,750`)**: claims that the r-ISQ per-user error probability decays faster than $n^{-\gamma}$ for $0 < \gamma < 1$.
-- **Theorem 4 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:756`)** and **Theorem 5 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:769`)**: claim the corresponding vanishing per-user error probability and $P_e^k \le 2^{-d n (\log n)^{1-\xi}}$ decay for $\alpha_n = (\log n)^{-\xi}$ ($0 < \xi < 1$).
+- **Theorem 2 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:294-300`)**: claims that under r-ISQ decoding (the unnumbered r-ISQ display and Eq. (21), `reliable_uncoded_transmission_low_complexity_decoder_journal.tex:272,541`) with $m = \alpha n$, $\alpha > 0$, and any constant $k > 0$, there exists $d > 0$ such that $P_e^k \le 2^{-d n \log n}$ for all sufficiently large $n$.
+- **Theorem 3 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:320-325`)**: claims that the per-user symbol error probability of the r-ISQ decoder vanishes as $n \to \infty$ for every fixed $\alpha > 0$.
+- **Section VI.D (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:302-305,750-752`)**: claims that the r-ISQ per-user error probability decays faster than $n^{-\gamma}$ for $0 < \gamma < 1$ ($P_e \le n^{-\gamma}$ for $\gamma > 0$).
+- **Theorem 4 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:756-760`)** and **Theorem 5 (`reliable_uncoded_transmission_low_complexity_decoder_journal.tex:769-775`)**: claim the corresponding vanishing per-user error probability and $P_e^k \le 2^{-d n (\log n)^{1-\xi}}$ decay for $\alpha_n = (\log n)^{-\xi}$ ($0 < \xi < 1$).
 
 #### Mathematical cause and refutation proof
 
@@ -41,12 +31,15 @@ The paper's proof of Theorems 2–5 passes from the exponential-complexity $(\ep
 
 #### Lean 4 disproofs and non-vacuity witness (`Papers/arxiv_1404_2352/RISQRefutation.lean`)
 
-- `Papers.arxiv_1404_2352.disproof_thm_main_risq_block_error` and `Papers.arxiv_1404_2352.disproof_thm_main_risq_affine_block_error` (Theorem 2).
-- `Papers.arxiv_1404_2352.disproof_thm_main2_risq_per_user_error` (Theorem 3).
-- `Papers.arxiv_1404_2352.disproof_thm4_vanishing_alpha_per_user_error` (Theorem 4).
-- `Papers.arxiv_1404_2352.disproof_thm_mainseq_risq_block_error` (Theorem 5).
-- `Papers.arxiv_1404_2352.disproof_section6d_sublinear_risq_rate` (Section VI.D $O(n^{-\gamma})$ rate claim).
-- `Papers.arxiv_1404_2352.risq_standing_hypotheses_nonvacuous` (simultaneous standing-hypothesis non-vacuity witness).
+All refutation theorems below are proved under standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`) in `Papers/arxiv_1404_2352/RISQRefutation.lean`, together with the simultaneous standing-hypothesis non-vacuity witness `Papers.arxiv_1404_2352.risq_standing_hypotheses_nonvacuous`:
+
+- `Papers.arxiv_1404_2352.disproof_thm_main_risq_block_error` (box-constrained r-ISQ) and `Papers.arxiv_1404_2352.disproof_thm_main_risq_affine_block_error` (affine-subspace r-ISQ) (Theorem 2: for every $\sigma > 0$, every valid tie-breaking selector, and every BPSK codeword sequence, $P_e^{1/8} \le 2^{-d n \log n}$ fails at exact antenna ratio $m = \frac{1}{8{,}000{,}000} n$ because $P_e^{1/8} \ge 1/2$ for all sufficiently large $n$).
+- `Papers.arxiv_1404_2352.disproof_thm_main2_risq_per_user_error` (Theorem 3: at exact ratio $m = q + 1$, $n = 8{,}000{,}000 (q + 1)$, the per-user symbol error probability stays $\ge 1/10$ for every valid selector, codeword sequence, and user index $j$, and does not tend to $0$, for both box-constrained and affine-subspace r-ISQ).
+- `Papers.arxiv_1404_2352.disproof_thm4_vanishing_alpha_per_user_error` (Theorem 4, for both r-ISQ variants under $\alpha_n = (\log n)^{-\xi}$, $\xi > 0$).
+- `Papers.arxiv_1404_2352.disproof_thm_mainseq_risq_block_error` (Theorem 5, for both r-ISQ variants under $\alpha_n = (\log n)^{-\xi}$, $0 < \xi < 1$).
+- `Papers.arxiv_1404_2352.disproof_section6d_sublinear_risq_rate` (Section VI.D $O(n^{-\gamma})$ rate claim: $P_e \le n^{-\gamma}$ for $\gamma > 0$ fails for both r-ISQ variants at exact ratio $m = \frac{1}{8{,}000{,}000} n$).
+
+Downstream r-ISQ claims depending on refuted Theorem 2 / Theorem 3 / Theorem 4 / Theorem 5 / Lemma 2 / line-550 surjectivity (namely positive r-ISQ decoding error-decay bounds for Theorems 2, 3, 4, and 5, the Section VI.A / VI.B / VI.C r-ISQ generalizations of Theorems 2–3 to general fading, general constellations, and finite-blocklength constellations, and the Section VI.D $O(n^{-\gamma})$ per-user r-ISQ error-rate claim) are superseded by the disproofs above. All sound channel-matrix, Berry–Esseen, constellation-quantizer, and tail-probability ingredients in Sections IV, V, VI.A, VI.B–C, VI.D, and VI.E are formalized and proved.
 
 ---
 

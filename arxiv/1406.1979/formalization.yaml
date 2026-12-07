@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1406.1979v1"
     source_category: "arxiv"
     arxiv: "1406.1979"
+    arxiv_version: "v1"
     submitted_date: "2014-06-08"
 
 classification:

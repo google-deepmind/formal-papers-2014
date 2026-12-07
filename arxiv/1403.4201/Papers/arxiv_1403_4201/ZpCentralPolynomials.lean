@@ -16,11 +16,11 @@ public import Papers.arxiv_1403_4201.ZpCentralBasic
 import Mathlib.FieldTheory.Finite.Basic
 
 /-!
-# Section 8 (Part 2): $\mathbb{Z}_p$-Graded Central Polynomials of $M_p(K)$ (`arXiv:1403.4201v1`)
+# Section 8 (Part 2): $\mathbb{Z}_p$-Graded Central Polynomials of $M_p(K)$ (`arXiv:1403.4201v6`)
 
 This module formalizes the second part of Section 8 (`main.tex:1066-1324`) of Luís Felipe
 Gonçalves Fonseca, *Graded polynomial identities and central polynomials of matrices over an
-infinite integral domain* (`arXiv:1403.4201v1`):
+infinite integral domain* (`arXiv:1403.4201v6`):
 
 1. **Lemma 8.7 (`\label{felipe16.5}`, `main.tex:1066-1094`)**:
    Commutation and fusing congruences $(u v)^p \equiv v^p u^p \equiv u^p v^p \pmod{

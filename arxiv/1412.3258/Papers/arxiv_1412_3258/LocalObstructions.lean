@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada and Sajad Salami,
-"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
 https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -15,7 +15,7 @@ public import Papers.arxiv_1412_3258.Defs
 # Prime-Local Hilbert-Symbol Obstructions for Quadratic θ-Triangles
 
 This module formalizes the prime-local conic and Hilbert-symbol obstruction criteria ruling out
-quadratic `(ℚ(√m), θ, n)`-triangles of Types 2, 3, and 4 (`arXiv:1412.3258v1`), together with
+quadratic `(ℚ(√m), θ, n)`-triangles of Types 2, 3, and 4 (`arXiv:1412.3258v2`), together with
 self-contained counterexamples on `Real.ratSqrtSubfield m` illustrating the two statement
 adjustments required at `p = 2` and for Type 2 triangles:
 
@@ -62,21 +62,21 @@ adjustments required at `p = 2` and for Type 2 triangles:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`):
+`main.tex` (`arXiv:1412.3258v2`):
 
-* Proposition 1.3 (`\label{L1}`, lines 153–179): `IsPrimeLocalObstruction`,
+* Proposition 1.3 (lines 153–179): `IsPrimeLocalObstruction`,
   `not_exists_isThetaTriangleType2_of_isPrimeLocalObstruction`,
   `not_exists_isThetaTriangleType3_of_isPrimeLocalObstruction`,
   `not_exists_isThetaTriangleType4_of_isPrimeLocalObstruction`,
   `not_exists_isThetaTriangleType3_of_odd_prime`,
   `not_exists_isThetaTriangleType4_of_odd_prime`.
-* Proof of Proposition 1.3 (`\label{eq1}`–`\label{eq3}`, lines 411–449):
+* Proof of Proposition 1.3 (Equations (3.1)–(3.3), lines 411–449):
   `exists_pos_mul_eq_sqfreeCore_mul_sq`,
   `eq_zero_of_sq_eq_add_of_isPrimeLocalObstruction`.
 
 ## Formalization notes
 
-1. **Dyadic (`p = 2`) residue list in Proposition 1.3(1) (`\label{L1}`, lines 162–165) and its
+1. **Dyadic (`p = 2`) residue list in Proposition 1.3(1) (lines 162–165) and its
    proof (lines 436–439)**: for odd integers `a, b`, the `2`-adic Hilbert symbol
    `(2 ^ α * a, 2 ^ β * b)_2` equals `-1` at `(α, β) = (0, 1)` precisely when `(a % 8, b % 8)` lies
    in `{(3, 1), (3, 5), (5, 1), (5, 3), (5, 5), (5, 7), (7, 3), (7, 7)}` (the printed list
@@ -86,7 +86,7 @@ adjustments required at `p = 2` and for Type 2 triangles:
    `(5, 7), (7, 3)` in place of `(5, 5), (7, 5)`). At `(m, B) = (15, 10)` and `(m, C) = (15, 10)`,
    where `(a % 8, b % 8) = (7, 5)`, explicit Type 3 and Type 4 triangles exist
    (`exists_counterexample_prop13_type3_two`, `exists_counterexample_prop13_type4_two`).
-2. **Type 2 coefficient pair in Proposition 1.3 (`\label{L1}`, lines 156–158 and `\label{eq1}`,
+2. **Type 2 coefficient pair in Proposition 1.3 (lines 156–158 and Equation (3.1),
    lines 415–417, 429–431)**: a Type 2 `(ℚ(√m), θ, n)`-triangle reduces to Equation (3.1),
    `z ^ 2 = m * x ^ 2 + m * (r ^ 2 - s ^ 2) * y ^ 2`, whose square-free coefficient pair is
    `(m, sqf(m * A))` with `A = sqf(r ^ 2 - s ^ 2)` rather than `(m, A)`. Because

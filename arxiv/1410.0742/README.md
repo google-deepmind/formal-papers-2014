@@ -1,12 +1,14 @@
-# Rook-Theoretic Proofs of Identities Related to Spivey's Bell Number Formula (`arXiv:1410.0742v1`)
+# Rook-Theoretic Proofs of Identities Related to Spivey's Bell Number Formula (`arXiv:1410.0742v4`)
 
-Lean 4 formalization of Ken Joffaniel M. Gonzales, Roberto B. Corcino, and Richell O. Celeste, *"Rook theoretic proofs of some identities related to Spivey's Bell number formula"*, `arXiv:1410.0742v1` (submitted October 2, 2014; `main.tex`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Ken Joffaniel M. Gonzales, Roberto B. Corcino, and Richell O. Celeste, *"Rook theoretic proofs of some identities related to Spivey's Bell number formula"*, `arXiv:1410.0742v4` (submitted October 2, 2014; `main.tex`).
 
 All declarations live strictly in `namespace Papers.arxiv_1410_0742` and are proved exclusively under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), reusing canonical carriers and identities from `Mathlib` and `PaperLib`.
 
 ## Formalization Notes
 
-This section records typographical, indexing, boundary, and algebraic discrepancies observed in Ken Joffaniel M. Gonzales, Roberto B. Corcino, and Richell O. Celeste, *"Rook theoretic proofs of some identities related to Spivey's Bell number formula"*, `arXiv:1410.0742v1` (`main.tex`). Every item below has a concrete counterexample proved under standard Lean axioms in [`Errata.lean`](Papers/arxiv_1410_0742/Errata.lean), together with its adjusted formulation and full proofs of all downstream identities.
+This section records typographical, indexing, boundary, and algebraic discrepancies observed in Ken Joffaniel M. Gonzales, Roberto B. Corcino, and Richell O. Celeste, *"Rook theoretic proofs of some identities related to Spivey's Bell number formula"*, `arXiv:1410.0742v4` (`main.tex`). Every item below has a concrete counterexample proved under standard Lean axioms in [`Errata.lean`](Papers/arxiv_1410_0742/Errata.lean), together with its adjusted formulation and full proofs of all downstream identities.
 
 ### Summary of Discrepancies and Repairs
 
@@ -84,7 +86,7 @@ This section records typographical, indexing, boundary, and algebraic discrepanc
 - **Title**: *Rook theoretic proofs of some identities related to Spivey's Bell number formula*
 - **Author(s)**: Ken Joffaniel M. Gonzales, Roberto B. Corcino, Richell O. Celeste
 - **Copyright**: Copyright © 2014 Ken Joffaniel M. Gonzales, Roberto B. Corcino, Richell O. Celeste (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1410.0742 (`arXiv:1410.0742v1`); arXiv math.CO (2014)
+- **Source**: https://arxiv.org/abs/1410.0742 (`arXiv:1410.0742v4`); arXiv math.CO (2014)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -103,7 +105,7 @@ This section records typographical, indexing, boundary, and algebraic discrepanc
   - `PaperLib.Combinatorics.QStirlingFirst.Basic` (`QAnalogue.qUnsignedStirlingFirst`)
   - `PaperLib.Combinatorics.Enumerative.Twelvefold` (`Nat.bell_eq_sum_stirlingSecond`)
   - `PaperLib.Combinatorics.Enumerative.Stirling` (`Nat.sum_stirlingFirst`)
-- **Paper-Side Repair of Source Typographical & Boundary Discrepancies**: Nine source discrepancy groups (sign flips, missing shift terms, switched indices, swapped labels, unbound/inconsistent $(p,q)$ parameters, missing boundary conditions, an off-by-one $m$-jump board index, and one false remark in Section 5) were identified in `arXiv:1410.0742v1` (`main.tex`). Every discrepancy is demonstrated with an explicit counterexample theorem in [`Errata.lean`](Papers/arxiv_1410_0742/Errata.lean) (see [Formalization Notes](#formalization-notes)), and all amended statements and downstream theorems are proved in full.
+- **Paper-Side Repair of Source Typographical & Boundary Discrepancies**: Nine source discrepancy groups (sign flips, missing shift terms, switched indices, swapped labels, unbound/inconsistent $(p,q)$ parameters, missing boundary conditions, an off-by-one $m$-jump board index, and one false remark in Section 5) were identified in `arXiv:1410.0742v4` (`main.tex`). Every discrepancy is demonstrated with an explicit counterexample theorem in [`Errata.lean`](Papers/arxiv_1410_0742/Errata.lean) (see [Formalization Notes](#formalization-notes)), and all amended statements and downstream theorems are proved in full.
 
 ## Module Map
 

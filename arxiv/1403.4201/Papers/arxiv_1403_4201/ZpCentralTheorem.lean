@@ -14,7 +14,7 @@ module
 public import Papers.arxiv_1403_4201.ZpCentralDiagonal
 
 /-!
-# Section 8 (Part 3B): Proof of Theorem 8.14 (`arXiv:1403.4201v1`)
+# Section 8 (Part 3B): Proof of Theorem 8.14 (`arXiv:1403.4201v6`)
 
 Completes the proof of Theorem 8.14 (`main.tex:1249-1324`) under augmented
 $T_{\mathbb{Z}_p}$-spaces:

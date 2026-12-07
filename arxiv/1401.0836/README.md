@@ -1,5 +1,7 @@
 # Sequential Edge-Coloring on the Subset of Vertices of Almost Regular Graphs (`arXiv:1401.0836v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Petros A. Petrosyan, *Sequential edge-coloring on the subset of vertices of almost regular graphs* (`arXiv:1401.0836v1`, `main.tex`).
 
 ## Scope & Axiom Status

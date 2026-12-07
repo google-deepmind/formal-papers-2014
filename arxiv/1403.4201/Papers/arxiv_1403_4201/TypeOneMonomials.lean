@@ -13,11 +13,11 @@ module
 public import Papers.arxiv_1403_4201.GradedIdentities
 
 /-!
-# Section 5: Type 1-Monomial Identities of $R$ (`arXiv:1403.4201v1`)
+# Section 5: Type 1-Monomial Identities of $R$ (`arXiv:1403.4201v6`)
 
 This module formalizes Section 5 (`main.tex:467-648`) of Luís Felipe Gonçalves Fonseca, *Graded
 polynomial identities and central polynomials of matrices over an infinite integral domain*
-(`arXiv:1403.4201v1`):
+(`arXiv:1403.4201v6`):
 
 1. **Support finset, cardinality $s$, and bound $\lambda$ (`main.tex:471-472`)**:
    - `supportFinset`, `supportCard`, and `lambdaBound`.

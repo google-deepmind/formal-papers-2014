@@ -29,15 +29,22 @@ and provides Lean counterexamples refuting the Section 9 typographic discrepanci
   `benchVarSLt`, `benchVarBilinForm`, `benchVarBilinForm_symm`, `benchVarBilinForm_coercive`,
   `benchVarCoercivityConstant_eq` ($\sigma = \frac{1}{5}$), `benchVarU`
   ($w_1 = \mathbf{1}_{(0, 1)}$), and `benchRhsOne`.
+* **Constructed parabolic semigroup witness**: `benchVarEnergyToLpOmega_denseRange`,
+  `benchVarParabolicSemigroup`, and `benchVarParabolicSemigroup_decay` ($\lambda_0 = \frac{3}{5}$).
+* **Truncated fractional Sobolev witness (`diam Ω > λ`)**: `benchTruncFracOmega`,
+  `benchTruncFracOmegaI`, `benchTruncFracAlpha`, `benchTruncFracU`, and
+  `exists_witness_truncatedFractionalSobolev_nonlocalEnergySpace`.
 * **Joint non-vacuity and Section 9 formalization counterexamples**:
   `exists_witness_variationalAnalysis_real` and `not_section9_raw_displays_sound`.
 
 ## Source correspondence
 
-* Section 9, Eqs. (19)–(20), quadratic energy minimization (line 542), and Rayleigh coercivity
-  constant $\sigma$ (unnumbered display, line 548):
-  `benchVarBilinForm`, `benchVarBilinForm_coercive`, `benchVarCoercivityConstant_eq`, and
-  `exists_witness_variationalAnalysis_real`.
+* Section 9, Eqs. (19)–(20), quadratic energy minimization (line 542), Rayleigh coercivity
+  constant $\sigma$ (unnumbered display, line 548), parabolic semigroup generation and $L^2$-decay
+  (lines 519, 550), and finite-range truncated fractional Sobolev identification (line 534):
+  `benchVarBilinForm`, `benchVarBilinForm_coercive`, `benchVarCoercivityConstant_eq`,
+  `benchVarParabolicSemigroup_decay`, `exists_witness_variationalAnalysis_real`, and
+  `exists_witness_truncatedFractionalSobolev_nonlocalEnergySpace`.
 
 ## Formalization notes
 
@@ -46,7 +53,7 @@ and provides Lean counterexamples refuting the Section 9 typographic discrepanci
   minus sign relative to $\mathcal{A}^\ast u = b$ (and prints $u\,b$ instead of $v\,b$), and
   line 548 prints $(u, v)_V$ instead of $(v, v)_V$ in the Rayleigh denominator. Both discrepancies
   are refuted on nonzero elements of $V$ in `not_section9_raw_displays_sound` and documented in
-  `Papers/arxiv-1411.1817/README.md` (`## Formalization Notes`).
+  `README.md` (`## Formalization Notes`).
 -/
 
 public section
@@ -69,12 +76,11 @@ def benchVarOmegaI : Set ℝ := interactionDomain benchVarOmega 1
 private lemma benchVarOmega_eq : benchVarOmega = Ioo (0 : ℝ) 1 := rfl
 
 private lemma benchInitDensity_eq (x : ℝ) :
-    benchInitDensity x = if x ∈ Ioo (0 : ℝ) 1 then 1 else 0 := rfl
+    benchInitDensity x = if x ∈ Ioo (0 : ℝ) 1 then 1 else 0 := by rw [benchInitDensity_apply]
 
 private lemma benchMoment_one_eq : benchMoment 1 = benchInitDensity := by
   ext x
-  change (if x ∈ Ioo (0 : ℝ) 1 then ((1 : ℕ).factorial : ℝ) else 0) =
-    if x ∈ Ioo (0 : ℝ) 1 then 1 else 0
+  rw [benchMoment_apply, benchInitDensity_apply]
   simp
 
 private lemma benchVarOmegaI_eq : benchVarOmegaI = Ioo (-1 : ℝ) 2 \ Ioo 0 1 := by
@@ -123,8 +129,9 @@ private lemma setIntegral_Ioo_indicator_const (S : Set ℝ) (a b c : ℝ) (hab :
 private lemma benchVarDiffMeas :
     AEStronglyMeasurable (Function.uncurry benchDiffusivity)
       ((volume.restrict (benchVarOmega ∪ benchVarOmegaI)).prod
-        (volume.restrict (benchVarOmega ∪ benchVarOmegaI))) :=
-  aestronglyMeasurable_const
+        (volume.restrict (benchVarOmega ∪ benchVarOmegaI))) := by
+  simp_rw [Function.uncurry_def, benchDiffusivity_def]
+  exact aestronglyMeasurable_const
 
 private lemma benchVarDiffBound :
     ∀ᵐ z ∂((volume.restrict (benchVarOmega ∪ benchVarOmegaI)).prod
@@ -164,6 +171,33 @@ def benchVarBilinForm :
     (by norm_num) benchVarDiffMeas benchVarDiffBound benchVarDriftMeas benchVarDriftL2
     le_rfl benchVarDriftRow
 
+/-- Defining formula for `benchVarBilinForm`. -/
+theorem benchVarBilinForm_def
+    (hdisj : Disjoint benchVarOmega benchVarOmegaI) (hΩI : MeasurableSet benchVarOmegaI)
+    (hS_pos : 0 < volume (benchVarOmega ∪ benchVarOmegaI))
+    (hS_lt : volume (benchVarOmega ∪ benchVarOmegaI) < ⊤)
+    (hθ_meas : AEStronglyMeasurable (Function.uncurry benchDiffusivity)
+      ((volume.restrict (benchVarOmega ∪ benchVarOmegaI)).prod
+        (volume.restrict (benchVarOmega ∪ benchVarOmegaI))))
+    (hθ_bound : ∀ᵐ (z : ℝ × ℝ) ∂((volume.restrict (benchVarOmega ∪ benchVarOmegaI)).prod
+      (volume.restrict (benchVarOmega ∪ benchVarOmegaI))),
+      ‖benchDiffusivity z.1 z.2‖ ≤ (1 / 2 : ℝ))
+    (hd_meas : AEStronglyMeasurable
+      (fun z : ℝ × ℝ ↦ ⟪(0 : ℝ → ℝ → ℝ) z.1 z.2, benchSignKernel z.1 z.2⟫_ℝ)
+      ((volume.restrict (benchVarOmega ∪ benchVarOmegaI)).prod
+        (volume.restrict (benchVarOmega ∪ benchVarOmegaI))))
+    (hd_l2 : MemLp
+      (fun z : ℝ × ℝ ↦ ⟪(0 : ℝ → ℝ → ℝ) z.1 z.2, benchSignKernel z.1 z.2⟫_ℝ) 2
+      ((volume.restrict (benchVarOmega ∪ benchVarOmegaI)).prod
+        (volume.restrict (benchVarOmega ∪ benchVarOmegaI))))
+    (hd_row : ∀ᵐ x ∂volume.restrict benchVarOmega,
+      ∫⁻ y in benchVarOmega ∪ benchVarOmegaI,
+        ‖⟪(0 : ℝ → ℝ → ℝ) x y, benchSignKernel x y⟫_ℝ‖ₑ ∂volume ≤ ENNReal.ofReal 0) :
+    benchVarBilinForm =
+      nonlocalBilinForm hdisj hΩI hS_pos hS_lt 0 benchDiffusivity benchSignKernel
+        isAntisymKernel_benchSignKernel (by norm_num) hθ_meas hθ_bound
+        hd_meas hd_l2 le_rfl hd_row := by rfl
+
 private lemma benchVarEffKernel_symm (x y : ℝ) :
     effectiveKernel benchDiffusivity 0 benchSignKernel x y =
       effectiveKernel benchDiffusivity 0 benchSignKernel y x :=
@@ -176,11 +210,12 @@ theorem benchVarBilinForm_symm
     benchVarBilinForm p q = benchVarBilinForm q p :=
   nonlocalBilinForm_symm benchVarDisjoint benchVarMeasOmegaI
     benchVarSPos benchVarSLt 0 benchDiffusivity benchSignKernel isAntisymKernel_benchSignKernel
-    (fun _ _ ↦ rfl) benchVarEffKernel_symm (by norm_num) benchVarDiffMeas benchVarDiffBound
-    benchVarDriftMeas benchVarDriftL2 le_rfl benchVarDriftRow p q
+    (fun _ _ ↦ by simp only [benchDiffusivity_def]) benchVarEffKernel_symm (by norm_num)
+    benchVarDiffMeas benchVarDiffBound benchVarDriftMeas benchVarDriftL2 le_rfl benchVarDriftRow
+    p q
 
 private lemma benchKernel_eq_of_mem (x y : ℝ) :
-    benchKernel x y = if |x - y| < 1 then 1 else 0 := rfl
+    benchKernel x y = if |x - y| < 1 then 1 else 0 := by rw [benchKernel_apply]
 
 private lemma sub_sq_mul_benchSignKernel_sq (u : ℝ → ℝ) (x y : ℝ) :
     (u x - u y) ^ 2 * benchSignKernel x y ^ 2 = (u x - u y) ^ 2 * benchKernel x y := by
@@ -210,9 +245,9 @@ private lemma benchVarBilinForm_self_eq
   let u := (nonlocalEnergySpaceToLpS benchVarSPos benchVarSLt v : ℝ → ℝ)
   have hdir := nonlocalBilinForm_eq_nonlocalDirichletForm benchVarDisjoint
     benchVarMeasOmegaI benchVarSPos benchVarSLt 0 benchDiffusivity benchSignKernel
-    isAntisymKernel_benchSignKernel (fun _ _ ↦ rfl) benchVarEffKernel_symm (by norm_num)
-    benchVarDiffMeas benchVarDiffBound benchVarDriftMeas benchVarDriftL2 le_rfl benchVarDriftRow
-    v v
+    isAntisymKernel_benchSignKernel (fun _ _ ↦ by simp only [benchDiffusivity_def])
+    benchVarEffKernel_symm (by norm_num) benchVarDiffMeas benchVarDiffBound benchVarDriftMeas
+    benchVarDriftL2 le_rfl benchVarDriftRow v v
   dsimp only at hdir
   rw [nonlocalDirichletForm_apply] at hdir
   have hker_ae : (fun z : ℝ × ℝ ↦
@@ -287,8 +322,10 @@ private lemma benchVar_integral_benchKernel_I (x : ℝ) (hx : x ∈ benchVarOmeg
   have h_int_Ioo : IntegrableOn (benchKernel x) (Ioo (-1 : ℝ) 2) volume := by
     refine (integrableOn_const (C := (1 : ℝ)) (measure_Ioo_lt_top (μ := volume)).ne).mono'
       ?_ (.of_forall fun y ↦ by rw [benchKernel_eq_of_mem]; split_ifs <;> norm_num)
+    simp_rw [funext (benchKernel_eq_of_mem x)]
     exact (Measurable.ite (measurableSet_lt
-      (continuous_const.sub continuous_id).norm.measurable measurable_const)
+      ((continuous_const : Continuous fun _ : ℝ ↦ x).sub continuous_id).norm.measurable
+      measurable_const)
       measurable_const measurable_const).aestronglyMeasurable
   have hunion : Ioo (-1 : ℝ) 2 = Ioo 0 1 ∪ (Ioo (-1 : ℝ) 2 \ Ioo 0 1) :=
     (Set.union_sdiff_cancel (Ioo_subset_Ioo (by norm_num) (by norm_num))).symm
@@ -449,7 +486,10 @@ private lemma benchVarInit_memLp :
   have : IsFiniteMeasure (volume.restrict (benchVarOmega ∪ benchVarOmegaI)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact benchVarSLt⟩
   refine MemLp.of_bound ?_ 1 (.of_forall fun x ↦ ?_)
-  · exact (Measurable.ite measurableSet_Ioo measurable_const measurable_const).aestronglyMeasurable
+  · have hm : Measurable benchInitDensity := by
+      simp_rw [funext benchInitDensity_eq]
+      exact Measurable.ite measurableSet_Ioo measurable_const measurable_const
+    exact hm.aestronglyMeasurable
   · rw [benchInitDensity_eq]
     split_ifs <;> norm_num
 
@@ -468,8 +508,9 @@ private lemma benchVarInit_grad_memLp :
         (volume.restrict (benchVarOmega ∪ benchVarOmegaI))) := by
   have : IsFiniteMeasure (volume.restrict (benchVarOmega ∪ benchVarOmegaI)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact benchVarSLt⟩
-  have hmeas_u : Measurable benchInitDensity :=
-    Measurable.ite measurableSet_Ioo measurable_const measurable_const
+  have hmeas_u : Measurable benchInitDensity := by
+    simp_rw [funext benchInitDensity_eq]
+    exact Measurable.ite measurableSet_Ioo measurable_const measurable_const
   have hmeas_s : Measurable (fun z : ℝ × ℝ ↦ benchSignKernel z.1 z.2) := by
     have h1 : MeasurableSet {z : ℝ × ℝ | |z.1 - z.2| < 1} :=
       measurableSet_lt (continuous_fst.sub continuous_snd).abs.measurable measurable_const
@@ -609,11 +650,13 @@ private lemma benchVarU_props :
         have h_slice_int : IntegrableOn (fun y ↦ f₀ (x, y)) S volume := by
           refine (integrableOn_const (C := (1 : ℝ)) benchVarSLt.ne).mono' ?_
             (.of_forall fun y ↦ ?_)
-          · have h1 : Measurable (fun y : ℝ ↦ benchInitDensity y) :=
-              Measurable.ite (measurableSet_Ioo (a := (0 : ℝ)) (b := (1 : ℝ)))
+          · have h1 : Measurable (fun y : ℝ ↦ benchInitDensity y) := by
+              simp_rw [benchInitDensity_eq]
+              exact Measurable.ite (measurableSet_Ioo (a := (0 : ℝ)) (b := (1 : ℝ)))
                 (measurable_const : Measurable fun _ : ℝ ↦ (1 : ℝ))
                 (measurable_const : Measurable fun _ : ℝ ↦ (0 : ℝ))
             have h2 : Measurable (fun y : ℝ ↦ benchKernel x y) := by
+              simp_rw [benchKernel_eq_of_mem]
               have hlt : MeasurableSet {y : ℝ | |x - y| < 1} :=
                 measurableSet_lt
                   ((continuous_const : Continuous fun _ : ℝ ↦ x).sub continuous_id).abs.measurable
@@ -670,11 +713,13 @@ private lemma benchVarU_props :
         have h_slice_int : IntegrableOn (fun y ↦ f₀ (x, y)) S volume := by
           refine (integrableOn_const (C := (1 : ℝ)) benchVarSLt.ne).mono' ?_
             (.of_forall fun y ↦ ?_)
-          · have h1 : Measurable (fun y : ℝ ↦ benchInitDensity y) :=
-              Measurable.ite (measurableSet_Ioo (a := (0 : ℝ)) (b := (1 : ℝ)))
+          · have h1 : Measurable (fun y : ℝ ↦ benchInitDensity y) := by
+              simp_rw [benchInitDensity_eq]
+              exact Measurable.ite (measurableSet_Ioo (a := (0 : ℝ)) (b := (1 : ℝ)))
                 (measurable_const : Measurable fun _ : ℝ ↦ (1 : ℝ))
                 (measurable_const : Measurable fun _ : ℝ ↦ (0 : ℝ))
             have h2 : Measurable (fun y : ℝ ↦ benchKernel x y) := by
+              simp_rw [benchKernel_eq_of_mem]
               have hlt : MeasurableSet {y : ℝ | |x - y| < 1} :=
                 measurableSet_lt
                   ((continuous_const : Continuous fun _ : ℝ ↦ x).sub continuous_id).abs.measurable
@@ -742,7 +787,8 @@ private lemma benchVarU_props :
             ⟨by rw [Measure.restrict_apply_univ]
                 exact lt_of_le_of_lt (measure_mono subset_union_left) benchVarSLt⟩
           refine MemLp.integrable one_le_two (MemLp.of_bound ?_ 1 (.of_forall fun z ↦ ?_))
-          · exact (Measurable.ite (measurableSet_lt
+          · simp_rw [Function.uncurry_def, benchKernel_eq_of_mem]
+            exact (Measurable.ite (measurableSet_lt
               (continuous_fst.sub continuous_snd).norm.measurable measurable_const)
               (measurable_const : Measurable fun _ : ℝ × ℝ ↦ (1 : ℝ))
               (measurable_const : Measurable fun _ : ℝ × ℝ ↦ (0 : ℝ))).aestronglyMeasurable
@@ -1102,6 +1148,328 @@ theorem not_section9_raw_displays_sound :
   exact ⟨hfwd, hneq, hv_ne, hray_typo⟩
 
 end ContinuumWitnessAndErrata
+
+section ParabolicSemigroupWitness
+
+private lemma benchSignKernel_aestronglyMeasurable :
+    AEStronglyMeasurable (Function.uncurry benchSignKernel)
+      ((volume.restrict (benchVarOmega ∪ benchVarOmegaI)).prod
+        (volume.restrict (benchVarOmega ∪ benchVarOmegaI))) := by
+  have h1 : MeasurableSet {z : ℝ × ℝ | |z.1 - z.2| < 1} :=
+    measurableSet_lt (continuous_fst.sub continuous_snd).abs.measurable measurable_const
+  have h2 : MeasurableSet {z : ℝ × ℝ | z.2 - z.1 < 0} :=
+    measurableSet_lt (measurable_snd.sub measurable_fst) measurable_const
+  have h3 : MeasurableSet {z : ℝ × ℝ | 0 < z.2 - z.1} :=
+    measurableSet_lt measurable_const (measurable_snd.sub measurable_fst)
+  have heq : (Function.uncurry benchSignKernel) = fun z : ℝ × ℝ ↦
+      if |z.1 - z.2| < 1 then (if z.2 - z.1 < 0 then -1 else if 0 < z.2 - z.1 then 1 else 0)
+      else 0 := by
+    ext z; simp only [Function.uncurry, benchSignKernel_apply, Real.sign]
+  rw [heq]
+  exact (Measurable.ite h1
+    (Measurable.ite h2 measurable_const (Measurable.ite h3 measurable_const measurable_const))
+    measurable_const).aestronglyMeasurable
+
+/-- Dense range of `nonlocalEnergySpaceToLpOmega` on the benchmark domain (`|benchSignKernel| ≤ 1`).
+-/
+theorem benchVarEnergyToLpOmega_denseRange :
+    DenseRange (nonlocalEnergySpaceToLpOmega (α := benchSignKernel) benchVarSPos benchVarSLt) := by
+  have hS_meas : MeasurableSet (benchVarOmega ∪ benchVarOmegaI) := by
+    rw [benchVarUnion_eq]; exact measurableSet_Ioo
+  refine denseRange_nonlocalEnergySpaceToLpOmega_of_bound benchVarDisjoint benchVarMeasOmega
+    benchVarSPos benchVarSLt hS_meas benchSignKernel_aestronglyMeasurable zero_le_one
+    fun x _ y _ ↦ ?_
+  rw [Real.norm_eq_abs, benchSignKernel_apply]
+  split_ifs
+  · rcases Real.sign_apply_eq (y - x) with h | h | h <;> simp [h]
+  · norm_num
+
+/-- **Constructed parabolic evolution semigroup** on $L^2(0, 1)$ generated from
+`benchVarBilinForm_coercive` without external differentiability hypotheses. -/
+def benchVarParabolicSemigroup :
+    TauCeti.Semigroups.ContractionSemigroup (Lp ℝ 2 (volume.restrict benchVarOmega)) :=
+  nonlocalParabolicSemigroup benchVarSPos benchVarSLt benchVarBilinForm_coercive
+    benchVarEnergyToLpOmega_denseRange
+
+/-- Explicit exponential decay rate $\lambda_0 = \frac{1}{5} \cdot 3 = \frac{3}{5}$ and
+integrability of all exit-time moments $k \ge 1$ for `benchVarParabolicSemigroup` applied to any
+initial datum $f \in L^2(0, 1)$. -/
+theorem benchVarParabolicSemigroup_decay
+    (f : Lp ℝ 2 (volume.restrict benchVarOmega)) :
+    (∀ {t : ℝ}, 0 ≤ t →
+      ‖benchVarParabolicSemigroup.realOperator t f‖ ≤ Real.exp (-(3 / 5 : ℝ) * t) * ‖f‖) ∧
+    (∀ {k : ℕ}, 1 ≤ k →
+      IntegrableOn
+        (fun t : ℝ ↦ (k : ℝ) * t ^ (k - 1) *
+          ∫ x in benchVarOmega, |(benchVarParabolicSemigroup.realOperator t f : ℝ → ℝ) x| ∂volume)
+        (Ioi (0 : ℝ))) := by
+  have hcoerc : ∀ v : NonlocalEnergySpace benchVarOmega benchVarOmegaI volume benchSignKernel,
+      (1 / 5 : ℝ) * ‖v‖ * ‖v‖ ≤ benchVarBilinForm v v := fun v ↦ by
+    have h := benchVarBilinForm_ge_one_fifth_sq v
+    linarith [show (1 / 5 : ℝ) * ‖v‖ * ‖v‖ = (1 / 5 : ℝ) * ‖v‖ ^ 2 by ring]
+  have hlam : (1 / 5 : ℝ) * volume.real (benchVarOmega ∪ benchVarOmegaI) = 3 / 5 := by
+    rw [benchVarSReal]; norm_num
+  refine ⟨fun {t} ht ↦ ?_, fun {k} hk ↦ ?_⟩
+  · have h := (nonlocalParabolicSemigroup_exponential_decay_L2 benchVarSPos benchVarSLt
+      (by norm_num : (0 : ℝ) < 1 / 5) hcoerc benchVarEnergyToLpOmega_denseRange f ht).2
+    rw [hlam] at h
+    exact h
+  · exact nonlocalParabolicSemigroup_integrableOn_moment_L1 benchVarSPos benchVarSLt
+      (by norm_num : (0 : ℝ) < 1 / 5) hcoerc benchVarEnergyToLpOmega_denseRange f hk
+
+end ParabolicSemigroupWitness
+
+section TruncatedFractionalWitness
+
+/-- Wider domain `Ω = (0, 2)` of diameter `2 > 1 = λ` for the truncated fractional kernel witness.
+-/
+def benchTruncFracOmega : Set ℝ := Set.Ioo (0 : ℝ) 2
+
+/-- Interaction domain `Ω_I = interactionDomain (0, 2) 1 = (-1, 3) \ (0, 2)`. -/
+def benchTruncFracOmegaI : Set ℝ := interactionDomain benchTruncFracOmega 1
+
+/-- Finite-range truncated `s = 1/2` antisymmetric fractional kernel (`0` for `|x - y| ≥ 1`). -/
+def benchTruncFracAlpha (x y : ℝ) : ℝ :=
+  if x = y ∨ 1 ≤ |x - y| then 0 else (y - x) / |y - x| ^ 2
+
+/-- Compactly supported Lipschitz tent profile `max 0 (1 / 2 - |x - 1|)` inside `(0, 2)`. -/
+def benchTruncFracU (x : ℝ) : ℝ := max 0 (1 / 2 - |x - 1|)
+
+private lemma benchTruncFracAlpha_antisym : IsAntisymKernel benchTruncFracAlpha := by
+  intro x y
+  by_cases h : x = y ∨ 1 ≤ |x - y|
+  · have h' : y = x ∨ 1 ≤ |y - x| :=
+      h.imp Eq.symm (fun t ↦ by rw [abs_sub_comm]; exact t)
+    simp only [benchTruncFracAlpha, h, h', ↓reduceIte, neg_zero]
+  · have h' : ¬(y = x ∨ 1 ≤ |y - x|) := fun h'' ↦
+      h (h''.imp Eq.symm (fun t ↦ by rw [abs_sub_comm]; exact t))
+    simp only [benchTruncFracAlpha, h, h', ↓reduceIte]
+    rw [abs_sub_comm]
+    ring
+
+private lemma benchTruncFracU_lipschitz (x y : ℝ) :
+    |benchTruncFracU x - benchTruncFracU y| ≤ |x - y| := by
+  have h0 : ∀ a b : ℝ, |max 0 a - max 0 b| ≤ |a - b| := fun a b ↦ by
+    rcases le_total 0 a with ha | ha <;> rcases le_total 0 b with hb | hb
+    · rw [max_eq_right ha, max_eq_right hb]
+    · rw [max_eq_right ha, max_eq_left hb, sub_zero, abs_of_nonneg ha]
+      exact le_trans (by linarith) (le_abs_self _)
+    · rw [max_eq_left ha, max_eq_right hb, zero_sub, abs_neg, abs_of_nonneg hb]
+      exact le_trans (by linarith) (neg_le_abs _)
+    · rw [max_eq_left ha, max_eq_left hb, sub_self, abs_zero]
+      exact abs_nonneg _
+  refine (h0 _ _).trans ?_
+  rw [show (1 / 2 - |x - 1|) - (1 / 2 - |y - 1|) = |y - 1| - |x - 1| by ring]
+  exact (abs_abs_sub_abs_le _ _).trans_eq (by
+    rw [show (y - 1) - (x - 1) = -(x - y) by ring, abs_neg])
+
+/-- Non-vacuity witness for `exists_norm_equiv_wspNorm_interactionDomain` on a domain of diameter
+`2 > 1 = λ` with a finite-range truncated `s = 1/2` kernel vanishing identically for `|x - y| ≥ 1`:
+the two-sided $W_0^{1/2, 2}$ norm equivalence still holds with `0 < C_lo ≤ C_hi` and `‖p‖ > 0`.
+-/
+theorem exists_witness_truncatedFractionalSobolev_nonlocalEnergySpace :
+    ∃ (p : NonlocalEnergySpace benchTruncFracOmega benchTruncFracOmegaI (volume : Measure ℝ)
+        benchTruncFracAlpha)
+      (C_lo C_hi : ℝ),
+      IsAntisymKernel benchTruncFracAlpha ∧
+      0 < C_lo ∧ C_lo ≤ C_hi ∧
+      0 < ‖p‖ ∧
+      MemWspZero 2 (1 / 2) benchTruncFracOmega benchTruncFracU ∧
+      0 < wspNorm 2 (1 / 2) Set.univ benchTruncFracU ∧
+      C_lo * wspNorm 2 (1 / 2) Set.univ benchTruncFracU ≤ ‖p‖ ∧
+      ‖p‖ ≤ C_hi * wspNorm 2 (1 / 2) Set.univ benchTruncFracU := by
+  have hΩ : MeasurableSet benchTruncFracOmega := measurableSet_Ioo
+  have hΩ_bdd : Bornology.IsBounded benchTruncFracOmega := Metric.isBounded_Ioo 0 2
+  have hlam : (0 : ℝ) < 1 := one_pos
+  have hS_eq : benchTruncFracOmega ∪ benchTruncFracOmegaI = Set.Ioo (-1 : ℝ) 3 := by
+    have h := union_interactionDomain_Ioo (a := 0) (b := 2) (lam := 1) (by norm_num) one_pos
+    norm_num at h
+    exact h
+  have hS_pos : 0 < (volume : Measure ℝ) (benchTruncFracOmega ∪ benchTruncFracOmegaI) := by
+    rw [hS_eq, Real.volume_Ioo]; norm_num
+  have hS_lt : (volume : Measure ℝ) (benchTruncFracOmega ∪ benchTruncFracOmegaI) < ⊤ :=
+    (isBounded_union_interactionDomain hΩ_bdd 1).measure_lt_top
+  have hα_meas : AEStronglyMeasurable (Function.uncurry benchTruncFracAlpha)
+      ((volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI)).prod
+        (volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI))) := by
+    have hcond : MeasurableSet {z : ℝ × ℝ | z.1 = z.2 ∨ 1 ≤ |z.1 - z.2|} :=
+      isClosed_diagonal.measurableSet.union
+        (isClosed_le continuous_const (continuous_fst.sub continuous_snd).abs).measurableSet
+    have hm : Measurable (Function.uncurry benchTruncFracAlpha) :=
+      Measurable.ite hcond measurable_const
+        ((measurable_snd.sub measurable_fst).div
+          ((continuous_abs.measurable.comp (measurable_snd.sub measurable_fst)).pow_const 2))
+    exact hm.aestronglyMeasurable
+  have hα_bdd : ∀ᵐ z ∂((volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI)).prod
+      (volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI))),
+      z.1 ≠ z.2 →
+        (‖z.1 - z.2‖ < 1 →
+          1 * ‖z.1 - z.2‖ ^ (-((Module.finrank ℝ ℝ : ℝ) / 2 + (1 / 2 : ℝ))) ≤
+            ‖benchTruncFracAlpha z.1 z.2‖) ∧
+        ‖benchTruncFracAlpha z.1 z.2‖ ≤
+          1 * ‖z.1 - z.2‖ ^ (-((Module.finrank ℝ ℝ : ℝ) / 2 + (1 / 2 : ℝ))) := by
+    refine Filter.Eventually.of_forall fun z hz ↦ ?_
+    have hfin : (Module.finrank ℝ ℝ : ℝ) = 1 := by simp
+    have hexp : -((Module.finrank ℝ ℝ : ℝ) / 2 + (1 / 2 : ℝ)) = -1 := by rw [hfin]; norm_num
+    rw [hexp, Real.rpow_neg_one, one_mul, Real.norm_eq_abs, Real.norm_eq_abs]
+    by_cases hlt : |z.1 - z.2| < 1
+    · have hc : ¬(z.1 = z.2 ∨ 1 ≤ |z.1 - z.2|) := by
+        rintro (h | h)
+        · exact hz h
+        · linarith
+      have heq : |benchTruncFracAlpha z.1 z.2| = |z.1 - z.2|⁻¹ := by
+        simp only [benchTruncFracAlpha, hc, ↓reduceIte, abs_div, abs_pow, abs_sub_comm z.2 z.1,
+          abs_abs]
+        have hpos : 0 < |z.1 - z.2| := abs_pos.mpr (sub_ne_zero.mpr hz)
+        rw [sq, div_mul_cancel_left₀ hpos.ne']
+      rw [heq]
+      exact ⟨fun _ ↦ le_rfl, le_rfl⟩
+    · have hc : z.1 = z.2 ∨ 1 ≤ |z.1 - z.2| := Or.inr (not_lt.mp hlt)
+      simp only [benchTruncFracAlpha, hc, ↓reduceIte, abs_zero]
+      exact ⟨fun h ↦ absurd h hlt, inv_nonneg.mpr (abs_nonneg _)⟩
+  have hdisj : Disjoint benchTruncFracOmega benchTruncFracOmegaI :=
+    disjoint_interactionDomain benchTruncFracOmega 1
+  have hΩI : MeasurableSet benchTruncFracOmegaI := measurableSet_interactionDomain hΩ 1
+  obtain ⟨C_lo, C_hi, hC_lo_pos, hC_le, hnorm_eq⟩ :=
+    exists_norm_equiv_wspNorm_interactionDomain hΩ hΩ_bdd one_pos hS_pos (by norm_num) one_pos
+      le_rfl hα_meas hα_bdd
+  have hu_supp : ∀ x ∉ benchTruncFracOmega, benchTruncFracU x = 0 := by
+    intro x hx
+    rw [benchTruncFracOmega, mem_Ioo, not_and_or, not_lt, not_lt] at hx
+    rcases hx with h0 | h2
+    · exact max_eq_left (by have := neg_le_abs (x - 1); linarith)
+    · exact max_eq_left (by have := le_abs_self (x - 1); linarith)
+  have hu_cont : Continuous benchTruncFracU :=
+    continuous_const.max (continuous_const.sub (continuous_id.sub continuous_const).abs)
+  have : IsFiniteMeasure (volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI)) :=
+    isFiniteMeasure_restrict.2 hS_lt.ne
+  have hu_mem : MemLp benchTruncFracU 2
+      (volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI)) := by
+    refine MemLp.of_bound hu_cont.aestronglyMeasurable (1 / 2) (.of_forall fun x ↦ ?_)
+    rw [Real.norm_eq_abs, abs_of_nonneg (le_max_left _ _)]
+    exact max_le (by norm_num) (by linarith [abs_nonneg (x - 1)])
+  have hu_I : ∀ᵐ x ∂(volume : Measure ℝ).restrict benchTruncFracOmegaI,
+      benchTruncFracU x = 0 := by
+    filter_upwards [ae_mono (Measure.restrict_mono hdisj.subset_compl_left le_rfl)
+      (ae_restrict_mem hΩ.compl)] with x hx
+    exact hu_supp x hx
+  have hu_compl : ∀ᵐ x ∂(volume : Measure ℝ).restrict benchTruncFracOmegaᶜ,
+      benchTruncFracU x = 0 := by
+    filter_upwards [ae_restrict_mem hΩ.compl] with x hx
+    exact hu_supp x hx
+  have hgrad_mem : MemLp (fun z : ℝ × ℝ ↦ nonlocalGrad benchTruncFracAlpha benchTruncFracU z.1 z.2)
+      2 ((volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI)).prod
+        (volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI))) := by
+    have hu1 := hu_mem.aestronglyMeasurable.comp_quasiMeasurePreserving
+      (Measure.quasiMeasurePreserving_fst
+        (μ := volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI))
+        (ν := volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI)))
+    have hu2 := hu_mem.aestronglyMeasurable.comp_quasiMeasurePreserving
+      (Measure.quasiMeasurePreserving_snd
+        (μ := volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI))
+        (ν := volume.restrict (benchTruncFracOmega ∪ benchTruncFracOmegaI)))
+    refine MemLp.of_bound ((hu2.sub hu1).smul hα_meas).neg 1 (.of_forall fun z ↦ ?_)
+    rw [nonlocalGrad_apply, norm_neg, norm_smul]
+    by_cases hc : z.1 = z.2 ∨ 1 ≤ |z.1 - z.2|
+    · simp [benchTruncFracAlpha, hc]
+    · have hz : z.1 ≠ z.2 := fun h ↦ hc (Or.inl h)
+      rw [Real.norm_eq_abs, Real.norm_eq_abs]
+      have hα_abs : |benchTruncFracAlpha z.1 z.2| = |z.1 - z.2|⁻¹ := by
+        simp only [benchTruncFracAlpha, hc, ↓reduceIte, abs_div, abs_pow, abs_sub_comm z.2 z.1,
+          abs_abs]
+        have hpos : 0 < |z.1 - z.2| := abs_pos.mpr (sub_ne_zero.mpr hz)
+        rw [sq, div_mul_cancel_left₀ hpos.ne']
+      rw [hα_abs]
+      have hpos : 0 < |z.1 - z.2| := abs_pos.mpr (sub_ne_zero.mpr hz)
+      calc |benchTruncFracU z.2 - benchTruncFracU z.1| * |z.1 - z.2|⁻¹
+          ≤ |z.2 - z.1| * |z.1 - z.2|⁻¹ :=
+            mul_le_mul_of_nonneg_right (benchTruncFracU_lipschitz z.2 z.1)
+              (inv_nonneg.mpr (abs_nonneg _))
+        _ = |z.1 - z.2| * |z.1 - z.2|⁻¹ := by rw [abs_sub_comm]
+        _ = 1 := mul_inv_cancel₀ hpos.ne'
+  let p := nonlocalEnergySpaceMk hS_lt benchTruncFracU hu_mem hu_I hgrad_mem
+  have hcollar : ∀ x ∈ benchTruncFracOmega,
+      ∀ y ∉ benchTruncFracOmega ∪ benchTruncFracOmegaI, 1 ≤ ‖x - y‖ := by
+    intro x hx y hy
+    have hnot : y ∉ Metric.ball x 1 := fun hb ↦
+      hy (biUnion_ball_subset_union_interactionDomain benchTruncFracOmega 1 (mem_biUnion hx hb))
+    rw [Metric.mem_ball, dist_comm, dist_eq_norm, not_lt] at hnot
+    exact hnot
+  have hwsp : MemWspZero 2 (1 / 2) benchTruncFracOmega benchTruncFracU :=
+    (mem_nonlocalEnergySpace_iff_memWspZero hΩ hΩI hdisj hlam hlam (by norm_num) one_pos one_pos
+      hcollar hα_meas hα_bdd hu_compl).mpr ⟨hu_mem, hgrad_mem⟩
+  have hnorm_p :
+      C_lo * wspNorm 2 (1 / 2) Set.univ
+          (benchTruncFracOmega.indicator
+            (nonlocalEnergySpaceToLpOmega hS_pos hS_lt p : ℝ → ℝ)) ≤ ‖p‖ ∧
+        ‖p‖ ≤ C_hi * wspNorm 2 (1 / 2) Set.univ
+          (benchTruncFracOmega.indicator
+            (nonlocalEnergySpaceToLpOmega hS_pos hS_lt p : ℝ → ℝ)) :=
+    hnorm_eq p
+  have hu_ind_eq :
+      benchTruncFracOmega.indicator (nonlocalEnergySpaceToLpOmega hS_pos hS_lt p : ℝ → ℝ) =ᵐ[
+        (volume : Measure ℝ)] benchTruncFracU := by
+    have h_om : (nonlocalEnergySpaceToLpOmega hS_pos hS_lt p : ℝ → ℝ) =ᵐ[
+        volume.restrict benchTruncFracOmega] benchTruncFracU :=
+      nonlocalEnergySpaceToLpOmega_mk_ae hS_pos hS_lt benchTruncFracU hu_mem hu_I hgrad_mem
+    filter_upwards [(ae_restrict_iff' hΩ).mp h_om] with x hx
+    by_cases hxΩ : x ∈ benchTruncFracOmega
+    · rw [Set.indicator_of_mem hxΩ, hx hxΩ]
+    · rw [Set.indicator_of_notMem hxΩ, hu_supp x hxΩ]
+  have hwsp_eq : wspNorm 2 (1 / 2) Set.univ
+      (benchTruncFracOmega.indicator (nonlocalEnergySpaceToLpOmega hS_pos hS_lt p : ℝ → ℝ)) =
+      wspNorm 2 (1 / 2) Set.univ benchTruncFracU :=
+    wspNorm_congr_ae (by simpa using hu_ind_eq)
+  rw [hwsp_eq] at hnorm_p
+  have hwsp_pos : 0 < wspNorm 2 (1 / 2) Set.univ benchTruncFracU := by
+    have hlow_l2 : (0 : ℝ) < (eLpNorm benchTruncFracU (ENNReal.ofReal 2)
+        ((volume : Measure ℝ).restrict Set.univ)).toReal := by
+      rw [ENNReal.ofReal_ofNat, Measure.restrict_univ]
+      have hint_low : (1 / 16 : ℝ) * (5 / 4 - 3 / 4) ≤
+          ∫ x in Set.Icc (3 / 4 : ℝ) (5 / 4), ‖benchTruncFracU x‖ ^ 2 ∂volume := by
+        have hconst : ∫ _ in Set.Icc (3 / 4 : ℝ) (5 / 4), (1 / 16 : ℝ) ∂volume =
+            (1 / 16 : ℝ) * (5 / 4 - 3 / 4) := by
+          rw [setIntegral_const, smul_eq_mul, Measure.real_def, Real.volume_Icc,
+            ENNReal.toReal_ofReal (by norm_num)]; ring
+        have hmono : ∫ _ in Set.Icc (3 / 4 : ℝ) (5 / 4), (1 / 16 : ℝ) ∂volume ≤
+            ∫ x in Set.Icc (3 / 4 : ℝ) (5 / 4), ‖benchTruncFracU x‖ ^ 2 ∂volume := by
+          refine setIntegral_mono_on (integrableOn_const measure_Icc_lt_top.ne)
+            ((hu_cont.norm.pow 2).integrableOn_Icc) measurableSet_Icc fun x hx ↦ ?_
+          have hval : 1 / 4 ≤ benchTruncFracU x := by
+            have hab : |x - 1| ≤ 1 / 4 := abs_le.mpr ⟨by linarith [hx.1], by linarith [hx.2]⟩
+            exact le_trans (by linarith) (le_max_right 0 _)
+          rw [Real.norm_eq_abs, sq_abs]
+          nlinarith
+        linarith
+      have h2ne : (2 : ℝ≥0∞) ≠ 0 := two_ne_zero
+      have h2top : (2 : ℝ≥0∞) ≠ ∞ := ENNReal.ofNat_ne_top
+      have hu_all : MemLp benchTruncFracU 2 volume := by
+        simpa [ENNReal.ofReal_ofNat, Measure.restrict_univ] using hwsp.memWsp_univ.memLp
+      have hpos_int : 0 < ∫ x : ℝ, ‖benchTruncFracU x‖ ^ 2 ∂volume := by
+        have h1 : Integrable (fun x : ℝ ↦ ‖benchTruncFracU x‖ ^ 2) volume := by
+          simpa using hu_all.integrable_norm_rpow h2ne h2top
+        have h2 : ∫ x in Set.Icc (3 / 4 : ℝ) (5 / 4), ‖benchTruncFracU x‖ ^ 2 ∂volume ≤
+            ∫ x : ℝ, ‖benchTruncFracU x‖ ^ 2 ∂volume :=
+          setIntegral_le_integral h1 (.of_forall fun _ ↦ sq_nonneg _)
+        linarith
+      rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal h2ne h2top hu_all.aestronglyMeasurable,
+        ENNReal.toReal_ofNat, ← ENNReal.toReal_rpow]
+      have hlint : ∫⁻ x : ℝ, ‖benchTruncFracU x‖ₑ ^ (2 : ℝ) ∂volume =
+          ENNReal.ofReal (∫ x : ℝ, ‖benchTruncFracU x‖ ^ 2 ∂volume) := by
+        rw [ofReal_integral_eq_lintegral_ofReal
+          (by simpa using hu_all.integrable_norm_rpow h2ne h2top)
+          (.of_forall fun _ ↦ sq_nonneg _)]
+        refine lintegral_congr fun x ↦ ?_
+        rw [← ofReal_norm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num)]
+        norm_cast
+      rw [hlint, ENNReal.toReal_ofReal hpos_int.le]
+      exact Real.rpow_pos_of_pos hpos_int _
+    exact lt_of_lt_of_le hlow_l2 (hwsp.memWsp_univ.eLpNorm_toReal_le_wspNorm (by norm_num))
+  have hp_pos : 0 < ‖p‖ := lt_of_lt_of_le (mul_pos hC_lo_pos hwsp_pos) hnorm_p.1
+  exact ⟨p, C_lo, C_hi, benchTruncFracAlpha_antisym, hC_lo_pos, hC_le, hp_pos, hwsp, hwsp_pos,
+    hnorm_p.1, hnorm_p.2⟩
+
+end TruncatedFractionalWitness
 
 end Papers.arxiv_1411_1817
 

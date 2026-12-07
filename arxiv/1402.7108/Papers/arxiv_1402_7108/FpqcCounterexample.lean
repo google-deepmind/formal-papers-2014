@@ -16,7 +16,7 @@ import Mathlib.SetTheory.Cardinal.Basic
 /-!
 # The `fpqc` Counterexample to Local Small Cofinality on Internal Groupoids of Schemes
 
-This module formalizes Example 3.4 (`arXiv:1402.7108v2`, `main.tex`, Section 3): although
+This module formalizes Example 3.4 (`arXiv:1402.7108v4`, `main.tex`, Section 3): although
 `InternalGroupoid Scheme.{u}` is `u`-locally essentially small and both the faithful-flat
 quasi-compact morphism class `fpqcMorphism` (`Flat ⊓ Surjective ⊓ QuasiCompact`) and the
 Vistoli-style singleton `fpqc` class `fpqcSingleton` (singleton coverings in Mathlib's
@@ -55,7 +55,7 @@ and Cantor's theorem, and lifts `1`-categorical coverings to `InternalGroupoid S
 
 ## Source correspondence
 
-- Example 3.4 (`arXiv:1402.7108v2`, `main.tex`, Section 3, lines 680–684; Stacks Project
+- Example 3.4 (`arXiv:1402.7108v4`, `main.tex`, Section 3, lines 680–684; Stacks Project
   Tag `022A`):
   `Papers.arxiv_1402_7108.fpqcMorphism`,
   `Papers.arxiv_1402_7108.isSingletonPretopology_fpqcMorphism`,

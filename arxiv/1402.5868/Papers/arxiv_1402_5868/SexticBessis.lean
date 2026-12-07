@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos R. Handy, Daniel Vrinceanu, Rahul
    Gupta, "A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the
-   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v2 (17 Feb 2014),
+   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v1 (17 Feb 2014),
    https://arxiv.org/abs/1402.5868, DOI: https://doi.org/10.1088/1751-8113/47/29/295203.
    Original paper copyright (c) 2014 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -14,8 +14,9 @@ module
 
 public import PaperLib.Analysis.Calculus.IteratedAntiderivative
 public import PaperLib.Analysis.OrthogonalPolynomials.SemiClassical.MonicOrthogonal
-public import Papers.arxiv_1402_5868.OppqGeneral
 public import Papers.arxiv_1402_5868.SexticPsi
+
+import Papers.arxiv_1402_5868.OppqGeneral
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -78,7 +79,7 @@ anharmonic oscillator potential $V(x) = g x^6 + b x^4 + m x^2$:
 
 ## Source correspondence
 
-Sections 4.1, 4.2, and 4.3, Eqs. (33)--(47) of `arXiv:1402.5868v2`:
+Sections 4.1, 4.2, and 4.3, Eqs. (33)--(47) of `arXiv:1402.5868v1`:
 * Section 4.1, Eq. (33): `bessisPhi`. Eq. (34): `bessisPhi_ode`. Eq. (35): `bessisMoment`,
   `bessis_nu_moment_equation`.
 * Section 4.1, Eqs. (36)--(39): `bessisParityMoment`, `bessisHalfLinePhi`,
@@ -107,7 +108,7 @@ $C^{2n_*+2+\sigma_*}$ antiderivative $\Upsilon$, and
 antiderivative can exist for a nontrivial odd eigenstate.
 -/
 
-@[expose] public section
+public section
 
 open Finset Filter MeasureTheory Real
 open scoped ContDiff Matrix Polynomial Topology
@@ -128,6 +129,7 @@ private lemma sexticAsymp_le_const {g s : ℝ} (hg : 0 < g) (hs : 0 < s) (b : �
 /-! ### 1. Bessis Representation, Differential Equation & Moment Recurrences -/
 
 /-- The Bessis-transformed wave function `Φ(x) = sexticAsymp g b 4 x * Ψ x`. -/
+@[expose]
 noncomputable def bessisPhi (g b : ℝ) (Ψ : ℝ → ℝ) (x : ℝ) : ℝ := sexticAsymp g b 4 x * Ψ x
 
 /-- Definitional unfolding of `bessisPhi`. -/
@@ -307,6 +309,7 @@ theorem bessisPhi_ode {g b m E : ℝ} {Ψ : ℝ → ℝ}
     _ = 0 := by rw [hsch_x, hw_sq]; ring
 
 /-- The `p`-th full-line power moment `ν(p) = ∫ x : ℝ, x ^ p * bessisPhi g b Ψ x`. -/
+@[expose]
 noncomputable def bessisMoment (g b : ℝ) (Ψ : ℝ → ℝ) (p : ℕ) : ℝ :=
   fullMoment (bessisPhi g b Ψ) p
 
@@ -395,6 +398,7 @@ theorem bessis_nu_moment_equation {g b m E : ℝ} {Ψ : ℝ → ℝ}
   linarith
 
 /-- The parity-sector Bessis moment `v_σ(ρ) = bessisMoment g b Ψ (2 * ρ + σ)` for `σ ∈ {0, 1}`. -/
+@[expose]
 noncomputable def bessisParityMoment (g b : ℝ) (Ψ : ℝ → ℝ) (σ ρ : ℕ) : ℝ :=
   parityMoment (bessisPhi g b Ψ) σ ρ
 
@@ -409,6 +413,7 @@ theorem bessisParityMoment_apply (g b : ℝ) (Ψ : ℝ → ℝ) (σ ρ : ℕ) :
 
 /-- The parity-reduced half-line Bessis wave function
 `φ_σ(ξ) = sexticHalfLinePsi σ (bessisPhi g b Ψ) ξ` in the squared coordinate `ξ = x ^ 2`. -/
+@[expose]
 noncomputable def bessisHalfLinePhi (g b : ℝ) (σ : ℕ) (Ψ : ℝ → ℝ) (ξ : ℝ) : ℝ :=
   sexticHalfLinePsi σ (bessisPhi g b Ψ) ξ
 
@@ -537,6 +542,7 @@ theorem bessis_odd_moment_equation {g b m E : ℝ} {Ψ : ℝ → ℝ}
 
 /-- The leading moment-equation coefficient
 `C_{σ;1}(m, b, g; k) = m - b ^ 2 / (4 * g) + √g * (4 * k - 1 + 2 * σ)`. -/
+@[expose]
 noncomputable def bessisC1 (g b m : ℝ) (σ k : ℕ) : ℝ :=
   m - b ^ 2 / (4 * g) + Real.sqrt g * (4 * (k : ℝ) - 1 + 2 * (σ : ℝ))
 
@@ -591,6 +597,7 @@ private lemma bessisC1_ne_zero_of_qes_lt {g b m : ℝ} {n_star σ_star k : ℕ}
 
 /-- The diagonal moment-equation coefficient
 `C_{σ;0}(E, b, g; ρ) = E - (b / √g) * (2 * ρ + 1 / 2 + σ)`. -/
+@[expose]
 noncomputable def bessisC0 (E b g : ℝ) (σ ρ : ℕ) : ℝ :=
   E - (b / Real.sqrt g) * (2 * (ρ : ℝ) + 1 / 2 + (σ : ℝ))
 
@@ -605,6 +612,7 @@ theorem bessisC0_apply (E b g : ℝ) (σ ρ : ℕ) :
 
 /-- The subdiagonal moment-equation coefficient
 `C_{σ;-1}(ρ) = 2 * ρ * (2 * ρ - 1 + 2 * σ)`. -/
+@[expose]
 def bessisCm1 (σ ρ : ℕ) : ℝ := 2 * (ρ : ℝ) * (2 * (ρ : ℝ) - 1 + 2 * (σ : ℝ))
 
 /-- Definitional unfolding of `bessisCm1`. -/
@@ -618,6 +626,7 @@ theorem bessisCm1_apply (σ ρ : ℕ) :
 
 /-- The energy polynomial `Λ_σ^{(ρ)}(E)` expressing `v_σ(ρ) = Λ_σ^{(ρ)}(E) * v_σ(0)`
 whenever `C_{σ;1}(m, b, g; k) ≠ 0` for all `1 ≤ k ≤ ρ`. -/
+@[expose]
 noncomputable def bessisLambdaPoly (g b m : ℝ) (σ : ℕ) : ℕ → ℝ[X]
   | 0 => 1
   | 1 =>
@@ -720,6 +729,7 @@ theorem bessisLambdaPoly_natDegree {g b m : ℝ} {σ ρ : ℕ}
 `P_σ^{(0)}(E) = C_{σ;1}(m, b, g; 0)` and
 `P_σ^{(n+1)}(E) = (E - (b / √g) * (2 * n + 1 / 2 + σ)) * Λ_σ^{(n)}(E) +`
 `2 * n * (2 * n - 1 + 2 * σ) * Λ_σ^{(n-1)}(E)`. -/
+@[expose]
 noncomputable def bessisEnergyPoly (g b m : ℝ) (σ : ℕ) : ℕ → ℝ[X]
   | 0 => Polynomial.C (bessisC1 g b m σ 0)
   | n + 1 =>
@@ -878,6 +888,7 @@ theorem bessisEnergyPoly_three_term_recurrence {g b m : ℝ} {σ ρ : ℕ}
 
 /-- Scaling sequence `f_ρ` transforming `bessisEnergyPoly g b m σ ρ` into monic polynomials:
 `f_0 = (bessisC1 g b m σ 0)⁻¹` and `f_{ρ + 1} = bessisC1 g b m σ ρ * f_ρ`. -/
+@[expose]
 noncomputable def bessisMonicScale (g b m : ℝ) (σ : ℕ) : ℕ → ℝ
   | 0 => (bessisC1 g b m σ 0)⁻¹
   | ρ + 1 => bessisC1 g b m σ ρ * bessisMonicScale g b m σ ρ
@@ -910,6 +921,7 @@ private lemma bessisMonicScale_ne_zero {g b m : ℝ} {σ : ℕ} :
 
 /-- Diagonal monic recurrence coefficient
 `α̃_{ρ + 1} = (b / √g) * (2 * ρ + 1 / 2 + σ)` (with `bessisMonicAlpha b g σ 0 = 0`). -/
+@[expose]
 noncomputable def bessisMonicAlpha (b g : ℝ) (σ k : ℕ) : ℝ :=
   if k = 0 then 0 else (b / Real.sqrt g) * (2 * ((k - 1 : ℕ) : ℝ) + 1 / 2 + (σ : ℝ))
 
@@ -929,6 +941,7 @@ theorem bessisMonicAlpha_def (b g : ℝ) (σ k : ℕ) :
       if k = 0 then 0 else (b / Real.sqrt g) * (2 * ((k - 1 : ℕ) : ℝ) + 1 / 2 + (σ : ℝ)) := rfl
 
 /-- Consecutive scale ratio `β_ρ = f_{ρ + 1} / f_ρ` for the monic Bender--Dunne polynomials. -/
+@[expose]
 noncomputable def bessisMonicBeta (g b m : ℝ) (σ ρ : ℕ) : ℝ :=
   bessisMonicScale g b m σ (ρ + 1) / bessisMonicScale g b m σ ρ
 
@@ -953,6 +966,7 @@ theorem bessisMonicBeta_eq_bessisC1 {g b m : ℝ} {σ ρ : ℕ}
 
 /-- Off-diagonal monic recurrence coefficient
 `γ̃_ρ = -2 * ρ * (2 * ρ - 1 + 2 * σ) * β_ρ`. -/
+@[expose]
 noncomputable def bessisMonicGamma (g b m : ℝ) (σ ρ : ℕ) : ℝ :=
   -bessisCm1 σ ρ * bessisMonicBeta g b m σ ρ
 
@@ -966,6 +980,7 @@ theorem bessisMonicGamma_apply (g b m : ℝ) (σ ρ : ℕ) :
     bessisMonicGamma g b m σ ρ = -bessisCm1 σ ρ * bessisMonicBeta g b m σ ρ := rfl
 
 /-- The monic Bender--Dunne polynomial `P̃_σ^{(ρ)}(E) = f_ρ * P_σ^{(ρ)}(E)`. -/
+@[expose]
 noncomputable def bessisMonicPoly (g b m : ℝ) (σ ρ : ℕ) : ℝ[X] :=
   Polynomial.C (bessisMonicScale g b m σ ρ) * bessisEnergyPoly g b m σ ρ
 
@@ -1353,8 +1368,12 @@ theorem oppq_nonvanishing_seed_of_qes_form {g b m E : ℝ} {Ψ : ℝ → ℝ}
               fun x ↦ x ^ (j + σ_star) * bessisPhi g b Ψ x from by
             ext x; dsimp [PhiTilde]; rw [pow_add]; ring]
           exact hmom_lt (j + σ_star) (by omega)
-        · have hrec :=
-            qes_moment_recurrence hO (fun x _ ↦ hPhiTilde_eq x) (Or.inr hQ_deg) j (by omega)
+        · have hPhiTilde_m : MeasureTheory.AEStronglyMeasurable PhiTilde
+              (MeasureTheory.volume.restrict Set.univ) := by
+            have h0 := (hPhiTilde_int 0).aestronglyMeasurable
+            simpa using h0
+          have hrec := qes_moment_recurrence hO hPhiTilde_m
+            (fun x _ ↦ hPhiTilde_eq x) (Or.inr hQ_deg) j (by omega)
           simp only [MeasureTheory.Measure.restrict_univ] at hrec
           rw [hrec, Finset.sum_eq_zero fun i hi ↦ by rw [ih i (Finset.mem_range.mp hi), mul_zero],
             mul_zero]

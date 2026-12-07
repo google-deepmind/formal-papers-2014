@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1405.1288"
-  description: "Lean 4 formalization of \"Some remarks on P, P_0, B and B_0 tensors\" (arXiv:1405.1288v1)."
+  description: "Lean 4 formalization of \"Some remarks on P, P_0, B and B_0 tensors\" (arXiv:1405.1288v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -14,17 +14,17 @@ sources:
     authors:
       - "Pingzhi Yuan"
       - "Lihua You"
-    id: "https://arxiv.org/abs/1405.1288v1"
+    id: "https://arxiv.org/abs/1405.1288v3"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-3.0"
     license_url: "https://creativecommons.org/licenses/by/3.0/"
     author_endorsement: "not-contacted"
     year: 2014
-    url: "https://arxiv.org/abs/1405.1288v1"
+    url: "https://arxiv.org/abs/1405.1288v3"
     source_category: "arxiv"
     arxiv: "1405.1288"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2014-05-06"
     updated_date: "2014-05-16"
 

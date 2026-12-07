@@ -45,7 +45,7 @@ loop graph `H` vary uniformly in `x.inst : HomReconfInstance`:
 ## Source correspondence
 
 - `homoReconf.tex` (`arXiv:1408.2812` v2, March 2017):
-  Section 6, lines 501–515 (Theorem 6.1 `\label{thm:characterization}`, uniform polynomial-time
+  Section 6, lines 501–515 (Theorem 6.1, uniform polynomial-time
   algorithm given `(H, G, α, β, q, Q)`).
 -/
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joris Bierkens,
-   "Non-reversible Metropolis-Hastings", arXiv:1401.8087 (arXiv:1401.8087v3),
+   "Non-reversible Metropolis-Hastings", arXiv:1401.8087 (arXiv:1401.8087v4),
    https://arxiv.org/abs/1401.8087 (Stat. Comput. 26, 1213-1228, 2016,
    DOI: 10.1007/s11222-015-9598-x). Original paper copyright (c) 2014 Joris Bierkens,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
@@ -23,7 +23,7 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 
 This module formalizes Section 4.3, Appendix B (Gaussian compatibility proof), and the Section 5
 Gaussian lower-bound dominance corollary of Joris Bierkens,
-*Non-reversible Metropolis–Hastings* (`arXiv:1401.8087v3`), under standard Lean axioms.
+*Non-reversible Metropolis–Hastings* (`arXiv:1401.8087v4`), under standard Lean axioms.
 
 ## Main declarations
 

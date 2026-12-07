@@ -17,7 +17,7 @@ import Mathlib.Tactic.Positivity
 
 Formalizes the construction, inherited regularity, strict-radius right-endpoint bound
 (`\eqref{right_cont}`), and right-continuity at `S` (`\eqref{z1}` at `S`) for Proposition 3.3
-(`\label{prop2.3}`) from R. B. Vinter, *Multifunctions of Bounded Variation* (`arXiv:1411.0155v1`,
+(`\label{prop2.3}`) from R. B. Vinter, *Multifunctions of Bounded Variation* (`arXiv:1411.0155v3`,
 `CC0 1.0`). The remaining interior and right-endpoint identities (`\eqref{z2}`, `\eqref{z3}`,
 `\eqref{right_cont1}`, `\eqref{right_cont2}`), left-continuity at `T` (`\eqref{z1}` at `T`),
 endpoint-continuity corollaries, and non-vacuity witness are proved in `EndpointContinuity.lean`.

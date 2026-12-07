@@ -1,5 +1,7 @@
 # Gröbner–Shirshov Basis for Finitely Presented Algebras Defined by Permutation Relations of Symmetric Type (`arXiv:1403.8076v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 (`v4.36.0`) formalization of Jianjun Qiu and Yuqun Chen, *Gröbner-Shirshov basis for the finitely presented algebras defined by permutation relations of symmetric type* (`arXiv:1403.8076v1`, `main.tex`), answering the symmetric-group case of the canonical normal-form problem of Cedó, Jespers, and Okniński (2010) for homogeneous permutation monoids $S_n(\mathrm{Sym}_n)$ and their semigroup algebras $\mathbf{k}[S_n(\mathrm{Sym}_n)]$.
 
 ## Formalization Notes

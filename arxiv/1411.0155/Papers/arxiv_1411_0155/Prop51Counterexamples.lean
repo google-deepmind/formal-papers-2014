@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
 
 Formalizes the two counterexamples refuting the literal `h ≠ 0` statements of Proposition
 `\ref{5.1}`(b)–(c) (Eqs. `\eqref{sensitivity_1}`–`\eqref{sensitivity_3}`) from R. B. Vinter,
-*Multifunctions of Bounded Variation* (`arXiv:1411.0155v1`, `CC0 1.0`):
+*Multifunctions of Bounded Variation* (`arXiv:1411.0155v3`, `CC0 1.0`):
 
 1. `Papers.«arxiv-1411.0155».counterexample_prop5_1_along_xBar_ne`: on `[0, 1]` with `C^∞` data
    `f(x, u) = ((x 0 + 1) * u) • e₀`, `g(x) = x 0`, `ū(t) = t` (continuous at both `0` and `1`),

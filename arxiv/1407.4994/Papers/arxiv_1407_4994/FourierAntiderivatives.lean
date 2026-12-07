@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alp Arslan Kıraç, "On the asymptotically
-   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v1),
+   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v2),
    https://arxiv.org/abs/1407.4994. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -24,7 +24,7 @@ import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
 /-!
-# Auxiliary Antiderivatives, Oscillation Lower Bounds, and Box Limits (`arXiv:1407.4994v1`)
+# Auxiliary Antiderivatives, Oscillation Lower Bounds, and Box Limits (`arXiv:1407.4994v2`)
 
 Dirichlet–Jordan Fourier analysis of `auxQ` and `auxG` on `[0, a]`: regularity, uniform bounds
 Eq. (3.8), Fourier coefficients Eq. (3.5) and Eq. (3.11), oscillation lower bound
@@ -34,7 +34,7 @@ and bilinear box integral limits (`tendsto_boxSum_fourierCoeffOn_mul`,
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.4994v1`): Section 3, equations
+- `main.tex` (`arXiv:1407.4994v2`): Section 3, equations
   Eq. (3.5), Eq. (3.6), Eq. (3.8), Eq. (3.11), and Eq. (3.15).
 -/
 

@@ -41,7 +41,7 @@ mechanics (MVM) and the vakonomic model, proved under standard Lean axioms.
 
 ## Source correspondence (`arXiv:1402.5827v1`, Section 6, Example 1, lines 2103--2384)
 
-- Setup & `\eqref{skate}`: `skateFullLagrangian`, `skateLagrangian`, `skateConstraint`,
+- Setup & Eq. (50): `skateFullLagrangian`, `skateLagrangian`, `skateConstraint`,
   `skateAuxL2`, `skateAuxL3`, `skateExtendedLagrangian_equiv_vakonomic`.
 - MVM study (`W₁`, `Ω₁`, `A = W₁⁻¹ Ω₁`, Eqs. (51), (52), (54), (33)):
   `velocityJacobian_skateConstraintFam`, `det_skateW1`,

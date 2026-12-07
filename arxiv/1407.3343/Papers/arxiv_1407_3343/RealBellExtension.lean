@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ import Mathlib.Tactic
 
 This module extends the remaining Section 2--4 explicit formulas and generalized Bell definitions
 to real parameters $s \in \mathbb{R}$ ($0 < q$), following Sections 2--5 of Corcino, Celeste, and
-Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
+Gonzales (`arXiv:1407.3343v7`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -43,7 +43,7 @@ Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.3343v1`), Section 5 (lines 544--550),
+- `main.tex` (`arXiv:1407.3343v7`), Section 5 (lines 544--550),
   extending Section 2 (lines 98--103), Section 3 (Theorem 12 and Corollary 13, lines 373--398),
   and Section 4 (Corollary 14, lines 402--435).
 

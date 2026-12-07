@@ -45,7 +45,7 @@ $\alpha$-tight closed walks via the dart digraph `TightDartStep`:
 ## Source correspondence
 
 - `homoReconf.tex` (`arXiv:1408.2812` v2, March 2017):
-  Section 5, lines 481–490 (Lemma 5.3, `\label{lem:tightAlgo}`, dart-digraph tight closed walk
+  Section 5, lines 481–490 (Lemma 5.3, dart-digraph tight closed walk
   algorithm).
 -/
 

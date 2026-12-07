@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1402.5826"
     source_category: "arxiv"
     arxiv: "1402.5826"
+    arxiv_version: "v3"
     submitted_date: "2014-02-24"
 
 classification:

@@ -59,24 +59,24 @@ localizations, together with a concrete non-`(2,1)` witness on
 
 ## Source correspondence
 
-- Corollary 3.3 (`arXiv:1402.7108v2`, `main.tex`, Section 3, lines 674–676):
+- Corollary 3.3 (`arXiv:1402.7108v4`, `main.tex`, Section 3, lines 674–676):
   `Papers.arxiv_1402_7108.essentiallySmall_fraction_weakEquivalences`.
 - Slice `2`-categories `Cat(S)/_l X`, `Cat(S)/X`, `Gpd(S)/X`, their slice coverages `J_X`, and
-  local smallness (`arXiv:1402.7108v2`, `main.tex`, Section 3, lines 701–713):
+  local smallness (`arXiv:1402.7108v4`, `main.tex`, Section 3, lines 701–713):
   `Papers.arxiv_1402_7108.laxSliceCover`, `Papers.arxiv_1402_7108.pseudoSliceCover`,
   `Papers.arxiv_1402_7108.locallyEssentiallySmall_laxSlice_internalCategory`,
   `Papers.arxiv_1402_7108.locallyEssentiallySmall_pseudoSlice_internalCategory`,
   `Papers.arxiv_1402_7108.locallyEssentiallySmall_pseudoSlice_internalGroupoid`.
-- Proposition 3.5 and Eq. (3.1) (`arXiv:1402.7108v2`, `main.tex`, Section 3, lines 715–766):
+- Proposition 3.5 and Eq. (3.1) (`arXiv:1402.7108v4`, `main.tex`, Section 3, lines 715–766):
   `Papers.arxiv_1402_7108.isTwoSite_laxSlice_internalCategory`,
   `Papers.arxiv_1402_7108.isTwoSite_pseudoSlice_internalCategory`,
   `Papers.arxiv_1402_7108.isTwoSite_pseudoSlice_internalGroupoid`.
-- Corollary 3.6 (`arXiv:1402.7108v2`, `main.tex`, Section 3, lines 768–770):
+- Corollary 3.6 (`arXiv:1402.7108v4`, `main.tex`, Section 3, lines 768–770):
   `Papers.arxiv_1402_7108.hasBicategoryOfFractions_laxSlice_internalCategory`,
   `Papers.arxiv_1402_7108.hasBicategoryOfFractions_pseudoSlice_internalCategory`,
   `Papers.arxiv_1402_7108.hasBicategoryOfFractions_pseudoSlice_internalGroupoid`.
 - WISC cofinality and local essential smallness of slice localizations (following Corollary 3.6,
-  `arXiv:1402.7108v2`, `main.tex`, Section 3, line 772; and non-`(2,1)` discussion following
+  `arXiv:1402.7108v4`, `main.tex`, Section 3, line 772; and non-`(2,1)` discussion following
   Remark 3.7, lines 783–784):
   `Papers.arxiv_1402_7108.HasWeaklyInitialSliceSet`,
   `Papers.arxiv_1402_7108.isLocallySmallCofinalIn_of_hasWeaklyInitialSliceSet`,

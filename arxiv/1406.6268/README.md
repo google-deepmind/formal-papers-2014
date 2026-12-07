@@ -1,4 +1,6 @@
-# Type Theoretical Databases (`arXiv:1406.6268v1`)
+# Type Theoretical Databases (`arXiv:1406.6268v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the simplicial database model, its indexed category and type-forming operations, the Martin-Löf dependent type theory with simplicial context/substitution constants, the soundness theorem (Theorem 1), and the worked relational-database and query examples from *Type theoretical databases*.
 
@@ -7,7 +9,7 @@ Lean 4 formalization of the simplicial database model, its indexed category and 
 - **Title**: *Type theoretical databases*
 - **Authors**: Henrik Forssell, Håkon Robbestad Gylterud, David I. Spivak
 - **Copyright**: Copyright © 2014 the authors (retained under CC BY 3.0)
-- **Source**: [https://arxiv.org/abs/1406.6268](https://arxiv.org/abs/1406.6268) (`arXiv:1406.6268v1`, 2014-06-24; DOI [`10.1093/logcom/exaa009`](https://doi.org/10.1093/logcom/exaa009); compiled LaTeX source `database-model.tex`, lines 1–1693)
+- **Source**: [https://arxiv.org/abs/1406.6268](https://arxiv.org/abs/1406.6268) (`arXiv:1406.6268v3`, 2014-06-24; DOI [`10.1093/logcom/exaa009`](https://doi.org/10.1093/logcom/exaa009); compiled LaTeX source `database-model.tex`, lines 1–1693)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) — [https://creativecommons.org/licenses/by/3.0/](https://creativecommons.org/licenses/by/3.0/) (legal code: [https://creativecommons.org/licenses/by/3.0/legalcode](https://creativecommons.org/licenses/by/3.0/legalcode))
 - **Disclaimer of Warranties**: Provided without warranties of any kind under Sections 5–6 of CC BY 3.0 ([https://creativecommons.org/licenses/by/3.0/legalcode](https://creativecommons.org/licenses/by/3.0/legalcode)).
 - **Modifications / Adaptation & Non-Endorsement Notice**: The Lean 4 modules in `Papers/arxiv_1406_6268/`, together with this `README.md`, are an AI-generated Lean 4 formalization adapted from the source preprint. Mathematical definitions, statements, proofs, and worked examples were translated into Lean 4, with verified source statement discrepancies repaired and documented in `## Formalization Notes`. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -20,13 +22,13 @@ Lean 4 formalization of the simplicial database model, its indexed category and 
 
 ## Formalization Notes
 
-Statement discrepancies and typographical adjustments encountered while formalizing Henrik Forssell, Håkon Robbestad Gylterud, and David I. Spivak, *Type theoretical databases* (`arXiv:1406.6268v1`, 2014-06-24; compiled LaTeX source `database-model.tex`, lines 1–1693).
+Statement discrepancies and typographical adjustments encountered while formalizing Henrik Forssell, Håkon Robbestad Gylterud, and David I. Spivak, *Type theoretical databases* (`arXiv:1406.6268v3`, 2014-06-24; compiled LaTeX source `database-model.tex`, lines 1–1693).
 
 ### Statement Discrepancies (with Formal Witnesses and Amended Theorems)
 
 #### 1. Cosimplicial face identity
 
-* **Compiled source location (`arXiv:1406.6268v1`)**: `database-model.tex`, Section 2.1 (line 236), Section 3.6 (lines 1075, 1085–1088), and Appendix Part 2 (lines 1668, 1678–1681).
+* **Compiled source location (`arXiv:1406.6268v3`)**: `database-model.tex`, Section 2.1 (line 236), Section 3.6 (lines 1075, 1085–1088), and Appendix Part 2 (lines 1668, 1678–1681).
 * **Note**: The source states that for $i < j$ (with $j \le n + 2$ in Section 3.6 / Appendix Part 2),
   $$d_i^{n+1} \circ d_j^n = d_{j-1}^{n+1} \circ d_i^n : \Delta_n \to \Delta_{n+2}.$$
   Here the inner and outer face indices are interchanged relative to the standard cosimplicial identity. For instance, at $n = 0$, $i = 0$, $j = 1$, evaluating at $\{0\} \in \Delta_0$ gives $(d_0^1 \circ d_1^0)(\{0\}) = \{1\}$ while $(d_0^1 \circ d_0^0)(\{0\}) = \{2\}$. Moreover, when $j = n + 2$, the right-most map $d_j^n$ on the left-hand side would lie outside $\{0, \dots, n+1\}$ (`Fin (n + 2)`).
@@ -34,13 +36,13 @@ Statement discrepancies and typographical adjustments encountered while formaliz
 
 #### 2. Empty-subset clause in Definition 1(3) (simplicial complex)
 
-* **Compiled source location (`arXiv:1406.6268v1`)**: `database-model.tex`, Section 2.1, Definition 1(3) (line 216).
+* **Compiled source location (`arXiv:1406.6268v3`)**: `database-model.tex`, Section 2.1, Definition 1(3) (line 216).
 * **Note**: Definition 1(3) writes *"for all $x \in X$ and $Y \subseteq B_{\le x}$ there exists $y \in X$ such that $B_{\le y} = Y$,"* omitting $Y \ne \emptyset$ even though Definition 1(1c) (line 210) requires $B_{\le y} \ne \emptyset$ for every $y \in X$. Prose on line 233 later clarifies *"for any (nonempty) subset of the attributes"*.
 * **Formal witness & repair**: [`ErrataWitnesses.lean`](Papers/arxiv_1406_6268/ErrataWitnesses.lean) proves `Papers.arxiv_1406_6268.Errata.erratum_empty_subset_simplicial_complex` on the standard $0$-simplex $(\Delta_0)^{\mathrm{op}}$ (via `IsBasedPoset.exists_empty_subset_no_basis_eq` in [`Defs.lean`](Papers/arxiv_1406_6268/Defs.lean)). `IsSimplicialComplex` requires `Y.Nonempty`.
 
 #### 3. Literal tuple-form pullback along display maps (Lemma 3 / Appendix Part 1 Lemma 8)
 
-* **Compiled source location (`arXiv:1406.6268v1`)**: `database-model.tex`, Section 2.3 (Lemma 3, lines 471–481) and Appendix Part 1 (Lemma 8, lines 1261–1267).
+* **Compiled source location (`arXiv:1406.6268v3`)**: `database-model.tex`, Section 2.3 (Lemma 3, lines 471–481) and Appendix Part 1 (Lemma 8, lines 1261–1267).
 * **Note**: Under the paper's literal definition of *tuple form* (where $J(x) \subseteq \prod_{A \in B_{\le x}} J(A)$), $J[f] = J \circ f$ need not literally remain on tuple form even when $f : X \to Y$ is a display isomorphism or face inclusion:
   1. **Attribute-swap automorphism**: For `swapDelta1 : Δ₁ → Δ₁` swapping $\{0\} \leftrightarrow \{1\}$ and fixing $\{0, 1\}$, and `literalSwapInstance` on tuple form over $\Delta_1$, literal tuple evaluation at attribute $\{0\}$ gives `false` while projection of `substInstance swapDelta1 literalSwapInstance` along $\{0\} \ge \{0, 1\}$ gives `true`.
   2. **Domain shift along display inclusions**: Along `faceMap 1 0 : Δ₁ → Δ₂`, $B_{\le \{0, 1\}} = \{\{0\}, \{1\}\}$ whereas $B_{\le d_0^1(\{0, 1\})} = \{\{1\}, \{2\}\}$, so elements of $J(d_0^1(\{0, 1\}))$ are indexed by $\{1, 2\}$ rather than $\{0, 1\}$ unless reindexed along the bijection $B_{\le x} \xrightarrow{\sim} B_{\le f(x)}$.
@@ -48,19 +50,19 @@ Statement discrepancies and typographical adjustments encountered while formaliz
 
 #### 4. Strict equality vs. canonical isomorphism in dependent-product substitution (Lemma 5 / Appendix Part 1 Lemma 9)
 
-* **Compiled source location (`arXiv:1406.6268v1`)**: `database-model.tex`, Section 2.3 (Lemma 5, lines 509–536) and Appendix Part 1 (Lemma 9, lines 1269–1296); referenced in Section 3.4 (line 922) and Section 3.7 (line 1110).
+* **Compiled source location (`arXiv:1406.6268v3`)**: `database-model.tex`, Section 2.3 (Lemma 5, lines 509–536) and Appendix Part 1 (Lemma 9, lines 1269–1296); referenced in Section 3.4 (line 922) and Section 3.7 (line 1110).
 * **Note**: Item 2 states $(\Pi_J G)[f] = \Pi_{J[f]} G[\tilde{f}]$ as an equality of instances when $f$ is a display map. Even when `J` is the terminal instance and `G` is relational over $\int_{\Delta_1} 1_{\Delta_1}$, along the display automorphism `swapDelta1` the literal tuple sets of $(\Pi_J G)[\mathrm{swap}]$ and $\Pi_{J[\mathrm{swap}]} G[\widetilde{\mathrm{swap}}]$ over $\{0, 1\}$ are nonempty, disjoint, and distinct, and no equality between them preserves coordinate projections at $\{0\}$. Along `faceMap 1 0`, attribute domains also differ ($\{1, 2\}$ vs. $\{0, 1\}$). Semantically, the construction yields a canonical isomorphism $(\Pi_J G)[f] \cong \Pi_{J[f]} G[\tilde{f}]$ (matching the bijection computed in the Appendix proof of Lemma 9, Equation (2)) preserving $\lambda$-abstraction.
 * **Formal witness & repair**: [`ErrataWitnesses.lean`](Papers/arxiv_1406_6268/ErrataWitnesses.lean) proves `erratum_pi_subst_strict_eq_counterexample` and `erratum_pi_subst_repaired` (`piProdSubstIso` and `piProdSubstIso_lambdaPi` in [`PiOperations.lean`](Papers/arxiv_1406_6268/PiOperations.lean)); [`Soundness.lean`](Papers/arxiv_1406_6268/Soundness.lean) verifies `TyEq.piSubst` via this canonical isomorphism.
 
 #### 5. Context premise in `1-elimination`
 
-* **Compiled source location (`arXiv:1406.6268v1`)**: `database-model.tex`, Section 3.5 (line 1066) and Appendix Part 2 (line 1659).
+* **Compiled source location (`arXiv:1406.6268v3`)**: `database-model.tex`, Section 3.5 (line 1066) and Appendix Part 2 (line 1659).
 * **Note**: The rule `1-elimination` writes the first premise as $\Gamma.0 \vdash C\ \mathtt{type}$ while the second premise and conclusion are $\Gamma \vdash c_0 : C[*\uparrow]$ and $\Gamma.1 \vdash \mathrm{rec}_1\,c_0 : C$. Extending a nonempty context such as $\Delta_0$ by the empty type $0$ produces an empty schema whereas extending by $1$ produces a nonempty schema, so $\Gamma.0 \ne \Gamma.1$ and the first premise must be $\Gamma.1 \vdash C\ \mathtt{type}$.
 * **Formal witness & repair**: [`ErrataWitnesses.lean`](Papers/arxiv_1406_6268/ErrataWitnesses.lean) proves `erratum_zero_vs_one_elements_ne`; [`TypeTheory.lean`](Papers/arxiv_1406_6268/TypeTheory.lean) uses $\Gamma.1 \vdash C\ \mathtt{type}$ in `TmWf.oneElim`.
 
 ### Additional Typographical and Proof-Reference Notes
 
-The following compiled-source typographical slips in `arXiv:1406.6268v1` were adjusted in the Lean 4 formalization so all definitions, rules, and examples typecheck cleanly:
+The following compiled-source typographical slips in `arXiv:1406.6268v3` were adjusted in the Lean 4 formalization so all definitions, rules, and examples typecheck cleanly:
 
 1. **Section 2.3 (line 437)**: Prints $p_J : \int_Y J \to X$ with codomain $X$ rather than $Y$ (`elementsProj J : elementsSchema J ⟶ Y` in [`Instances.lean`](Papers/arxiv_1406_6268/Instances.lean)).
 2. **Section 2.3 (lines 496 and 539)**: Line 496 prints $x_0 \in G_{\le x}$ for $B_{\le x}$; line 539 prints $I \in \int_{\Delta_2} S$ for $I \in \mathrm{Rel}(\int_{\Delta_2} S)$ (`hornFibredInstance : RelCat (elementsSchema hornAsDelta2Instance)` in [`NaturalJoinExamples.lean`](Papers/arxiv_1406_6268/NaturalJoinExamples.lean)).

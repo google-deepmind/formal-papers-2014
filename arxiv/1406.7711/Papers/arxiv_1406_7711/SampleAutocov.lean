@@ -22,7 +22,7 @@ import TauCeti.Probability.Independence.InfinitePi
 # Uniform Law of Large Numbers for Sample Autocovariances of Linear Processes
 
 This module formalizes Lemma 3.20 (`main.tex` L857–914) of Henryk Zähle, *"A definition of
-qualitative robustness for general point estimators, and examples"* (`arXiv:1406.7711v1`),
+qualitative robustness for general point estimators, and examples"* (`arXiv:1406.7711v3`),
 together with the moment-continuity transfer on locally uniformly `ψ`-integrating noise families
 needed in `Papers.«arxiv-1406.7711».YuleWalker`.
 
@@ -37,7 +37,7 @@ needed in `Papers.«arxiv-1406.7711».YuleWalker`.
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`, Subsection 3.3):
+From `main.tex` (`arXiv:1406.7711v3`, Subsection 3.3):
 - Lemma 3.20 (L857–914):
   `sampleAutocov_measure_ge_le_of_isLocallyUniformlyPsiIntegrating`,
   `sampleAutocov_measure_ge_le_of_isUniformlyPsiIntegrating`.

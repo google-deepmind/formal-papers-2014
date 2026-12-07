@@ -32,14 +32,14 @@ bicategory is locally essentially small and `W` admits a locally small cofinal s
 
 ## Source correspondence
 
-- Lemma 2.5 (`arXiv:1402.7108v2`, `main.tex`, Section 2):
+- Lemma 2.5 (`arXiv:1402.7108v4`, `main.tex`, Section 2):
   `Papers.arxiv_1402_7108.twoCellRepOfFiller`,
   `Papers.arxiv_1402_7108.exists_twoCell_rep_of_filler`.
-- Proposition 3.2 (`arXiv:1402.7108v2`, `main.tex`, Section 3):
+- Proposition 3.2 (`arXiv:1402.7108v4`, `main.tex`, Section 3):
   `Papers.arxiv_1402_7108.essentiallySmall_fraction` (via
   `Papers.arxiv_1402_7108.small_skeleton_fraction` and
   `Papers.arxiv_1402_7108.locallySmall_fraction`).
-- Corollary 3.3 (`arXiv:1402.7108v2`, `main.tex`, Section 3):
+- Corollary 3.3 (`arXiv:1402.7108v4`, `main.tex`, Section 3):
   `Papers.arxiv_1402_7108.essentiallySmall_fraction_of_cofinal_subset`.
 -/
 

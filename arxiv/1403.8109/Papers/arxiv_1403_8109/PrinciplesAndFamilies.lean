@@ -20,7 +20,7 @@ import TauCeti.Data.Fin.Basic
 # Arc-Weight Principles and Complete, Path, and Cycle Sprout Families
 
 This module formalizes Section 3, Sections 4.1–4.3, and the disproof of Open Problem 6.1 from
-Johan Kok and Naduvath Sudev, *A Study on Sprout Graphs* (`arXiv:1403.8109v1`), under standard
+Johan Kok and Naduvath Sudev, *A Study on Sprout Graphs* (`arXiv:1403.8109v2`), under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 1. **Complement duality and unit-time characterization** (Section 3): complement maturity-weight

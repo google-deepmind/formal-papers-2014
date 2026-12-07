@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Tactic
 This module completes the Section 5 extension of Theorem 16, Theorem 18, and Corollary 19 to
 arbitrary real parameters $s \in \mathbb{R}$ ($0 < q$), building on the modified pre-weight column
 decompositions and shifted-staircase fiber sum of `RealStaircaseIdentities.lean` for Corcino,
-Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
+Celeste, and Gonzales (`arXiv:1407.3343v7`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.3343v1`), Section 5 (lines 552--566),
+- `main.tex` (`arXiv:1407.3343v7`), Section 5 (lines 552--566),
   extending Section 4 (Theorem 16 Eqs. (35)--(36) at lines 454--478, Theorem 18 Eqs. (37)--(38) at
   lines 511--522, and Corollary 19 at lines 524--535).
 

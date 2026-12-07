@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 This module completes the formalization of Section 8 (the exit-time problem) of Nathanial Burch,
 Marta D'Elia, and R. B. Lehoucq, *The exit-time problem for a Markov jump process*
 (`arXiv:1411.1817v1`, Eur. Phys. J. Spec. Top. 223, 3257–3271, 2014) under standard Lean axioms,
-building on and re-exporting `Papers.«arxiv-1411.1817».ExitTime.Basic`.
+building on and re-exporting `Papers.arxiv_1411_1817.ExitTime.Basic`.
 
 ## Main declarations
 
@@ -70,7 +70,7 @@ building on and re-exporting `Papers.«arxiv-1411.1817».ExitTime.Basic`.
   order in `not_exitCDF_eq_paper_display_swapped`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -371,13 +371,13 @@ def absorbedMass [MeasurableSpace E] (μ : Measure E) (Ω : Set E) (γ : E → E
 /-- Unfolding equality for `absorbedMass`. -/
 theorem absorbedMass_def [MeasurableSpace E] (μ : Measure E) (Ω : Set E) (γ : E → E → ℝ)
     (u : E → ℝ → ℝ) (z : E) (t : ℝ) :
-    absorbedMass μ Ω γ u z t = ∫ s in (0 : ℝ)..t, ∫ y in Ω, u y s * γ y z ∂μ := rfl
+    absorbedMass μ Ω γ u z t = ∫ s in (0 : ℝ)..t, ∫ y in Ω, u y s * γ y z ∂μ := by rfl
 
 /-- Evaluation formula for `absorbedMass`. -/
 @[simp, grind =]
 theorem absorbedMass_apply [MeasurableSpace E] (μ : Measure E) (Ω : Set E) (γ : E → E → ℝ)
     (u : E → ℝ → ℝ) (z : E) (t : ℝ) :
-    absorbedMass μ Ω γ u z t = ∫ s in (0 : ℝ)..t, ∫ y in Ω, u y s * γ y z ∂μ := rfl
+    absorbedMass μ Ω γ u z t = ∫ s in (0 : ℝ)..t, ∫ y in Ω, u y s * γ y z ∂μ := by rfl
 
 /-- **Total probability conservation on $\Omega \cup \Omega_d$**: the surviving mass in $\Omega$
 plus the cumulative absorbed mass on $\Omega_d$ equals $1$ at every $t \ge 0$. -/
@@ -481,7 +481,7 @@ theorem not_deriv_integral_exitDensity_lt_zero_empty :
       setIntegral_congr_fun measurableSet_Ioo fun x hx ↦ by simp [u₀, hx]
     rw [hcongr, setIntegral_const, smul_eq_mul, mul_one, Measure.real_def, Real.volume_Ioo]
     norm_num
-  have hγ_fr : IsFiniteRangeKernel γ 1 := ⟨one_pos, fun x y hd ↦ by
+  have hγ_fr : IsFiniteRangeKernel γ 1 := isFiniteRangeKernel_iff.mpr ⟨one_pos, fun x y hd ↦ by
     dsimp only [γ]
     rw [Real.dist_eq] at hd
     exact ite_eq_right (not_lt.mpr hd)⟩
@@ -684,12 +684,12 @@ def exitMoment (p : E → ℝ → ℝ) (k : ℕ) (x : E) : ℝ :=
 
 /-- Unfolding equality for `exitMoment`. -/
 theorem exitMoment_def (p : E → ℝ → ℝ) (k : ℕ) (x : E) :
-    exitMoment p k x = ∫ t in Ioi (0 : ℝ), (k : ℝ) * t ^ (k - 1) * p x t := rfl
+    exitMoment p k x = ∫ t in Ioi (0 : ℝ), (k : ℝ) * t ^ (k - 1) * p x t := by rfl
 
 /-- Evaluation formula for `exitMoment`. -/
 @[grind =]
 theorem exitMoment_apply (p : E → ℝ → ℝ) (k : ℕ) (x : E) :
-    exitMoment p k x = ∫ t in Ioi (0 : ℝ), (k : ℝ) * t ^ (k - 1) * p x t := rfl
+    exitMoment p k x = ∫ t in Ioi (0 : ℝ), (k : ℝ) * t ^ (k - 1) * p x t := by rfl
 
 /-- Zero-th exit moment evaluates to $0$ by definition. -/
 @[simp, grind =]
@@ -708,12 +708,12 @@ def meanExitTime (p : E → ℝ → ℝ) (x : E) : ℝ :=
 
 /-- Unfolding equality for `meanExitTime`. -/
 theorem meanExitTime_def (p : E → ℝ → ℝ) (x : E) :
-    meanExitTime p x = ∫ t in Ioi (0 : ℝ), p x t := rfl
+    meanExitTime p x = ∫ t in Ioi (0 : ℝ), p x t := by rfl
 
 /-- Evaluation formula for `meanExitTime`. -/
 @[simp, grind =]
 theorem meanExitTime_apply (p : E → ℝ → ℝ) (x : E) :
-    meanExitTime p x = ∫ t in Ioi (0 : ℝ), p x t := rfl
+    meanExitTime p x = ∫ t in Ioi (0 : ℝ), p x t := by rfl
 
 /-- Identification `meanExitTime p x = exitMoment p 1 x`. -/
 theorem meanExitTime_eq_exitMoment_one (p : E → ℝ → ℝ) (x : E) :
@@ -727,12 +727,12 @@ def totalMeanExitTime [MeasurableSpace E] (μ : Measure E) (Ω : Set E) (u : E �
 
 /-- Unfolding equality for `totalMeanExitTime`. -/
 theorem totalMeanExitTime_def [MeasurableSpace E] (μ : Measure E) (Ω : Set E) (u : E → ℝ → ℝ) :
-    totalMeanExitTime μ Ω u = ∫ t in Ioi (0 : ℝ), ∫ x in Ω, u x t ∂μ := rfl
+    totalMeanExitTime μ Ω u = ∫ t in Ioi (0 : ℝ), ∫ x in Ω, u x t ∂μ := by rfl
 
 /-- Evaluation formula for `totalMeanExitTime`. -/
 @[simp, grind =]
 theorem totalMeanExitTime_apply [MeasurableSpace E] (μ : Measure E) (Ω : Set E) (u : E → ℝ → ℝ) :
-    totalMeanExitTime μ Ω u = ∫ t in Ioi (0 : ℝ), ∫ x in Ω, u x t ∂μ := rfl
+    totalMeanExitTime μ Ω u = ∫ t in Ioi (0 : ℝ), ∫ x in Ω, u x t ∂μ := by rfl
 
 /-- Backward Kolmogorov exit-survival PDE problem on $\Omega \cup \Omega_d$:
 $p_t(x, t) = (\mathcal{A}_{\Omega \cup \Omega_d} p(\cdot, t))(x)$ on $\Omega$ for $t \ge 0$,
@@ -751,7 +751,7 @@ theorem isBackwardExitSurvivalSolution_def [MeasurableSpace E] (μ : Measure E) 
       ((∀ t ≥ 0, ∀ x ∈ Ω,
         HasDerivAt (fun s ↦ p x s) (backwardMasterOp μ (Ω ∪ Ω_d) γ (fun y ↦ p y t) x) t) ∧
        (∀ t ≥ 0, ∀ x ∈ Ω_d, p x t = 0) ∧
-       (∀ x ∈ Ω, p x 0 = 1)) := rfl
+       (∀ x ∈ Ω, p x 0 = 1)) := by rfl
 
 /-- Characterization equivalence for `IsBackwardExitSurvivalSolution`. -/
 @[simp, grind =]
@@ -761,7 +761,7 @@ theorem isBackwardExitSurvivalSolution_iff [MeasurableSpace E] (μ : Measure E) 
       (∀ t ≥ 0, ∀ x ∈ Ω,
         HasDerivAt (fun s ↦ p x s) (backwardMasterOp μ (Ω ∪ Ω_d) γ (fun y ↦ p y t) x) t) ∧
       (∀ t ≥ 0, ∀ x ∈ Ω_d, p x t = 0) ∧
-      (∀ x ∈ Ω, p x 0 = 1) := Iff.rfl
+      (∀ x ∈ Ω, p x 0 = 1) := by rfl
 
 /-- Pointwise backward master evolution of `IsBackwardExitSurvivalSolution` on $\Omega$. -/
 theorem IsBackwardExitSurvivalSolution.hasDerivAt_pde [MeasurableSpace E] {μ : Measure E}
@@ -1116,11 +1116,27 @@ def benchExitDensity (x t : ℝ) : ℝ :=
 def benchMoment (k : ℕ) (x : ℝ) : ℝ :=
   if x ∈ Ioo (0 : ℝ) 1 then (k.factorial : ℝ) else 0
 
+/-- Pointwise evaluation of `benchKernel`. -/
+theorem benchKernel_apply (x y : ℝ) :
+    benchKernel x y = if |x - y| < 1 then 1 else 0 := by rfl
+
+/-- Pointwise evaluation of `benchInitDensity`. -/
+theorem benchInitDensity_apply (x : ℝ) :
+    benchInitDensity x = if x ∈ Ioo (0 : ℝ) 1 then 1 else 0 := by rfl
+
+/-- Pointwise evaluation of `benchExitDensity`. -/
+theorem benchExitDensity_apply (x t : ℝ) :
+    benchExitDensity x t = if x ∈ Ioo (0 : ℝ) 1 then Real.exp (-t) else 0 := by rfl
+
+/-- Pointwise evaluation of `benchMoment`. -/
+theorem benchMoment_apply (k : ℕ) (x : ℝ) :
+    benchMoment k x = if x ∈ Ioo (0 : ℝ) 1 then (k.factorial : ℝ) else 0 := by rfl
+
 /-- `benchKernel` is symmetric, nonnegative, and of finite range `1`. -/
 theorem isFiniteRangeKernel_benchKernel :
     IsFiniteRangeKernel benchKernel 1 ∧
       ∀ x y, 0 ≤ benchKernel x y ∧ benchKernel x y = benchKernel y x :=
-  ⟨⟨one_pos, fun x y hd ↦ by
+  ⟨isFiniteRangeKernel_iff.mpr ⟨one_pos, fun x y hd ↦ by
     dsimp only [benchKernel]
     rw [Real.dist_eq] at hd
     exact ite_eq_right (not_lt.mpr hd)⟩,
@@ -1210,7 +1226,8 @@ theorem benchExitDensity_isSolution :
     norm_num at h
     exact h
   refine ⟨hΩ_d, ?_, ?_⟩
-  · refine ⟨fun x hx ↦ by simp [benchInitDensity, hx], ?_, fun t _ x hx ↦ ?_,
+  · rw [isExitDensitySolution_iff]
+    refine ⟨fun x hx ↦ by simp [benchInitDensity, hx], ?_, fun t _ x hx ↦ ?_,
       fun t _ x hx ↦ ?_, fun x hx ↦ ?_⟩
     · have hcongr : ∫ x in Ioo (0 : ℝ) 1, benchInitDensity x ∂volume =
           ∫ _ in Ioo (0 : ℝ) 1, (1 : ℝ) ∂volume :=

@@ -58,7 +58,7 @@ Maclaurin identity, and the standard ${}_2F_2$ and ${}_3F_2$ generating function
 
 ## Source correspondence
 
-* `higher.tex` (`arXiv:1405.1918v1`):
+* `higher.tex` (`arXiv:1405.1918v2`):
   * Lemma 3.1 (Eq. (3.1), L487–500): `cdh_connect_two`.
   * Connection relation (Eq. (3.3), L527–530): `cdh_connect_one`.
   * Lemma 3.2 (Eq. (3.4), L537–546): `eval_cdhPoly_sq_eq_genFun_sum`,

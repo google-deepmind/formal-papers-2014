@@ -43,7 +43,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-* `higher.tex` (`arXiv:1405.1918v1`):
+* `higher.tex` (`arXiv:1405.1918v2`):
   * Section 2 (L300–305): complex Wilson polynomial $W_n(x^2; a, b, c, d)$ (`wilsonPolyC`).
   * Section 3 (L476–481): continuous dual Hahn polynomial $S_n(x^2; a, b, c)$ reused via
     `Polynomial.continuousDualHahnPoly`.

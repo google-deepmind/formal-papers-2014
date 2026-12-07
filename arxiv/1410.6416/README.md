@@ -1,5 +1,7 @@
 # On the Maximal Operators of Vilenkin–Fejér Means (`arXiv:1410.6416v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of George Tephnadze, *On The maximal operators of Vilenkin-Fejér means*,
 `arXiv:1410.6416v1`, *Turkish Journal of Mathematics* **37** (2013), 308–318 (source `main.tex`,
 compiled lines 1–766 ending at `\end{document}`).
@@ -26,7 +28,7 @@ Lemma 4, Theorem 1, Theorem 2, and Corollary 1 unaffected. All identifiers below
   $x = 0$ the left-hand side equals $n (n - 1) / 2 > 0$.
 - **Lean counterexample**: `Papers.arxiv_1410_6416.not_eq_5_at_radix_three` (on the constant
   radix-$3$ group $m \equiv 3$ at $n = 2$ and $x = 0$) and
-  `Papers.arxiv_1410_6416.not_eq_5_of_radix_three` in `Papers/arxiv-1410.6416/Preliminaries.lean`.
+  `Papers.arxiv_1410_6416.not_eq_5_of_radix_three` in `Papers/arxiv_1410_6416/Preliminaries.lean`.
 - **Amended statements**: `Papers.arxiv_1410_6416.eq_5_repaired` restricts to the exact valid
   range $n = 1 \lor M_1 \le n$ (covering every application in Lemma 4, where $n \ge M_N$ with
   $N \ge 1$), and `Papers.arxiv_1410_6416.eq_5_add_one` holds for all $n \ge 1$ upon adding $1$
@@ -44,7 +46,7 @@ Lemma 4, Theorem 1, Theorem 2, and Corollary 1 unaffected. All identifiers below
   unreflected $1/3$).
 - **Lean counterexamples**: `Papers.arxiv_1410_6416.not_eq_6_at_walsh`,
   `Papers.arxiv_1410_6416.not_eq_6_at_radix_four`, and `Papers.arxiv_1410_6416.not_eq_6` in
-  `Papers/arxiv-1410.6416/Preliminaries.lean`.
+  `Papers/arxiv_1410_6416/Preliminaries.lean`.
 - **Formalized statement**: `Papers.arxiv_1410_6416.eq_6_repaired` proves
   $|K_{M_A}(x)| = M_k / |1 - r_k(x)| \le m_k M_k / (4 \min(\alpha, m_k - \alpha)) \le m_k M_k / 4$,
   providing the same $O(M_k)$ bound used in Eq. (8).
@@ -57,7 +59,7 @@ Lemma 4, Theorem 1, Theorem 2, and Corollary 1 unaffected. All identifiers below
   the radix-$4$ group ($m \equiv 4$) with $N = 1$, $k = 0$, $x = e_0$, and $n = 12$ ($|12| = 1$),
   the left-hand integral equals $(3/2) / |1 - i|$, whereas the right-hand sum equals $1 / |1 - i|$.
 - **Lean counterexample**: `Papers.arxiv_1410_6416.not_eq_9_at_radix_four` in
-  `Papers/arxiv-1410.6416/FejerEstimates.lean`.
+  `Papers/arxiv_1410_6416/FejerEstimates.lean`.
 - **Formalized statement**: `Papers.arxiv_1410_6416.eq_9_repaired` restores the uniform
   bounded-radix constant $c > 0$.
 
@@ -73,7 +75,7 @@ Lemma 4, Theorem 1, Theorem 2, and Corollary 1 unaffected. All identifiers below
   $k = 0$, $q = 1$, $x = e_0$: taking $n = q_{A-1} = \sum_{j=0}^{A-1} M_{2j}$ yields
   $n \int_{I_1} |K_n(e_0 - t)| \, d\mu(t) \ge (A - 1) / 8 \to \infty$ as $A \to \infty$.
 - **Lean counterexample**: `Papers.arxiv_1410_6416.not_eq_10_at_walsh` in
-  `Papers/arxiv-1410.6416/FejerEstimates.lean`.
+  `Papers/arxiv_1410_6416/FejerEstimates.lean`.
 - **Amended statements**: `Papers.arxiv_1410_6416.eq_10_repaired` establishes the slice bound
   $\int_{E_q} |K_n(x - t)| \, d\mu(t) \le c M_k / n$ for $N \le q$, and
   `Papers.arxiv_1410_6416.eq_11_repaired` establishes the complementary tail-slice bound
@@ -89,14 +91,14 @@ Lemma 4, Theorem 1, Theorem 2, and Corollary 1 unaffected. All identifiers below
   $k = 0, \dots, A - 3$ and $s = k + 2, \dots, A - 1$ (and the proof of Theorem 2 also applies
   Lemma 2 at $l = s + 1$). At $k = s = 0$ on the Walsh–Paley group ($A = 3$, $x = e_0 + e_1$),
   $q_2 |K_{q_2}(x)| = 0 < 1/4$ (`Papers.arxiv_1410_6416.lemma_2_counterexample_self` in
-  `Papers/arxiv-1410.6416/AlternatingFejer.lean`), whereas the lower bound holds sharply for all
+  `Papers/arxiv_1410_6416/AlternatingFejer.lean`), whereas the lower bound holds sharply for all
   $0 \le k < s < A$ (`Papers.arxiv_1410_6416.lemma_2` and
   `Papers.arxiv_1410_6416.lemma_2_of_add_two`).
 - **Eq. (8) upper summation limit (Section 4, `main.tex` lines 444–447)**: On $I_N^{k, l}$
   ($k < l < N$), $K_{M_l}(x)$ can be nonzero of order $M_k$, contributing $O(M_k M_l)$ alongside
   $\sum_{A=0}^{l-1} M_A |K_{M_A}(x)|$; because $1 \le l$ and $M_l \le M M_{l-1}$ on bounded
   Vilenkin groups, both inequalities in Eq. (8) hold with a uniform bounded-radix constant $c$
-  (`Papers.arxiv_1410_6416.eq_7` in `Papers/arxiv-1410.6416/FejerEstimates.lean`).
+  (`Papers.arxiv_1410_6416.eq_7` in `Papers/arxiv_1410_6416/FejerEstimates.lean`).
 - **Maximal operator index domain and single-martingale construction (Section 1, Section 3,
   Section 5, `main.tex` lines 41, 74, 314, 337, 343–365, 568–700)**: Since $\sigma_n f$ is
   defined for $n \in P_+$ (`main.tex` line 235), $\sigma_0 f = 0$, $\log(0 + 1) = 0$, and $\varphi$
@@ -153,9 +155,9 @@ Lemma 4, Theorem 1, Theorem 2, and Corollary 1 unaffected. All identifiers below
 
 | Source section / result | Module | Key Lean declarations |
 |:--- |:--- |:--- |
-| Section 2 (Eqs. (2)–(6)), Lemmas 1 & 3, Eq. (7) | `Papers/arxiv-1410.6416/Preliminaries.lean` | `slicePiece`, `sliceBlock`, `offZeroBlock`, `eq_1`–`eq_4`, `lemma_1`, `lemma_3`, `eq_5_repaired`, `eq_6_repaired` |
-| Section 4, Lemma 2 ($q_A$ and lower bound) | `Papers/arxiv-1410.6416/AlternatingFejer.lean` | `altEvenSum`, `length_altEvenSum`, `digit_altEvenSum`, `upperTrunc_altEvenSum`, `lemma_2`, `lemma_2_of_add_two`, `lemma_2_counterexample_self` |
-| Section 4, Eqs. (8)–(12), Lemma 4 | `Papers/arxiv-1410.6416/FejerEstimates.lean` | `eq_7`, `eq_8`, `not_eq_9_at_radix_four`, `eq_9_repaired`, `not_eq_10_at_walsh`, `eq_10_repaired`, `eq_11_repaired`, `lemma_4_eq`, `lemma_4` |
-| Section 3 & Section 5 (Eq. (13)), Theorem 1 | `Papers/arxiv-1410.6416/LogMaximalBoundedness.lean` | `fejerMean_translate`, `logFejerMax_translate`, `logFejerMax_le_of_bound`, `lintegral_logFejerMax_atom_tail_le`, `theorem_1_lintegral`, `theorem_1`, `theorem_1_nonvacuous_altTwoThree` |
-| Section 1 (Eq. (1)), Section 3 & Section 5 (Eqs. (14)–(16)), Theorem 2 & Corollary 1 | `Papers/arxiv-1410.6416/CounterexampleUnboundedness.lean` | `phiFejerMax`, `phiFejerMaxMg`, `diffBlock`, `scaledDiffBlock`, `theorem_2_lintegral`, `theorem_2`, `corollary_1_lintegral`, `corollary_1`, `theorem_2_corollary_1_joint_nonvacuous` |
+| Section 2 (Eqs. (2)–(6)), Lemmas 1 & 3, Eq. (7) | `Papers/arxiv_1410_6416/Preliminaries.lean` | `slicePiece`, `sliceBlock`, `offZeroBlock`, `eq_1`–`eq_4`, `lemma_1`, `lemma_3`, `eq_5_repaired`, `eq_6_repaired` |
+| Section 4, Lemma 2 ($q_A$ and lower bound) | `Papers/arxiv_1410_6416/AlternatingFejer.lean` | `altEvenSum`, `length_altEvenSum`, `digit_altEvenSum`, `upperTrunc_altEvenSum`, `lemma_2`, `lemma_2_of_add_two`, `lemma_2_counterexample_self` |
+| Section 4, Eqs. (8)–(12), Lemma 4 | `Papers/arxiv_1410_6416/FejerEstimates.lean` | `eq_7`, `eq_8`, `not_eq_9_at_radix_four`, `eq_9_repaired`, `not_eq_10_at_walsh`, `eq_10_repaired`, `eq_11_repaired`, `lemma_4_eq`, `lemma_4` |
+| Section 3 & Section 5 (Eq. (13)), Theorem 1 | `Papers/arxiv_1410_6416/LogMaximalBoundedness.lean` | `fejerMean_translate`, `logFejerMax_translate`, `logFejerMax_le_of_bound`, `lintegral_logFejerMax_atom_tail_le`, `theorem_1_lintegral`, `theorem_1`, `theorem_1_nonvacuous_altTwoThree` |
+| Section 1 (Eq. (1)), Section 3 & Section 5 (Eqs. (14)–(16)), Theorem 2 & Corollary 1 | `Papers/arxiv_1410_6416/CounterexampleUnboundedness.lean` | `phiFejerMax`, `phiFejerMaxMg`, `diffBlock`, `scaledDiffBlock`, `theorem_2_lintegral`, `theorem_2`, `corollary_1_lintegral`, `corollary_1`, `theorem_2_corollary_1_joint_nonvacuous` |
 | Umbrella export | `Papers/arxiv-1410.6416.lean` | Re-exports all five modules above |

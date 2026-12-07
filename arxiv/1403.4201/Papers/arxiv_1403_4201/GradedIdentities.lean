@@ -13,11 +13,11 @@ module
 public import Papers.arxiv_1403_4201.SilvaReduction
 
 /-!
-# Section 4: Graded Identities of $R$, Subwords, and Type 1-Monomials (`arXiv:1403.4201v1`)
+# Section 4: Graded Identities of $R$, Subwords, and Type 1-Monomials (`arXiv:1403.4201v6`)
 
 This module formalizes Section 4 (`main.tex:392-466`) of Luís Felipe Gonçalves Fonseca, *Graded
 polynomial identities and central polynomials of matrices over an infinite integral domain*
-(`arXiv:1403.4201v1`):
+(`arXiv:1403.4201v6`):
 
 1. **Generator sets `(1)`, `(2)`, `(3)` and Lemma 4.1 (`\label{luis1}`, `main.tex:404-423`)**:
    - `commNeutralGenSet`, `commTripleGenSet`, `zeroComponentGenSet`;

@@ -1,5 +1,7 @@
 # Maximum-Likelihood Soft-Decision Decoding for Binary Linear Block Codes Based on Their Supercodes
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Yunghsiang S. Han, Hung-Ta Pai, Po-Ning Chen, and Ting-Yi Wu**,
 *Maximum-likelihood Soft-decision Decoding for Binary Linear Block Codes Based on Their Supercodes*
 (`arXiv:1408.1310v1`, [https://arxiv.org/abs/1408.1310](https://arxiv.org/abs/1408.1310)).

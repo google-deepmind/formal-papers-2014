@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Halit Orhan,
    "(\alpha,\beta,\lambda,\delta,m,\Omega)_p-Neighborhood for some families of analytic
-   and multivalent functions", arXiv:1404.0886 (v1), https://arxiv.org/abs/1404.0886.
+   and multivalent functions", arXiv:1404.0886 (v2), https://arxiv.org/abs/1404.0886.
    Original paper copyright (c) 2014 Halit Orhan, licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ import Mathlib.Analysis.Complex.AbsMax
 
 This module formalizes the second half of Section 2 (lines 565–699) of Halit Orhan,
 *$(\alpha,\beta,\lambda,\delta,m,\Omega)_p$-Neighborhood for some families of analytic and
-multivalent functions* (`arXiv:1404.0886v1`). Using the order-$n$ form of Jack's / Miller–Mocanu's
+multivalent functions* (`arXiv:1404.0886v2`). Using the order-$n$ form of Jack's / Miller–Mocanu's
 maximum-modulus boundary derivative lemma on `Metric.ball (0 : ℂ) 1`, we prove that a strict
 uniform bound on the phase-shifted derivative quotient of `salageanComboOp` implies a
 corresponding strict uniform bound on the phase-shifted function quotient, placing `f` inside
@@ -53,7 +53,7 @@ All declarations live in `namespace Papers.«arxiv-1404.0886»`:
 
 ## Source correspondence
 
-In `main.tex` (`arXiv:1404.0886v1`, Section 2, lines 565–699):
+In `main.tex` (`arXiv:1404.0886v2`, Section 2, lines 565–699):
 
 - Lines 568–581 (Lemma 2.1): `jacks_lemma_order`.
 - Lines 584–674, Eq. (2.6) (Theorem 2.11):

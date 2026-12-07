@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alp Arslan Kıraç, "On the asymptotically
-   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v1),
+   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v2),
    https://arxiv.org/abs/1407.4994. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -12,10 +12,10 @@ module
 public import Papers.arxiv_1407_4994.RemainderEstimates
 
 /-!
-# Asymptotic Simplicity, Improved Titchmarsh Formulas, and Instability Gaps (`arXiv:1407.4994v1`)
+# Asymptotic Simplicity, Improved Titchmarsh Formulas, and Instability Gaps (`arXiv:1407.4994v2`)
 
 This module completes the proof of **Theorem 2** and **Section 4 Remarks 1–2** of
-`arXiv:1407.4994v1` (`main.tex:152–169, 489–568`) under standard Lean axioms (`0` megatheorems):
+`arXiv:1407.4994v2` (`main.tex:152–169, 489–568`) under standard Lean axioms (`0` megatheorems):
 
 1. **Reduced perturbation system and quadratic elimination** (`reduced_perturbation_system`,
    `algebraic_perturbation_step`, Eqs. (3.26)–(3.30)): reduces Eq. (2.5) and

@@ -49,8 +49,7 @@ search algorithms over fundamental-cycle step loops on `compSubgraph I.graph.2 q
 ## Source correspondence
 
 - `homoReconf.tex` (`arXiv:1408.2812` v2, March 2017):
-  Section 7, lines 679–799 (Fact 7.2 `\label{fact:topoEquivAlgo}`, Lemma 7.4
-  `\label{lem:cycleTopoValid}`, and Lemma 7.5 `\label{lem:topoValidEnumeration}`).
+  Section 7, lines 679–799 (Fact 7.2, Lemma 7.4, and Lemma 7.5).
 -/
 
 public section

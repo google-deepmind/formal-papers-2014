@@ -39,7 +39,7 @@ $q$-spherical completeness of the range $(f(X), d|_{f(X)})$.
 
 ## Formalization Notes
 
-See `Papers/arxiv-1412.1362/README.md` (`## Formalization Notes`) for discrepancies in the
+See `README.md` (`## Formalization Notes`) for discrepancies in the
 literal `0 < min` guard, range $q$-spherical completeness, and the inclusion step at L133–139.
 -/
 
@@ -128,8 +128,9 @@ private lemma singleBall_subset_of_mem {d : X → X → ℝ} [hd : IsT0UltraQuas
   exact ⟨(hd.triangle_max (f a) (f b) y.1).trans (max_le hb.1 (hy.1.trans hαb)),
     (hd.triangle_max y.1 (f b) (f a)).trans (max_le (hy.2.trans hαb) hb.2)⟩
 
-/-- If $(f(X), d|_{f(X)})$ is $q$-spherically complete, $T(X) \subseteq f(X)$, and $f, T$ satisfy
-`IsSingleJungckContraction d f T`, then $f$ and $T$ have a coincidence point $f z = T z$. -/
+/-- **Theorem 3.2 (coincidence part)** (`main.tex:101-174`, repaired): If $(f(X), d|_{f(X)})$ is
+$q$-spherically complete, $T(X) \subseteq f(X)$, and $f, T$ satisfy `IsSingleJungckContraction`,
+then $f$ and $T$ have a coincidence point $f z = T z$. -/
 theorem coincidence_of_singleJungck {d : X → X → ℝ} [hd : IsT0UltraQuasiMetric d]
     {f T : X → X}
     (hqf : IsQSphericallyComplete (restrictQuasiMetric d (Set.range f)))
@@ -223,8 +224,9 @@ theorem coincidence_of_singleJungck {d : X → X → ℝ} [hd : IsT0UltraQuasiMe
     exact max_le hfu_in_w.2 hfu_in_w.1
   exact hαw.not_ge hαu_le
 
-/-- Under `IsSingleJungckContraction d f T`, if $f z = T z$ and $f, T$ coincidentally commute at
-$z$, then $z$ is the unique common fixed point of $f$ and $T$. -/
+/-- **Theorem 3.2 (common fixed point and uniqueness)** (`main.tex:110, 176-197`): Under
+`IsSingleJungckContraction d f T`, if $f z = T z$ and $f, T$ coincidentally commute at $z$,
+then $z$ is the unique common fixed point of $f$ and $T$. -/
 theorem commonFixedPt_and_unique_of_coincidence {d : X → X → ℝ} [hd : IsT0UltraQuasiMetric d]
     {f T : X → X} (hcontr : IsSingleJungckContraction d f T) {z : X}
     (hcoin : f z = T z) (hcomm : CoincidentallyCommuteAt f T z) :
@@ -244,10 +246,10 @@ theorem commonFixedPt_and_unique_of_coincidence {d : X → X → ℝ} [hd : IsT0
     max_self, max_eq_left (IsT0QuasiMetric.nonneg d w z)] at hlt
   exact (lt_irrefl _) hlt
 
-/-- Under $T(X) \subseteq f(X)$, $q$-spherical completeness of $(f(X), d|_{f(X)})$, and
-`IsSingleJungckContraction d f T` (with distinctness guard $x \ne y$), there exists a coincidence
-point $f z = T z$; moreover, if $f$ and $T$ coincidentally commute at $z$, then $z$ is their
-unique common fixed point. -/
+/-- **Theorem 3.2** (`main.tex:101-110`, repaired): Under $T(X) \subseteq f(X)$, $q$-spherical
+completeness of $(f(X), d|_{f(X)})$, and `IsSingleJungckContraction d f T` (with distinctness
+guard $x \ne y$), there exists a coincidence point $f z = T z$; moreover, if $f$ and $T$
+coincidentally commute at $z$, then $z$ is their unique common fixed point. -/
 theorem mainresult_repaired {d : X → X → ℝ} [IsT0UltraQuasiMetric d] {f T : X → X}
     (hqf : IsQSphericallyComplete (restrictQuasiMetric d (Set.range f)))
     (hrange : Set.range T ⊆ Set.range f)
@@ -258,8 +260,9 @@ theorem mainresult_repaired {d : X → X → ℝ} [IsT0UltraQuasiMetric d] {f T 
   obtain ⟨z, hz⟩ := coincidence_of_singleJungck hqf hrange hcontr
   exact ⟨z, hz, fun hcomm ↦ commonFixedPt_and_unique_of_coincidence hcontr hz hcomm⟩
 
-/-- Surjective specialization of `mainresult_repaired`: when $f$ is surjective, $q$-spherical
-completeness of $(X, d)$ automatically induces $q$-spherical completeness of $(f(X), d|_{f(X)})$. -/
+/-- **Theorem 3.2** (`main.tex:101-110`, surjective specialization): when $f$ is surjective,
+$q$-spherical completeness of $(X, d)$ automatically induces $q$-spherical completeness of
+$(f(X), d|_{f(X)})$. -/
 theorem mainresult_of_surjective {d : X → X → ℝ} [IsT0UltraQuasiMetric d] {f T : X → X}
     (hq : IsQSphericallyComplete d) (hf : Surjective f)
     (hcontr : IsSingleJungckContraction d f T) :
@@ -276,9 +279,9 @@ theorem mainresult_of_surjective {d : X → X → ℝ} [IsT0UltraQuasiMetric d] 
     e.isQSphericallyComplete_iff.mpr hq
   exact mainresult_repaired hqf (fun _ _ ↦ hf _) hcontr
 
-/-- Five-term contraction `IsFiveTermJungckContraction d f T` implies
-`IsSingleJungckContraction`, so all coincidence and common fixed point conclusions of
-`mainresult_repaired` hold. -/
+/-- **Corollary 3.3** (`main.tex:201-211`, repaired): Five-term contraction
+`IsFiveTermJungckContraction d f T` implies `IsSingleJungckContraction`, so all coincidence and
+common fixed point conclusions of `mainresult_repaired` hold. -/
 theorem corollary_fiveTerm {d : X → X → ℝ} [IsT0UltraQuasiMetric d] {f T : X → X}
     (hqf : IsQSphericallyComplete (restrictQuasiMetric d (Set.range f)))
     (hrange : Set.range T ⊆ Set.range f)
@@ -288,7 +291,7 @@ theorem corollary_fiveTerm {d : X → X → ℝ} [IsT0UltraQuasiMetric d] {f T :
         f z = z ∧ T z = z ∧ ∀ w : X, f w = w → T w = w → w = z) :=
   mainresult_repaired hqf hrange hcontr5.isSingleJungckContraction
 
-/-- Surjective specialization of `corollary_fiveTerm`. -/
+/-- **Corollary 3.3** (`main.tex:201-211`, surjective specialization). -/
 theorem corollary_fiveTerm_of_surjective {d : X → X → ℝ} [IsT0UltraQuasiMetric d] {f T : X → X}
     (hq : IsQSphericallyComplete d) (hf : Surjective f)
     (hcontr5 : IsFiveTermJungckContraction d f T) :
@@ -297,8 +300,9 @@ theorem corollary_fiveTerm_of_surjective {d : X → X → ℝ} [IsT0UltraQuasiMe
         f z = z ∧ T z = z ∧ ∀ w : X, f w = w → T w = w → w = z) :=
   mainresult_of_surjective hq hf hcontr5.isSingleJungckContraction
 
-/-- Fixed point existence and uniqueness for a single map $T : X \to X$ on a $q$-spherically
-complete $T_0$-ultra-quasi-metric space satisfying `IsSingleJungckContraction d id T`, i.e.
+/-- **Theorem 2.10 and Corollary 3.4** (`main.tex:93-95, 213`, repaired): Fixed point existence
+and uniqueness for a single map $T : X \to X$ on a $q$-spherically complete $T_0$-ultra-quasi-metric
+space satisfying `IsSingleJungckContraction d id T`, i.e.
 $d(Tx, Ty) < \max\{d(x, y), d(Tx, x), d(y, Ty)\}$ for all $x \ne y$. -/
 theorem theorem1_agyingi_and_corollary_id {d : X → X → ℝ} [IsT0UltraQuasiMetric d] {T : X → X}
     (hq : IsQSphericallyComplete d) (hcontr : IsSingleJungckContraction d id T) :

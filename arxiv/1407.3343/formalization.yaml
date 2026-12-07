@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1407.3343"
-  description: "Lean 4 formalization of \"Generalized $q$-Stirling numbers and normal ordering\" (arXiv:1407.3343v1)."
+  description: "Lean 4 formalization of \"Generalized $q$-Stirling numbers and normal ordering\" (arXiv:1407.3343v7)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -14,17 +14,17 @@ sources:
       - "Roberto B. Corcino"
       - "Richell O. Celeste"
       - "Ken Joffaniel M. Gonzales"
-    id: "https://arxiv.org/abs/1407.3343v1"
+    id: "https://arxiv.org/abs/1407.3343v7"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-3.0"
     license_url: "https://creativecommons.org/licenses/by/3.0/"
     author_endorsement: "not-contacted"
     year: 2014
-    url: "https://arxiv.org/abs/1407.3343v1"
+    url: "https://arxiv.org/abs/1407.3343v7"
     source_category: "arxiv"
     arxiv: "1407.3343"
-    arxiv_version: "v1"
+    arxiv_version: "v7"
     submitted_date: "2014-07-12"
 
 classification:

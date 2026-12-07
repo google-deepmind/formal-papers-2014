@@ -1,5 +1,7 @@
 # Lean 4 Formalization of *On Optimum Asymptotic Multiuser Efficiency of Randomly Spread CDMA* (arXiv:1410.8366)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *On Optimum Asymptotic Multiuser Efficiency of Randomly Spread CDMA*
@@ -28,12 +30,12 @@ This directory contains a complete, zero-`sorry`, zero-megatheorem Lean 4 formal
 | Module | Contents |
 | :--- | :--- |
 | `Papers/arxiv-1410.8366.lean` | Umbrella module re-exporting all leaf modules |
-| `Papers/arxiv-1410.8366/Defs.lean` | Synchronous CDMA channel model Eq. (1), correlation matrix `R = Hᵀ H`, ternary error vectors, Hamming weight, optimum asymptotic multiuser efficiency `η(H)` Eq. (3), logarithmic loading factor `ζ = K / (N log_3 K)`, random spreading ensembles, `IsDetectingMatrix` Eq. (62), and `rationalRank` |
-| `Papers/arxiv-1410.8366/AnalyticBounds.lean` | Binary entropy Eq. (17) and bounds (Eqs. (16), (22), (29), Appendix C Eqs. (88)–(89)), central binomial probability `p(j)` Eq. (14), Appendix B monotonicity and mode bounds Eqs. (85)–(87), Appendix D Robbins–Stirling bounds Eqs. (30), (90)–(91), Cramér–Chernoff Binomial lower-tail inequality (used in Eqs. (18) and (37)), and unified two-range union-bound summability (`summable_two_range_union_bound`) |
-| `Papers/arxiv-1410.8366/BinarySpreading.lean` | Equal-weight product-law invariance (Appendix A Eq. (84), Lemma 3), odd/even weight energy bounds (Lemmas 1, 2, and 4; Eqs. (6)–(10)), exact Binomial zero-count law Eqs. (13)–(14), and almost-sure efficiency theorems for binary antipodal spreading (Theorems 1 and 2, lower-bound corollary Eq. (45)) |
-| `Papers/arxiv-1410.8366/GaussianSpreading.lean` | Gaussian row-sum law Eq. (49), `χ²_N` quadratic-form law Eq. (50), Cramér–Chernoff `χ²_N` lower and upper tail bounds, and almost-sure convergence `η(H_K) → 1` under Gaussian spreading for `ζ < 1 / 2` (Theorem 3) |
-| `Papers/arxiv-1410.8366/DetectingMatrices.lean` | Null-space and difference-set characterizations Eqs. (62)–(67), efficiency bridges (`¬IsDetectingMatrix` implies `η = 0`, `η > 0` implies `IsDetectingMatrix`), Erdős–Rényi random binary corollary, vanishing-efficiency detecting sequence, and Lindström / Erdős–Rényi converse Eq. (68) |
-| `Papers/arxiv-1410.8366/FiniteAlphabetDetecting.lean` | Unconditional combinatorial proof of Alishahi et al. (`[12, Lemma 3]`, Eq. (74)), Theorem 4 over any characteristic-zero field `F` (`ℝ`, `ℂ`), scaled version, and complex QPSK example (`rationalRank = 2`, threshold `ζ < 1`) |
+| `Papers/arxiv_1410_8366/Defs.lean` | Synchronous CDMA channel model Eq. (1), correlation matrix `R = Hᵀ H`, ternary error vectors, Hamming weight, optimum asymptotic multiuser efficiency `η(H)` Eq. (3), logarithmic loading factor `ζ = K / (N log_3 K)`, random spreading ensembles, `IsDetectingMatrix` Eq. (62), and `rationalRank` |
+| `Papers/arxiv_1410_8366/AnalyticBounds.lean` | Binary entropy Eq. (17) and bounds (Eqs. (16), (22), (29), Appendix C Eqs. (88)–(89)), central binomial probability `p(j)` Eq. (14), Appendix B monotonicity and mode bounds Eqs. (85)–(87), Appendix D Robbins–Stirling bounds Eqs. (30), (90)–(91), Cramér–Chernoff Binomial lower-tail inequality (used in Eqs. (18) and (37)), and unified two-range union-bound summability (`summable_two_range_union_bound`) |
+| `Papers/arxiv_1410_8366/BinarySpreading.lean` | Equal-weight product-law invariance (Appendix A Eq. (84), Lemma 3), odd/even weight energy bounds (Lemmas 1, 2, and 4; Eqs. (6)–(10)), exact Binomial zero-count law Eqs. (13)–(14), and almost-sure efficiency theorems for binary antipodal spreading (Theorems 1 and 2, lower-bound corollary Eq. (45)) |
+| `Papers/arxiv_1410_8366/GaussianSpreading.lean` | Gaussian row-sum law Eq. (49), `χ²_N` quadratic-form law Eq. (50), Cramér–Chernoff `χ²_N` lower and upper tail bounds, and almost-sure convergence `η(H_K) → 1` under Gaussian spreading for `ζ < 1 / 2` (Theorem 3) |
+| `Papers/arxiv_1410_8366/DetectingMatrices.lean` | Null-space and difference-set characterizations Eqs. (62)–(67), efficiency bridges (`¬IsDetectingMatrix` implies `η = 0`, `η > 0` implies `IsDetectingMatrix`), Erdős–Rényi random binary corollary, vanishing-efficiency detecting sequence, and Lindström / Erdős–Rényi converse Eq. (68) |
+| `Papers/arxiv_1410_8366/FiniteAlphabetDetecting.lean` | Unconditional combinatorial proof of Alishahi et al. (`[12, Lemma 3]`, Eq. (74)), Theorem 4 over any characteristic-zero field `F` (`ℝ`, `ℂ`), scaled version, and complex QPSK example (`rationalRank = 2`, threshold `ζ < 1`) |
 
 ## Paper-to-Lean Mapping
 

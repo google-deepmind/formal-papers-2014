@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Ryszard Deszcz, Marian
-   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v1,
+   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v2,
    https://arxiv.org/abs/1405.2181, DOI: https://doi.org/10.5486/PMD.2015.7057. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -14,7 +14,7 @@ module
 public import PaperLib.Geometry.Riemannian.Pseudosymmetry
 
 /-!
-# Algebraic Multilinear Tensor Actions for `arXiv:1405.2181v1`
+# Algebraic Multilinear Tensor Actions for `arXiv:1405.2181v2`
 
 Algebraic derivation actions `endoActML`, `curvatureActML` (`B · T`), Tachibana tensor
 `tachibanaML` (`Q(A, T)`), covector action `covectorActML` (`μ_X · T`), `(0, 2)` and `(0, 4)`

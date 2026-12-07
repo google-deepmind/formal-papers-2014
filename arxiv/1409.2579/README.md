@@ -1,5 +1,7 @@
 # Fast Implementation of Null Linear Discriminant Analysis (`arXiv:1409.2579v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ting-ting Feng and Gang Wu, *"A theoretical contribution to the fast implementation of null linear discriminant analysis method using random matrix multiplication with scatter matrices"*, [`arXiv:1409.2579v1`](https://arxiv.org/abs/1409.2579).
 
 ## Formalization Notes
@@ -12,7 +14,7 @@ All discrepancies listed below refer strictly to the compiled text of `arXiv:140
 - **Note**: Remark 1 illustrates the failure of Theorem 1 on $n = 4$ samples $X = [x_1, x_2, x_3, x_4] \in \mathbb{R}^{d \times 4}$ ($d \gg 4$) in $c = 2$ classes ($\{x_1, x_2\} \in \omega_1$, $\{x_3, x_4\} \in \omega_2$) by choosing $\mu_1 = (x_1 + x_2)/2 = \hat{e}$ and $\mu_2 = (x_3 + x_4)/2 = 2\hat{e}$ with $\hat{e} = [1, 0, 1, \dots, 1]^T$. However, these two centroid equations force
   $$2(x_1 + x_2) - (x_3 + x_4) = 4\hat{e} - 4\hat{e} = 0,$$
   so any such four-sample matrix $X$ has linearly dependent columns, departing from the standing linear independence hypothesis of Section 1 (line 137).
-- **Lean verification and repair (`Papers/arxiv-1409.2579/Scatter.lean`)**:
+- **Lean verification and repair (`Papers/arxiv_1409_2579/Scatter.lean`)**:
   - `Papers.arxiv_1409_2579.remark1_not_linearIndependent` proves that any $X \in \mathbb{R}^{d \times 4}$ satisfying `ldaClassCentroid X remark1Class 0 = remark1HatE d` and `ldaClassCentroid X remark1Class 1 = (2 : ℝ) • remark1HatE d` satisfies `¬ LinearIndependent ℝ X.col`.
   - `Papers.arxiv_1409_2579.remark1_literal_calculation` and `Papers.arxiv_1409_2579.remark1_exists_literal_sample` verify all algebraic identities stated in Remark 1 without linear independence.
   - `Papers.arxiv_1409_2579.remark1_repaired_counterexample` exhibits, for every $d \ge 4$ and $0 < \alpha < 1$, a sample matrix $X \in \mathbb{R}^{d \times 4}$ satisfying every standing assumption of the paper (`LinearIndependent ℝ X.col`, nonempty classes, $\mu_0 = \hat{e}$, and exact scatter ranks $\mathrm{rank}(S_T) = 3$, $\mathrm{rank}(S_B) = 1$, $\mathrm{rank}(S_W) = 2$) together with the same rank-$1$ probe $Y = [0, \alpha, 0, \dots, 0]^T$, yielding $S_B Y = 0$, $W = S_T^\dagger S_B Y = 0$, and `¬ IsNullLDAOrientation X remark1Class W`.
@@ -21,7 +23,7 @@ All discrepancies listed below refer strictly to the compiled text of `arXiv:140
 
 - **Source location**: `arXiv:1409.2579v1`, Section 2, Equation (2.11) and preceding paragraph (`main.tex`, lines 334, 339, 347 vs. lines 220 and 331).
 - **Note**: Line 220 defines $U_2 \in \mathbb{R}^{d \times (d - n + 1)}$, and line 331 writes the $(d - n + 1) \times (d - n + 1)$ identity block $I_{d - n + 1}$ in the upper-triangular factor of $\mathcal{U}$. On lines 334, 339, and 347, the subscript indices $d$ and $n$ are transposed as $I_{n - d + 1}$ (describing "$I_{n-d+1}$ is the $(n-d+1)\times(n-d+1)$ identity matrix" and printing $I_{n-d+1}$ in $\mathcal{U}^{-1} Y$). In the small-sample-size regime $n < d$, $n - d + 1 \le 0$ whereas the conformable lower-right block dimension is $d - n + 1 > 0$.
-- **Lean verification and repair (`Papers/arxiv-1409.2579/MainResult.lean`, `Papers/arxiv-1409.2579/GeneratorDecomposition.lean`)**:
+- **Lean verification and repair (`Papers/arxiv_1409_2579/MainResult.lean`, `Papers/arxiv_1409_2579/GeneratorDecomposition.lean`)**:
   - `Papers.arxiv_1409_2579.eq2_11_index_dimension_mismatch` verifies $(4 - 1) + (5 - 4 + 1) = 5$ versus $(4 - 1) + (4 - 5 + 1) \neq 5$, and $(n : \mathbb{Z}) - d + 1 \le 0 < (d : \mathbb{Z}) - n + 1$ for all $n < d$.
   - `Papers.arxiv_1409_2579.qr_testMatrix_identities_of_factors` proves the block-QR decomposition of $\mathcal{U}$ and Equation (2.11) using the conformable `(d - (n - 1)) × (d - (n - 1))` identity block (`diagBlocks hrs Rhat 1`).
 

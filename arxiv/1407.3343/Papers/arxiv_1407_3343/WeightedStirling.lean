@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -31,7 +31,7 @@ This module formalizes the two-weight generalized Stirling array
 $A^{\mathbf{v}, \mathbf{w}}_{n, k}$ indexed by weight sequences
 $\mathbf{v}, \mathbf{w} : \mathbb{N} \to K$ over a semiring or commutative ring $K$, as
 introduced in Section 2 of Roberto B. Corcino, Richell O. Celeste, and Ken Joffaniel M. Gonzales,
-*Generalized $q$-Stirling numbers and normal ordering* (`arXiv:1407.3343v1`). Matrix
+*Generalized $q$-Stirling numbers and normal ordering* (`arXiv:1407.3343v7`). Matrix
 factorization, orthogonality, inverse relations, convolution, recurrences, and Carlitz identities
 for $A^{\mathbf{v}, \mathbf{w}}_{n, k}$ live in `Papers.arxiv_1407_3343.WeightedStirlingMatrix`.
 

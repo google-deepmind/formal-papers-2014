@@ -1,11 +1,13 @@
 # Formalization of `arXiv:1402.5868` (Handy, Vrinceanu, & Gupta, 2014)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the Sextic Anharmonic and Bender-Dunne Potentials*
 - **Author(s)**: Carlos R. Handy, Daniel Vrinceanu, Rahul Gupta
 - **Copyright**: Copyright © 2014 Carlos R. Handy, Daniel Vrinceanu, Rahul Gupta (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1402.5868 (`arXiv:1402.5868`, formalizing `arXiv:1402.5868v2`, 17 Feb 2014); DOI: https://doi.org/10.1088/1751-8113/47/29/295203; Published in *Journal of Physics A: Mathematical and Theoretical* **47** (2014) 295203
+- **Source**: https://arxiv.org/abs/1402.5868 (`arXiv:1402.5868`, formalizing `arXiv:1402.5868v1`, 17 Feb 2014); DOI: https://doi.org/10.1088/1751-8113/47/29/295203; Published in *Journal of Physics A: Mathematical and Theoretical* **47** (2014) 295203
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and this README (including [Formalization Notes](#formalization-notes)) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -14,14 +16,14 @@
 
 ## Overview & Scope
 
-This directory contains a formalization in **Lean 4 (`v4.36.0`)** under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) of Carlos R. Handy, Daniel Vrinceanu, and Rahul Gupta's paper *"A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the Sextic Anharmonic and Bender-Dunne Potentials"* (`arXiv:1402.5868v2`).
+This directory contains a formalization in **Lean 4 (`v4.36.0`)** under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) of Carlos R. Handy, Daniel Vrinceanu, and Rahul Gupta's paper *"A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the Sextic Anharmonic and Bender-Dunne Potentials"* (`arXiv:1402.5868v1`).
 
 ### Scope of Formalization
 
-- **Complete symbolic and analytic coverage**: Every formalizable mathematical definition, differential equation equivalence, power-moment recurrence, closed-form Bessel seed moment (`sexticAsymp_moment_zero_besselK`, `sexticAsymp_moment_one_besselI`), Orthogonal Polynomial Projection Quantization (OPPQ-$\Psi$ and OPPQ-$\Phi$) theorem, Bender–Dunne energy-polynomial recurrence, Sturm-interlacing simple-real-root theorem, exact $2 \times 2$ OPPQ determinant polynomial factorization, and configuration-space continuant duality across **Sections 1–8 (`Eqs. (1)–(84)`)** of `arXiv:1402.5868v2` is formalized with zero `sorry`s and no additional axioms.
+- **Complete symbolic and analytic coverage**: Every formalizable mathematical definition, differential equation equivalence, power-moment recurrence, closed-form Bessel seed moment (`sexticAsymp_moment_zero_besselK`, `sexticAsymp_moment_one_besselI`), Orthogonal Polynomial Projection Quantization (OPPQ-$\Psi$ and OPPQ-$\Phi$) theorem, Bender–Dunne energy-polynomial recurrence, Sturm-interlacing simple-real-root theorem, exact $2 \times 2$ OPPQ determinant polynomial factorization, and configuration-space continuant duality across **Sections 1–8 (`Eqs. (1)–(84)`)** of `arXiv:1402.5868v1` is formalized with zero `sorry`s and no additional axioms.
 - **Concrete intended-domain witnesses**: Explicit closed-form quasi-exactly solvable (QES) excited eigenstates and eigenvalues—including states with nodes and nonzero quartic coupling—are proved for both the even and odd parity sectors of the sextic anharmonic oscillator and for the Bender–Dunne radial sextic potential on $(0, \infty)$ in [`Witnesses.lean`](Papers/arxiv_1402_5868/Witnesses.lean).
 - **Numerical convergence and structural tables**: Floating-point decimal convergence tables (`Tables 1–6` and `Tables 9–13`) are not re-evaluated as numerical decimal tables; instead, the exact algebraic and analytic theorems underlying them (exponential/Bessel square-summability and decay of OPPQ projections, exact QES root annihilation, and polynomial divisibility $P^{(n_*+1)}(E) \mid D_N(E)$ for all $N \ge n_* + 1$) are proved in full generality, while the structural moment-regime classification tables (`Tables 7–8`, Section 4.2–Section 5) are explicitly formalized in [`SexticFactorization.lean`](Papers/arxiv_1402_5868/SexticFactorization.lean).
-- **Statement discrepancies & clarified hypotheses**: Clarified analytic hypotheses for **Section 2.2 `Eq. (13)`** and **Section 2.3 `Eq. (19)`**, a parity discrepancy in the **Section 4.2** odd-parity antiderivative representation (`main.tex` lines 610–615, documented with both a compiling counterexample and a repaired theorem), and minor typographical slips in `arXiv:1402.5868v2` are recorded under [Formalization Notes](#formalization-notes).
+- **Statement discrepancies & clarified hypotheses**: Clarified analytic hypotheses for **Section 2.2 `Eq. (13)`** and **Section 2.3 `Eq. (19)`**, the parity discrepancy in the **Section 4.2** odd-parity antiderivative representation (`main.tex` lines 610–615), the higher-moment nonvanishing statements in **Table 7** (`main.tex` line 691) and **Section 7 `Eq. (79)`** (`main.tex` line 1113)—each backed by compiling Lean 4 counterexamples—and minor typographical slips in `arXiv:1402.5868v1` are recorded under [Formalization Notes](#formalization-notes).
 
 ---
 
@@ -51,7 +53,6 @@ This directory contains a formalization in **Lean 4 (`v4.36.0`)** under **standa
 
 | Module | Source Coverage | Key Declarations |
 | :--- | :--- | :--- |
-| [`Papers.arxiv_1402_5868`](Papers/arxiv_1402_5868/) | Full paper (`Sections 1–8`, `Eqs. (1)–(84)`) | Top-level entry point re-exporting all nine submodules |
 | [`OppqGeneral`](Papers/arxiv_1402_5868/OppqGeneral.lean) | Sections 2.2, 2.3, 3, 3.1 (`Eqs. (7)–(23)`) | `oppqPoly`, `oppq_hankelDet_pos`, `oppq_moment_projection`, `oppq_det_quantization`, `qes_projection_vanishes`, `qes_det_vanishes_for_all_ge` |
 | [`SexticPsi`](Papers/arxiv_1402_5868/SexticPsi.lean) | Sections 1.1, 2.1, 3.2 (`Eqs. (1)–(6), (24)–(32)` + Bessel moments) | `sexticPotential`, `IsSexticQesParams`, `IsSexticEigenstate`, `sextic_psi_moment_equation`, `sextic_parity_moment_equation`, `sexticAsymp_moment_zero_besselK`, `sexticAsymp_moment_one_besselI`, `sextic_psi_orthoProjCoeff_eq`, `sextic_psi_qes_oppq_quantization`, `sextic_psi_qes_ground_state_witness` |
 | [`SexticBessis`](Papers/arxiv_1402_5868/SexticBessis.lean) | Sections 4.1, 4.2, 4.3 (`Eqs. (33)–(47)`) | `bessisPhi`, `bessisPhi_ode`, `bessis_nu_moment_equation`, `bessisEnergyPoly`, `bessisMonicPoly`, `emm_nonvanishing_seed_of_nodes`, `oppq_nonvanishing_seed_of_qes_form`, `non_qes_bessisPhi_even_antiderivative` |
@@ -60,7 +61,7 @@ This directory contains a formalization in **Lean 4 (`v4.36.0`)** under **standa
 | [`BenderDunneHill`](Papers/arxiv_1402_5868/BenderDunneHill.lean) | Section 7 (`Eqs. (67)–(74)`) | `bdPotential`, `bd_qes_param_iff`, `bdHillCoeff`, `bdHillPoly`, `bdHillCoeff_truncate`, `bd_stripped_moment_eq`, `bd_enhanced_moment_eq`, `bdHillPoly_distinct_roots` |
 | [`BenderDunneBessis`](Papers/arxiv_1402_5868/BenderDunneBessis.lean) | Section 7 (`Eqs. (75)–(78)`) | `bd_bessis_ode`, `bd_bessis_boundary_tendsto_zero`, `bd_bessis_moment_eq`, `bdWeight`, `bdWeight_moment_eq_gamma`, `bdWeight_orthogonal`, `bdHillPoly_qes_bessis_ode` |
 | [`BenderDunne`](Papers/arxiv_1402_5868/BenderDunne.lean) | Section 7 (`Eqs. (79)–(84)`) | `bdLambda`, `bdEnergyPoly`, `bd_qes_dichotomy`, `bd_qes_root_of_nodal_count`, `bd_qes_root_of_qes_form`, `bdEnergyPoly_eval_eq_zero_iff`, `bd_two_by_two_factorization`, `bd_two_by_two_factorization_eq_mul` |
-| [`Witnesses`](Papers/arxiv_1402_5868/Witnesses.lean) | Sections 1.1, 3.2, 4.1, 4.2, 5.1, 6, 7 | `sextic_even_excited_qes_witness`, `sextic_odd_excited_qes_witness`, `bender_dunne_excited_qes_witness`, `section_four_two_odd_parity_counterexample` |
+| [`Witnesses`](Papers/arxiv_1402_5868/Witnesses.lean) | Sections 1.1, 3.2, 4.1, 4.2, 5.1, 6, 7 | `sextic_even_excited_qes_witness`, `sextic_odd_excited_qes_witness`, `bender_dunne_excited_qes_witness`, `section_four_two_odd_parity_counterexample`, `table7_sextic_qes_moment_vanishes_counterexample`, `eq79_bd_qes_moment_vanishes_counterexample` |
 | [`MomentProjection.Basic`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Analysis/OrthogonalPolynomials/MomentProjection/Basic.lean) | Reusable orthonormal projection theory | Orthonormal systems, three-term recurrences, Bessel's inequality, Parseval's identity, QES projection vanishing |
 | [`MomentProjection.Hankel`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Analysis/OrthogonalPolynomials/MomentProjection/Hankel.lean) | Reusable Hankel moment theory | Shifted Hankel matrices, Hankel--Hadamard positivity, Heine determinantal formulas, determinantal projections |
 | [`MomentProjection.Quantization`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Analysis/OrthogonalPolynomials/MomentProjection/Quantization.lean) | Reusable OPPQ matrix theory | $(m_s + 1) \times (m_s + 1)$ OPPQ matrices, QES determinant vanishing, $2 \times 2$ polynomial-ring OPPQ divisibility and factorization |
@@ -68,7 +69,7 @@ This directory contains a formalization in **Lean 4 (`v4.36.0`)** under **standa
 
 ## Formalization Notes
 
-This section records clarified analytic hypotheses, mathematical statement discrepancies, and minor typographical slips identified in Carlos R. Handy, Daniel Vrinceanu, and Rahul Gupta, *"A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the Sextic Anharmonic and Bender-Dunne Potentials"*, `arXiv:1402.5868v2` (`17 Feb 2014`, DOI `10.1088/1751-8113/47/29/295203`), together with compiling Lean 4 counterexamples and repaired theorems.
+This section records clarified analytic hypotheses, mathematical statement discrepancies, and minor typographical slips identified in Carlos R. Handy, Daniel Vrinceanu, and Rahul Gupta, *"A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the Sextic Anharmonic and Bender-Dunne Potentials"*, `arXiv:1402.5868v1` (`17 Feb 2014`, DOI `10.1088/1751-8113/47/29/295203`), together with compiling Lean 4 counterexamples and repaired theorems.
 
 ---
 
@@ -76,7 +77,7 @@ This section records clarified analytic hypotheses, mathematical statement discr
 
 #### Source Location & Statement
 
-In Section 4.2 (*"The non-QES states of the Same Parity as the QES-State, must have $v_{\sigma_*}(\rho) = 0$, for $0 \leq \rho \leq n_*$: $\Phi_{\sigma_*}^{(\mathrm{Non-QES})}(x) = \partial_x^{2n_*+2+\sigma_*}\Upsilon(x)$"*, `main.tex` lines 610–615 of `arXiv:1402.5868v2`), the text states:
+In Section 4.2 (*"The non-QES states of the Same Parity as the QES-State, must have $v_{\sigma_*}(\rho) = 0$, for $0 \leq \rho \leq n_*$: $\Phi_{\sigma_*}^{(\mathrm{Non-QES})}(x) = \partial_x^{2n_*+2+\sigma_*}\Upsilon(x)$"*, `main.tex` lines 610–615 of `arXiv:1402.5868v1`), the text states:
 
 > *"Therefore, the non-QES states of the same parity as the QES states must have $v_{\sigma_*}(0) = 0$, which means all the first $n_*+1$ moments are zero. From a simple Fourier analysis, one concludes that since $\nu(p) = \int dx\, x^p \Phi_{\sigma_*}^{(non-QES)}(x) = 0$, for $0 \leq p \leq 2n_*+\sigma_*$ then $\Phi_{\sigma_*}^{(non-QES)}(x) = \partial_x^{2n_*+2+\sigma_*}\Upsilon(x)$, where $\Upsilon$ has the same parity as $\Phi_{\sigma_*}^{(non-QES)}$."*
 
@@ -104,7 +105,23 @@ In [`SexticBessis.lean`](Papers/arxiv_1402_5868/SexticBessis.lean) (`Papers.arxi
 
 ---
 
-### 2. Clarified Analytic Hypotheses in General OPPQ Theory (`Sections 2.2–2.3`)
+### 2. Table 7 (`main.tex` line 691) and Section 7, `Eq. (79)` (`main.tex` line 1113) — Vanishing Higher QES Moments at $1 \le \rho \le n_*$
+
+#### Source Location & Statement
+
+1. In Section 4.2, `Table 7` (`main.tex` line 691), the last row summarizes the QES-sector moments of a QES eigenstate as $\{v_{\sigma_*}(\rho) \neq 0 \mid \rho \le n_*\}$.
+2. In Section 7, `Eq. (79)` (`main.tex` line 1113), the text states $\nu_{\mathrm{QES}}(\rho) \neq 0$, $0 \le \rho \le n_*$, for QES eigenstates of the Bender–Dunne sextic potential.
+
+#### Statement Discrepancy & Compiling Lean 4 Counterexamples
+
+Only the **zeroth** Bessis moment is guaranteed to be nonzero for every QES eigenstate ($v_{\sigma_*}(0) \neq 0$, proved in `emm_nonvanishing_seed_of_nodes` and `oppq_nonvanishing_seed_of_qes_form`, and $\nu_{\mathrm{QES}}(0) \neq 0$, proved in `bd_qes_root_of_nodal_count` and `bd_qes_root_of_qes_form`). Higher moments $1 \le \rho \le n_*$ can vanish—specifically, $\rho = 1$ vanishes whenever $E = 0$ is a QES eigenvalue with $b = 0$ (sextic oscillator) or $b = \frac{3}{4}$ (Bender–Dunne). Two explicit counterexamples are verified under standard Lean axioms in [`Witnesses.lean`](Papers/arxiv_1402_5868/Witnesses.lean):
+
+1. **Sextic oscillator (`table7_sextic_qes_moment_vanishes_counterexample`)**: For $(g, b, m) = (1, 0, -11)$ and $(n_*, \sigma_*) = (2, 0)$ at QES eigenvalue $E = 0$, the even eigenstate $\Psi(x) = (1 - \frac{2}{3}x^4)e^{-x^4/4}$ satisfies $v_0(0) \neq 0$ yet $v_0(1) = 0$.
+2. **Bender–Dunne potential (`eq79_bd_qes_moment_vanishes_counterexample`)**: For $s = 1$, $\gamma = \frac{3}{2}$, $b = \frac{3}{4}$, $n_0 = 2$, $J = 3$, $m = -14$ at QES eigenvalue $E = 0$, $\Phi(x) = x^3 e^{-x^4/2}(1 - \frac{1}{3}x^4)$ solves the Bender–Dunne Bessis ODE on $(0, \infty)$ with $\nu(0) = \frac{1}{6} \neq 0$ yet $\nu(1) = 0$.
+
+---
+
+### 3. Clarified Analytic Hypotheses in General OPPQ Theory (`Sections 2.2–2.3`)
 
 1. **Section 2.2, `Eq. (13)` (`main.tex` lines 179–183) — Completeness Hypothesis for Parseval's Equality**:
    The general OPPQ discussion writes the Parseval equality $\int dx\,\frac{\Psi^2(x)}{\mathcal{A}(x)} = \sum_{j=0}^\infty \Omega_j^2 < \infty$ for an arbitrary positive reference weight $\mathcal{A}(x)$ whenever $\int \Psi^2 / \mathcal{A} < \infty$. While square-summability, Bessel's inequality $\sum_{j=0}^\infty \Omega_j^2 \le \int_s \Psi(x)^2 / w(x)\,dx$, and projection decay $\lim_{j\to\infty} \Omega_j = 0$ (`Eq. (14)`) hold unconditionally for any positive weight admitting orthonormal polynomials, equality requires completeness (density) of polynomials in $L^2(s, w)$ (which can fail for Hamburger-indeterminate weights). In [`OppqGeneral.lean`](Papers/arxiv_1402_5868/OppqGeneral.lean), `oppq_bessel_and_decay` proves square-summability, Bessel's inequality, and $\Omega_j \to 0$ unconditionally, and establishes Parseval's equality under the standard sufficient exponential-integrability hypothesis $\exists a > 0,\, e^{a|x|} w(x) \in L^1(s)$ (which holds for all sextic and Bender–Dunne weights in the paper, e.g., `exists_integrable_exp_mul_sexticAsymp`).
@@ -113,7 +130,7 @@ In [`SexticBessis.lean`](Papers/arxiv_1402_5868/SexticBessis.lean) (`Papers.arxi
 
 ---
 
-### 3. Minor Typographical Slips in Intermediate Displayed Equations and Tables (`arXiv:1402.5868v2`)
+### 4. Minor Typographical Slips in Intermediate Displayed Equations and Tables (`arXiv:1402.5868v1`)
 
 1. **Section 4.1, `Eq. (37)` (`main.tex` line 538)**:
    In the coefficient of $v_o(\rho)$ for odd-parity moments, the displayed equation prints $(2p + \frac{3}{2})$ instead of $(2\rho + \frac{3}{2})$; [`SexticBessis.lean`](Papers/arxiv_1402_5868/SexticBessis.lean) (`bessis_odd_moment_equation`) uses the exact summation index $\rho$.

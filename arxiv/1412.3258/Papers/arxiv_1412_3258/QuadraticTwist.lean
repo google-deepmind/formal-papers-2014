@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada and Sajad Salami,
-"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
 https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -70,16 +70,16 @@ squarefree integer `m > 1`:
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`, Section 2 and Section 3):
+`main.tex` (`arXiv:1412.3258v2`, Section 2 and Section 3):
 
 * Section 2, lines 195–196 (`m`-twist `E^m` of `E`): `shortQuadTwist`,
   `equation_shortQuadTwist_iff`, `Δ_shortQuadTwist`,
   `isElliptic_shortQuadTwist`.
-* Theorem 2.1 (`\label{A}`, lines 198–201):
+* Theorem 2.1 (lines 198–201):
   `rank_baseChange_ratSqrtSubfield_eq_add`.
-* Proposition 2.2 (`\label{B}`, lines 207–213): `kwonTorsionQuotHom`,
+* Proposition 2.2 (lines 207–213): `kwonTorsionQuotHom`,
   `kwonTorsionQuotHom_mk`, `kwonTorsionQuotHom_injective`.
-* Section 3, lines 312–315 (torsion exponent step in Proposition 3.1, `\label{p1}`):
+* Section 3, lines 312–315 (torsion exponent step in Proposition 3.1):
   `four_nsmul_eq_zero_of_torsion_ratSqrtSubfield`.
 
 ## Formalization notes

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import Mathlib.Tactic
 # Generalized Dobinsky-Type Formulas (Formal and Analytic)
 
 This module formalizes the generalized Dobinsky-type identity (Corollary 14, Eq. (31)) from
-Sections 4 and 5 of Corcino, Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard Lean
+Sections 4 and 5 of Corcino, Celeste, and Gonzales (`arXiv:1407.3343v7`), proved under standard Lean
 axioms, both as an algebraic identity in `PowerSeries K` over any field `K`
 (`qFactorialOneSub q s j ≠ 0`) and as an analytic infinite-series identity over $\mathbb{R}$ across
 all three $q^{1 - s}$ regimes (`q^{1 - s} < 1`, `q^{1 - s} = 1`, `q^{1 - s} > 1`) for general
@@ -58,7 +58,7 @@ counterexamples.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.3343v1`), Section 4
+- `main.tex` (`arXiv:1407.3343v7`), Section 4
   (Corollary 14, Eq. (31), lines 416--435) and Section 5 (lines 549--550).
 
 ## Formalization Notes

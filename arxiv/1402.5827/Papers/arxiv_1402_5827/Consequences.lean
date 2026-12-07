@@ -43,7 +43,7 @@ Formalization of Section 9 `(I)(c)` and `(II)` (`arXiv:1402.5827v1`, lines 3222-
   (`determinacyMatrix_printed_transpose_counterexample`), plus the Appell--Hamel determinacy
   realization (`det G = 1 + a²` in `AppellHamel.lean`).
 
-See `Papers/arxiv-1402.5827/ConsequencesConjecture.lean` for Section 9 `(III)` (`corollary_CC`,
+See `Papers/arxiv_1402_5827/ConsequencesConjecture.lean` for Section 9 `(III)` (`corollary_CC`,
 Corollary 7) and Conjecture 8 (`ConjectureCC11`). All results are proved under standard Lean
 axioms.
 -/
@@ -57,7 +57,7 @@ namespace Papers.arxiv_1402_5827
 
 variable {N M s₁ s₂ : ℕ}
 
-/-! ### 1. Section 9 `(I)(c)`: Constraint Forces `F = F₁ + F₂` and Formula `\eqref{Kk01}` -/
+/-! ### 1. Section 9 `(I)(c)`: Constraint Forces `F = F₁ + F₂` and Formula (Eq. (81)) -/
 
 section ForceDecomposition
 
@@ -68,7 +68,7 @@ variable (hMN : M ≤ N)
   (lam : Fin M → ℝ → ℝ)
   (γ : ℝ → EuclideanSpace ℝ (Fin N)) (t : ℝ)
 
-/-- Acceleration-dependent constraint force `F₁ = (W₁⁻¹ Ω₁)ᵀ ∂L₀/∂v` (`\eqref{F1}`, L3268). -/
+/-- Acceleration-dependent constraint force `F₁ = (W₁⁻¹ Ω₁)ᵀ ∂L₀/∂v` (Eq. (80), `main.tex:3268`). -/
 noncomputable def constraintAccelForce : Fin N → ℝ :=
   ((velocityJacobian Lfam t (γ t) (deriv γ t))⁻¹ * eulerLagrangeMatrix Lfam γ t)ᵀ *ᵥ
     velGrad L₀ t (γ t) (deriv γ t)
@@ -90,7 +90,7 @@ theorem constraintAccelForce_apply (ν : Fin N) :
   rw [constraintAccelForce_def, Matrix.mulVec, dotProduct]
   exact Finset.sum_congr rfl fun j _ ↦ by simp [Matrix.transpose_apply, velGrad_apply]
 
-/-- Constraint reaction force `F₂ = W₁ᵀ (dλ/dt)` (L3265). -/
+/-- Constraint reaction force `F₂ = W₁ᵀ (dλ/dt)` (`main.tex:3265`). -/
 noncomputable def constraintReactionForce : Fin N → ℝ :=
   (velocityJacobian Lfam t (γ t) (deriv γ t))ᵀ *ᵥ
     padMultipliers hMN (fun α ↦ deriv (lam α) t)
@@ -111,7 +111,7 @@ theorem constraintReactionForce_apply (ν : Fin N) :
   rw [constraintReactionForce_def, transpose_mulVec_padMultipliers]
   simp
 
-/-- Total constraint force `F = F₁ + F₂` (L3260--3263). -/
+/-- Total constraint force `F = F₁ + F₂` (`main.tex:3260--3263`). -/
 noncomputable def constraintTotalForce : Fin N → ℝ :=
   constraintAccelForce L₀ Lfam γ t + constraintReactionForce hMN Lfam lam γ t
 
@@ -121,8 +121,8 @@ theorem constraintTotalForce_def :
       constraintAccelForce L₀ Lfam γ t + constraintReactionForce hMN Lfam lam γ t := by
   rfl
 
-/-- **Section 9 `(I)(c)` (generalized Newton law `E L₀ = F₁ + F₂`, L3255--3263).** Under
-`|W₁| ≠ 0` and `W₁ A = Ω₁`, Eq. `\eqref{210}` is equivalent to `eulerLagrangeVec L₀ γ t =
+/-- **Section 9 `(I)(c)` (generalized Newton law `E L₀ = F₁ + F₂`, `main.tex:3255--3263`).**
+Under `|W₁| ≠ 0` and `W₁ A = Ω₁`, Eq. (12) is equivalent to `eulerLagrangeVec L₀ γ t =
 constraintAccelForce L₀ Lfam γ t + constraintReactionForce hMN Lfam lam γ t`. -/
 theorem theorem_A1_force_decomposition
     (hW₁ : IsUnit (velocityJacobian Lfam t (γ t) (deriv γ t)).det)
@@ -136,7 +136,7 @@ theorem theorem_A1_force_decomposition
 
 end ForceDecomposition
 
-/-! ### 2. Generalized Voronets Component Formula `\eqref{Kk01}` -/
+/-! ### 2. Generalized Voronets Component Formula (Eq. (81)) -/
 
 section VoronetsForceComponents
 
@@ -199,9 +199,9 @@ private lemma total_deriv_along_jet
   rw [hcomp.deriv, hsplit, map_add, map_add, ht_slice.deriv, hx_eq, hv_eq]
   ring
 
-/-- **Section 9 `(I)(c)`, Eq. `\eqref{Kk01}` (Voronets force `F₁` via `E_k L_α`).** For any
-generalized Voronets system `L_α = ẋ_α - Φ_α(t, x, y, ẏ)` (`\eqref{Ch22}`), `constraintAccelForce`
-equals `∑ α, (E_k L_α) (∂L₀/∂ẋ_α)`, matching the first line of Eq. `\eqref{Kk01}` (L3297--3299). -/
+/-- **Section 9 `(I)(c)`, Eq. (81) (Voronets force `F₁` via `E_k L_α`).** For any
+generalized Voronets system `L_α = ẋ_α - Φ_α(t, x, y, ẏ)` (Eq. (66)), `constraintAccelForce`
+equals `∑ α, (E_k L_α) (∂L₀/∂ẋ_α)`, matching Eq. (81) (`main.tex:3297--3299`). -/
 theorem voronetsAccelForce_eq_eulerLagrange_sum
     (L₀ : MechanicsFn s₁ s₂) (Φ : Fin s₁ → VoronetsFn s₁ s₂)
     {γ : ℝ → PhaseVec (s₁ + s₂)} {t : ℝ}
@@ -221,11 +221,11 @@ theorem voronetsAccelForce_eq_eulerLagrange_sum
   rw [htail, add_zero]
   refine Finset.sum_congr rfl fun α _ ↦ by rw [eulerLagrangeMatrix_apply]
 
-/-- **Section 9 `(I)(c)`, Eq. `\eqref{Kk01}` (second-derivative expansion of `F₁`).** Expanding
+/-- **Section 9 `(I)(c)`, Eq. (81) (second-derivative expansion of `F₁`).** Expanding
 `E_k L_α = d/dt(∂L_α/∂v_k) - ∂L_α/∂z_k` expresses the `k`-th component of `F₁` in terms of
-`z̈_j`, `ż_j`, explicit time derivative, and `- (∂L_α/∂z_k)(∂L₀/∂ẋ_α)` (Eq. `\eqref{Kk01}`,
-L3300--3306; note the printed text omits `- ∑_α (∂L_α/∂z_k)(∂L₀/∂ẋ_α)` from `E_k L_α`, which
-vanishes for position-independent constraints). -/
+`z̈_j`, `ż_j`, explicit time derivative, and `- (∂L_α/∂z_k)(∂L₀/∂ẋ_α)` (Eq. (81),
+`main.tex:3300--3306`; note the printed text omits `- ∑_α (∂L_α/∂z_k)(∂L₀/∂ẋ_α)` from `E_k L_α`,
+which vanishes for position-independent constraints). -/
 theorem voronetsAccelForce_eq_Kk01
     (L₀ : MechanicsFn s₁ s₂) (Φ : Fin s₁ → VoronetsFn s₁ s₂)
     {γ : ℝ → PhaseVec (s₁ + s₂)} {t : ℝ}
@@ -328,7 +328,7 @@ theorem voronetsAccelForce_eq_Kk01
     ring
   rw [hS1, hS2]
 
-/-- Explicit counterexample showing the printed Eq. `\eqref{Kk01}` expansion (`main.tex:3300--3306`)
+/-- Explicit counterexample showing the printed Eq. (81) expansion (`main.tex:3300--3306`)
 omits `- ∑ α, posPartial (Lfam α) t (γ t) (deriv γ t) k * velPartial L₀ t (γ t) (deriv γ t) α`:
 for `L₀ = ½(v₀² + v₁²)` and position-dependent Voronets constraint `ẋ₀ = x₀`
 (`Φ₀(t, x, y, vy) = x₀`), `constraintAccelForce L₀ (voronetsFamily Φ) γ 0 0 = 1`, whereas dropping
@@ -493,14 +493,14 @@ theorem voronetsAccelForce_const_affine_eq_zero
 
 end VoronetsForceComponents
 
-/-! ### 3. Section 9 `(II)`: Determinacy Matrix `G` and Equation `\eqref{K01}` -/
+/-! ### 3. Section 9 `(II)`: Determinacy Matrix `G` and Eq. (82) -/
 
 section Determinacy
 
 /-- Acceleration-coefficient matrix `G_{k j} = ∂²L₀/(∂v_k ∂v_j) - ∑_n (∂A_{n k}/∂a_j)(∂L₀/∂v_n)`
-multiplying `ẍ_j` in the `k`-th row of `\eqref{210}` (`modifiedEulerLagrange A L₀ γ t k`), from
-Section 9 `(II)` (Eq. `\eqref{K01}`, L3320--3325). Note: `main.tex:3321` writes `G_{jk}` with the
-row/column indices swapped relative to `(G ẍ)_k = ∑_j G_{k j} ẍ_j`. -/
+multiplying `ẍ_j` in the `k`-th row of Eq. (12) (`modifiedEulerLagrange A L₀ γ t k`), from
+Section 9 `(II)` (Eq. (82), `main.tex:3320--3325`). Note: `main.tex:3321` writes `G_{jk}` with
+the row/column indices swapped relative to `(G ẍ)_k = ∑_j G_{k j} ẍ_j`. -/
 noncomputable def determinacyMatrix
     (L₀ : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (Aacc : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) × (Fin N → ℝ) →
@@ -513,7 +513,7 @@ noncomputable def determinacyMatrix
         fderiv ℝ (fun a' : Fin N → ℝ ↦ Aacc t (x, v, a') n k) acc (Pi.single j 1) *
           velPartial L₀ t x v n
 
-/-- Entrywise formula for `determinacyMatrix` (Eq. `\eqref{K01}`, L3321--3324). -/
+/-- Entrywise formula for `determinacyMatrix` (Eq. (82), `main.tex:3321--3324`). -/
 @[simp, grind =]
 theorem determinacyMatrix_apply
     (L₀ : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
@@ -528,7 +528,7 @@ theorem determinacyMatrix_apply
             velPartial L₀ t x v n := by
   rfl
 
-/-- **Section 9 `(II)` (Principle of Determinacy, Eq. `\eqref{K01}`, L3326--3331).** Whenever
+/-- **Section 9 `(II)` (Principle of Determinacy, Eq. (82), `main.tex:3326--3331`).** Whenever
 `det G ≠ 0` (`IsUnit G.det`), the acceleration system `G ẍ + f = 0` uniquely determines
 `ẍ = - G⁻¹ f`. -/
 theorem determinacy_solve_iff {G : Matrix (Fin N) (Fin N) ℝ} (hG : IsUnit G.det)
@@ -543,12 +543,12 @@ theorem determinacy_solve_iff {G : Matrix (Fin N) (Fin N) ℝ} (hG : IsUnit G.de
     rw [h, Matrix.mulVec_neg, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv G hG,
       Matrix.one_mulVec, neg_add_cancel]⟩
 
-/-- **Section 9 `(II)`, Eq. `\eqref{K01}` (General MVM acceleration-linear decomposition).**
+/-- **Section 9 `(II)`, Eq. (82) (General MVM acceleration-linear decomposition).**
 Whenever `L₀` has quadratic velocity dependence (Hessian `H(t, x)`) and `A` depends affinely on the
 acceleration `ẍ` (`Aacc t (x, v, a) n k = ∑ j, C(t, x, v) n k j * a j + A₀(t, x, v) n k`), the
 modified Euler--Lagrange operator `modifiedEulerLagrange (fun s ↦ Aacc s (γ s, deriv γ s,
 deriv (deriv γ) s)) L₀ γ t` equals `determinacyMatrix L₀ Aacc t (γ t) (deriv γ t) acc *ᵥ acc + f`,
-and when `IsUnit G.det`, the MVM equations `\eqref{210}` uniquely determine `ẍ = -G⁻¹ f`. -/
+and when `IsUnit G.det`, the MVM equations (Eq. (12)) uniquely determine `ẍ = -G⁻¹ f`. -/
 theorem modifiedEulerLagrange_eq_determinacyMatrix_mulVec
     (L₀ : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) → ℝ)
     (Aacc : ℝ → EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) × (Fin N → ℝ) →

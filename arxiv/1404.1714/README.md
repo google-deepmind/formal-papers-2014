@@ -1,5 +1,7 @@
 # Characteristics of the Jaco Graph, $J_\infty(a), a \in \mathbb{N}$ (`arXiv:1404.1714v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of all definitions, structural properties, lemmas, propositions, corollaries, and theorems in `arXiv:1404.1714v1`, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero additional axioms or unproved hypotheses, including an unconditional proof of Proposition 4.4 (marked conjectured in the source).
 
 ## Formalization Notes

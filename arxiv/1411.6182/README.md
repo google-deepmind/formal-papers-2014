@@ -1,5 +1,7 @@
 # Spectrum Structure for Eigenvalue Problems Involving Mean Curvature Operators in Euclidean and Minkowski Spaces (`arXiv:1411.6182v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Spectrum structure for eigenvalue problems involving mean curvature operators in Euclidean and Minkowski spaces*
@@ -10,13 +12,12 @@
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
-## Scope & Axioms
+## Scope
 
 This Lean 4 (`v4.36.0`, module system) formalization proves every compiled definition, lemma,
 proposition, and theorem of `main.tex` (`arXiv:1411.6182v1`, submitted
-2014-11-22) strictly under **standard Lean axioms**, with zero `sorry`s and zero custom axioms.
-
-## Axioms
+2014-11-22) strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`),
+with zero `sorry`s and zero custom axioms.
 
 The positive $S^+_1$ Euclidean result of Cano-Casanova, López-Gómez, and Takimoto (2012) cited as
 **Lemma 3.1** (`main.tex:476-493`) is also proved directly from first principles via quadrature in
@@ -30,7 +31,7 @@ sharply repaired; see [Formalization Notes](#formalization-notes).
 
 ## Module Map
 
-Entry point: [`Papers/arxiv-1411.6182.lean`](Papers/arxiv_1411_6182/) (`Papers.arxiv_1411_6182`).
+Main theorem module: [`Papers/arxiv_1411_6182/MainTheorems.lean`](Papers/arxiv_1411_6182/MainTheorems.lean) (namespace `Papers.arxiv_1411_6182`).
 
 | Module | Contents |
 | :--- | :--- |
@@ -56,19 +57,11 @@ Entry point: [`Papers/arxiv-1411.6182.lean`](Papers/arxiv_1411_6182/) (`Papers.a
 | **Lemma 2.2** (`main.tex:336-458`) | `lemma_2_2` |
 | **Lemma 3.1** (`main.tex:476-493`) | `lemma_3_1` |
 | **Theorem 3.2** (`main.tex:500-558`) | `theorem_3_2` (with repaired left endpoint and `ν.toReal` sign; see [Formalization Notes](#formalization-notes)) |
-| **Theorem 1.1** (`main.tex:187-219`) | `theorem_1_1` |
+| **Theorem 1.1** (`main.tex:187-219`) | `theorem_1_1` (with `ν.toReal` sign; see [Formalization Notes](#formalization-notes)) |
 | **Lemma 4.1** (`main.tex:584-620`) | `lemma_4_1` |
 | **Proposition 5.2** (`main.tex:729-763`) | `proposition_5_2` |
 | **Theorem 5.1** (`main.tex:650-817`) | `theorem_5_1` |
 | **Theorem 1.2** (`main.tex:226-254, 825-856`) | `theorem_1_2` (with `ν.toReal` sign and exact limit $1/(2n\sqrt{-\kappa})$; see [Formalization Notes](#formalization-notes)) |
-
-## Formalization & Typographical Notes
-
-- In **Lemma 3.1** (`main.tex:486`), the displayed line omits $\lim_{\lambda \downarrow 8B^2}$ and prints
-  $u'_\lambda(0) = \infty$ (the intended limit from `(1.6)` at `main.tex:147` and `main.tex:510`);
-  `lemma_3_1` formalizes the limit statement `tendsto_euclSol_deriv_zero_at_eight_constB_sq`.
-- In **Theorem 1.2(5)** (`main.tex:243`), the text prints $\lim_{\lambda \uparrow \infty} \|u_\lambda\|_\infty \le \frac{1}{2n\sqrt{-\kappa}}$; `nodalMinkSol_norm_eq` proves the strict bound $\|u_\lambda\|_\infty < \frac{1}{2n\sqrt{-\kappa}}$ for all $\lambda > n^2\pi^2$, and `tendsto_nodalMinkSol_norm_atTop` (included in `theorem_1_2`) proves the exact limit $\lim_{\lambda \uparrow \infty} \|u_\lambda\|_\infty = \frac{1}{2n\sqrt{-\kappa}}$.
-- Minor in-proof typographical slips in `main.tex`—`[1 + (u')^2]^{3/2}` missing $\kappa$ (`main.tex:456`), `(1.5)` cited for `(1.3)` (`main.tex:674`), and $\lambda$ written for $\lambda(\xi)$ (`main.tex:780`)—are handled directly with the exact formulas.
 
 ## Formalization Notes
 
@@ -76,6 +69,12 @@ Formalized from `main.tex` (`arXiv:1411.6182v1`, 2014-11-22 submission)
 by Ruyun Ma, Hongliang Gao, and Tianlan Chen. Every counterexample and repair theorem listed below
 is proved in Lean 4 strictly under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) in `namespace Papers.arxiv_1411_6182`.
+
+- In **Lemma 3.1** (`main.tex:486`), the displayed line omits $\lim_{\lambda \downarrow 8B^2}$ and prints
+  $u'_\lambda(0) = \infty$ (the intended limit from `(1.6)` at `main.tex:147` and `main.tex:510`);
+  `lemma_3_1` formalizes the limit statement `tendsto_euclSol_deriv_zero_at_eight_constB_sq`.
+- In **Theorem 1.2(5)** (`main.tex:243`), the text prints $\lim_{\lambda \uparrow \infty} \|u_\lambda\|_\infty \le \frac{1}{2n\sqrt{-\kappa}}$; `nodalMinkSol_norm_eq` proves the strict bound $\|u_\lambda\|_\infty < \frac{1}{2n\sqrt{-\kappa}}$ for all $\lambda > n^2\pi^2$, and `tendsto_nodalMinkSol_norm_atTop` (included in `theorem_1_2`) proves the exact limit $\lim_{\lambda \uparrow \infty} \|u_\lambda\|_\infty = \frac{1}{2n\sqrt{-\kappa}}$.
+- Minor in-proof typographical slips in `main.tex`—`[1 + (u')^2]^{3/2}` missing $\kappa$ (`main.tex:456`), `(1.5)` cited for `(1.3)` (`main.tex:674`), and $\lambda$ written for $\lambda(\xi)$ (`main.tex:780`)—are handled directly with the exact formulas.
 
 ### 1. Missing factor $n$ in the Euclidean left endpoint (`Theorem 3.2`, `main.tex:504-505`)
 

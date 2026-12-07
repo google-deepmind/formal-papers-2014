@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: JinHua Fei, "Hardy-Littlewood Conjecture and
-   Exceptional real Zero", arXiv:1407.7289 (v1), https://arxiv.org/abs/1407.7289. Original paper
+   Exceptional real Zero", arXiv:1407.7289 (v2), https://arxiv.org/abs/1407.7289. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -24,7 +24,7 @@ import TauCeti.Analysis.SpecialFunctions.LogIntegral
 /-!
 # Exponential Sum Second Moments: Landau–Page Second-Part Asymptotic Upper Bound
 
-Formalizes *The second part* of the proof of the main theorem in `arXiv:1407.7289v1`
+Formalizes *The second part* of the proof of the main theorem in `arXiv:1407.7289v2`
 (`main.tex`, lines 201–236): combining Lemma 3 (Landau–Page prime
 counting in APs and logarithmic-integral expansions), Lemma 4 (shifted primitive Gauss sums),
 Lemma 5 (`τ(χ) = i √m`, hence `τ(χ)² = -m`), and Lemma 6 (Ramanujan second moment and character
@@ -37,14 +37,14 @@ up to `m ≤ exp(c₁ √(log x))` by
 ## Main declarations
 
 - `Papers.«arxiv-1407.7289».second_part_primeExpSum_approx`: pointwise Ramanujan–Gauss asymptotic
-  approximation of `primeExpSum x m k` (`arXiv:1407.7289v1`, lines 205–213).
+  approximation of `primeExpSum x m k` (`arXiv:1407.7289v2`, lines 205–213).
 - `Papers.«arxiv-1407.7289».second_part_asymptotic_upper_bound`: Second Part unconditional
   Landau–Page upper bound in the presence of an exceptional real zero `β`
-  (`arXiv:1407.7289v1`, lines 219–236).
+  (`arXiv:1407.7289v2`, lines 219–236).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.7289v1`):
+- `main.tex` (`arXiv:1407.7289v2`):
   - Lines 203–215 (`PROOF OF THEOREM`, *The second part*, pointwise expansion of
     `∑_{3 ≤ p ≤ x} e(pk / m)`): `Papers.«arxiv-1407.7289».second_part_primeExpSum_approx`.
   - Lines 219–236 (`PROOF OF THEOREM`, *The second part*, second-moment expansion and upper bound):

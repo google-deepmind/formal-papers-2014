@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hassan Jolany and Roberto B. Corcino,
-   "More Properties on Multi Poly-Euler Polynomials", arXiv:1401.6271 (v1),
+   "More Properties on Multi Poly-Euler Polynomials", arXiv:1401.6271 (v3),
    https://arxiv.org/abs/1401.6271, Boletin de la Sociedad Matematica Mexicana 21(2) (2015),
    149-162, doi:10.1007/s40590-015-0061-y. Original paper copyright (c) 2014 Hassan Jolany and
    Roberto B. Corcino, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Definition 3.1, the specializations on lines 315–318, and Theorems 3.2–3.4
 of Section 3 of Hassan Jolany and Roberto B. Corcino, *More Properties on Multi Poly-Euler
-Polynomials* (`arXiv:1401.6271v1`):
+Polynomials* (`arXiv:1401.6271v3`):
 
 - Exponential generating series `multiGenPolyEulerSeries` and polynomials `multiGenPolyEuler`
   (`E_n^{(k₁, …, kᵣ)}(x; a, b, c)`), together with the specializations `multiPolyEuler`,
@@ -63,7 +63,7 @@ Polynomials* (`arXiv:1401.6271v1`):
 ## Source correspondence
 
 Corresponds to Section 3 (Definition 3.1 through Theorem 3.4) of
-`main.tex` (`arXiv:1401.6271v1`):
+`main.tex` (`arXiv:1401.6271v3`):
 - Definition 3.1 (Eq. (15), lines 306–318): `multiGenPolyEulerSeries`,
   `multiGenPolyEuler`, `multiPolyEuler`, `multiGenPolyEulerTwo`, `multiGenPolyEulerNum`.
 - Theorem 3.2 (parts (i)–(ii) unnumbered, part (iii) is Eq. (16), lines 324–331):

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos R. Handy, Daniel Vrinceanu, Rahul
    Gupta, "A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the
-   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v2 (17 Feb 2014),
+   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v1 (17 Feb 2014),
    https://arxiv.org/abs/1402.5868, DOI: https://doi.org/10.1088/1751-8113/47/29/295203.
    Original paper copyright (c) 2014 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -96,7 +96,7 @@ potential $V(x) = g x^6 + b x^4 + m x^2$:
 
 ## Source correspondence
 
-Sections 1.1, 2.1, and 3.2, Eqs. (1)–(6) and (24)–(32) of `arXiv:1402.5868v2`:
+Sections 1.1, 2.1, and 3.2, Eqs. (1)–(6) and (24)–(32) of `arXiv:1402.5868v1`:
 * Eq. (1): `sexticPotential`, `IsSexticEigenstate`.
 * Eq. (2) (and Eq. (41)): `IsSexticQesParams`, `isSexticQesParams_iff_div`.
 * Eq. (3): `fullMoment`, `sextic_psi_moment_equation`.
@@ -111,7 +111,7 @@ Sections 1.1, 2.1, and 3.2, Eqs. (1)–(6) and (24)–(32) of `arXiv:1402.5868v2
   `sexticAsymp_moment_zero_besselK`, `sexticAsymp_moment_one_besselI`.
 -/
 
-@[expose] public section
+public section
 
 open Finset Filter MeasureTheory Real
 open scoped ContDiff Matrix Polynomial Topology
@@ -195,6 +195,7 @@ private lemma integrable_pow_mul_of_exp_decay {f : ℝ → ℝ} {C a : ℝ}
 /-! ### 1. Sextic Anharmonic Potential, Schrödinger Equation & QES Parameter Constraint -/
 
 /-- The sextic anharmonic oscillator potential `V(x) = g * x ^ 6 + b * x ^ 4 + m * x ^ 2`. -/
+@[expose]
 def sexticPotential (g b m x : ℝ) : ℝ :=
   g * x ^ 6 + b * x ^ 4 + m * x ^ 2
 
@@ -218,6 +219,7 @@ theorem sexticPotential_neg (g b m x : ℝ) :
 /-- The quasi-exactly solvable (QES) parameter constraint for the sextic anharmonic oscillator
 in parity sector `σ_star ∈ {0, 1}` and degree index `n_star : ℕ`:
 `g ^ (3 / 2 : ℝ) * (16 * n_star + 12 + 8 * σ_star) + 4 * m * g - b ^ 2 = 0` with `0 < g`. -/
+@[expose]
 def IsSexticQesParams (g b m : ℝ) (n_star σ_star : ℕ) : Prop :=
   (σ_star = 0 ∨ σ_star = 1) ∧ 0 < g ∧
     g ^ (3 / 2 : ℝ) * (16 * (n_star : ℝ) + 12 + 8 * (σ_star : ℝ)) + 4 * m * g - b ^ 2 = 0
@@ -263,6 +265,7 @@ theorem isSexticQesParams_iff_div {g b m : ℝ} {n_star σ_star : ℕ}
 /-- A real wave function `Ψ : ℝ → ℝ` is an eigenstate of the sextic anharmonic oscillator at
 energy `E` if `Ψ` is `C^2`, satisfies `-Ψ''(x) + sexticPotential g b m x * Ψ(x) = E * Ψ(x)`
 everywhere on `ℝ`, and both `Ψ` and `Ψ'` decay exponentially at infinity. -/
+@[expose]
 def IsSexticEigenstate (g b m E : ℝ) (Ψ : ℝ → ℝ) : Prop :=
   ContDiff ℝ 2 Ψ ∧
     (∀ x : ℝ, -deriv (deriv Ψ) x + sexticPotential g b m x * Ψ x = E * Ψ x) ∧
@@ -309,6 +312,7 @@ theorem integrable_pow_mul_deriv {g b m E : ℝ} {Ψ : ℝ → ℝ}
 /-! ### 2. $\Psi$-Moment Equations & Missing-Moment Representation -/
 
 /-- The `p`-th full-line power moment `∫ x : ℝ, x ^ p * Ψ x` of `Ψ : ℝ → ℝ`. -/
+@[expose]
 noncomputable def fullMoment (Ψ : ℝ → ℝ) (p : ℕ) : ℝ :=
   ∫ x : ℝ, x ^ p * Ψ x
 
@@ -414,6 +418,7 @@ theorem sextic_psi_moment_equation {g b m E : ℝ} {Ψ : ℝ → ℝ}
 
 /-- The parity-reduced half-line wave function
 `ψ_σ(ξ) = ξ ^ (((σ : ℝ) - 1) / 2) * Ψ (Real.sqrt ξ)` in the squared coordinate `ξ = x ^ 2`. -/
+@[expose]
 noncomputable def sexticHalfLinePsi (σ : ℕ) (Ψ : ℝ → ℝ) (ξ : ℝ) : ℝ :=
   ξ ^ (((σ : ℝ) - 1) / 2) * Ψ (Real.sqrt ξ)
 
@@ -429,6 +434,7 @@ theorem sexticHalfLinePsi_apply (σ : ℕ) (Ψ : ℝ → ℝ) (ξ : ℝ) :
   rfl
 
 /-- The parity-sector power moment `u_σ(ρ) = fullMoment Ψ (2 * ρ + σ)` for `σ ∈ {0, 1}`. -/
+@[expose]
 noncomputable def parityMoment (Ψ : ℝ → ℝ) (σ ρ : ℕ) : ℝ :=
   fullMoment Ψ (2 * ρ + σ)
 
@@ -545,6 +551,7 @@ theorem sextic_parity_moment_equation {g b m E : ℝ} {Ψ : ℝ → ℝ} {σ : �
 
 /-- The recursive `m_s = 2` missing-moment kernel `M_{E,σ}(ρ, ℓ)` expressing every parity moment
 `u_σ(ρ)` as a linear combination of the three seed moments `u_σ(0), u_σ(1), u_σ(2)`. -/
+@[expose]
 noncomputable def sexticPsiMomentKernel (g b m E : ℝ) (σ : ℕ) : ℕ → ℕ → ℝ
   | 0, ℓ => if ℓ = 0 then 1 else 0
   | 1, ℓ => if ℓ = 1 then 1 else 0
@@ -640,6 +647,7 @@ theorem sextic_parityMoment_eq_sum_kernel {g b m E : ℝ} {Ψ : ℝ → ℝ} {σ
 
 /-- The sextic asymptotic reference function
 `A(s; x) = Real.exp (-(Real.sqrt g / s) * (x ^ 4 + (b / g) * x ^ 2))`. -/
+@[expose]
 noncomputable def sexticAsymp (g b s x : ℝ) : ℝ :=
   Real.exp (-(Real.sqrt g / s) * (x ^ 4 + (b / g) * x ^ 2))
 
@@ -1089,6 +1097,7 @@ theorem sexticAsymp_moment_one_besselI :
 
 /-- The half-line parity weight
 `w_σ(ξ) = ξ ^ ((σ : ℝ) - 1 / 2) * sexticAsymp g b 4 (Real.sqrt ξ)` on `Set.Ioi 0`. -/
+@[expose]
 noncomputable def sexticHalfLineWeight (g b : ℝ) (σ : ℕ) (ξ : ℝ) : ℝ :=
   ξ ^ ((σ : ℝ) - 1 / 2) * sexticAsymp g b 4 (Real.sqrt ξ)
 

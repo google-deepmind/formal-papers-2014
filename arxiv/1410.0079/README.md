@@ -1,5 +1,7 @@
 # Dual Immaculate Creation Operators and a Dendriform Algebra Structure on Quasisymmetric Functions
 
+> This formalization is of v10 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Darij Grinberg, *"Dual immaculate creation operators and a dendriform algebra structure on the quasisymmetric functions"*, `arXiv:1410.0079v10` (source `dimcreation.tex`, version 10.0, August 31, 2026; *Canad. J. Math.* 69 (2017), 21–53).
 
 ## Source & Attribution

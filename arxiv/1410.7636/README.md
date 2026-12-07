@@ -1,5 +1,7 @@
 # Strong Convergence Theorems of Walsh–Fejér Means (`arXiv:1410.7636v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Self-contained Lean 4 formalization of George Tephnadze, *"Strong convergence theorems of
 Walsh–Fejér means"*, `arXiv:1410.7636v1`.
 
@@ -32,7 +34,7 @@ $G = (\mathbb{Z}/2\mathbb{Z})^{\mathbb{N}}$ and the corresponding sharp formaliz
   convergence inequality in $H_p(G)$.
 * **Compiling counterexample**:
   `Papers.arxiv_1410_7636.not_exists_hardyENNorm_regular_fejerMean_le_of_le_half`
-  (`Papers/arxiv-1410.7636/StrongConvergence.lean`), deduced from Goginava's Theorem G
+  (`Papers/arxiv_1410_7636/StrongConvergence.lean`), deduced from Goginava's Theorem G
   (`Papers.arxiv_1410_7636.exists_memHardy_iSup_eLpNorm_fejerMean_eq_top`), giving a counterexample
   to the existence of any constant $c \ge 0$ such that
   $\|\mathrm{regular}(\sigma_n F)\|_{H_p} \le c \|F\|_{H_p}$ for all $F \in H_p(G)$ and
@@ -40,7 +42,7 @@ $G = (\mathbb{Z}/2\mathbb{Z})^{\mathbb{N}}$ and the corresponding sharp formaliz
 * **Formalized main statement**:
   `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_hardyENNorm_regular_fejerMean_le` and
   `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_hardyNorm_regular_fejerMean_le`
-  (`Papers/arxiv-1410.7636/StrongConvergence.lean`).
+  (`Papers/arxiv_1410_7636/StrongConvergence.lean`).
 
 ---
 
@@ -63,7 +65,7 @@ $G = (\mathbb{Z}/2\mathbb{Z})^{\mathbb{N}}$ and the corresponding sharp formaliz
 * **Formalized statements**:
   `Papers.arxiv_1410_7636.DyadicMartingale.exists_const_lemma_weisz` and
   `Papers.arxiv_1410_7636.DyadicMartingale.exists_eLpNorm_le_hardyENNorm_of_lemma_weisz`
-  (`Papers/arxiv-1410.7636/AtomicFejerBounds.lean`).
+  (`Papers/arxiv_1410_7636/AtomicFejerBounds.lean`).
 
 ---
 
@@ -92,13 +94,13 @@ $G = (\mathbb{Z}/2\mathbb{Z})^{\mathbb{N}}$ and the corresponding sharp formaliz
 * **Compiling counterexamples**:
   `Papers.arxiv_1410_7636.not_exists_const_lemma_goginava_unrestricted_eq` ($k = l = 0$) and
   `Papers.arxiv_1410_7636.not_exists_const_lemma_goginava_unrestricted_ne` ($k = 1 > l = 0$) in
-  `Papers/arxiv-1410.7636/KernelEstimates.lean`.
+  `Papers/arxiv_1410_7636/KernelEstimates.lean`.
 * **Amended formalized statements**:
   `Papers.arxiv_1410_7636.integral_originDyadicCylinder_abs_walshFejerKernel_le_of_bitPair` and
   `Papers.arxiv_1410_7636.exists_const_lemma_goginava_bitPair` (for $k < l < M$ and $2^M < n$),
   and `Papers.arxiv_1410_7636.integral_originDyadicCylinder_abs_walshFejerKernel_le_of_bitVec` and
   `Papers.arxiv_1410_7636.exists_const_lemma_goginava_bitVec` (for $k < M$ and $2^M < n$) in
-  `Papers/arxiv-1410.7636/KernelEstimates.lean`.
+  `Papers/arxiv_1410_7636/KernelEstimates.lean`.
 
 ---
 
@@ -125,12 +127,12 @@ $G = (\mathbb{Z}/2\mathbb{Z})^{\mathbb{N}}$ and the corresponding sharp formaliz
   `Papers.arxiv_1410_7636.mul_abs_walshFejerKernel_three_bitVec_zero_add_one`,
   `Papers.arxiv_1410_7636.exists_mem_dyadicCylinder_one_walshFejerKernel_seven_eq_zero`, and
   `Papers.arxiv_1410_7636.not_exists_one_cylinder_lemma_tephnadze_seven` in
-  `Papers/arxiv-1410.7636/KernelEstimates.lean`.
+  `Papers/arxiv_1410_7636/KernelEstimates.lean`.
 * **Amended formalized statements**:
   `Papers.arxiv_1410_7636.IsBinRunDecomp.le_mul_abs_walshFejerKernel` (requiring $1 \le l_i$) and
   the unconditional global estimate
   `Papers.arxiv_1410_7636.natBinVariation_div_le_integral_rpow_half_mul_walshFejerKernel` (valid
-  for all $n \in \mathbb{N}$) in `Papers/arxiv-1410.7636/KernelEstimates.lean`.
+  for all $n \in \mathbb{N}$) in `Papers/arxiv_1410_7636/KernelEstimates.lean`.
 
 ---
 
@@ -163,16 +165,16 @@ $G = (\mathbb{Z}/2\mathbb{Z})^{\mathbb{N}}$ and the corresponding sharp formaliz
      $\frac{1}{2 \log 2} > 0$, the divergence conclusion of Theorem 2 is unaffected.
 * **Compiling counterexamples**:
   `Papers.arxiv_1410_7636.literal_line913_walshDirichlet_sub_discrepancy`
-  (`Papers/arxiv-1410.7636/StrongDivergence.lean`) and
+  (`Papers/arxiv_1410_7636/StrongDivergence.lean`) and
   `Papers.arxiv_1410_7636.not_tendsto_sum_natBinVariation_quarter_log2`
-  (`Papers/arxiv-1410.7636/KernelEstimates.lean`, alongside the true limit `(2 * Real.log 2)⁻¹` in
+  (`Papers/arxiv_1410_7636/KernelEstimates.lean`, alongside the true limit `(2 * Real.log 2)⁻¹` in
   `MeasureTheory.tendsto_sum_natBinVariation_div_mul_log` in
   `PaperLib/Analysis/WalshSeries/Group.lean`).
 * **Formalized main statements**:
   `Papers.arxiv_1410_7636.iSup_sum_eLpNorm_fejerMean_half_eq_top`,
   `Papers.arxiv_1410_7636.forall_exists_memHardy_half_le_avg_sum_fejerMean`, and
   `Papers.arxiv_1410_7636.forall_exists_memHardy_half_le_avg_sum_fejerMean_integral`
-  (`Papers/arxiv-1410.7636/StrongDivergence.lean`).
+  (`Papers/arxiv_1410_7636/StrongDivergence.lean`).
 
 ## Source & Attribution
 
@@ -233,9 +235,9 @@ $0 < p \le 1 / 2$:
 |:--- |:--- |:--- |
 | Section 2: Cantor group $G$, cylinders $I_n(x)$, Rademacher & Walsh–Paley system, variation $V(n)$, kernels $D_n$ & $K_n$ | `PaperLib/Analysis/WalshSeries/{Group,Kernels}.lean` | `MeasureTheory.CantorGroup`, `MeasureTheory.dyadicCylinder`, `MeasureTheory.cantorMeasure`, `MeasureTheory.natBinVariation`, `MeasureTheory.IsBinRunDecomp`, `MeasureTheory.walshPaley`, `MeasureTheory.walshPaleyHilbertBasis`, `MeasureTheory.walshDirichletKernel`, `MeasureTheory.walshFejerKernel`, `MeasureTheory.integral_abs_walshFejerKernel_le_two` |
 | Section 2: Dyadic martingales, $H_p(G)$, weak-$L^p$, **Theorem W2** (atomic decomposition), conjugate transforms `(11)`–`(12)` | `PaperLib/Analysis/WalshSeries/{Martingale,DyadicAtom,Atomic,AtomicCriterion,GoodLambda,RademacherKhintchine,Conjugate}.lean` | `MeasureTheory.DyadicMartingale`, `MeasureTheory.DyadicMartingale.hardyENNorm`, `MeasureTheory.DyadicMartingale.hardyNorm`, `MeasureTheory.weakLpENNorm`, `MeasureTheory.IsSimpleDyadicAtom`, `MeasureTheory.DyadicMartingale.memHardy_iff_exists_atomic_decomp`, `MeasureTheory.DyadicMartingale.exists_atomic_sInf_bounds`, `MeasureTheory.DyadicMartingale.exists_burkholder_khintchine_conjTransform`, `MeasureTheory.DyadicMartingale.exists_conjTransform_fejerMean_equiv` |
-| Section 1: Simon's partial-sum strong convergence `(1)` ($0 < p \le 1$ and $p = 1$) | `Papers/arxiv-1410.7636/PartialSumBounds.lean` | `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_eLpNorm_partialSum_le_hardyENNorm`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_integral_abs_partialSum_le_hardyNorm`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_eLpNorm_partialSum_one_le_hardyENNorm`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_integral_abs_partialSum_one_le_hardyNorm` |
-| Section 2 & Section 4: **Lemma 2** (Goginava), **Lemma 3** (Tephnadze), set $\mathbb{A}_{0,2}$, Fine's variation constant | `Papers/arxiv-1410.7636/KernelEstimates.lean` | `Papers.arxiv_1410_7636.integral_originDyadicCylinder_abs_walshFejerKernel_le_of_bitPair`, `Papers.arxiv_1410_7636.integral_originDyadicCylinder_abs_walshFejerKernel_le_of_bitVec`, `Papers.arxiv_1410_7636.IsBinRunDecomp.le_mul_abs_walshFejerKernel`, `Papers.arxiv_1410_7636.natBinVariation_div_le_integral_rpow_half_mul_walshFejerKernel`, `Papers.arxiv_1410_7636.walshSetA02` |
-| Section 4 **Lemma 1** (Weisz) & Section 5 $L^p$ strong Fejér bounds (`(18)`, `(19)`, `(20)`) | `Papers/arxiv-1410.7636/AtomicFejerBounds.lean` | `Papers.arxiv_1410_7636.DyadicMartingale.exists_const_lemma_weisz`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_eLpNorm_le_hardyENNorm_of_lemma_weisz`, `Papers.arxiv_1410_7636.abs_walshFejerMean_atom_le_of_bitPair`, `Papers.arxiv_1410_7636.abs_walshFejerMean_atom_le_of_bitVec`, `Papers.arxiv_1410_7636.exists_setIntegral_compl_abs_walshFejerMean_atom_rpow_le`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_eLpNorm_fejerMean_le_hardyENNorm`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_eLpNorm_fejerMean_le_hardyENNorm_of_gt_half_le_one` |
-| Section 3 & Section 5: **Theorem 1(b)** and **Theorem G** ($0 < p < 1 / 2$) | `Papers/arxiv-1410.7636/WeakDivergence.lean` | `Papers.arxiv_1410_7636.exists_memHardy_weakLp_fejerMean_diverges_of_lt_half`, `Papers.arxiv_1410_7636.exists_memHardy_tendsto_sum_weakLpNorm_fejerMean_div_atTop`, `Papers.arxiv_1410_7636.exists_memHardy_tsum_weakLpENNorm_fejerMean_div_eq_top`, `Papers.arxiv_1410_7636.memHardy_weakLp_fejerMean_diverges_max_rpow_of_lt_half`, `Papers.arxiv_1410_7636.exists_memHardy_iSup_eLpNorm_fejerMean_eq_top_of_lt_half` |
-| Section 3 & Section 5: **Theorem 2** and **Theorem G** ($p = 1 / 2$) | `Papers/arxiv-1410.7636/StrongDivergence.lean` | `Papers.arxiv_1410_7636.iSup_sum_eLpNorm_fejerMean_half_eq_top`, `Papers.arxiv_1410_7636.forall_exists_memHardy_half_le_avg_sum_fejerMean`, `Papers.arxiv_1410_7636.forall_exists_memHardy_half_le_avg_sum_fejerMean_integral`, `Papers.arxiv_1410_7636.exists_memHardy_half_iSup_eLpNorm_fejerMean_eq_top` |
-| Section 1, Section 3 & Section 5: **Theorem 1(a)** (`(2)` / `(17)`), **Theorem W1**, and unified **Theorem G** ($0 < p \le 1 / 2$) | `Papers/arxiv-1410.7636/StrongConvergence.lean` | `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_hardyENNorm_regular_fejerMean_le`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_hardyNorm_regular_fejerMean_le`, `Papers.arxiv_1410_7636.DyadicMartingale.hardyENNorm_regular_fejerMean_one_le`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_hardyENNorm_regular_fejerMean_le_of_gt_half`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_hardyENNorm_regular_fejerMean_le_of_gt_half`, `Papers.arxiv_1410_7636.exists_memHardy_iSup_eLpNorm_fejerMean_eq_top` |
+| Section 1: Simon's partial-sum strong convergence `(1)` ($0 < p \le 1$ and $p = 1$) | `Papers/arxiv_1410_7636/PartialSumBounds.lean` | `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_eLpNorm_partialSum_le_hardyENNorm`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_integral_abs_partialSum_le_hardyNorm`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_eLpNorm_partialSum_one_le_hardyENNorm`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_integral_abs_partialSum_one_le_hardyNorm` |
+| Section 2 & Section 4: **Lemma 2** (Goginava), **Lemma 3** (Tephnadze), set $\mathbb{A}_{0,2}$, Fine's variation constant | `Papers/arxiv_1410_7636/KernelEstimates.lean` | `Papers.arxiv_1410_7636.integral_originDyadicCylinder_abs_walshFejerKernel_le_of_bitPair`, `Papers.arxiv_1410_7636.integral_originDyadicCylinder_abs_walshFejerKernel_le_of_bitVec`, `Papers.arxiv_1410_7636.IsBinRunDecomp.le_mul_abs_walshFejerKernel`, `Papers.arxiv_1410_7636.natBinVariation_div_le_integral_rpow_half_mul_walshFejerKernel`, `Papers.arxiv_1410_7636.walshSetA02` |
+| Section 4 **Lemma 1** (Weisz) & Section 5 $L^p$ strong Fejér bounds (`(18)`, `(19)`, `(20)`) | `Papers/arxiv_1410_7636/AtomicFejerBounds.lean` | `Papers.arxiv_1410_7636.DyadicMartingale.exists_const_lemma_weisz`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_eLpNorm_le_hardyENNorm_of_lemma_weisz`, `Papers.arxiv_1410_7636.abs_walshFejerMean_atom_le_of_bitPair`, `Papers.arxiv_1410_7636.abs_walshFejerMean_atom_le_of_bitVec`, `Papers.arxiv_1410_7636.exists_setIntegral_compl_abs_walshFejerMean_atom_rpow_le`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_eLpNorm_fejerMean_le_hardyENNorm`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_eLpNorm_fejerMean_le_hardyENNorm_of_gt_half_le_one` |
+| Section 3 & Section 5: **Theorem 1(b)** and **Theorem G** ($0 < p < 1 / 2$) | `Papers/arxiv_1410_7636/WeakDivergence.lean` | `Papers.arxiv_1410_7636.exists_memHardy_weakLp_fejerMean_diverges_of_lt_half`, `Papers.arxiv_1410_7636.exists_memHardy_tendsto_sum_weakLpNorm_fejerMean_div_atTop`, `Papers.arxiv_1410_7636.exists_memHardy_tsum_weakLpENNorm_fejerMean_div_eq_top`, `Papers.arxiv_1410_7636.memHardy_weakLp_fejerMean_diverges_max_rpow_of_lt_half`, `Papers.arxiv_1410_7636.exists_memHardy_iSup_eLpNorm_fejerMean_eq_top_of_lt_half` |
+| Section 3 & Section 5: **Theorem 2** and **Theorem G** ($p = 1 / 2$) | `Papers/arxiv_1410_7636/StrongDivergence.lean` | `Papers.arxiv_1410_7636.iSup_sum_eLpNorm_fejerMean_half_eq_top`, `Papers.arxiv_1410_7636.forall_exists_memHardy_half_le_avg_sum_fejerMean`, `Papers.arxiv_1410_7636.forall_exists_memHardy_half_le_avg_sum_fejerMean_integral`, `Papers.arxiv_1410_7636.exists_memHardy_half_iSup_eLpNorm_fejerMean_eq_top` |
+| Section 1, Section 3 & Section 5: **Theorem 1(a)** (`(2)` / `(17)`), **Theorem W1**, and unified **Theorem G** ($0 < p \le 1 / 2$) | `Papers/arxiv_1410_7636/StrongConvergence.lean` | `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_hardyENNorm_regular_fejerMean_le`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_hardyNorm_regular_fejerMean_le`, `Papers.arxiv_1410_7636.DyadicMartingale.hardyENNorm_regular_fejerMean_one_le`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_hardyENNorm_regular_fejerMean_le_of_gt_half`, `Papers.arxiv_1410_7636.DyadicMartingale.exists_sum_hardyENNorm_regular_fejerMean_le_of_gt_half`, `Papers.arxiv_1410_7636.exists_memHardy_iSup_eLpNorm_fejerMean_eq_top` |

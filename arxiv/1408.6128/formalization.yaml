@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1408.6128"
     source_category: "arxiv"
     arxiv: "1408.6128"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2014-08-26"
     updated_date: "2014-08-27"
     doi: "10.1142/S0218127413500417"

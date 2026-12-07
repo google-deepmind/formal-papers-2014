@@ -1,13 +1,15 @@
-# Hardy–Littlewood Conjecture and Exceptional Real Zeros (`arXiv:1407.7289v1`)
+# Hardy–Littlewood Conjecture and Exceptional Real Zeros (`arXiv:1407.7289v2`)
 
-Lean 4 formalization of *Hardy-Littlewood Conjecture and Exceptional real Zero* (`arXiv:1407.7289v1`, July 2014) by JinHua Fei.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *Hardy-Littlewood Conjecture and Exceptional real Zero* (`arXiv:1407.7289v2`, July 2014) by JinHua Fei.
 
 ## Source & Attribution
 
-- **Title**: *Hardy-Littlewood Conjecture and Exceptional real Zero* (`arXiv:1407.7289v1`; later arXiv catalog metadata under `1407.7289` reflects a 2025 revision with a different title)
+- **Title**: *Hardy-Littlewood Conjecture and Exceptional real Zero* (`arXiv:1407.7289v2`; later arXiv catalog metadata under `1407.7289` reflects a 2025 revision with a different title)
 - **Author(s)**: JinHua Fei
 - **Copyright**: Copyright © 2014 JinHua Fei (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1407.7289 (`arXiv:1407.7289v1`); arXiv math.GM (2014)
+- **Source**: https://arxiv.org/abs/1407.7289 (`arXiv:1407.7289v2`); arXiv math.GM (2014)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ Lean 4 formalization of *Hardy-Littlewood Conjecture and Exceptional real Zero* 
 
 Every declaration in `Papers/arxiv-1407.7289/` is verified under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms and zero external megatheorems:
 
-- **Conditional open-conjecture assumption**: As in `arXiv:1407.7289v1`, the Goldbach multiple lower bounds (`lemma1_odd_goldbach_lower_bound`, `lemma1_even_goldbach_lower_bound`), the first-part second-moment lower bounds (`first_part_lower_bound_odd`, `first_part_lower_bound_even`), the main theorem (`theorem_exceptionalZero_bound`, `theorem_exceptionalZero_bound_odd_general`), and the closing extended-moduli bounds (`remark_extended_moduli_4q`, `remark_extended_moduli_8q`, `remark_extended_moduli_8q_odd_char`) assume the open Hardy–Littlewood Goldbach asymptotic conjecture via the explicit hypothesis `(hHL : Nat.HardyLittlewoodGoldbachConjecture)` defined in `PaperLib.NumberTheory.AsymptoticBasis.HardyLittlewood`.
+- **Conditional open-conjecture assumption**: As in `arXiv:1407.7289v2`, the Goldbach multiple lower bounds (`lemma1_odd_goldbach_lower_bound`, `lemma1_even_goldbach_lower_bound`), the first-part second-moment lower bounds (`first_part_lower_bound_odd`, `first_part_lower_bound_even`), the main theorem (`theorem_exceptionalZero_bound`, `theorem_exceptionalZero_bound_odd_general`), and the closing extended-moduli bounds (`remark_extended_moduli_4q`, `remark_extended_moduli_8q`, `remark_extended_moduli_8q_odd_char`) assume the open Hardy–Littlewood Goldbach asymptotic conjecture via the explicit hypothesis `(hHL : Nat.HardyLittlewoodGoldbachConjecture)` defined in `PaperLib.NumberTheory.AsymptoticBasis.HardyLittlewood`.
 - **Unconditional ingredients**: Lemma 2 (orthogonality of additive exponentials), Lemma 3 (the Landau–Page prime counting theorem in arithmetic progressions from Montgomery–Vaughan, *Multiplicative Number Theory I*, Corollary 11.20, proved under standard Lean axioms in `PaperLib.NumberTheory.Sieve.LandauPageProgression`, together with asymptotic and uniform remainder bounds for $\mathrm{Li}(x)$ and $\mathrm{Li}_\beta(x)$), Lemma 4 (shifted primitive Gauss sums), Lemma 5 (squarefreeness of odd primitive real conductors and Gauss sum sign evaluation), Lemma 6 (Ramanujan sum second moment and character orthogonality), the second-part asymptotic upper bound on the exponential-sum second moment, and the composite/extended non-vacuity witnesses (`q = 15`, `4q = 20`, `8q = 24`) hold unconditionally under standard Lean axioms.
 
 ## Module Map

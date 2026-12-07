@@ -1,5 +1,7 @@
 # Algebras of Open Dynamical Systems on the Operad of Wiring Diagrams (`arXiv:1408.1598`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Dmitry Vagner, David I. Spivak, and Eugene Lerman, *Algebras of Open Dynamical Systems on the Operad of Wiring Diagrams* (`arXiv:1408.1598`), proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external axiomatic assumptions.
 
 ## Formalization Notes
@@ -59,7 +61,7 @@ The following minor discrepancies were identified in `main.tex` (`arXiv:1408.159
 - **Title**: *Algebras of Open Dynamical Systems on the Operad of Wiring Diagrams*
 - **Author(s)**: Dmitry Vagner, David I. Spivak, Eugene Lerman
 - **Copyright**: Copyright © 2014 Dmitry Vagner, David I. Spivak, Eugene Lerman (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1408.1598 (`arXiv:1408.1598`); arXiv math.CT (2014)
+- **Source**: https://arxiv.org/abs/1408.1598 (`arXiv:1408.1598v2`); arXiv math.CT (2014)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion README.md are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

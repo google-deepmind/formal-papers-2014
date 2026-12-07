@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: JinHua Fei, "Hardy-Littlewood Conjecture and
-   Exceptional real Zero", arXiv:1407.7289 (v1), https://arxiv.org/abs/1407.7289. Original paper
+   Exceptional real Zero", arXiv:1407.7289 (v2), https://arxiv.org/abs/1407.7289. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -16,7 +16,7 @@ public import Papers.arxiv_1407_7289.PrimeCountingAsymptotics
 /-!
 # Exponential Sum Second Moments: Exact Orthogonality Identity and First-Part Lower Bounds
 
-Formalizes *The first part* of the proof of the main theorem in `arXiv:1407.7289v1`
+Formalizes *The first part* of the proof of the main theorem in `arXiv:1407.7289v2`
 (`main.tex`, lines 184–200): using Lemma 2 (orthogonality of additive
 exponentials) and Lemma 1 (the Hardy–Littlewood Goldbach lower bound along multiples), the second
 moment `∑_{k=1}^m (∑_{3 ≤ p ≤ x} e(pk / m))²` equals `m` times the count of odd prime pairs
@@ -34,7 +34,7 @@ moment `∑_{k=1}^m (∑_{3 ≤ p ≤ x} e(pk / m))²` equals `m` times the coun
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.7289v1`):
+- `main.tex` (`arXiv:1407.7289v2`):
   - Lines 184–200 (`PROOF OF THEOREM`, *The first part*):
     `Papers.«arxiv-1407.7289».primeExpSumSecondMoment`,
     `Papers.«arxiv-1407.7289».primeExpSumSecondMoment_eq_natCast`,

@@ -1,5 +1,7 @@
 # Automata in SageMath — Combinatorics Meets Theoretical Computer Science (`arXiv:1404.7458v4`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete AI-generated Lean 4 formalization of Clemens Heuberger, Daniel Krenn, and Sara Kropf,
 *Automata in SageMath---Combinatorics meets Theoretical Computer Science*
 ([arXiv:1404.7458v4](https://arxiv.org/abs/1404.7458),

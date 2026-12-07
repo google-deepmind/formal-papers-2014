@@ -1,5 +1,7 @@
 # Multiple-Correction and Faster Approximation (`arXiv:1409.0968`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Xiaodong Cao, Hongmin Xu, and Xu You, *Multiple-correction and Faster Approximation* (`main.tex`, `arXiv:1409.0968`), inside `namespace Papers.arxiv_1409_0968`.
 
 All formalized definitions, lemmas, propositions, theorems, and mathematical remarks are verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with printed source discrepancies explicitly counterexampled and sharply repaired in [Formalization Notes](#formalization-notes).
@@ -9,7 +11,7 @@ All formalized definitions, lemmas, propositions, theorems, and mathematical rem
 - **Title**: *Multiple-correction and Faster Approximation*
 - **Author(s)**: Xiaodong Cao, Hongmin Xu, Xu You
 - **Copyright**: Copyright © 2014 Xiaodong Cao, Hongmin Xu, Xu You (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1409.0968 (`arXiv:1409.0968`); arXiv math.NT (2014)
+- **Source**: https://arxiv.org/abs/1409.0968 (`arXiv:1409.0968v1`); arXiv math.NT (2014)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the accompanying [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

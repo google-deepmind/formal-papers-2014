@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Ryszard Deszcz, Marian
-   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v1,
+   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v2,
    https://arxiv.org/abs/1405.2181, DOI: https://doi.org/10.5486/PMD.2015.7057. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -16,10 +16,10 @@ public import Papers.arxiv_1405_2181.CounterexamplesSec3
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
-# Counterexamples for Section 4 Discrepancies in `arXiv:1405.2181v1`
+# Counterexamples for Section 4 Discrepancies in `arXiv:1405.2181v2`
 
 Formalizes explicit, genuine semi-Riemannian manifold counterexamples under standard Lean axioms
-for sign and omitted-hypothesis discrepancies in Section 4 of `arXiv:1405.2181v1`
+for sign and omitted-hypothesis discrepancies in Section 4 of `arXiv:1405.2181v2`
 (`main.tex`):
 
 1. `note450_main3_sign_counterexample` & `note488_cor44_sign_counterexample`

@@ -33,7 +33,7 @@ import TauCeti.Probability.Independence.InfinitePi
 This module formalizes the model setup, estimator definitions, stationary AR(1) recursion and
 uniqueness remark, and second-order autocovariance identities of Subsection 3.3
 (`main.tex` L812–848) of Henryk Zähle, *"A definition of qualitative robustness for general point
-estimators, and examples"* (`arXiv:1406.7711v1`).
+estimators, and examples"* (`arXiv:1406.7711v3`).
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ estimators, and examples"* (`arXiv:1406.7711v1`).
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`, Subsection 3.3):
+From `main.tex` (`arXiv:1406.7711v3`, Subsection 3.3):
 - Eq. (24) and Remark 3.18 (L815–837): `linearProcessCoord`, `linearProcessPath`,
   `linearProcessLaw`, `ae_linearProcessCoord_succ_eq`,
   `ae_eq_linearProcessCoord_of_arOne_recursion`, `autocov_ratio_linearProcessLaw`.

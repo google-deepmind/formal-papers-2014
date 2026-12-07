@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos R. Handy, Daniel Vrinceanu, Rahul
    Gupta, "A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the
-   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v2 (17 Feb 2014),
+   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v1 (17 Feb 2014),
    https://arxiv.org/abs/1402.5868, DOI: https://doi.org/10.1088/1751-8113/47/29/295203.
    Original paper copyright (c) 2014 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -53,10 +53,10 @@ moment evaluation, and Gram–Schmidt orthogonality.
 ## Source correspondence
 
 Section 7, Eqs. (75)--(78) and Gamma-moment / orthogonal-polynomial relations of
-`arXiv:1402.5868v2`.
+`arXiv:1402.5868v1`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Polynomial Set
 open scoped Topology
@@ -481,6 +481,7 @@ theorem bd_bessis_moment_eq {γ m E : ℝ} (hγ : -1 / 2 < γ) {Φ Ft : ℝ → 
 
 /-- The reduced `ξ = x ^ 2` orthogonal polynomial weight
 `bdWeight s ξ = (ξ ^ (2 * s - 1) / 2) * Real.exp (-(ξ ^ 2 / 2))`. -/
+@[expose]
 noncomputable def bdWeight (s ξ : ℝ) : ℝ :=
   (ξ ^ (2 * s - 1) / 2) * Real.exp (-(ξ ^ 2 / 2))
 

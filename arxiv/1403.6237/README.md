@@ -1,5 +1,7 @@
 # Resolution in Linguistic First Order Logic based on Linear Symmetrical Hedge Algebra (`arXiv:1403.6237`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 A complete, `sorry`-free Lean 4 (`v4.36.0`) formalization of Thi-Minh-Tam Nguyen, Viet-Trung Vu, The-Vinh Doan, and Duc-Khanh Tran, *Resolution in Linguistic First Order Logic based on Linear Symmetrical Hedge Algebra* (`arXiv:1403.6237`), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All declarations live in `namespace Papers.arxiv_1403_6237` and build directly on Mathlib's canonical `FirstOrder.Language` and `FirstOrder.Language.Term` carriers.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ A complete, `sorry`-free Lean 4 (`v4.36.0`) formalization of Thi-Minh-Tam Nguyen
 - **Title**: *Resolution in Linguistic First Order Logic based on Linear Symmetrical Hedge Algebra*
 - **Author(s)**: Thi-Minh-Tam Nguyen, Viet-Trung Vu, The-Vinh Doan, Duc-Khanh Tran
 - **Copyright**: Copyright © 2014 Thi-Minh-Tam Nguyen, Viet-Trung Vu, The-Vinh Doan, Duc-Khanh Tran (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1403.6237 (`arXiv:1403.6237`)
+- **Source**: https://arxiv.org/abs/1403.6237 (`arXiv:1403.6237v2`)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

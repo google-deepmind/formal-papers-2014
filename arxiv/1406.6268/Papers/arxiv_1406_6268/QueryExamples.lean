@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Henrik Forssell, Håkon Robbestad Gylterud, David I. Spivak, "Type theoretical databases",
-arXiv:1406.6268v1 (2014-06-24), https://arxiv.org/abs/1406.6268, DOI: 10.1093/logcom/exaa009.
+arXiv:1406.6268v3 (2014-06-24), https://arxiv.org/abs/1406.6268, DOI: 10.1093/logcom/exaa009.
 Original paper copyright (c) 2014 the authors, licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical statements and
@@ -17,7 +17,7 @@ public import Papers.arxiv_1406_6268.TypeTheory
 
 Formalization of Section 3.8 (Examples 3–5, lines 1119–1208) of Forssell, Gylterud, and
 Spivak, *Type theoretical
-databases* (`arXiv:1406.6268v1`, `database-model.tex`), building on
+databases* (`arXiv:1406.6268v3`, `database-model.tex`), building on
 the 2-horn schema `hornSchema`, instance `hornInstance`, and natural join `naturalJoinInstance`
 constructed in `Papers.«arxiv-1406.6268».Examples` and
 `Papers.«arxiv-1406.6268».NaturalJoinExamples`.

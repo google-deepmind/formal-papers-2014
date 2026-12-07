@@ -1,5 +1,7 @@
 # On the Maximal Operators of Riesz Logarithmic Means of Vilenkin–Fourier Series
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 (`v4.36.0`) formalization of George Tephnadze's paper on $(H_p, L_p)$ and
 $(H_p, L_{p, \infty})$ inequalities and divergence sharpness for maximal operators of Riesz
 logarithmic means of one-dimensional Vilenkin–Fourier series on bounded Vilenkin groups.
@@ -34,7 +36,7 @@ all standing assumptions of the paper and the amended statements proved in Lean.
   $p$-atoms to account for $f^{(0)}$.
 - **Compiling Lean counterexample**:
   `Papers.arxiv_1410_7975.walshPaley_const_one_not_sum_meanZeroAtom_partialSum`
-  (`Papers/arxiv-1410.7975/MainResults.lean`; see also
+  (`Papers/arxiv_1410_7975/MainResults.lean`; see also
   `VilenkinHarmonic.walshPaley_const_one_atomic_benchmark` in
   `PaperLib/Analysis/Vilenkin/AtomicDecomposition.lean`).
 - **Formalized statement**: Using Weisz's simple $p$-atoms (`VilenkinHarmonic.IsSimpleVilenkinAtom`,
@@ -46,7 +48,7 @@ all standing assumptions of the paper and the amended statements proved in Lean.
   together with the quasi-norm equivalence
   `Papers.arxiv_1410_7975.vilenkinHardyNorm_le_sInf_vilenkinAtomicPartialSumNorms` and
   `Papers.arxiv_1410_7975.sInf_vilenkinAtomicPartialSumNorms_le` in
-  `Papers/arxiv-1410.7975/Boundedness.lean`), while zero-mean $p$-atoms alone characterize the
+  `Papers/arxiv_1410_7975/Boundedness.lean`), while zero-mean $p$-atoms alone characterize the
   mean-zero subspace $\{f \in H_p(G_m) : f^{(0)} = 0\}$
   (`VilenkinHarmonic.exists_isMeanZeroVilenkinAtom_tsum_of_memVilenkinHardy_eq_zero`).
 
@@ -70,7 +72,7 @@ all standing assumptions of the paper and the amended statements proved in Lean.
   line 269 ($K_n = \frac{1}{n} \sum_{k=0}^{n-1} D_k$ with $D_0 = 0$) satisfies
   $K_{M_A}(x) = (M_A - 1)/2$ (so $K_{2^1}(0) = 1/2$, not $(2^1 + 1)/2 = 3/2$).
 - **Compiling Lean counterexample**:
-  `Papers.arxiv_1410_7975.ternary_gat_fejerKernel_discrepancy` (`Papers/arxiv-1410.7975/Kernels.lean`).
+  `Papers.arxiv_1410_7975.ternary_gat_fejerKernel_discrepancy` (`Papers/arxiv_1410_7975/Kernels.lean`).
 - **Formalized statement**: For every Vilenkin sequence $m$ and $A \in \mathbb{N}$,
   $K_{M_A}(x) = (M_A - 1)/2$ on $I_A$
   (`VilenkinHarmonic.vilenkinFejerKernel_vilenkinModulus_of_mem_vilenkinZeroInterval`), and for
@@ -112,7 +114,7 @@ all standing assumptions of the paper and the amended statements proved in Lean.
      sequence $(\lambda_k)$, which is how Theorem 3(b) is formalized.
 - **Compiling Lean counterexample**:
   `Papers.arxiv_1410_7975.walshPaley_compl_one_and_abel_index_discrepancy`
-  (`Papers/arxiv-1410.7975/Kernels.lean`).
+  (`Papers/arxiv_1410_7975/Kernels.lean`).
 - **Amended statements**:
   1. Starting the single-jump shell union at $k = 0$ gives the exact pairwise-disjoint partition of
      $G_m \setminus I_M$ for every $M \in \mathbb{N}$
@@ -127,7 +129,7 @@ all standing assumptions of the paper and the amended statements proved in Lean.
      proved in `Papers.arxiv_1410_7975.vilenkinMartingaleRieszLogMean_eq_abel_fejerMean`,
      `Papers.arxiv_1410_7975.vilenkinRieszLogMean_eq_abel_fejerMean`, and
      `Papers.arxiv_1410_7975.vilenkinRieszLogKernel_eq_abel_fejerKernel`
-     (`Papers/arxiv-1410.7975/Defs.lean`), yielding the sharp pointwise bound $R^* f \le 2 \sigma^* f$
+     (`Papers/arxiv_1410_7975/Defs.lean`), yielding the sharp pointwise bound $R^* f \le 2 \sigma^* f$
      (`Papers.arxiv_1410_7975.vilenkinMartingaleRieszLogMax_le_two_mul_fejerMax`) and all
      downstream shell bounds in Theorems 1, 2, and 3.
 
@@ -208,10 +210,10 @@ $$R^* f := \sup_{n \ge 1} |R_n f|, \qquad
 | §2 Vilenkin group $G_m$, Haar measure $\mu$, intervals $I_n(x)$, shell partition (2) | `PaperLib/Analysis/Vilenkin/Basic.lean` | `VilenkinHarmonic.VilenkinGroup`, `VilenkinHarmonic.vilenkinModulus`, `VilenkinHarmonic.vilenkinDigit`, `VilenkinHarmonic.vilenkinMeasure`, `VilenkinHarmonic.isAddHaarMeasure_vilenkinMeasure`, `VilenkinHarmonic.vilenkinInterval`, `VilenkinHarmonic.compl_vilenkinZeroInterval_eq_biUnion` |
 | §2 Vilenkin characters $\psi_n$, $L^2$ basis, $S_n$, $\sigma_n$, $D_{M_n}$ (3), $\|K_n\|_{L^1}$ (4) | `PaperLib/Analysis/Vilenkin/{Fourier,FejerKernelBound}.lean` | `VilenkinHarmonic.vilenkinRademacher`, `VilenkinHarmonic.vilenkinChar`, `VilenkinHarmonic.vilenkinHilbertBasis`, `VilenkinHarmonic.vilenkinDirichletKernel_vilenkinModulus`, `VilenkinHarmonic.integral_norm_vilenkinFejerKernel_le` |
 | §2 Filtration $\mathcal{F}_n$, Hardy spaces $H_p(G_m)$, $p$-atoms, martingale Fourier series | `PaperLib/Analysis/Vilenkin/{Filtration,MartingaleFourier}.lean` | `VilenkinHarmonic.vilenkinFiltration`, `VilenkinHarmonic.MemVilenkinHardy`, `VilenkinHarmonic.eVilenkinHardyNorm`, `VilenkinHarmonic.IsMeanZeroVilenkinAtom`, `VilenkinHarmonic.IsSimpleVilenkinAtom`, `VilenkinHarmonic.vilenkinMartingalePartialSum`, `VilenkinHarmonic.vilenkinMartingaleFejerMax` |
-| §2 & §5.1 Riesz means $R_n f$, kernels $L_n$, maximal operators $R^*, \widetilde{R}^*, \widetilde{R}_p^*$, Abel summation (10)–(12) | `Papers/arxiv-1410.7975/Defs.lean` | `vilenkinRieszLogMean`, `vilenkinRieszLogKernel`, `vilenkinMartingaleRieszLogMean`, `vilenkinMartingaleRieszLogMax`, `vilenkinWeightedRieszLogMax`, `vilenkinSubcritRieszLogMax`, `vilenkinPhiRieszLogMax`, `vilenkinMartingaleRieszLogMean_eq_abel_fejerMean`, `vilenkinMartingaleRieszLogMax_le_two_mul_fejerMax` |
-| §4 Lemmas 2, 3, and 4 (Equations (8)–(9)) & off-support shell estimates (13)–(15), (23)–(25) | `PaperLib/Analysis/Vilenkin/FejerKernelBound.lean`, `Papers/arxiv-1410.7975/Kernels.lean` | `VilenkinHarmonic.vilenkinFejerKernel_vilenkinModulus_of_mem_sdiff`, `VilenkinHarmonic.setIntegral_norm_vilenkinFejerKernel_sub_le_of_mem_twoJump_level`, `setIntegral_sum_norm_vilenkinFejerKernel_div_le_of_mem_twoJump_level`, `setIntegral_sum_norm_vilenkinFejerKernel_div_le_of_mem_singleJump`, `norm_vilenkinRieszLogMean_div_log_le_of_mem_twoJump`, `log_mul_norm_vilenkinRieszLogMean_div_rpow_le_of_mem_singleJump` |
-| §4 Lemma 1 (Equation (7)) & §3 Theorems 1, 2(a), 3(a) | `PaperLib/Analysis/Vilenkin/AtomicDecomposition.lean`, `Papers/arxiv-1410.7975/Boundedness.lean` | `memVilenkinHardy_iff_exists_isSimpleVilenkinAtom_partialSum`, `memVilenkinHardy_iff_exists_real_isSimpleVilenkinAtom_partialSum`, `eLorentzNorm_vilenkinMartingaleRieszLogMax_le`, `eLpNorm_vilenkinWeightedRieszLogMax_le`, `eLpNorm_vilenkinSubcritRieszLogMax_le` |
-| §3 Theorems 2(b) (Equation (5)), 3(b) (Equation (6)), joint mixed-radix non-vacuity & Note 1 witness | `Papers/arxiv-1410.7975/MainResults.lean` | `exists_gt_eLpNorm_vilenkinPhiRieszLogMax_half`, `not_exists_eLpNorm_vilenkinPhiRieszLogMax_half_le`, `exists_gt_mul_vilenkinMeasure_vilenkinPhiRieszLogMax_gt`, `not_exists_eLorentzNorm_vilenkinPhiRieszLogMax_le`, `mixedRadix_rieszLogMax_joint_nonvacuity` |
+| §2 & §5.1 Riesz means $R_n f$, kernels $L_n$, maximal operators $R^*, \widetilde{R}^*, \widetilde{R}_p^*$, Abel summation (10)–(12) | `Papers/arxiv_1410_7975/Defs.lean` | `vilenkinRieszLogMean`, `vilenkinRieszLogKernel`, `vilenkinMartingaleRieszLogMean`, `vilenkinMartingaleRieszLogMax`, `vilenkinWeightedRieszLogMax`, `vilenkinSubcritRieszLogMax`, `vilenkinPhiRieszLogMax`, `vilenkinMartingaleRieszLogMean_eq_abel_fejerMean`, `vilenkinMartingaleRieszLogMax_le_two_mul_fejerMax` |
+| §4 Lemmas 2, 3, and 4 (Equations (8)–(9)) & off-support shell estimates (13)–(15), (23)–(25) | `PaperLib/Analysis/Vilenkin/FejerKernelBound.lean`, `Papers/arxiv_1410_7975/Kernels.lean` | `VilenkinHarmonic.vilenkinFejerKernel_vilenkinModulus_of_mem_sdiff`, `VilenkinHarmonic.setIntegral_norm_vilenkinFejerKernel_sub_le_of_mem_twoJump_level`, `setIntegral_sum_norm_vilenkinFejerKernel_div_le_of_mem_twoJump_level`, `setIntegral_sum_norm_vilenkinFejerKernel_div_le_of_mem_singleJump`, `norm_vilenkinRieszLogMean_div_log_le_of_mem_twoJump`, `log_mul_norm_vilenkinRieszLogMean_div_rpow_le_of_mem_singleJump` |
+| §4 Lemma 1 (Equation (7)) & §3 Theorems 1, 2(a), 3(a) | `PaperLib/Analysis/Vilenkin/AtomicDecomposition.lean`, `Papers/arxiv_1410_7975/Boundedness.lean` | `memVilenkinHardy_iff_exists_isSimpleVilenkinAtom_partialSum`, `memVilenkinHardy_iff_exists_real_isSimpleVilenkinAtom_partialSum`, `eLorentzNorm_vilenkinMartingaleRieszLogMax_le`, `eLpNorm_vilenkinWeightedRieszLogMax_le`, `eLpNorm_vilenkinSubcritRieszLogMax_le` |
+| §3 Theorems 2(b) (Equation (5)), 3(b) (Equation (6)), joint mixed-radix non-vacuity & Note 1 witness | `Papers/arxiv_1410_7975/MainResults.lean` | `exists_gt_eLpNorm_vilenkinPhiRieszLogMax_half`, `not_exists_eLpNorm_vilenkinPhiRieszLogMax_half_le`, `exists_gt_mul_vilenkinMeasure_vilenkinPhiRieszLogMax_gt`, `not_exists_eLorentzNorm_vilenkinPhiRieszLogMax_le`, `mixedRadix_rieszLogMax_joint_nonvacuity` |
 
 ## Building & Verification
 

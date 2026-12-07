@@ -1,5 +1,7 @@
 # Formalization of *A connected 3-state reversible Mealy automaton cannot generate an infinite Burnside group* (`arXiv:1409.6142v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a full-scope, `sorry`-free Lean 4 formalization of the paper by Ines Klimann, Matthieu Picantin, and Dmytro Savchuk (`arXiv:1409.6142v1`, `3statenonBurnside.tex`). Every compiled definition, construction, lemma, proposition, theorem, corollary, figure example, and remark in the paper is formalized inside `namespace Papers.arxiv_1409_6142` on canonical `PaperLib` carriers (`TreeAut`, `TreeAut.MealyAutomaton`, `TreeAut.levelHom`, and `TreeAut.levelStabilizer`). Every theorem in the formalization—including Theorem 1, Corollary 27, Remark 28, Theorem 29, the Figures 1–2 verifications, and the Definition 19 counterexample and repair—is proved solely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms and zero external theorem axioms.
 
 ## Axiom & Scope Summary

@@ -12,9 +12,9 @@ module
 -/
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
-public import Papers.arxiv_1406_6749.MatrixSplitting
 public import Papers.arxiv_1406_6749.NSolitonLinearSystem
 
+import Papers.arxiv_1406_6749.MatrixSplitting
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -45,8 +45,8 @@ $\bar\partial$-dressing method* (`arXiv:1406.6749`) under standard Lean axioms (
 
 ## Source correspondence
 
-- `\label{b19}`, `\label{b31}`: `solitonWave_derivX`, `solitonWave_derivT`.
-- `\label{d3}`–`\label{d11}`: `solitonFieldU`, `solitonFieldV`, `solitonFieldW`, `solitonWave`,
+- Eqs. (2.5), (2.11): `solitonWave_derivX`, `solitonWave_derivT`.
+- Eqs. (4.3)–(4.11): `solitonFieldU`, `solitonFieldV`, `solitonFieldW`, `solitonWave`,
   `solitonPsi_entries`, `solitonPsi_at_eval`, `solitonHomNSystem_eq_zero`,
   `solitonHomSystem_eq_zero`.
 
@@ -77,7 +77,7 @@ theorem solitonRegularLocus_def (k l ξ η : Fin N → ℂ) : solitonRegularLocu
     {p | (1 + solitonMtilde k l (solitonPhaseG k ξ p.1 p.2) (solitonPhaseH l η p.1 p.2)).det ≠ 0 ∧
       (1 - solitonN k l (solitonPhaseG k ξ p.1 p.2) (solitonPhaseH l η p.1 p.2)).det ≠ 0} := by rfl
 /-- Membership characterization for `solitonRegularLocus`. -/
-@[simp, grind =] theorem mem_solitonRegularLocus_iff (k l ξ η : Fin N → ℂ) (p : ℝ × ℝ) :
+@[grind =] theorem mem_solitonRegularLocus_iff (k l ξ η : Fin N → ℂ) (p : ℝ × ℝ) :
     p ∈ solitonRegularLocus k l ξ η ↔
       (1 + solitonMtilde k l (solitonPhaseG k ξ p.1 p.2) (solitonPhaseH l η p.1 p.2)).det ≠ 0 ∧
       (1 - solitonN k l (solitonPhaseG k ξ p.1 p.2) (solitonPhaseH l η p.1 p.2)).det ≠ 0 := Iff.rfl
@@ -135,7 +135,7 @@ theorem solitonWave_def (k l ξ η : Fin N → ℂ) : solitonWave k l ξ η =
     solitonWave k l ξ η x t z =
       solitonPsi k l (solitonPhaseG k ξ x t) (solitonPhaseH l η x t) z := by rfl
 /-- Explicit entrywise formulas for the $N$-soliton dressing wave matrix `\psi(z)`
-(`\label{d6}`–`\label{d8}`). -/
+(Eqs. (4.6)–(4.8)). -/
 theorem solitonPsi_entries (k l g h : Fin N → ℂ) (z : ℂ) :
     let a n := 1 - ∑ m, h m * solitonPsi12Hat k l g h m / (l m - k n)
     let c n := -∑ m, h m * solitonPsi12Tilde k l g h m / (l m - k n)
@@ -447,7 +447,7 @@ private lemma flipMatrix_conj_laxJ : flipMatrix * laxJ * flipMatrix = -laxJ := b
 private lemma flipMatrix_conj_laxJtilde : flipMatrix * laxJtilde * flipMatrix = laxJtilde := by
   ext i j; rw [flipMatrix_conj_entry]; fin_cases i <;> fin_cases j <;> simp [Fin.rev]
 /-- Evaluated entrywise identities for `\psi(z)` in terms of pole values `\psi(\pm k_n)` and
-`\psi(\pm l_m)` (`\label{d6}`–`\label{d8}`). -/
+`\psi(\pm l_m)` (Eqs. (4.6)–(4.8)). -/
 theorem solitonPsi_at_eval {k l g h : Fin N → ℂ}
     (hMt : (1 + solitonMtilde k l g h).det ≠ 0) (hN : (1 - solitonN k l g h).det ≠ 0) (z : ℂ) :
     let ψ := solitonPsi k l g h

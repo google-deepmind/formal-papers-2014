@@ -18,7 +18,7 @@ public import Papers.arxiv_1412_1362.Defs
 This module provides compiling counterexamples on genuine $T_0$-ultra-quasi-metric spaces
 verifying each statement and proof-step discrepancy in Collins Amburo Agyingi and Yaé Ulrich
 Gaba, *Common Coupled Fixed Point Theorems for Maps in a $T_0$-ultra-quasi-metric Space*
-(`arXiv:1412.1362v1`), as documented in `Papers/arxiv-1412.1362/README.md`
+(`arXiv:1412.1362v1`), as documented in `README.md`
 (`## Formalization Notes`).
 
 ## Main declarations
@@ -49,7 +49,7 @@ Gaba, *Common Coupled Fixed Point Theorems for Maps in a $T_0$-ultra-quasi-metri
 
 ## Formalization Notes
 
-See `Papers/arxiv-1412.1362/README.md` (`## Formalization Notes`) for the full summary and
+See `README.md` (`## Formalization Notes`) for the full summary and
 repair correspondence.
 -/
 

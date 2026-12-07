@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Ryszard Deszcz, Marian
-   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v1,
+   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v2,
    https://arxiv.org/abs/1405.2181, DOI: https://doi.org/10.5486/PMD.2015.7057. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 
 /-!
-# Example 5.5 Core Setup, Frame, Connection, and Curvature (`arXiv:1405.2181v1`)
+# Example 5.5 Core Setup, Frame, Connection, and Curvature (`arXiv:1405.2181v2`)
 
 Formalizes the geometry of Example 5.5 (`main.tex`, lines 789–795)
 on any open subset `U : TopologicalSpace.Opens (Eucl 5)` (with `U₅₅ = ⊤ = ℝ⁵` as concrete

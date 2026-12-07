@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Ryszard Deszcz, Marian
-   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v1,
+   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v2,
    https://arxiv.org/abs/1405.2181, DOI: https://doi.org/10.5486/PMD.2015.7057. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Papers.arxiv_1405_2181.WeakSymmetry
 
 /-!
-# Joint Non-Vacuity Witnesses for Sections 3 and 4 (`arXiv:1405.2181v1`)
+# Joint Non-Vacuity Witnesses for Sections 3 and 4 (`arXiv:1405.2181v2`)
 
 Unconditional, standard-Lean-axiom joint non-vacuity witnesses for Sections 3 and 4 predicates.
 -/

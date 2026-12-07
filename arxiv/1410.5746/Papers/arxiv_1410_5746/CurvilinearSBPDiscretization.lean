@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jeremy E. Kozdon, Lucas C. Wilcox, "Stable
-   Coupling of Nonconforming, High-Order Finite Difference Methods", arXiv:1410.5746v2,
-   https://arxiv.org/abs/1410.5746v2, DOI: https://doi.org/10.1137/15M1022823. Public domain
+   Coupling of Nonconforming, High-Order Finite Difference Methods", arXiv:1410.5746v3,
+   https://arxiv.org/abs/1410.5746v3, DOI: https://doi.org/10.1137/15M1022823. Public domain
    dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), provided
    without warranties (see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -30,7 +30,7 @@ import Mathlib.Tactic.Ring
 Formalization of the curvilinear metric identities, 1D diagonal SBP operators, 2D tensor-product
 SBP operators, SAT edge penalties, and semi-discrete acoustic ODE right-hand sides from Section 3
 of Jeremy E. Kozdon and Lucas C. Wilcox, *Stable Coupling of Nonconforming, High-Order Finite
-Difference Methods* (`arXiv:1410.5746v2`):
+Difference Methods* (`arXiv:1410.5746v3`):
 
 1. **Continuous 2D curvilinear geometry and metric relations** (Section 3, Eqs. (3.2)--(3.3) &
    Eq. (3.8), lines 542--635): the 2D Jacobian determinant `jacobianDet2D` and $2 \times 2$
@@ -61,7 +61,7 @@ Difference Methods* (`arXiv:1410.5746v2`):
 
 ## Source correspondence
 
-- `sbp_projection.tex` (`arXiv:1410.5746v2`):
+- `sbp_projection.tex` (`arXiv:1410.5746v3`):
   - Section 3, Jacobian & metric relations (Eqs. (3.2)--(3.3), lines 552--562): `jacobianDet2D`,
     `jacobianMatrix2D`, `xi1x1`, `xi1x2`, `xi2x1`, `xi2x2`, `invJacobianMatrix2D`, `mul_xi1x1`,
     `mul_xi1x2`, `mul_xi2x2`, `mul_xi2x1`, `jacobianMatrix2D_mul_invJacobianMatrix2D`.
@@ -76,7 +76,7 @@ Difference Methods* (`arXiv:1410.5746v2`):
 ## Formalization Notes
 
 Two typographical discrepancies in Section 3 and Appendix A of `sbp_projection.tex`
-(`arXiv:1410.5746v2`) are repaired here and proven unequal to the energy dissipation rate in
+(`arXiv:1410.5746v3`) are repaired here and proven unequal to the energy dissipation rate in
 `Papers.arxiv_1410_5746.AcousticSingleBlock`:
 
 1. **Transposed coordinate subscripts in outward normal formulas** (Eq. (3.8), lines 633--634,

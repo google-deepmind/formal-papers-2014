@@ -15,7 +15,7 @@ import Mathlib.Tactic.Ring
 # One-Sided and Full Delay Sensitivity at `h = 0`
 
 Formalizes Proposition `\ref{5.1}`(b)–(c) at `h = 0` from R. B. Vinter, *Multifunctions of
-Bounded Variation* (`arXiv:1411.0155v1`, `CC0 1.0`), building on
+Bounded Variation* (`arXiv:1411.0155v3`, `CC0 1.0`), building on
 `Papers.«arxiv-1411.0155».ShiftedMeasureLimits` and
 `Papers.«arxiv-1411.0155».EndpointContinuity`:
 

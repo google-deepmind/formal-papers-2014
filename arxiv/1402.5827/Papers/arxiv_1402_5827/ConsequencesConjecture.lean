@@ -53,14 +53,14 @@ namespace Papers.arxiv_1402_5827
 
 section CorollaryCCAndConjecture
 
-/-- **Conjecture `CC11` (`\label{CC11}`, L732--736 & Section 9 `(I)`, L3229--3310).**
+/-- **Conjecture 8 (`main.tex:732--736` & Section 9 `(I)`, `main.tex:3229--3310`).**
 *"The existence of mechanical systems with nonlinear constraints in the velocity must be sought
 outside of the Newtonian model."*
-Formalized in the canonical Voronets local normal form (`Corollary BBB`, `voronetsFamily Φ`)
+Formalized in the canonical Voronets local normal form (Corollary 22, `voronetsFamily Φ`)
 with positive-mass Newtonian kinetic energy `T μ (v) = (1/2) ∑_i μ_i v_i²` (`μ_i > 0`,
 `main.tex:3252--3310`): on any open locus `U` where `Φ` is `C²`, if for every positive-mass
 Newtonian kinetic energy `T μ` the acceleration-dependent constraint force
-`F₁ = constraintAccelForce (T μ) (voronetsFamily Φ)` (`Eq. \eqref{Kk01}`) depends only on
+`F₁ = constraintAccelForce (T μ) (voronetsFamily Φ)` (Eq. (81)) depends only on
 `(t, z, ż)` along `C²` constraint trajectories passing through `(t, (x, y, ẏ)) ∈ U` (i.e. whenever
 two `C²` curves solving `ẋ_α = Φ_α(s, x, y, ẏ)` near `t` agree in `(γ t, deriv γ t)`, their
 forces `F₁` agree at `t` — expressing `F₁` is independent of `ẍ, ÿ`, cf. `main.tex:3276--3277`),
@@ -91,6 +91,37 @@ def ConjectureCC11 : Prop :=
             (b : Fin s₁ → ℝ → PhaseVec s₁ → PhaseVec s₂ → ℝ),
             ∀ (t : ℝ) (x : PhaseVec s₁) (y vy : PhaseVec s₂), (t, (x, y, vy)) ∈ V →
               ∀ α : Fin s₁, Φ α t (x, y, vy) = (∑ m : Fin s₂, a α m t x y * vy m) + b α t x y
+
+/-- Unfolding equivalence for `ConjectureCC11`. -/
+theorem conjectureCC11_iff :
+    ConjectureCC11 ↔
+      ∀ (s₁ s₂ : ℕ), 0 < s₁ → 0 < s₂ →
+        ∀ (U : Set (ℝ × VorPt s₁ s₂)), IsOpen U →
+        ∀ (Φ : Fin s₁ → VoronetsFn s₁ s₂),
+          (∀ α : Fin s₁, ContDiffOn ℝ 2 (uncurry (Φ α)) U) →
+          (∀ (μ : Fin (s₁ + s₂) → ℝ), (∀ i, 0 < μ i) →
+            let T : MechanicsFn s₁ s₂ :=
+              fun _ zv ↦ (1 / 2 : ℝ) * ∑ i : Fin (s₁ + s₂), μ i * zv.2 i ^ 2
+            ∀ (γ₁ γ₂ : ℝ → PhaseVec (s₁ + s₂)) (t : ℝ),
+              ContDiffAt ℝ 2 γ₁ t → ContDiffAt ℝ 2 γ₂ t →
+              γ₁ t = γ₂ t → deriv γ₁ t = deriv γ₂ t →
+              (t, (fstCoords (γ₁ t), sndCoords (γ₁ t), sndCoords (deriv γ₁ t))) ∈ U →
+              (∀ᶠ s in 𝓝 t, ∀ α : Fin s₁,
+                voronetsFamily Φ (Fin.castAdd s₂ α) s (γ₁ s, deriv γ₁ s) = 0) →
+              (∀ᶠ s in 𝓝 t, ∀ α : Fin s₁,
+                voronetsFamily Φ (Fin.castAdd s₂ α) s (γ₂ s, deriv γ₂ s) = 0) →
+              constraintAccelForce T (voronetsFamily Φ) γ₁ t =
+                constraintAccelForce T (voronetsFamily Φ) γ₂ t) →
+          ∀ (t₀ : ℝ) (x₀ : PhaseVec s₁) (y₀ vy₀ : PhaseVec s₂),
+            (t₀, (x₀, y₀, vy₀)) ∈ U →
+            ∃ (V : Set (ℝ × VorPt s₁ s₂)),
+              IsOpen V ∧ V ⊆ U ∧ (t₀, (x₀, y₀, vy₀)) ∈ V ∧
+              ∃ (a : Fin s₁ → Fin s₂ → ℝ → PhaseVec s₁ → PhaseVec s₂ → ℝ)
+                (b : Fin s₁ → ℝ → PhaseVec s₁ → PhaseVec s₂ → ℝ),
+                ∀ (t : ℝ) (x : PhaseVec s₁) (y vy : PhaseVec s₂), (t, (x, y, vy)) ∈ V →
+                  ∀ α : Fin s₁,
+                    Φ α t (x, y, vy) = (∑ m : Fin s₂, a α m t x y * vy m) + b α t x y :=
+  Iff.rfl
 
 private lemma contDiff_toLp2 {n : ℕ∞ω} {f₀ f₁ : ℝ → ℝ}
     (hf₀ : ContDiff ℝ n f₀) (hf₁ : ContDiff ℝ n f₁) :
@@ -512,13 +543,13 @@ theorem conjectureCC11_affine_inhabited_and_cubic_nonvanishing :
       rw [hEL, hvelT₂]; ring
     exact ⟨hF1_zero, hF2_val, by rw [hF1_zero, hF2_val]; linarith⟩
 
-/-- **Corollary `CC` (`\label{CC}`, L720--725 & Section 9 `(III)`, L3355--3363).**
-1. For constrained mechanical systems, virtual variations (`\eqref{211}`, `\eqref{0211}`)
+/-- **Corollary 7 (`main.tex:720--725` & Section 9 `(III)`, `main.tex:3355--3363`).**
+1. For constrained mechanical systems, virtual variations (Eqs. (13), (17))
    can produce **zero** transpositional defects under Chetaev admissibility (`ChetaevCondition`,
    e.g., the planar circle under `L₂ = d/dt arctan(x/y)`), AND can produce **non-zero**
    transpositional defects (both in the planar circle under `L₂ = -y ẋ + x ẏ`, where Chetaev
    admissibility on the circle forces `ẏ δx - ẋ δy = 0` so non-zero defects arise from
-   off-Chetaev virtual variations `\eqref{211}`, and in the nonlinear nonholonomic Appell--Hamel
+   off-Chetaev virtual variations Eq. (13), and in the nonlinear nonholonomic Appell--Hamel
    system `ż - a √(ẋ² + ẏ²) = 0`, where genuine Chetaev-admissible zero-endpoint virtual
    variations produce non-zero transpositional defects), even for the same constrained system
    under different auxiliary functions `L_{M+1}, ..., L_N`.
@@ -529,6 +560,8 @@ theorem corollary_CC :
     -- Part 1a: Constrained system with zero transpositional defect (Example 2(b), `N = 2, M = 1`)
     (∃ (A : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (γ : ℝ → EuclideanSpace ℝ (Fin 2)),
       ContDiff ℝ 2 γ ∧
+      (∀ t : ℝ, γ t 0 ^ 2 + γ t 1 ^ 2 ≠ 0) ∧
+      (∀ t : ℝ, IsUnit (velocityJacobian ex2FamB t (γ t) (deriv γ t)).det) ∧
       (∀ t : ℝ, ex2L1 t (γ t, deriv γ t) = 0) ∧
       (∀ t : ℝ, velocityJacobian ex2FamB t (γ t) (deriv γ t) * A t =
         eulerLagrangeMatrix ex2FamB γ t) ∧
@@ -539,10 +572,11 @@ theorem corollary_CC :
         (∀ t : ℝ, ChetaevCondition (fun _ : Fin 1 ↦ ex2L1) t (γ t) (deriv γ t) (δx t)) ∧
         (∀ t : ℝ, SatisfiesTranspositionalRel A δx δv t) ∧
         transpositionalDefect δx δv (1 / 2) = 0)) ∧
-    -- Part 1b: Same constrained system with non-zero transpositional defect (Example 2(a),
-    -- `\eqref{m2}`)
+    -- Part 1b: Same system with non-zero transpositional defect (Example 2(a), Eq. (59))
     (∃ (A : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (γ : ℝ → EuclideanSpace ℝ (Fin 2)),
       ContDiff ℝ 2 γ ∧
+      (∀ t : ℝ, γ t 0 ^ 2 + γ t 1 ^ 2 ≠ 0) ∧
+      (∀ t : ℝ, IsUnit (velocityJacobian ex2FamA t (γ t) (deriv γ t)).det) ∧
       (∀ t : ℝ, ex2L1 t (γ t, deriv γ t) = 0) ∧
       (∀ t : ℝ, velocityJacobian ex2FamA t (γ t) (deriv γ t) * A t =
         eulerLagrangeMatrix ex2FamA γ t) ∧
@@ -553,6 +587,8 @@ theorem corollary_CC :
     -- Part 1c: Nonlinear nonholonomic system (Appell--Hamel) with non-zero transpositional defect
     (∃ (A : ℝ → Matrix (Fin 3) (Fin 3) ℝ) (γ : ℝ → EuclideanSpace ℝ (Fin 3)),
       ContDiff ℝ 2 γ ∧
+      (∀ t : ℝ, 0 < deriv γ t 0 ^ 2 + deriv γ t 1 ^ 2) ∧
+      (∀ t : ℝ, IsUnit (velocityJacobian (appellHamelFamilyOne 1) t (γ t) (deriv γ t)).det) ∧
       (∀ t : ℝ, appellHamelConstraint 1 t (γ t, deriv γ t) = 0) ∧
       (∀ t : ℝ, velocityJacobian (appellHamelFamilyOne 1) t (γ t) (deriv γ t) * A t =
         eulerLagrangeMatrix (appellHamelFamilyOne 1) γ t) ∧
@@ -626,7 +662,10 @@ theorem corollary_CC :
     simp [γ, δx2]; ring
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- Part 1a: Example 2(b), `A = 0`
-    refine ⟨fun _ ↦ 0, γ, hγ_cd, hL1, fun t ↦ ?_, fun δx δv t hrel ↦ ?_,
+    have hdetB (t : ℝ) : IsUnit (velocityJacobian ex2FamB t (γ t) (deriv γ t)).det := by
+      rw [ex2B_det_velocityJacobian t (hr_ne t) (deriv γ t)]
+      exact isUnit_iff_ne_zero.mpr (by norm_num)
+    refine ⟨fun _ ↦ 0, γ, hγ_cd, hr_ne, hdetB, hL1, fun t ↦ ?_, fun δx δv t hrel ↦ ?_,
       δx2, deriv δx2, hδx2_cd, hδx2_d_cd,
       by ext k; fin_cases k <;> simp [δx2, b], by ext k; fin_cases k <;> simp [δx2, b],
       hChet2, fun t ↦ (ex2B_transpositionalRel_iff δx2 (deriv δx2) t).mpr ⟨by simp, by simp⟩,
@@ -675,7 +714,10 @@ theorem corollary_CC :
       constructor
       · linear_combination -2 * b t * Real.sin t * hsq
       · linear_combination 2 * b t * Real.cos t * hsq
-    refine ⟨ex2MatA γ, γ, hγ_cd, hL1,
+    have hdetA (t : ℝ) : IsUnit (velocityJacobian ex2FamA t (γ t) (deriv γ t)).det := by
+      rw [ex2A_det_velocityJacobian_unit t (γ t) (deriv γ t) (hr_unit t)]
+      exact isUnit_iff_ne_zero.mpr (by norm_num)
+    refine ⟨ex2MatA γ, γ, hγ_cd, hr_ne, hdetA, hL1,
       fun t ↦ ex2A_matrix_mul (hγ_cd.contDiffAt.differentiableAt two_ne_zero) (hr_ne t),
       δx2B, δv2, hδx2B_cd, hδv2_cd,
       by ext k; fin_cases k <;> simp [δx2B, b], by ext k; fin_cases k <;> simp [δx2B, b],
@@ -713,12 +755,13 @@ theorem corollary_CC :
     let A3 : ℝ → Matrix (Fin 3) (Fin 3) ℝ := fun t ↦
       (velocityJacobian (appellHamelFamilyOne 1) t (γ3 t) (deriv γ3 t))⁻¹ *
         eulerLagrangeMatrix (appellHamelFamilyOne 1) γ3 t
+    have hdet3 (t : ℝ) :
+        IsUnit (velocityJacobian (appellHamelFamilyOne 1) t (γ3 t) (deriv γ3 t)).det := by
+      rw [det_velocityJacobian_appellHamelFamilyOne 1 t (hv3 t)]
+      exact isUnit_iff_ne_zero.mpr (by norm_num)
     have hWA3 (t : ℝ) : velocityJacobian (appellHamelFamilyOne 1) t (γ3 t) (deriv γ3 t) * A3 t =
-        eulerLagrangeMatrix (appellHamelFamilyOne 1) γ3 t := by
-      have hdet : IsUnit (velocityJacobian (appellHamelFamilyOne 1) t (γ3 t) (deriv γ3 t)).det := by
-        rw [det_velocityJacobian_appellHamelFamilyOne 1 t (hv3 t)]
-        exact isUnit_iff_ne_zero.mpr (by norm_num)
-      exact (matrix_mul_eq_iff_eq_inv_mul hdet).mpr rfl
+        eulerLagrangeMatrix (appellHamelFamilyOne 1) γ3 t :=
+      (matrix_mul_eq_iff_eq_inv_mul (hdet3 t)).mpr rfl
     let δx3 : ℝ → EuclideanSpace ℝ (Fin 3) :=
       fun t ↦ WithLp.toLp 2 ![b t * Real.cos t, b t * Real.sin t, 0]
     have hδx3_cd : ContDiff ℝ 2 δx3 :=
@@ -784,7 +827,7 @@ theorem corollary_CC :
         rw [hdef2, hcurv, hγ3_d]
         simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, δx3]
         linear_combination -b t * (Real.cos_sq_add_sin_sq t)
-    refine ⟨A3, γ3, hγ3_cd, hcon3, hWA3, δx3, δv3, hδx3_cd, hδv3_cd,
+    refine ⟨A3, γ3, hγ3_cd, hv3, hdet3, hcon3, hWA3, δx3, δv3, hδx3_cd, hδv3_cd,
       by ext k; fin_cases k <;> simp [δx3, b], by ext k; fin_cases k <;> simp [δx3, b],
       hChet3, hrel3,
       by simp [transpositionalDefect_apply, δv3],

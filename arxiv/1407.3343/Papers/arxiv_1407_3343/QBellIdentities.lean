@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -24,7 +24,7 @@ This module formalizes the word generalized $q$-Bell polynomials
 $B^{\mathbf{r}, \mathbf{s}}_{s,h,q}[x]$ and numbers $B^{\mathbf{r}, \mathbf{s}}_{s,h,q}$, the
 classical Dobinsky formula in formal power series and over $\mathbb{R}$, and the generalized
 $q$-Bell polynomial addition, recurrence, and repaired $q$-Spivey identities
-(Corollary 19) from Section 4 of Corcino, Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under
+(Corollary 19) from Section 4 of Corcino, Celeste, and Gonzales (`arXiv:1407.3343v7`), proved under
 standard Lean axioms.
 
 ## Main declarations
@@ -52,7 +52,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.3343v1`), Section 4:
+- `main.tex` (`arXiv:1407.3343v7`), Section 4:
   - Word generalized $q$-Bell polynomials and numbers (lines 402--408).
   - Classical Dobinsky formula (lines 410--412).
   - Corollary 19 (lines 524--535).

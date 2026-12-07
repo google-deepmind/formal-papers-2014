@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ for block words $H_{\mathbf{r}, \mathbf{s}} = V^{r_n} U^{s_n} \cdots V^{r_1} U^{
 commutation identity for $U^{s'} V^{r'}$, explicit weak-composition product formulas for
 $H_{\mathbf{r}, \mathbf{s}}$ and $S^{\mathbf{r}, \mathbf{s}}_{s,h,q}[k]$, and the resulting
 binary-composition $q$-binomial product formula for $S_{s,h,q}[n, k]$ from Section 3 of Corcino,
-Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
+Celeste, and Gonzales (`arXiv:1407.3343v7`), proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.3343v1`), Section 3 (lines 273--369):
+- `main.tex` (`arXiv:1407.3343v7`), Section 3 (lines 273--369):
   - Normal ordering Eq. (22) and Eq. (25) (lines 276--280, 327--332).
   - Classical Weyl-algebra specialization Eq. (23) (lines 283--287).
   - Lemma 9 on $U^{s'} V^{r'}$ (lines 335--346).
@@ -62,13 +62,13 @@ Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard Lean axioms.
 
 ## Formalization Notes
 
-1. In Theorem 10, Eq. (26) (`main.tex:348-352`, `arXiv:1407.3343v1`) places the scalar power
+1. In Theorem 10, Eq. (26) (`main.tex:348-352`, `arXiv:1407.3343v7`) places the scalar power
    $h^{j_1 + \cdots + j_{n-1}}$ inside $\prod_{i=1}^{n-1}$, raising it to the $(n - 1)$-th power
    when $n \ge 3$ (whereas Eq. (27) on line 360 correctly factors $h^{|\mathbf{s}| - k}$ outside
    the product). Formalized with $h^{\sum j_i}$ outside the product in
    `wordH_eval_eq_sum_wordGamma`, and refuted as printed at $n = 3$ in
    `wordH_longsum_printed_counterexample`.
-2. In Corollary 11, Eq. (28) (`main.tex:365-369`, `arXiv:1407.3343v1`) drops the factor
+2. In Corollary 11, Eq. (28) (`main.tex:365-369`, `arXiv:1407.3343v7`) drops the factor
    $\begin{bmatrix} 1 \\ j_i \end{bmatrix}_{q^{s-1}}$ when specializing Eq. (27) to
    $\mathbf{r} = \mathbf{s} = (1, \ldots, 1)$ without recording the resulting binary support
    constraint $j_i \le 1$; for $j_i \ge 2$, the replacement factor

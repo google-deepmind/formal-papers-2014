@@ -1,5 +1,7 @@
 # Sufficient Criteria for Existence of Pullback Attractors for Stochastic Lattice Dynamical Systems with Deterministic Non-autonomous Terms (`arXiv:1404.0488v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Anhui Gu and Yangrong Li, *"Sufficient Criteria for Existence of Pullback Attractors for Stochastic Lattice Dynamical Systems with Deterministic Non-autonomous Terms"* (`arXiv:1404.0488v1`), establishing existence, uniqueness, $\omega$-limit structure, and Kolmogorov $\varepsilon$-entropy upper bounds for pullback attractors of two-parametric continuous cocycles and non-autonomous first-order stochastic lattice differential equations in $\ell^2(\mathbb{Z}, \mathbb{R})$.
 
 ## Formalization Notes

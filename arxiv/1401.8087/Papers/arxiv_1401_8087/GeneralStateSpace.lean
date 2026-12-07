@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joris Bierkens,
-   "Non-reversible Metropolis-Hastings", arXiv:1401.8087 (arXiv:1401.8087v3),
+   "Non-reversible Metropolis-Hastings", arXiv:1401.8087 (arXiv:1401.8087v4),
    https://arxiv.org/abs/1401.8087 (Stat. Comput. 26, 1213-1228, 2016,
    DOI: 10.1007/s11222-015-9598-x). Original paper copyright (c) 2014 Joris Bierkens,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
@@ -22,7 +22,7 @@ import TauCeti.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
 
 This module formalizes the general-state-space measure-theoretic framework of non-reversible
 Metropolis–Hastings (NRMH) Markov chains from Appendix A of Joris Bierkens,
-*Non-reversible Metropolis–Hastings* (`arXiv:1401.8087v3`):
+*Non-reversible Metropolis–Hastings* (`arXiv:1401.8087v4`):
 
 * Forward and backward joint measures `Papers.«arxiv-1401.8087».forwardMeasure` ($F_P$) and
   `Papers.«arxiv-1401.8087».backwardMeasure` ($B_P$), their rectangle evaluations, marginals, and

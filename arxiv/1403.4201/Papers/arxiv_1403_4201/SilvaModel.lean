@@ -17,12 +17,12 @@ import Mathlib.Algebra.Module.Submodule.Lattice
 import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Subsemiring
 
 /-!
-# Section 3 (Part 1): Silva's Generic Model and Lemma 3.2 (`arXiv:1403.4201v1`)
+# Section 3 (Part 1): Silva's Generic Model and Lemma 3.2 (`arXiv:1403.4201v6`)
 
 This module formalizes the construction of Silva's generic model and its matrix multiplication
 formula from Section 3 (`main.tex:258-321`) of Luís Felipe Gonçalves Fonseca, *Graded polynomial
 identities and central polynomials of matrices over an infinite integral domain*
-(`arXiv:1403.4201v1`):
+(`arXiv:1403.4201v6`):
 
 1. **Definition 3.1 (`\label{def}`, `main.tex:275-295`)**:
    - The polynomial ring $\Omega = K[Y]$ (`Omega`) in commuting variables

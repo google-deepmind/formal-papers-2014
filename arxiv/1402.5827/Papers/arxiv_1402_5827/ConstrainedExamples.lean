@@ -355,7 +355,7 @@ theorem ex2A_matrix_eq_inv_mul {γ : ℝ → EuclideanSpace ℝ (Fin 2)} {t : �
   refine inv_mul_eq_of_det_ne_zero ?_ (ex2A_matrix_mul hγ hr)
   rw [ex2A_det_velocityJacobian]; exact mul_ne_zero two_ne_zero hr
 
-/-- Explicit MVM equations `(210)` for Example 2(a) prior to imposing `L₁ = 0`. -/
+/-- Explicit MVM equations (Eq. (12)) for Example 2(a) prior to imposing `L₁ = 0`. -/
 theorem ex2A_mvm_equations (U : EuclideanSpace ℝ (Fin 2) → ℝ)
     {γ : ℝ → EuclideanSpace ℝ (Fin 2)} {lam : ℝ → ℝ} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t) :
     (∀ ν : Fin 2, modifiedEulerLagrange (ex2MatA γ) (ex2L0 U) γ t ν =
@@ -371,8 +371,8 @@ theorem ex2A_mvm_equations (U : EuclideanSpace ℝ (Fin 2) → ℝ)
     Matrix.cons_val_zero, Matrix.cons_val_one]
   constructor <;> rintro ⟨h0, h1⟩ <;> exact ⟨by linear_combination h0, by linear_combination h1⟩
 
-/-- Constrained MVM equations `(210)` for Example 2(a) under `L₁ = 0` are equivalent to the
-classical multiplier equations `(35)` with `μ = λ̇ - (ẋ² + ẏ²) / (x² + y²)`. -/
+/-- Constrained MVM equations (Eq. (12)) for Example 2(a) under `L₁ = 0` are equivalent to the
+classical multiplier equations (Eq. (33)) with `μ = λ̇ - (ẋ² + ẏ²) / (x² + y²)`. -/
 theorem ex2A_mvm_iff_classical (U : EuclideanSpace ℝ (Fin 2) → ℝ)
     {γ : ℝ → EuclideanSpace ℝ (Fin 2)} {lam : ℝ → ℝ} {t : ℝ}
     (hγ : ContDiffAt ℝ 2 γ t) (hr : γ t 0 ^ 2 + γ t 1 ^ 2 ≠ 0)
@@ -451,7 +451,7 @@ theorem ex2A_unit_circle_witness :
   · rw [eulerLagrange_ex2L0 0 (hcd 0), velPartial_ex2L1, (hd2γ 0).deriv, hderiv, hlam 0, hU]
     norm_num [γ, e0, e1]
 
-/-- Transpositional relations `(m2)` for Example 2(a):
+/-- Transpositional relations (Eq. (59)) for Example 2(a):
 `δẋ - (δx)' = 2 y (ẏ δx - ẋ δy) / (x² + y²)`,
 `δẏ - (δy)' = -2 x (ẏ δx - ẋ δy) / (x² + y²)`. -/
 theorem ex2A_transpositionalRel_iff (γ δx δv : ℝ → EuclideanSpace ℝ (Fin 2)) (t : ℝ) :
@@ -467,7 +467,7 @@ theorem ex2A_transpositionalRel_iff (γ δx δv : ℝ → EuclideanSpace ℝ (Fi
     Matrix.cons_val_one]
   constructor <;> rintro ⟨h0, h1⟩ <;> exact ⟨by linear_combination h0, by linear_combination h1⟩
 
-/-- Condition `\eqref{Nat1}` holds identically for `(m2)`:
+/-- Condition Eq. (34) holds identically for Eq. (59):
 `x (δẋ - (δx)') + y (δẏ - (δy)') = 0`. -/
 theorem ex2A_nat1 {γ δx δv : ℝ → EuclideanSpace ℝ (Fin 2)} {t : ℝ}
     (hrel : SatisfiesTranspositionalRel (ex2MatA γ) δx δv t) :
@@ -562,7 +562,7 @@ theorem ex2B_matrix_eq_zero {γ : ℝ → EuclideanSpace ℝ (Fin 2)} {t : ℝ}
     (velocityJacobian ex2FamB t (γ t) (deriv γ t))⁻¹ * eulerLagrangeMatrix ex2FamB γ t = 0 := by
   rw [ex2B_eulerLagrangeMatrix hγ hr, Matrix.mul_zero]
 
-/-- MVM equations for Example 2(b) coincide directly with the classical equations `(35)`
+/-- MVM equations for Example 2(b) coincide directly with the classical equations (Eq. (33))
 with `μ = λ̇`: `ẍ = -∂_x U + 2 x λ̇`, `ÿ = -∂_y U + 2 y λ̇`. -/
 theorem ex2B_mvm_equations (U : EuclideanSpace ℝ (Fin 2) → ℝ)
     {γ : ℝ → EuclideanSpace ℝ (Fin 2)} {lam : ℝ → ℝ} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t) :
@@ -575,13 +575,13 @@ theorem ex2B_mvm_equations (U : EuclideanSpace ℝ (Fin 2) → ℝ)
     velPartial_ex2L1]
   constructor <;> rintro ⟨h0, h1⟩ <;> exact ⟨by linarith, by linarith⟩
 
-/-- Transpositional relations `(m22)` for Example 2(b) vanish identically. -/
+/-- Transpositional relations (Eq. (60)) for Example 2(b) vanish identically. -/
 theorem ex2B_transpositionalRel_iff (δx δv : ℝ → EuclideanSpace ℝ (Fin 2)) (t : ℝ) :
     SatisfiesTranspositionalRel (fun _ ↦ (0 : Matrix (Fin 2) (Fin 2) ℝ)) δx δv t ↔
       (δv t 0 - deriv δx t 0 = 0 ∧ δv t 1 - deriv δx t 1 = 0) := by
   simp [satisfiesTranspositionalRel_iff, Fin.forall_fin_two]
 
-/-- Condition `\eqref{Nat1}` holds trivially for `(m22)`. -/
+/-- Condition Eq. (34) holds trivially for Eq. (60). -/
 theorem ex2B_nat1 {δx δv : ℝ → EuclideanSpace ℝ (Fin 2)} {t : ℝ}
     (γ : ℝ → EuclideanSpace ℝ (Fin 2))
     (hrel : SatisfiesTranspositionalRel (fun _ ↦ (0 : Matrix (Fin 2) (Fin 2) ℝ)) δx δv t) :
@@ -880,8 +880,8 @@ private theorem gantmacher_constraint_derivs {γ : ℝ → EuclideanSpace ℝ (F
   exact ⟨by rw [← ((hx0.fun_mul hv0).fun_add (hx1.fun_mul hv1)).deriv]; exact hdL1,
     by rw [← ((hx0.fun_mul hv2).fun_sub (hx1.fun_mul hv3)).deriv]; exact hdL2⟩
 
-/-- Classical d'Alembert--Lagrange equations `(35)` for Gantmacher's system coincide with
-`(G010)`: `ẍ₁ = μ₁ x₁`, `ẍ₂ = μ₁ x₂`, `ẍ₃ = -g + μ₂ x₁`, `ẍ₄ = -μ₂ x₂`. -/
+/-- Classical d'Alembert--Lagrange equations (Eq. (33)) for Gantmacher's system coincide with
+Eq. (61): `ẍ₁ = μ₁ x₁`, `ẍ₂ = μ₁ x₂`, `ẍ₃ = -g + μ₂ x₁`, `ẍ₄ = -μ₂ x₂`. -/
 theorem gantmacher_classical_iff (g : ℝ) {γ : ℝ → EuclideanSpace ℝ (Fin 4)}
     {μ : Fin 2 → ℝ} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t) :
     (∀ ν : Fin 4, eulerLagrange (gantmacherL0 g) γ t ν =
@@ -896,8 +896,8 @@ theorem gantmacher_classical_iff (g : ℝ) {γ : ℝ → EuclideanSpace ℝ (Fin
     velPartial_gantmacherL2, Fin.isValue, Fin.reduceEq, ↓reduceIte, add_zero, zero_add, mul_zero]
   constructor <;> rintro ⟨h0, h1, h2, h3⟩ <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
-/-- Differentiating `L₁ = 0` and `L₂ = 0` along a solution of `(G010)` yields the classical
-multipliers `(Gg31)`. -/
+/-- Differentiating `L₁ = 0` and `L₂ = 0` along a solution of Eq. (61) yields the classical
+multipliers (Eq. (62)). -/
 theorem gantmacher_classical_multipliers (g : ℝ) {γ : ℝ → EuclideanSpace ℝ (Fin 4)}
     {μ : Fin 2 → ℝ} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t) (hr : γ t 0 ^ 2 + γ t 1 ^ 2 ≠ 0)
     (heq : ∀ ν : Fin 4, eulerLagrange (gantmacherL0 g) γ t ν =
@@ -913,7 +913,7 @@ theorem gantmacher_classical_multipliers (g : ℝ) {γ : ℝ → EuclideanSpace 
   exact ⟨by field_simp [hr]; linear_combination hL1' - γ t 0 * h0 - γ t 1 * h1,
     by field_simp [hr]; linear_combination hL2' - γ t 0 * h2 + γ t 1 * h3⟩
 
-/-- Constrained MVM equations `(lll)` for Gantmacher's system on `L₁ = 0`. -/
+/-- Constrained MVM equations (Eq. (63)) for Gantmacher's system on `L₁ = 0`. -/
 theorem gantmacher_mvm_equations (g : ℝ) {γ : ℝ → EuclideanSpace ℝ (Fin 4)}
     {lam : Fin 2 → ℝ → ℝ} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t)
     (hr : γ t 0 ^ 2 + γ t 1 ^ 2 ≠ 0) (hL1 : gantmacherL1 t (γ t, deriv γ t) = 0) :
@@ -958,7 +958,7 @@ theorem gantmacher_mvm_equations (g : ℝ) {γ : ℝ → EuclideanSpace ℝ (Fin
   · exact ⟨by linear_combination h0 - hid0, by linear_combination h1 - hid1,
       by linear_combination h2 - hid2, by linear_combination h3 - hid3⟩
 
-/-- Differentiating `L₁ = 0` and `L₂ = 0` along a solution of `(lll)` uniquely determines the
+/-- Differentiating `L₁ = 0` and `L₂ = 0` along a solution of Eq. (63) uniquely determines the
 MVM multiplier derivatives `λ̇₁` and `λ̇₂`. -/
 theorem gantmacher_mvm_multipliers (g : ℝ) {γ : ℝ → EuclideanSpace ℝ (Fin 4)}
     {lam : Fin 2 → ℝ → ℝ} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t) (hr : γ t 0 ^ 2 + γ t 1 ^ 2 ≠ 0)
@@ -990,8 +990,8 @@ theorem gantmacher_mvm_multipliers (g : ℝ) {γ : ℝ → EuclideanSpace ℝ (F
       linear_combination hL2' - hprod
     linarith [(mul_eq_zero.mp hfac).resolve_left hr]
 
-/-- Substituting `λ̇₁, λ̇₂` into `(lll)` recovers the exact classical acceleration equations
-`(G010)`--`(Gg31)` everywhere on `x₁² + x₂² ≠ 0`. -/
+/-- Substituting `λ̇₁, λ̇₂` into Eq. (63) recovers the exact classical acceleration equations
+Eqs. (61)--(62) everywhere on `x₁² + x₂² ≠ 0`. -/
 theorem gantmacher_mvm_eq_classical (g : ℝ) {γ : ℝ → EuclideanSpace ℝ (Fin 4)}
     {lam : Fin 2 → ℝ → ℝ} {t : ℝ} (hγ : ContDiffAt ℝ 2 γ t) (hr : γ t 0 ^ 2 + γ t 1 ^ 2 ≠ 0)
     (hL1 : gantmacherL1 t (γ t, deriv γ t) = 0) (hL2 : gantmacherL2 t (γ t, deriv γ t) = 0)
@@ -1018,7 +1018,7 @@ theorem gantmacher_mvm_eq_classical (g : ℝ) {γ : ℝ → EuclideanSpace ℝ (
     by rw [h2, hl2]; field_simp [hr]; linear_combination deriv γ t 0 * hL2,
     by rw [h3, hl2]; field_simp [hr]; linear_combination -deriv γ t 1 * hL2⟩
 
-/-- Direct equivalence between MVM `(210)` and classical `(35)` on `L₁ = L₂ = 0` via
+/-- Direct equivalence between MVM (Eq. (12)) and classical (Eq. (33)) on `L₁ = L₂ = 0` via
 `μ₁ = λ̇₁ - (2 ẋ₁² + 2 ẋ₂² + ẋ₃² + ẋ₄²)/(x₁² + x₂²)`,
 `μ₂ = λ̇₂ - (ẋ₁ ẋ₃ - ẋ₂ ẋ₄)/(x₁² + x₂²)`. -/
 theorem gantmacher_mvm_iff_classical (g : ℝ) {γ : ℝ → EuclideanSpace ℝ (Fin 4)}
@@ -1051,7 +1051,7 @@ theorem gantmacher_mvm_iff_classical (g : ℝ) {γ : ℝ → EuclideanSpace ℝ 
   constructor <;> rintro ⟨h0, h1, h2, h3⟩ <;>
     exact ⟨by rw [h0]; ring, by rw [h1]; ring, by rw [h2, hid2], by rw [h3, hid3]⟩
 
-/-- Transpositional relations `(Llll)` for Gantmacher's system. -/
+/-- Transpositional relations (Eq. (64)) for Gantmacher's system. -/
 theorem gantmacher_transpositionalRel_iff (γ δx δv : ℝ → EuclideanSpace ℝ (Fin 4)) (t : ℝ) :
     SatisfiesTranspositionalRel (gantmacherMatA γ) δx δv t ↔
       let x1 := γ t 0; let x2 := γ t 1; let r2 := x1 ^ 2 + x2 ^ 2
@@ -1070,7 +1070,7 @@ theorem gantmacher_transpositionalRel_iff (γ δx δv : ℝ → EuclideanSpace �
     exact ⟨by linear_combination h0, by linear_combination h1,
       by linear_combination h2, by linear_combination h3⟩
 
-/-- Condition `\eqref{Nat1}` holds identically for both constraints `L₁, L₂` under `(Llll)`
+/-- Condition Eq. (34) holds identically for both constraints `L₁, L₂` under Eq. (64)
 whenever `x₁² + x₂² ≠ 0`. -/
 theorem gantmacher_nat1 {γ δx δv : ℝ → EuclideanSpace ℝ (Fin 4)} {t : ℝ}
     (hr : γ t 0 ^ 2 + γ t 1 ^ 2 ≠ 0)

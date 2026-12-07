@@ -19,7 +19,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Star
 
 This module formalizes Section 4.4 (sprouting of star graphs `K_{1,n}`) and Section 4.6
 (sprouting of edge-joint graphs `G ⇝_{v₀u₀} H`, via `SimpleGraph.bridgeJoin`) from Johan Kok and
-Naduvath Sudev, *A Study on Sprout Graphs* (`arXiv:1403.8109v1`), under standard Lean axioms
+Naduvath Sudev, *A Study on Sprout Graphs* (`arXiv:1403.8109v2`), under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`), together with shared cut-counting lemmas.
 
 ## Main declarations

@@ -202,9 +202,10 @@ theorem barSequence_def {n k : ℕ} (c : Fin n → Fin (k + 1)) :
         ((List.finRange (k + 1)).map fun r ↦ (compElements c r).map some) := by
   rw [barSequence]
 
-/-- A bar `b : Fin k` (separating compartment `b.castSucc` from `b.succ`) is extraneous if either
-(a) it is immediately followed by another bar (`b.val + 1 < k` and compartment `b.succ` is empty),
-or (b) removing it leaves the merged compartment decreasing or empty. -/
+/-- Definition 2.3 (`main.tex:114-120`): a bar `b : Fin k` (separating compartment
+`b.castSucc` from `b.succ`) is extraneous if either (a) it is immediately followed by another bar
+(`b.val + 1 < k` and compartment `b.succ` is empty), or (b) removing it leaves the merged
+compartment decreasing or empty. -/
 def IsExtraneousBar {n k : ℕ} (c : Fin n → Fin (k + 1)) (b : Fin k) : Prop :=
   (b.val + 1 < k ∧ compElements c b.succ = []) ∨
     (compElements c b.castSucc ++ compElements c b.succ).Pairwise (· > ·)
@@ -967,9 +968,10 @@ theorem compAvoidEquivGapBars_snd {n k j : ℕ}
 
 /-! ### Gap-consistent extraneous bars (Bóna p. 8) and Example 2 -/
 
-/-- Bóna's gap-consistent extraneous-bar predicate: a bar `b : Fin k` is extraneous if either
-(a) it is immediately followed by another bar (`b.val + 1 < k` and `compElements c b.succ = []`),
-or (b') it sits at a non-ascent gap of the underlying permutation `permOfComp c`. -/
+/-- Definition 2.3 (`main.tex:114-120`, gap-consistent repair): Bóna's gap-consistent
+extraneous-bar predicate: a bar `b : Fin k` is extraneous if either (a) it is immediately followed
+by another bar (`b.val + 1 < k` and `compElements c b.succ = []`), or (b') it sits at a non-ascent
+gap of the underlying permutation `permOfComp c`. -/
 def IsGapExtraneousBar {n k : ℕ} (c : Fin n → Fin (k + 1)) (b : Fin k) : Prop :=
   (b.val + 1 < k ∧ compElements c b.succ = []) ∨
     ¬ isAscentGap (permOfComp c) ⟨barPos c b, Nat.lt_succ_of_le (barPos_le c b)⟩
@@ -1237,9 +1239,10 @@ theorem exists_isGapExtraneousBar_at_gap_iff {n k : ℕ} (c : Fin n → Fin (k +
         Fin.ext hbp
       exact ⟨b, hbp, (isGapExtraneousBar_iff c b).mpr (Or.inr (hfin ▸ hasc))⟩
 
-/-- Concrete verification on the `n = 7, k = 4` bar-and-integer arrangement `32 | 1 || 7654 |`:
-`barSequence c` equals `[3, 2, |, 1, |, |, 7, 6, 5, 4, |]`, and under `IsGapExtraneousBar` the
-1st, 2nd, and 4th bars (`0, 1, 3`) are extraneous while the 3rd bar (`2`) is not. -/
+/-- Example 2 (`main.tex:122-128`): concrete verification on the `n = 7, k = 4` bar-and-integer
+arrangement `32 | 1 || 7654 |`: `barSequence c` equals
+`[3, 2, |, 1, |, |, 7, 6, 5, 4, |]`, and under `IsGapExtraneousBar` the 1st, 2nd, and 4th bars
+(`0, 1, 3`) are extraneous while the 3rd bar (`2`) is not. -/
 theorem example_bars_fin7 :
     let c : Fin 7 → Fin 5 := ![1, 0, 0, 3, 3, 3, 3]
     barSequence c =

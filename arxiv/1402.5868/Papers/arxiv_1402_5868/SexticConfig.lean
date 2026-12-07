@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos R. Handy, Daniel Vrinceanu, Rahul
    Gupta, "A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the
-   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v2 (17 Feb 2014),
+   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v1 (17 Feb 2014),
    https://arxiv.org/abs/1402.5868, DOI: https://doi.org/10.1088/1751-8113/47/29/295203.
    Original paper copyright (c) 2014 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -12,8 +12,9 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_1402_5868.OppqGeneral
 public import Papers.arxiv_1402_5868.SexticPsi
+
+import Papers.arxiv_1402_5868.OppqGeneral
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -64,7 +65,7 @@ sextic anharmonic oscillator $V(x) = g x^6 + b x^4 + m x^2$:
 
 ## Source correspondence
 
-Section 6, Eqs. (64)--(66) (and Section 4.1, Eqs. (40)--(43)) of `arXiv:1402.5868v2`:
+Section 6, Eqs. (64)--(66) (and Section 4.1, Eqs. (40)--(43)) of `arXiv:1402.5868v1`:
 
 * Eq. (64): `configFactor`, `configDiffOp`, `sextic_config_ode`,
   `configDiffOp_eq_zero_of_eigenstate`.
@@ -74,7 +75,7 @@ Section 6, Eqs. (64)--(66) (and Section 4.1, Eqs. (40)--(43)) of `arXiv:1402.586
   `bessis_config_continuant_duality`, `bessis_config_root_iff`.
 -/
 
-@[expose] public section
+public section
 
 open Finset Filter Polynomial Real
 open scoped ContDiff Topology
@@ -84,6 +85,7 @@ namespace Papers.arxiv_1402_5868
 /-! ### 1. Configuration-Space Differential Equation -/
 
 /-- The configuration-space quotient factor `P(x) = Ψ(x) / sexticAsymp g b 4 x`. -/
+@[expose]
 noncomputable def configFactor (g b : ℝ) (Ψ : ℝ → ℝ) (x : ℝ) : ℝ :=
   Ψ x / sexticAsymp g b 4 x
 
@@ -105,6 +107,7 @@ theorem psi_eq_configFactor_mul_sexticAsymp (g b : ℝ) (Ψ : ℝ → ℝ) (x : 
 
 /-- The configuration-space differential operator acting on `P : ℝ → ℝ`:
 `-P''(x) + ((b / √g) x + 2 √g x^3) P'(x) + ((m + 3 √g - b^2/(4g)) x^2 - (E - b/(2√g))) P(x)`. -/
+@[expose]
 noncomputable def configDiffOp (g b m E : ℝ) (P : ℝ → ℝ) (x : ℝ) : ℝ :=
   -deriv (deriv P) x +
     ((b / Real.sqrt g) * x + 2 * Real.sqrt g * x ^ 3) * deriv P x +
@@ -268,6 +271,7 @@ theorem configDiffOp_eq_zero_of_eigenstate {g b m E : ℝ} {Ψ : ℝ → ℝ}
 /-! ### 2. Power-Series Energy Polynomials & QES Truncation -/
 
 /-- The `i`-th configuration-space power-series energy polynomial `c_i(E)`. -/
+@[expose]
 noncomputable def configSeriesPoly (g b m : ℝ) (σ : ℕ) : ℕ → ℝ[X]
   | 0 => 1
   | 1 =>
@@ -892,6 +896,7 @@ theorem isSexticEigenstate_of_configSeriesPoly_root {g b m E : ℝ} {n_star σ_s
 /-- The configuration-space moment-equation step operator at index `i`:
 `2 * (i + 1) * (2 * i + 1 + 2 * σ) * c_next - ((b / √g) * (2 * i + 1 / 2 + σ) - E) * c_curr -
 (if i = 0 then 0 else (m - b^2 / (4 * g) + √g * (4 * (i - 1) + 3 + 2 * σ)) * c_prev)`. -/
+@[expose]
 noncomputable def configMomentStep (g b m E : ℝ) (σ i : ℕ)
     (c_prev c_curr c_next : ℝ) : ℝ :=
   2 * ((i + 1 : ℕ) : ℝ) * (2 * (i : ℝ) + 1 + 2 * (σ : ℝ)) * c_next -

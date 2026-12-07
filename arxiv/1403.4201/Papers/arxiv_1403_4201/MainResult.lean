@@ -13,11 +13,11 @@ module
 public import Papers.arxiv_1403_4201.TypeOneMonomials
 
 /-!
-# Section 6: Main Results on $G$-Graded Identities of $R$ and $M_n(K)$ (`arXiv:1403.4201v1`)
+# Section 6: Main Results on $G$-Graded Identities of $R$ and $M_n(K)$ (`arXiv:1403.4201v6`)
 
 This module formalizes Section 6 (`main.tex:649-876`) of Luís Felipe Gonçalves Fonseca, *Graded
 polynomial identities and central polynomials of matrices over an infinite integral domain*
-(`arXiv:1403.4201v1`):
+(`arXiv:1403.4201v6`):
 
 1. **Lemma 6.1 (`\label{felipe5.5}`, `main.tex:655-751`)**:
    - `wordToPoly_sub_mem_idealJ1_of_evalGenericMatrix_eq`: two monomials sharing the same nonzero

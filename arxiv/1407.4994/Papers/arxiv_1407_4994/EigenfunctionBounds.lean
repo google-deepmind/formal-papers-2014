@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Alp Arslan Kıraç, "On the asymptotically
-   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v1),
+   simplicity of periodic eigenvalues and Titchmarsh's formula", arXiv:1407.4994 (v2),
    https://arxiv.org/abs/1407.4994. Public domain dedication under CC Public Domain
    (https://creativecommons.org/licenses/publicdomain/), provided without warranties.
    Modifications: formalized in Lean 4; no endorsement by the original authors is implied. See
@@ -16,7 +16,7 @@ import Papers.arxiv_1407_4994.EigenfunctionTailSums
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
 /-!
-# Uniform Eigenfunction Bounds, Remainders, and Eq. (2.3) (`arXiv:1407.4994v1`)
+# Uniform Eigenfunction Bounds, Remainders, and Eq. (2.3) (`arXiv:1407.4994v2`)
 
 This module proves the uniform `L^∞` eigenfunction bound `‖y‖_∞ ≤ 5` for high-frequency
 normalized twisted Hill eigenpairs, `L²` and `L^∞` estimates for the orthogonal remainder
@@ -37,7 +37,7 @@ bound Eq. (2.3), under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.4994v1`): Section 2 (Eq. (2.3), Eq. (2.11),
+- `main.tex` (`arXiv:1407.4994v2`): Section 2 (Eq. (2.3), Eq. (2.11),
   Eq. (2.12), Eq. (2.13)).
 -/
 

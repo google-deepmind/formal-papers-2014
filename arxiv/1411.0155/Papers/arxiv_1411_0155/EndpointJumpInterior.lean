@@ -15,7 +15,7 @@ import Mathlib.Tactic.Positivity
 # Interior Jump Formulas and Increment Preservation for Modified Multifunctions
 
 Formalizes Appendix Step 2 of Proposition 3.3 (`\label{prop2.3}`) from R. B. Vinter,
-*Multifunctions of Bounded Variation* (`arXiv:1411.0155v1`, `CC0 1.0`), building on
+*Multifunctions of Bounded Variation* (`arXiv:1411.0155v3`, `CC0 1.0`), building on
 `Papers.«arxiv-1411.0155».EndpointModification`:
 
 1. Interior jump relation (`\eqref{z2}` on `(S, T)`) for `cumVarDelta` and `cumVar`

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joris Bierkens,
-   "Non-reversible Metropolis-Hastings", arXiv:1401.8087 (arXiv:1401.8087v3),
+   "Non-reversible Metropolis-Hastings", arXiv:1401.8087 (arXiv:1401.8087v4),
    https://arxiv.org/abs/1401.8087 (Stat. Comput. 26, 1213-1228, 2016,
    DOI: 10.1007/s11222-015-9598-x). Original paper copyright (c) 2014 Joris Bierkens,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
@@ -26,7 +26,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 # Large Deviations Rate Function and Vorticity Comparison for Finite Continuous-Time Chains
 
 This module formalizes Section 3.2 of Joris Bierkens, *Non-reversible Metropolis–Hastings*
-(`arXiv:1401.8087v3`), under standard Lean axioms:
+(`arXiv:1401.8087v4`), under standard Lean axioms:
 
 1. **Generator transformation**: `ctmcGenerator` ($G = \lambda(P - I)$), `IsGeneratorInvariant`,
    `IsGeneratorDetailedBalance`, and `IsIrreducibleGenerator`.
@@ -39,7 +39,7 @@ This module formalizes Section 3.2 of Joris Bierkens, *Non-reversible Metropolis
 
 ## Main declarations
 
-* Section 3.2 and Proposition 3.2 (`arXiv:1401.8087v3`):
+* Section 3.2 and Proposition 3.2 (`arXiv:1401.8087v4`):
   `Papers.«arxiv-1401.8087».ctmcGenerator`, `Papers.«arxiv-1401.8087».dvRateFunction`,
   `Papers.«arxiv-1401.8087».dvRateFunction_nonneg`,
   `Papers.«arxiv-1401.8087».convexOn_isProbDist_dvRateFunction`,
@@ -50,7 +50,7 @@ This module formalizes Section 3.2 of Joris Bierkens, *Non-reversible Metropolis
 
 ## Formalization Notes
 
-* In Section 3.2 (`arXiv:1401.8087v3`), $I_G$ is convex on $\mathcal{P}(S)$ but not strictly
+* In Section 3.2 (`arXiv:1401.8087v4`), $I_G$ is convex on $\mathcal{P}(S)$ but not strictly
   convex on boundary segments (`not_strictConvexOn_isProbDist_finThreeCyclicGenerator`); in
   Proposition 3.2, $\Gamma u^\star \neq 0$ fails on boundary measures when $\Gamma u^\star = 0$
   on $\mathrm{supp}(\mu)$ (`exists_boundary_counterexample_vorticity_strict`), whereas

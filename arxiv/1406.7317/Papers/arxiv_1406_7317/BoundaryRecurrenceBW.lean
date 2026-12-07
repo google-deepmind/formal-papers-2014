@@ -827,8 +827,8 @@ private lemma bwRecEquiv_right_inv {m k : ℕ} (hm : 2 ≤ m)
 
 /-! ### Public Table 2 bijection and bijective recurrence -/
 
-/-- The explicit eight-case combinatorial bijection between `bwRecDomain m k` and
-`{ π : Perm (Fin (m + 1)) // π ∈ bwFinset (m + 1) k }` for `2 ≤ m`. -/
+/-- Table 2 (`main.tex:414-461`): the explicit eight-case combinatorial bijection between
+`bwRecDomain m k` and `{ π : Perm (Fin (m + 1)) // π ∈ bwFinset (m + 1) k }` for `2 ≤ m`. -/
 def bwRecEquiv {m k : ℕ} (hm : 2 ≤ m) :
     bwRecDomain m k ≃ { π : Perm (Fin (m + 1)) // π ∈ bwFinset (m + 1) k } where
   toFun x := ⟨bwRecToFunPerm hm x, bwRecToFunPerm_mem hm x⟩
@@ -839,8 +839,8 @@ def bwRecEquiv {m k : ℕ} (hm : 2 ≤ m) :
 private lemma bwRecEquiv_val {m k : ℕ} (hm : 2 ≤ m) (x : bwRecDomain m k) :
     (bwRecEquiv hm x).1 = bwRecToFunPerm hm x := rfl
 
-/-- Direct bijective proof of the Eulerian two-term recurrence for `|BW_{n,k}|` when `3 ≤ n` via
-`Fintype.card_congr (bwRecEquiv ...)`. -/
+/-- Theorem 3.4 (`main.tex:315-320`, Eq. (12)): direct bijective proof of the Eulerian two-term
+recurrence for `|BW_{n,k}|` when `3 ≤ n` via `Fintype.card_congr (bwRecEquiv ...)`. -/
 theorem card_bwFinset_rec_bijective {n k : ℕ} (hn : 3 ≤ n) :
     k * (bwFinset (n - 1) k).card + (n + 1 - k) * (bwFinset (n - 1) (k - 1)).card =
       (bwFinset n k).card := by
@@ -899,8 +899,8 @@ private lemma extLast_ofWord_apply {m : ℕ} (w : List (Fin m)) (hw : w.Perm (Li
       Fin.lastCases (Fin.last m) (fun i ↦ (ofWord w hw i).castSucc) j := by
   refine Fin.lastCases ?_ (fun i ↦ ?_) j <;> simp [extLast_last, extLast_castSucc]
 
-/-- Concrete verification of all seven image arrows for `n = 4, k = 2` under
-`g := bwRecEquiv (m := 3) (k := 2) (by omega)`:
+/-- Example 3 (`main.tex:464-491`, Table 2): concrete verification of all seven image arrows for
+`n = 4, k = 2` under `g := bwRecEquiv (m := 3) (k := 2) (by omega)`:
 `321` at `0 ↦ 4213` and at `1 ↦ 3412`; `231` at `0 ↦ 4312` and at `1 ↦ 4321`;
 `312` at `some 1 ↦ 3421`, at `some 2 ↦ 3142`, and at `none ↦ 4132`. -/
 theorem example3_table2_fin4 :

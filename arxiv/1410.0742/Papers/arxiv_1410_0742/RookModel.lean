@@ -33,7 +33,7 @@ subset-sum expansion for arbitrary causal rules, rule invariance, and column-sum
 
 ## Source correspondence
 
-- `arXiv:1410.0742v1`, `main.tex` Section 2 (Proposition 2, `L180-183`), under standard Lean axioms.
+- `arXiv:1410.0742v4`, `main.tex` Section 2 (Proposition 2, `L180-183`), under standard Lean axioms.
 -/
 
 namespace Papers.arxiv_1410_0742

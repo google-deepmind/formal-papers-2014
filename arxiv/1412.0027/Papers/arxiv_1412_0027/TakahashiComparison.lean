@@ -5,11 +5,11 @@ public import Papers.arxiv_1412_0027.SarasonModel
 import Mathlib.Analysis.Calculus.Deriv.Star
 
 /-!
-# Comparison with S. Takahashi's Criterion and Main Interpolation Theorems (`arXiv:1412.0027v2`)
+# Comparison with S. Takahashi's Criterion and Main Interpolation Theorems (`arXiv:1412.0027v3`)
 
 Formalizes Section 4 and Théorème 3 (*Condition de S. Takahashi*, Section 2) of Tran Duc-Anh,
 *Une note sur l'article de S. Takahashi* (`main.tex`,
-`arXiv:1412.0027v2`, submitted `2014-11-28`, revised `2015-09-03`, public domain `CC0 1.0`).
+`arXiv:1412.0027v3`, submitted `2014-11-28`, revised `2015-09-03`, public domain `CC0 1.0`).
 
 By proving that conjugation commutes with arbitrary-order complex differentiation of
 `conj ∘ f ∘ conj` (`Papers.arxiv_1412_0027.conj_iteratedDeriv_conj_comp_conj`), the Takahashi

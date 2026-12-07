@@ -39,7 +39,7 @@ numbers.
 
 ## Source correspondence
 
-- `arXiv:1410.0742v1`, `main.tex` Section 2 (Proposition 1, Remark 2, `L147-174`) and Section 4
+- `arXiv:1410.0742v4`, `main.tex` Section 2 (Proposition 1, Remark 2, `L147-174`) and Section 4
   (Remark 6, `L349-350`), under standard Lean axioms.
 
 ## Formalization notes

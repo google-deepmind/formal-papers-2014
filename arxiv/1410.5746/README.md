@@ -1,18 +1,20 @@
-# Stable Coupling of Nonconforming, High-Order Finite Difference Methods (`arXiv:1410.5746v2`)
+# Stable Coupling of Nonconforming, High-Order Finite Difference Methods (`arXiv:1410.5746v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the summation-by-parts (SBP) projection-operator framework, curvilinear semi-discrete acoustic energy stability theory, nonconforming multiblock interface couplings, and hybrid SBP–discontinuous Galerkin (DG) couplings developed by Jeremy E. Kozdon and Lucas C. Wilcox.
 
 ## Formalization Notes
 
-**Paper**: Jeremy E. Kozdon and Lucas C. Wilcox, *Stable Coupling of Nonconforming, High-Order Finite Difference Methods*, `arXiv:1410.5746v2` (2015-09-28 revision staged in `sbp_projection.tex`; published in *SIAM Journal on Scientific Computing* 38(2), pp. A923–A952, 2016, DOI `10.1137/15M1022823`).
+**Paper**: Jeremy E. Kozdon and Lucas C. Wilcox, *Stable Coupling of Nonconforming, High-Order Finite Difference Methods*, `arXiv:1410.5746v3` (2015-09-28 revision staged in `sbp_projection.tex`; published in *SIAM Journal on Scientific Computing* 38(2), pp. A923–A952, 2016, DOI `10.1137/15M1022823`).
 
-Below we record four typographical discrepancies encountered while formalizing the compiled TeX source `sbp_projection.tex` (`arXiv:1410.5746v2`), together with Lean 4 counterexamples on non-degenerate domain carriers and the corresponding amended statements.
+Below we record four typographical discrepancies encountered while formalizing the compiled TeX source `sbp_projection.tex` (`arXiv:1410.5746v3`), together with Lean 4 counterexamples on non-degenerate domain carriers and the corresponding amended statements.
 
 ---
 
 ### 1. Transposed Physical Coordinate Subscripts in the Outward Unit Normal Formulas
 
-- **Source location (`arXiv:1410.5746v2`)**: `sbp_projection.tex`, Section 3, Eq. (3.8) (lines 633–634), and Appendix A, Eq. (A.3) (lines 2457–2460; note also line 2463 writing `"east" (\xi_1 = -1)` for the west boundary $\xi_1 = -1$).
+- **Source location (`arXiv:1410.5746v3`)**: `sbp_projection.tex`, Section 3, Eq. (3.8) (lines 633–634), and Appendix A, Eq. (A.3) (lines 2457–2460; note also line 2463 writing `"east" (\xi_1 = -1)` for the west boundary $\xi_1 = -1$).
 - **Note**: On a reference block edge $\xi_i = \pm 1$, the source writes
   $$n_1 = \pm \frac{J}{S_J} \frac{\partial \xi_i}{\partial x_2}, \qquad n_2 = \pm \frac{J}{S_J} \frac{\partial \xi_i}{\partial x_1}$$
   (and correspondingly $J \frac{\partial \xi_i}{\partial x_2} = \pm n_1 S_J$, $J \frac{\partial \xi_i}{\partial x_1} = \pm n_2 S_J$ in Appendix A, Eq. (A.3)). Because the outward normal to the level curve $\xi_i(x_1, x_2) = \pm 1$ is parallel to $\nabla \xi_i = (\partial \xi_i / \partial x_1, \partial \xi_i / \partial x_2)$, the physical coordinate subscripts $x_1$ and $x_2$ are transposed. On the identity map $(x_1, x_2) = (\xi_1, \xi_2)$ on $[-1, 1]^2$, the printed formula assigns $(n_1, n_2) = (0, \pm 1)$ instead of $(\pm 1, 0)$ on the west/east faces $\xi_1 = \pm 1$, so the volume boundary terms from $\partial p / \partial x_1$ fail to combine into the normal-velocity edge dissipation of Lemma 3.2.
@@ -23,7 +25,7 @@ Below we record four typographical discrepancies encountered while formalizing t
 
 ### 2. Duplicate Factor of $\lambda$ in the Pressure Edge Penalty Vector
 
-- **Source location (`arXiv:1410.5746v2`)**: `sbp_projection.tex`, Section 3, Eq. (3.19) (lines 787–789), compared with Eq. (3.13) (line 694) and Appendix A (lines 2420 and 2480).
+- **Source location (`arXiv:1410.5746v3`)**: `sbp_projection.tex`, Section 3, Eq. (3.19) (lines 787–789), compared with Eq. (3.13) (line 694) and Appendix A (lines 2420 and 2480).
 - **Note**: The semi-discrete pressure equation Eq. (3.13) (line 694) already multiplies the lifted pressure penalty by $\lambda$:
   $$\mathbf{J} \frac{\partial \mathbf{p}}{\partial t} + \lambda (\dots) = -\lambda \mathbf{H}^{-1} \boldsymbol{\mathcal{F}}_p.$$
   When Eq. (3.19) (lines 787–789) additionally includes $\lambda$ inside $\boldsymbol{\mathcal{F}}_p^W = \mathbf{H}_2 \mathbf{S}_{JW} \lambda (\mathbf{v}_W^* - \mathbf{v}_W)$, dividing the pressure equation by $\lambda$ in the energy rate $\frac{1}{\lambda} \mathbf{p}^T \mathbf{J} \mathbf{H} \frac{d\mathbf{p}}{dt}$ leaves an uncancelled factor of $\lambda$ on the $(\mathbf{v}_K^* - \mathbf{v}_K)$ term whenever $\lambda \neq 1$. Appendix A (lines 2420 and 2480) confirms the intended scaling by expanding $\mathbf{p}^T \boldsymbol{\mathcal{F}}_p = \sum_K \mathbf{p}_K^T \mathbf{H}_K \mathbf{S}_{JK} (\mathbf{v}_K^* - \mathbf{v}_K)$ without an inner $\lambda$.
@@ -34,7 +36,7 @@ Below we record four typographical discrepancies encountered while formalizing t
 
 ### 3. First-Argument vs. Second-Argument Coordinate Halving in the Two-to-One Block Transforms
 
-- **Source location (`arXiv:1410.5746v2`)**: `sbp_projection.tex`, Section 5.2, Eqs. (5.10)–(5.11) (lines 2027–2036), compared with Figure 1 (`sbp_3block.tex`) and Section 4.1, Eq. (4.11) (line 1273).
+- **Source location (`arXiv:1410.5746v3`)**: `sbp_projection.tex`, Section 5.2, Eqs. (5.10)–(5.11) (lines 2027–2036), compared with Figure 1 (`sbp_3block.tex`) and Section 4.1, Eq. (4.11) (line 1273).
 - **Note**: For the three-block T-intersection benchmark (one block on the left of the curved vertical interface and top/bottom blocks on the right), lines 2028–2035 print
   $$x_i^{(RT)}(\xi_1, \xi_2) = x_i^{(R)}\!\left(\frac{\xi_1 + 1}{2}, \xi_2\right), \qquad x_i^{(RB)}(\xi_1, \xi_2) = x_i^{(R)}\!\left(\frac{\xi_1 - 1}{2}, \xi_2\right).$$
   Halving the first argument $\xi_1$ splits the right domain horizontally in $\xi_1$ rather than vertically in $\xi_2$: at $(\xi_1, \xi_2) = (-1, 0)$, the printed $x_1^{(RT)}(-1, 0) = x_1^{(R)}(0, 0) = 1/2$ does not meet the left block's east face $x_1^{(L)}(1, 0) = 0$, whereas $x_2^{(RT)}(\xi_1, \xi_2) = \xi_2$ spans $[-1, 1]$ on both right blocks instead of $[0, 1]$ and $[-1, 0]$. Applying $(\xi_2 \pm 1)/2$ to the second coordinate $\xi_2$ places the right-top block on $\eta \in [0, 1]$ and the right-bottom block on $\eta \in [-1, 0]$ along the curved east-west interface, matching Figure 1 (`sbp_3block.tex`) and Section 4.1, Eq. (4.11).
@@ -45,7 +47,7 @@ Below we record four typographical discrepancies encountered while formalizing t
 
 ### 4. Boundary-Interval Factor in the Displayed Appendix B Constraint-Count Formula
 
-- **Source location (`arXiv:1410.5746v2`)**: `sbp_projection.tex`, Appendix B (line 2604 vs. line 2600 and Table 4, lines 2619–2623).
+- **Source location (`arXiv:1410.5746v3`)**: `sbp_projection.tex`, Appendix B (line 2604 vs. line 2600 and Table 4, lines 2619–2623).
 - **Note**: Line 2600 derives $(s + 1) p_b + r p_b (n + 1)$ boundary accuracy constraints (one set for each of the $s + 1$ boundary grid points and each of the $r$ boundary glue intervals), and line 2602 adds $l (n + 1)$ interior symmetry constraints to the $p_i + p_i (n + 1)$ interior accuracy constraints. Line 2604 then prints the sum as
   $$n_c = l (n + 1) + p_i + p_i (n + 1) + (s + 1) p_b + (s + 1) p_b (n + 1),$$
   writing $(s + 1)$ in place of $r$ in the final term. All five rows of Table 4 (`p_i = 2, 4, 6, 8, 10`) evaluate $n_c$ using $r p_b (n + 1)$ (`11, 76, 222, 524, 1020`), whereas the printed $(s + 1) p_b (n + 1)$ term differs whenever $r \neq s + 1$ (every row with $p_i \ge 4$).
@@ -56,18 +58,18 @@ Below we record four typographical discrepancies encountered while formalizing t
 
 - **Title**: *Stable Coupling of Nonconforming, High-Order Finite Difference Methods*
 - **Authors**: Jeremy E. Kozdon and Lucas C. Wilcox (Department of Applied Mathematics, Naval Postgraduate School)
-- **Source**: https://arxiv.org/abs/1410.5746 (`arXiv:1410.5746v2`, 2015-09-28 revision, staged in `sbp_projection.tex`; published in *SIAM Journal on Scientific Computing*, 38(2), pp. A923–A952, 2016, DOI: `10.1137/15M1022823`)
+- **Source**: https://arxiv.org/abs/1410.5746 (`arXiv:1410.5746v3`, 2015-09-28 revision, staged in `sbp_projection.tex`; published in *SIAM Journal on Scientific Computing*, 38(2), pp. A923–A952, 2016, DOI: `10.1137/15M1022823`)
 - **Copyright / Public-Domain Dedication**: Dedicated to the public domain by the authors under the Creative Commons CC0 1.0 Universal Public Domain Dedication (see `formalization.yaml`; no separate copyright reservation notice appears in `sbp_projection.tex`).
 - **Source Paper License**: Creative Commons CC0 1.0 Universal (`CC0 1.0`) — https://creativecommons.org/publicdomain/zero/1.0/ (full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: The source work is provided "as-is", without warranties of any kind, as set forth in Section 4(b) of the CC0 1.0 Universal legal code (https://creativecommons.org/publicdomain/zero/1.0/legalcode).
-- **Modifications / Adaptation Notice**: `Papers/arxiv_1410_5746.lean`, `Papers/arxiv_1410_5746/*.lean`, and `Papers/arxiv_1410_5746/README.md` constitute an AI-generated Lean 4 formalization adapted from `arXiv:1410.5746v2`, translating the paper's mathematical definitions, lemmas, theorems, corollaries, analytical benchmarks, and proofs into machine-checked Lean 4 declarations. No endorsement by or affiliation with the original authors or institutions is implied.
+- **Modifications / Adaptation Notice**: `Papers/arxiv_1410_5746.lean`, `Papers/arxiv_1410_5746/*.lean`, and `Papers/arxiv_1410_5746/README.md` constitute an AI-generated Lean 4 formalization adapted from `arXiv:1410.5746v3`, translating the paper's mathematical definitions, lemmas, theorems, corollaries, analytical benchmarks, and proofs into machine-checked Lean 4 declarations. No endorsement by or affiliation with the original authors or institutions is implied.
 
 ## Scope & Foundations
 
 - **Axiomatic foundation**: Proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with **zero megatheorems** and **zero open-conjecture hypotheses**.
 - **Reusable upstream foundations**: Built on `Mathlib` and reusable SBP and $L^2$ Gram-matrix infrastructure in `PaperLib/NumericalAnalysis/SummationByParts/Operator.lean` and `PaperLib/NumericalAnalysis/Approximation/LeastSquares.lean`.
 - **Formalized vs. empirical content**: Every mathematical definition, lemma, theorem, corollary, analytical standing-wave benchmark solution, curvilinear coordinate transformation, discrete $L^2$ energy-error and convergence-rate formula, semi-discrete complex eigenvalue bound, and Appendix A–B analytical derivation and Table 4 parameter count in the compiled TeX is formalized. In Section 5 and Appendix B, the floating-point fourth-order Runge–Kutta time-stepping error tables and log-log plots (Tables 1–3, Figures 4–7) and the external MATLAB numerical eigenvalue-spacing optimization outputs for $p_i \ge 4$ are empirical computational experiments rather than analytical theorems and lie outside the formal scope.
-- **Formalization notes**: Four minor typographical discrepancies in `sbp_projection.tex` (`arXiv:1410.5746v2`) are documented with Lean counterexamples and amended statements in `## Formalization Notes`.
+- **Formalization notes**: Four minor typographical discrepancies in `sbp_projection.tex` (`arXiv:1410.5746v3`) are documented with Lean counterexamples and amended statements in `## Formalization Notes`.
 
 ## Module Overview & Section Mapping
 

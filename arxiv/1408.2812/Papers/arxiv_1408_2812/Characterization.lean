@@ -37,8 +37,7 @@ reconfiguration sequences (`vertexWalk_isReduced_of_shortest`).
 ## Source correspondence
 
 - `homoReconf.tex` (`arXiv:1408.2812v2`, March 2017):
-  lines 501–635 (Theorem 6.1, `\label{thm:characterization}`) and lines 641–656
-  (Corollary 6.2, `\label{cor:shortestIsNonbacktracking}`).
+  lines 501–635 (Theorem 6.1) and lines 641–656 (Corollary 6.2).
 -/
 
 public section

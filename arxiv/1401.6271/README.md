@@ -1,9 +1,11 @@
-# More Properties on Multi Poly-Euler Polynomials (`arXiv:1401.6271v1`)
+# More Properties on Multi Poly-Euler Polynomials (`arXiv:1401.6271v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
 The notes below record mathematical discrepancies found while formalizing the compiled LaTeX source
-(`main.tex`, `arXiv:1401.6271v1`) of Hassan Jolany and Roberto B.
+(`main.tex`, `arXiv:1401.6271v3`) of Hassan Jolany and Roberto B.
 Corcino, *"More Properties on Multi Poly-Euler Polynomials"*. Every item below is accompanied by a
 compiling counterexample on genuine real parameters and a proved amended theorem inside
 `namespace Papers.arxiv_1401_6271`.
@@ -128,7 +130,7 @@ compiling counterexample on genuine real parameters and a proved amended theorem
 - **Title**: *More Properties on Multi Poly-Euler Polynomials*
 - **Author(s)**: Hassan Jolany, Roberto B. Corcino
 - **Copyright**: Copyright © 2014 Hassan Jolany, Roberto B. Corcino (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1401.6271 (`arXiv:1401.6271v1`); DOI: https://doi.org/10.1007/s40590-015-0061-y; Boletin de la Sociedad Matematica Mexicana, 2015, Volume 21, Issue 2, pp. 149-162
+- **Source**: https://arxiv.org/abs/1401.6271 (`arXiv:1401.6271v3`); DOI: https://doi.org/10.1007/s40590-015-0061-y; Boletin de la Sociedad Matematica Mexicana, 2015, Volume 21, Issue 2, pp. 149-162
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -136,7 +138,7 @@ compiling counterexample on genuine real parameters and a proved amended theorem
 ## Scope & Axiom Footprint
 
 This formalization covers all definitions, theorems, propositions, and corollaries of the compiled
-LaTeX source `main.tex` (`arXiv:1401.6271v1`), formalized inside
+LaTeX source `main.tex` (`arXiv:1401.6271v3`), formalized inside
 `namespace Papers.arxiv_1401_6271` and proved unconditionally under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`). Five mathematical discrepancies in the source
 preprint are documented with compiling Lean counterexamples and amended theorem statements in

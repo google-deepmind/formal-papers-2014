@@ -26,7 +26,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 # Generalized Continuous Dual Hahn Generating Functions (`arXiv:1405.1918`)
 
 Formalizes Theorems 3.4, 3.5, and 3.6 (Eqs. (3.7), (3.13), (3.20)) of Baeder–Cohl–Volkmer
-(`arXiv:1405.1918v1`, Section 3), together with the compiling counterexample to the literal `-d`
+(`arXiv:1405.1918v2`, Section 3), together with the compiling counterexample to the literal `-d`
 upper-parameter typo in Eq. (3.20), under standard Lean axioms.
 
 ## Main declarations
@@ -44,7 +44,7 @@ upper-parameter typo in Eq. (3.20), under standard Lean axioms.
 
 ## Source correspondence
 
-* `higher.tex` (`arXiv:1405.1918v1`):
+* `higher.tex` (`arXiv:1405.1918v2`):
   * Theorem 3.4 (Eq. (3.7), L585–592): `hasSum_cdh_genFun_one`,
     `cdh_genFun_one`.
   * Theorem 3.5 (Eq. (3.13), L645–653): `hasSum_cdh_genFun_two`,

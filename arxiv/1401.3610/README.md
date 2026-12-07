@@ -1,5 +1,7 @@
 # Hom Gel'fand–Dorfman Bialgebras and Hom-Lie Conformal Algebras
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Lamei Yuan, *Hom Gel'fand-Dorfman bialgebras and Hom-Lie conformal algebras*, `arXiv:1401.3610v1` (*J. Math. Phys.* **55**, 043507 (2014)).
 
 ## Formalization Notes

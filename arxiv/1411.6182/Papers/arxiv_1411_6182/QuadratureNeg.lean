@@ -17,7 +17,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Order.Monotone.Defs
 
-import all Papers.arxiv_1411_6182.Equations
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Inverse
@@ -702,7 +701,8 @@ noncomputable def minkAmp (κ lam : ℝ) : ℝ := Real.sqrt (2 * minkBeta lam / 
 theorem minkAmp_def (κ lam : ℝ) :
     minkAmp κ lam = Real.sqrt (2 * minkBeta lam / (-κ * lam)) := by rfl
 
-theorem minkAmp_pi_sq (κ : ℝ) : minkAmp κ (π ^ 2) = 0 := by simp [minkAmp, minkBeta_pi_sq]
+theorem minkAmp_pi_sq {κ : ℝ} (_hκ : κ < 0) : minkAmp κ (π ^ 2) = 0 := by
+  simp [minkAmp, minkBeta_pi_sq]
 
 theorem minkAmp_pos {κ lam : ℝ} (hκ : κ < 0) (hlam : π ^ 2 < lam) : 0 < minkAmp κ lam := by
   have hβ := minkBeta_pos hlam; have hlam_pos := lt_trans (sq_pos_of_pos Real.pi_pos) hlam
@@ -733,7 +733,7 @@ theorem minkAmp_lt {κ lam : ℝ} (hκ : κ < 0) (hlam : π ^ 2 < lam) :
 theorem minkAmp_strictMonoOn {κ : ℝ} (hκ : κ < 0) :
     StrictMonoOn (minkAmp κ) (Set.Ici (π ^ 2)) := by
   intro lam₁ hlam₁ lam₂ hlam₂ hlt; rcases eq_or_lt_of_le (Set.mem_Ici.mp hlam₁) with rfl | h1_gt
-  · rw [minkAmp_pi_sq]; exact minkAmp_pos hκ hlt
+  · rw [minkAmp_pi_sq hκ]; exact minkAmp_pos hκ hlt
   · have h2_gt := h1_gt.trans hlt; have h1_pos := lt_trans (sq_pos_of_pos Real.pi_pos) h1_gt
     by_contra hle; have hJ1 := (quadratureJ_strictMonoOn_xi hκ (h1_pos.trans hlt)).monotoneOn
       (minkAmp_pos hκ h2_gt) (minkAmp_pos hκ h1_gt) (not_lt.mp hle)
@@ -761,7 +761,7 @@ theorem minkAmp_continuousOn {κ : ℝ} (hκ : κ < 0) :
 
 theorem tendsto_minkAmp_nhdsWithin_pi_sq {κ : ℝ} (hκ : κ < 0) :
     Tendsto (minkAmp κ) (𝓝[>] (π ^ 2)) (𝓝 0) := by
-  simpa [minkAmp_pi_sq] using (minkAmp_continuousOn hκ (π ^ 2) le_rfl).tendsto.mono_left
+  simpa [minkAmp_pi_sq hκ] using (minkAmp_continuousOn hκ (π ^ 2) le_rfl).tendsto.mono_left
     (nhdsWithin_mono (π ^ 2) Set.Ioi_subset_Ici_self)
 
 theorem tendsto_minkAmp_atTop {κ : ℝ} (hκ : κ < 0) :
@@ -1183,9 +1183,7 @@ theorem eq_minkSol_of_isNodalCurvatureSol {κ lam : ℝ} {u : ContDiffIcc 2 0 1 
 theorem spectrumCurve_pos_one_neg_eq {κ : ℝ} (hκ : κ < 0) :
     spectrumCurve κ .pos 1 = (fun lam ↦ (lam, minkAmp κ lam)) '' Set.Ioi (π ^ 2) := by
   ext ⟨lam, y⟩
-  change (0 < lam ∧ ∃ u : ContDiffIcc 2 0 1 ℝ,
-      IsNodalCurvatureSol κ .pos 1 lam u ∧ y = ‖u.derivMap 0‖) ↔
-    (lam, y) ∈ (fun lam ↦ (lam, minkAmp κ lam)) '' Set.Ioi (π ^ 2)
+  rw [mem_spectrumCurve_iff]
   simp only [Set.mem_image]; constructor
   · rintro ⟨_, u, hu, rfl⟩; obtain ⟨hgt, rfl⟩ := eq_minkSol_of_isNodalCurvatureSol hκ hu
     exact ⟨lam, hgt, Prod.ext rfl
@@ -1196,8 +1194,9 @@ theorem spectrumCurve_pos_one_neg_eq {κ : ℝ} (hκ : κ < 0) :
       (by rw [(minkSol_norm_eq hκ hl).1, (minkSol_norm_eq hκ hl).2.1])⟩
 
 theorem spectrumCurvePos_neg_eq {κ : ℝ} (hκ : κ < 0) :
-    spectrumCurvePos κ = (fun lam ↦ (lam, minkAmp κ lam)) '' Set.Ioi (π ^ 2) :=
-  spectrumCurve_pos_one_neg_eq hκ
+    spectrumCurvePos κ = (fun lam ↦ (lam, minkAmp κ lam)) '' Set.Ioi (π ^ 2) := by
+  rw [spectrumCurvePos_def]
+  exact spectrumCurve_pos_one_neg_eq hκ
 
 theorem minkSol_deriv_zero_strictMonoOn {κ : ℝ} (hκ : κ < 0) :
     StrictMonoOn (fun lam ↦ (minkSol κ lam).derivMap 1 ⟨0, by norm_num⟩) (Set.Ioi (π ^ 2)) := by
@@ -1324,7 +1323,7 @@ theorem tendsto_minkSol_atTop {κ : ℝ} (hκ : κ < 0) :
     simpa [zero_add] using positive_bump_symm (isCurvatureSol_iff.mp hnu.to_sol) hκ.ne
       (fun y hy ↦ by simpa using nodal_bump_first_hump_sign hκ.ne hnu (by simpa using hy)) ⟨x, hx⟩
 
-theorem hasDerivWithinAt_minkTentLimit_zero (κ : ℝ) :
+theorem hasDerivWithinAt_minkTentLimit_zero {κ : ℝ} (_hκ : κ < 0) :
     HasDerivWithinAt (minkTentLimit κ) (1 / Real.sqrt (-κ)) (Set.Icc 0 1) 0 := by
   have hd : HasDerivWithinAt (fun x : ℝ ↦ (1 / Real.sqrt (-κ)) * x) (1 / Real.sqrt (-κ))
       (Set.Icc 0 (1 / 2)) 0 := by
@@ -1333,12 +1332,12 @@ theorem hasDerivWithinAt_minkTentLimit_zero (κ : ℝ) :
     (mem_nhdsWithin.mpr ⟨Set.Iio (1 / 2), isOpen_Iio, by norm_num, fun _ h ↦ ⟨h.2.1, h.1.le⟩⟩)
   rw [minkTentLimit, min_eq_left (by linarith [hx.2]), div_eq_inv_mul, one_div]
 
-theorem derivWithin_minkTentLimit_zero (κ : ℝ) :
+theorem derivWithin_minkTentLimit_zero {κ : ℝ} (hκ : κ < 0) :
     derivWithin (minkTentLimit κ) (Set.Icc 0 1) 0 = 1 / Real.sqrt (-κ) :=
-  (hasDerivWithinAt_minkTentLimit_zero κ).derivWithin
+  (hasDerivWithinAt_minkTentLimit_zero hκ).derivWithin
     (uniqueDiffOn_Icc zero_lt_one _ (Set.left_mem_Icc.mpr zero_le_one))
 
-theorem hasDerivWithinAt_minkTentLimit_one (κ : ℝ) :
+theorem hasDerivWithinAt_minkTentLimit_one {κ : ℝ} (_hκ : κ < 0) :
     HasDerivWithinAt (minkTentLimit κ) (-(1 / Real.sqrt (-κ))) (Set.Icc 0 1) 1 := by
   have hd : HasDerivWithinAt (fun x : ℝ ↦ (1 - x) / Real.sqrt (-κ)) (-(1 / Real.sqrt (-κ)))
       (Set.Icc (1 / 2) 1) 1 := (((hasDerivAt_id (1 : ℝ)).const_sub 1).div_const
@@ -1347,9 +1346,9 @@ theorem hasDerivWithinAt_minkTentLimit_one (κ : ℝ) :
     (mem_nhdsWithin.mpr ⟨Set.Ioi (1 / 2), isOpen_Ioi, by norm_num, fun _ h ↦ ⟨h.1.le, h.2.2⟩⟩)
   rw [minkTentLimit, min_eq_right (by linarith [hx.1])]
 
-theorem derivWithin_minkTentLimit_one (κ : ℝ) :
+theorem derivWithin_minkTentLimit_one {κ : ℝ} (hκ : κ < 0) :
     derivWithin (minkTentLimit κ) (Set.Icc 0 1) 1 = -(1 / Real.sqrt (-κ)) :=
-  (hasDerivWithinAt_minkTentLimit_one κ).derivWithin
+  (hasDerivWithinAt_minkTentLimit_one hκ).derivWithin
     (uniqueDiffOn_Icc zero_lt_one _ (Set.right_mem_Icc.mpr zero_le_one))
 
 /-- **Theorem 5.1** (`main.tex:650-663, 767-817`): Complete characterization of the positive
@@ -1389,8 +1388,8 @@ theorem theorem_5_1 {κ : ℝ} (hκ : κ < 0) :
     minkSol_deriv_zero_strictMonoOn hκ, minkSol_deriv_zero_differentiableOn hκ,
     tendsto_minkSol_deriv_zero_nhdsWithin_pi_sq hκ, tendsto_minkSol_deriv_zero_atTop hκ,
     tendsto_minkSol_atTop hκ,
-    hasDerivWithinAt_minkTentLimit_zero κ, derivWithin_minkTentLimit_zero κ,
-    hasDerivWithinAt_minkTentLimit_one κ, derivWithin_minkTentLimit_one κ⟩
+    hasDerivWithinAt_minkTentLimit_zero hκ, derivWithin_minkTentLimit_zero hκ,
+    hasDerivWithinAt_minkTentLimit_one hκ, derivWithin_minkTentLimit_one hκ⟩
   · exact (tendsto_minkAmp_nhdsWithin_pi_sq hκ).congr'
       (Filter.eventually_of_mem self_mem_nhdsWithin fun lam hlam ↦
         ((minkSol_norm_eq hκ hlam).1.trans (minkSol_norm_eq hκ hlam).2.1).symm)

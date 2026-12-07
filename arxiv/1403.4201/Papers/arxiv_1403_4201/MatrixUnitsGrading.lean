@@ -20,7 +20,7 @@ import Mathlib.Algebra.MvPolynomial.Funext
 
 Formalization of Section 7 (`main.tex:877-946`) of Luís Felipe Gonçalves Fonseca, *Graded
 polynomial identities and central polynomials of matrices over an infinite integral domain*
-(`arXiv:1403.4201v1`):
+(`arXiv:1403.4201v6`):
 
 1. **Definition 7.1 (`main.tex:882-891`)**: Semigroup $MU_n$ (`MatrixUnitSemigroup`),
    `muMatrixGrading` on $M_n(S)$ (`DirectSum.Decomposition`, `IsSemigroupGraded`), and

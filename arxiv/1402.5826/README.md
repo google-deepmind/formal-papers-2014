@@ -1,11 +1,13 @@
 # Depth and Stanley Depth of the Canonical Form of a Factor of Monomial Ideals (`arXiv:1402.5826`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Depth and Stanley Depth of the Canonical Form of a factor of monomial ideals*
 - **Author(s)**: Adrian Popescu
 - **Copyright**: Dedicated to the public domain under Creative Commons Public Domain Dedication and Certification.
-- **Source**: https://arxiv.org/abs/1402.5826 (`arXiv:1402.5826`); arXiv math.AC (2014)
+- **Source**: https://arxiv.org/abs/1402.5826 (`arXiv:1402.5826v3`); arXiv math.AC (2014)
 - **Source Paper License**: Creative Commons Public Domain Dedication and Certification (https://creativecommons.org/licenses/publicdomain/)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (see https://creativecommons.org/licenses/publicdomain/).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -1,18 +1,20 @@
-# Qualitative Robustness for General Point Estimators (`arXiv:1406.7711v1`)
+# Qualitative Robustness for General Point Estimators (`arXiv:1406.7711v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *A definition of qualitative robustness for general point estimators, and examples*
 - **Author(s)**: Henryk Zähle
 - **Copyright**: Copyright © 2014 Henryk Zähle (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1406.7711 (`arXiv:1406.7711v1`); arXiv math.ST (2014)
+- **Source**: https://arxiv.org/abs/1406.7711 (`arXiv:1406.7711v3`); arXiv math.ST (2014)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This folder contains a Lean 4 formalization of Henryk Zähle's paper *"A definition of qualitative robustness for general point estimators, and examples"* (`arXiv:1406.7711v1`, compiled source `main.tex` lines 1–1166). All definitions, lemmas, examples, theorems, and corollaries are formalized inside `namespace Papers.arxiv_1406_7711` and proved completely **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
+This folder contains a Lean 4 formalization of Henryk Zähle's paper *"A definition of qualitative robustness for general point estimators, and examples"* (`arXiv:1406.7711v3`, compiled source `main.tex` lines 1–1166). All definitions, lemmas, examples, theorems, and corollaries are formalized inside `namespace Papers.arxiv_1406_7711` and proved completely **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s.
 
 Five statement and proof discrepancies witnessed by formal counterexamples in [`Errata.lean`](Papers/arxiv_1406_7711/Errata.lean) under standard Lean axioms, together with minor proof-step adjustments in Subsection 3.3, are documented in [Formalization Notes](#formalization-notes) and paired with the corresponding sound formulations in the main modules—including an unconditional scaling-free proof of Theorem 3.15 via Wijsman's exponential-family necessity theorem and monotone likelihood ratio stochastic dominance.
 
@@ -51,7 +53,7 @@ All modules in `Papers.arxiv_1406_7711` and their supporting `PaperLib` leaves b
 
 ## Formalization Notes
 
-This section records the statement and proof discrepancies identified in Henryk Zähle, *"A definition of qualitative robustness for general point estimators, and examples"* (`arXiv:1406.7711v1`, `main.tex`, lines 1–1166), together with their formal standard-Lean-axiom counterexamples in [`Errata.lean`](Papers/arxiv_1406_7711/Errata.lean) and the corresponding repairs or strengthened proofs in the main formalization.
+This section records the statement and proof discrepancies identified in Henryk Zähle, *"A definition of qualitative robustness for general point estimators, and examples"* (`arXiv:1406.7711v3`, `main.tex`, lines 1–1166), together with their formal standard-Lean-axiom counterexamples in [`Errata.lean`](Papers/arxiv_1406_7711/Errata.lean) and the corresponding repairs or strengthened proofs in the main formalization.
 
 ### 1. Mizera (2010) Lemma 4 global Prohorov supremum on non-compact spaces (`main.tex` L490)
 

@@ -1,5 +1,7 @@
 # The Minimal Total Irregularity of Graphs (`arXiv:1404.0931v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **The Minimal Total Irregularity of Graphs** by Yingxue Zhu, Lihua You, and
 Jieshan Yang (`arXiv:1404.0931v1`, dated `2014-04-03`).
 
@@ -9,8 +11,8 @@ The notes below record boundary refinements and counterexample witnesses encount
 formalizing Yingxue Zhu, Lihua You, and Jieshan Yang, *The Minimal Total Irregularity of Graphs*
 (`arXiv:1404.0931v1`, dated `2014-04-03`, `main.tex`). All
 counterexamples and sharp amended statements are machine-checked in
-`Papers/arxiv-1404.0931/Errata.lean`, `Papers/arxiv-1404.0931/BranchTransformation.lean`,
-`Papers/arxiv-1404.0931/Trees.lean`, and `Papers/arxiv-1404.0931/OpenProblem.lean`.
+`Papers/arxiv_1404_0931/Errata.lean`, `Papers/arxiv_1404_0931/BranchTransformation.lean`,
+`Papers/arxiv_1404_0931/Trees.lean`, and `Papers/arxiv_1404_0931/OpenProblem.lean`.
 
 ---
 
@@ -160,12 +162,12 @@ graphs ($n \ge 7$), and prove that `Conjecture16 n` fails for every odd $n \ge 5
 | Paper section | Lean module | Key formalized results |
 |:--- |:--- |:--- |
 | Umbrella export | `Papers/arxiv-1404.0931.lean` | Re-exports all modules of `arXiv:1404.0931v1` |
-| Section 1 (defs & Lemma 4) | `Papers/arxiv-1404.0931/Defs.lean` | `degreeSeq`, `edgeImbalance`, `irregularity` (eq. 1), `totalIrregularity` (eq. 2), `totalIrregularity_eq_of_degreeSeq_eq`, `exists_degreeSeq_eq_and_irregularity_ne`, `totalIrregularity_eq_zero_iff`, `irregularity_eq_zero_iff_of_connected`, `irregularity_le_totalIrregularity`, `sum_degree_eq_two_mul_card_edgeFinset` (Lemma 4) |
-| Section 1 (cited upper bounds) | `Papers/arxiv-1404.0931/UpperBounds.lean` | Unconditional proofs of Theorem 1 (Abdo–Dimitrov, 2012): `totalIrregularity_le_cubic`, `totalIrregularity_le_mul_of_isTree`, `totalIrregularity_eq_mul_iff_of_isTree` |
-| Section 2 (Branch-transformation) | `Papers/arxiv-1404.0931/BranchTransformation.lean` | `IsHangingTreeAt`, `IsHangingTreeConnectingTo`, `branchTransform`, `IsBranchTransformation`, Lemma 2 (`totalIrregularity_add_eq_of_isBranchTransformation`, `totalIrregularity_lt_of_isBranchTransformation`), Remark 3, `exists_isBranchTransformation_from_same_iff`, `exists_iterated_branchTransformation_from_same`, `exists_isBranchTransformation_iff`, `exists_iterated_branchTransformation` |
-| Section 3 (Trees) | `Papers/arxiv-1404.0931/Trees.lean` | `exists_isHangingTreeConnectingTo_of_isTree`, Theorem 5, Theorem 6, Theorem 7, Remark 8 (`secondMinTree`, `thirdMinTree`, `tree_three_minimal_values`) |
-| Section 4 (Unicyclic graphs) | `Papers/arxiv-1404.0931/Unicyclic.lean` | `exists_isHangingTreeConnectingTo_of_isUnicyclic`, Theorem 9, Theorem 10, Remark 11 (`secondMinUnicyclic`, `thirdMinUnicyclic`, `unicyclic_three_minimal_values`) |
-| Section 5 (Bicyclic cores & decomposition) | `Papers/arxiv-1404.0931/BicyclicStructure.lean` | `infinityGraph` ($\infty(p, q, l)$, Figures 2–3), `thetaBicyclicGraph` ($\theta(p, q, l)$, Figure 4), `twoCore`, `IsInBPlus` ($B_n^+$), `IsInBPlusPlus` ($B_n^{++}$), `IsInThetaClass` ($\Theta_n$), `isBicyclic_iff_bPlus_or_bPlusPlus_or_thetaClass` |
-| Section 5.1–5.4 (Bicyclic bounds) | `Papers/arxiv-1404.0931/Bicyclic.lean` | Theorem 12, Theorem 13, Theorem 14, Theorem 15, `exists_extremal_bPlus`, `exists_extremal_bPlusPlus`, `exists_extremal_theta`, `bicyclic_three_minimal_values` |
-| Section 6 (Open problem) | `Papers/arxiv-1404.0931/OpenProblem.lean` | `totalIrregularity_eq_zero_of_connected_iff`, `exists_connected_totalIrregularity_eq_zero`, `Conjecture16` (Conjecture 16), `conjecture16_of_le_four`, `conjecture16_bound_of_isTree`, `conjecture16_bound_of_isUnicyclic`, `conjecture16_bound_of_isBicyclic`, `oddConjecture16Counterexample`, `not_conjecture16_five`, `not_conjecture16_of_odd` |
-| Boundary & counterexample witnesses | `Papers/arxiv-1404.0931/Errata.lean` | `remark3InitialGraph`, `remark3SameVertexGraph`, `remark3_same_vertex_counterexample`, `theorem5_n_eq_one_equality_counterexample`, `conjecture16_counterexample_wheel4` |
+| Section 1 (defs & Lemma 4) | `Papers/arxiv_1404_0931/Defs.lean` | `degreeSeq`, `edgeImbalance`, `irregularity` (eq. 1), `totalIrregularity` (eq. 2), `totalIrregularity_eq_of_degreeSeq_eq`, `exists_degreeSeq_eq_and_irregularity_ne`, `totalIrregularity_eq_zero_iff`, `irregularity_eq_zero_iff_of_connected`, `irregularity_le_totalIrregularity`, `sum_degree_eq_two_mul_card_edgeFinset` (Lemma 4) |
+| Section 1 (cited upper bounds) | `Papers/arxiv_1404_0931/UpperBounds.lean` | Unconditional proofs of Theorem 1 (Abdo–Dimitrov, 2012): `totalIrregularity_le_cubic`, `totalIrregularity_le_mul_of_isTree`, `totalIrregularity_eq_mul_iff_of_isTree` |
+| Section 2 (Branch-transformation) | `Papers/arxiv_1404_0931/BranchTransformation.lean` | `IsHangingTreeAt`, `IsHangingTreeConnectingTo`, `branchTransform`, `IsBranchTransformation`, Lemma 2 (`totalIrregularity_add_eq_of_isBranchTransformation`, `totalIrregularity_lt_of_isBranchTransformation`), Remark 3, `exists_isBranchTransformation_from_same_iff`, `exists_iterated_branchTransformation_from_same`, `exists_isBranchTransformation_iff`, `exists_iterated_branchTransformation` |
+| Section 3 (Trees) | `Papers/arxiv_1404_0931/Trees.lean` | `exists_isHangingTreeConnectingTo_of_isTree`, Theorem 5, Theorem 6, Theorem 7, Remark 8 (`secondMinTree`, `thirdMinTree`, `tree_three_minimal_values`) |
+| Section 4 (Unicyclic graphs) | `Papers/arxiv_1404_0931/Unicyclic.lean` | `exists_isHangingTreeConnectingTo_of_isUnicyclic`, Theorem 9, Theorem 10, Remark 11 (`secondMinUnicyclic`, `thirdMinUnicyclic`, `unicyclic_three_minimal_values`) |
+| Section 5 (Bicyclic cores & decomposition) | `Papers/arxiv_1404_0931/BicyclicStructure.lean` | `infinityGraph` ($\infty(p, q, l)$, Figures 2–3), `thetaBicyclicGraph` ($\theta(p, q, l)$, Figure 4), `twoCore`, `IsInBPlus` ($B_n^+$), `IsInBPlusPlus` ($B_n^{++}$), `IsInThetaClass` ($\Theta_n$), `isBicyclic_iff_bPlus_or_bPlusPlus_or_thetaClass` |
+| Section 5.1–5.4 (Bicyclic bounds) | `Papers/arxiv_1404_0931/Bicyclic.lean` | Theorem 12, Theorem 13, Theorem 14, Theorem 15, `exists_extremal_bPlus`, `exists_extremal_bPlusPlus`, `exists_extremal_theta`, `bicyclic_three_minimal_values` |
+| Section 6 (Open problem) | `Papers/arxiv_1404_0931/OpenProblem.lean` | `totalIrregularity_eq_zero_of_connected_iff`, `exists_connected_totalIrregularity_eq_zero`, `Conjecture16` (Conjecture 16), `conjecture16_of_le_four`, `conjecture16_bound_of_isTree`, `conjecture16_bound_of_isUnicyclic`, `conjecture16_bound_of_isBicyclic`, `oddConjecture16Counterexample`, `not_conjecture16_five`, `not_conjecture16_of_odd` |
+| Boundary & counterexample witnesses | `Papers/arxiv_1404_0931/Errata.lean` | `remark3InitialGraph`, `remark3SameVertexGraph`, `remark3_same_vertex_counterexample`, `theorem5_n_eq_one_equality_counterexample`, `conjecture16_counterexample_wheel4` |

@@ -23,10 +23,10 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2014
-    url: "https://arxiv.org/abs/1402.6407v1"
+    url: "https://arxiv.org/abs/1402.6407v10"
     source_category: "arxiv"
     arxiv: "1402.6407"
-    arxiv_version: "v1"
+    arxiv_version: "v10"
     doi: "10.1002/spe.2325"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."

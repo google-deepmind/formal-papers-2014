@@ -26,7 +26,7 @@ import Mathlib.Topology.UniformSpace.Equicontinuity
 
 This module formalizes Definition 3.7 and Theorem 3.8 (`main.tex` L573–605) of
 Henryk Zähle, *"A definition of qualitative robustness for general point estimators, and
-examples"* (`arXiv:1406.7711v1`):
+examples"* (`arXiv:1406.7711v3`):
 
 1. **Definition of $\psi$-robustness and gauge/subset monotonicity**:
    `IsPsiRobust`, `IsPsiRobust.mono_psi`, `IsPsiRobust.mono_set`, and equivalence with classical
@@ -49,7 +49,7 @@ examples"* (`arXiv:1406.7711v1`):
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`):
+From `main.tex` (`arXiv:1406.7711v3`):
 - Definition 3.7 (L575–584): `IsPsiRobust`, `IsPsiRobust.mono_psi`,
   `IsPsiRobust.mono_set`, `isPsiRobust_const_one_iff`.
 - Theorem 3.8 (L585–605):

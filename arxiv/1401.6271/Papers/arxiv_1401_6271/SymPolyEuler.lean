@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hassan Jolany and Roberto B. Corcino,
-   "More Properties on Multi Poly-Euler Polynomials", arXiv:1401.6271 (v1),
+   "More Properties on Multi Poly-Euler Polynomials", arXiv:1401.6271 (v3),
    https://arxiv.org/abs/1401.6271, Boletin de la Sociedad Matematica Mexicana 21(2) (2015),
    149-162, doi:10.1007/s40590-015-0061-y. Original paper copyright (c) 2014 Hassan Jolany and
    Roberto B. Corcino, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Symmetrized Generalized Poly-Euler Polynomials
 
 This module formalizes Theorems 2.7 and 2.8 of Section 2 of Hassan Jolany and Roberto B. Corcino,
-*More Properties on Multi Poly-Euler Polynomials* (`arXiv:1401.6271v1`):
+*More Properties on Multi Poly-Euler Polynomials* (`arXiv:1401.6271v3`):
 
 - Double exponential generating function of `symPolyEuler` (`D_n^{(m)}(x, y; a, b, c)`) in
   `MvPowerSeries (Fin 2) ℝ`.
@@ -47,7 +47,7 @@ This module formalizes Theorems 2.7 and 2.8 of Section 2 of Hassan Jolany and Ro
 ## Source correspondence
 
 Corresponds to Section 2 (Theorems 2.7 and 2.8) of
-`main.tex` (`arXiv:1401.6271v1`):
+`main.tex` (`arXiv:1401.6271v3`):
 - Theorem 2.7 (Eq. (14), lines 229–258): `symPolyEulerDoubleSeries_eq`.
 - Theorem 2.8 (lines 263–301): `symPolyEuler_paper_not_summable`,
   `symPolyEuler_paper_tsum_ne`, `symPolyEuler_eq_repaired`.

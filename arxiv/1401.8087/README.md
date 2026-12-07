@@ -1,10 +1,12 @@
-# Non-Reversible Metropolis–Hastings (`arXiv:1401.8087v3`)
+# Non-Reversible Metropolis–Hastings (`arXiv:1401.8087v4`)
 
-Lean 4 formalization of **Joris Bierkens**, *Non-reversible Metropolis–Hastings*, `arXiv:1401.8087v3` (*Statistics and Computing* 26, 1213–1228, 2016), inside `namespace Papers.arxiv_1401_8087`.
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Joris Bierkens**, *Non-reversible Metropolis–Hastings*, `arXiv:1401.8087v4` (*Statistics and Computing* 26, 1213–1228, 2016), inside `namespace Papers.arxiv_1401_8087`.
 
 ## Formalization Notes
 
-The notes below record mathematical statement and proof discrepancies encountered in compiled sections of Joris Bierkens, *Non-reversible Metropolis–Hastings*, `arXiv:1401.8087v3` (`nonreversible-MH.tex`), together with the machine-checked counterexamples and amended formulations proved under standard Lean axioms in `namespace Papers.arxiv_1401_8087`.
+The notes below record mathematical statement and proof discrepancies encountered in compiled sections of Joris Bierkens, *Non-reversible Metropolis–Hastings*, `arXiv:1401.8087v4` (`nonreversible-MH.tex`), together with the machine-checked counterexamples and amended formulations proved under standard Lean axioms in `namespace Papers.arxiv_1401_8087`.
 
 ### 1. Section 2.4, Remark 2.9 — Support Restriction for Strict Vorticity Bound (`nonreversible-MH.tex`, lines 251–254)
 
@@ -57,7 +59,7 @@ The notes below record mathematical statement and proof discrepancies encountere
 - **Title**: *Non-reversible Metropolis-Hastings*
 - **Author(s)**: Joris Bierkens
 - **Copyright**: Copyright © 2014 Joris Bierkens (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1401.8087 (`arXiv:1401.8087`, formalized against `arXiv:1401.8087v3`); DOI: https://doi.org/10.1007/s11222-015-9598-x; *Stat Comput* 26, 1213–1228 (2016)
+- **Source**: https://arxiv.org/abs/1401.8087 (`arXiv:1401.8087`, formalized against `arXiv:1401.8087v4`); DOI: https://doi.org/10.1007/s11222-015-9598-x; *Stat Comput* 26, 1213–1228 (2016)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -66,7 +68,7 @@ The notes below record mathematical statement and proof discrepancies encountere
 
 All formalized definitions, lemmas, propositions, theorems, and counterexamples compile under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms, megatheorems, or conditional conjecture hypotheses.
 
-Every mathematical definition, lemma, proposition, theorem, analytical remark, and benchmark property in Sections 2–5 and Appendices A–B of `arXiv:1401.8087v3` is formalized on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers:
+Every mathematical definition, lemma, proposition, theorem, analytical remark, and benchmark property in Sections 2–5 and Appendices A–B of `arXiv:1401.8087v4` is formalized on canonical `Mathlib`, `TauCeti`, and `PaperLib` carriers:
 
 - **Boundary on empirical Monte Carlo simulations (Sections 4.4.1–4.4.2)**: Sections 4.4.1 and 4.4.2 include Monte Carlo trajectory plots (`10^6` and `10^7` steps, Figures 2–3) and batch-means / acceptance-ratio simulation tables (Tables 1–2) for 3D and randomly generated 9D diagonal covariances. The empirical mean and empirical autocorrelation estimator of Section 4.4, the 3D Hwang–Hwang-Ma–Sheu covariance and optimal skew-symmetric matrix of Section 4.4.1, its exact characteristic polynomial and optimal spectral abscissa $\mathfrak{s}(B) = -\mathrm{tr}(V^{-1}) / 3 = -2 < -1 = \mathfrak{s}(-V^{-1})$, and the resulting non-reversible Gaussian NRMH Markov kernel are formalized; stochastic simulation plots and floating-point sample-path tables are outside theorem scope.
 - **Background prose in Section 4.2**: Section 4.2 briefly motivates MALA and non-reversible Langevin diffusions informally before specializing to multivariate Gaussian targets in Section 4.3, where the continuous-time Ornstein–Uhlenbeck covariance convergence, logarithmic convergence rate $2\mathfrak{s}(B)$, spectral abscissa comparison, and discretized NRMH theory are proved in full.

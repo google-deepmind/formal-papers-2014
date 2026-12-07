@@ -29,7 +29,7 @@ import Mathlib.Topology.UrysohnsLemma
 
 This module formalizes the strongly mixing (`α`-mixing) plug-in estimator robustness theory of
 Subsection 3.1.2 (Theorem 3.6, `main.tex` L512–568) of Henryk Zähle, *"A definition of qualitative
-robustness for general point estimators, and examples"* (`arXiv:1406.7711v1`):
+robustness for general point estimators, and examples"* (`arXiv:1406.7711v3`):
 
 1. **Coordinate strong (`α`-)mixing on `ℕ → E`** (`main.tex` L513–517, Eq. (14) at L523–525):
    `coordPastSigma`, `coordFutureSigma`, `coordAlphaMixingCoeff`, the universal Bradley `1 / 4`
@@ -63,7 +63,7 @@ robustness for general point estimators, and examples"* (`arXiv:1406.7711v1`):
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`):
+From `main.tex` (`arXiv:1406.7711v3`):
 - `main.tex` L513–517: `coordPastSigma`, `coordFutureSigma`, `coordAlphaMixingCoeff`,
   `IsCoordStronglyMixing`, `HasIdenticalCoordMarginals`.
 - Theorem 3.6 (L519–530, Eq. (14)):

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Roberto B. Corcino, Richell O. Celeste,
    Ken Joffaniel M. Gonzales, "Generalized $q$-Stirling numbers and normal ordering",
-   arXiv:1407.3343v1, https://arxiv.org/abs/1407.3343v1. Original paper copyright (c) 2014 the
+   arXiv:1407.3343v7, https://arxiv.org/abs/1407.3343v7. Original paper copyright (c) 2014 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.Tactic
 This module extends the generalized $q$-Stirling identities of Section 2, the word normal-ordering
 composition formulas of Section 3, and Goldman--Haglund's rook factorization theorem to real
 parameters $s \in \mathbb{R}$ (`0 < q`), together with the $q \to 1$ limit of `[x]_q`, following
-Sections 2 and 5 of Corcino, Celeste, and Gonzales (`arXiv:1407.3343v1`), proved under standard
+Sections 2 and 5 of Corcino, Celeste, and Gonzales (`arXiv:1407.3343v7`), proved under standard
 Lean axioms.
 
 ## Main declarations
@@ -42,16 +42,16 @@ Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1407.3343v1`), Sections 2 and 5 (Eq. (30)).
+- `main.tex` (`arXiv:1407.3343v7`), Sections 2 and 5 (Eq. (30)).
 
 ## Formalization Notes
 
-- For Corollary 6 (`main.tex:227-232`, `arXiv:1407.3343v1`), `realGenQStirlingSecond_recx`
+- For Corollary 6 (`main.tex:227-232`, `arXiv:1407.3343v7`), `realGenQStirlingSecond_recx`
   requires `1 ≤ k` (Eq. (16)) and `realGenQStirlingSecond_recz` requires `k < n` (Eq. (18)).
-- For Corollary 11, Eq. (28) (`main.tex:365-369`, `arXiv:1407.3343v1`),
+- For Corollary 11, Eq. (28) (`main.tex:365-369`, `arXiv:1407.3343v7`),
   `realGenQStirlingSecond_eq_sum_qBinom_prod` enforces the binary-composition constraint
   $j_i \le 1$ (encoding `1 ≤ n` and `k ≤ n` as tuple/sum bounds over `0 < q`).
-- For Corollary 8 (`main.tex:261-270`, `arXiv:1407.3343v1`), `realGenQStirlingSecond_eq_sum_qBinom`
+- For Corollary 8 (`main.tex:261-270`, `arXiv:1407.3343v7`), `realGenQStirlingSecond_eq_sum_qBinom`
   uses the complete triple sum $k \le t_1 \le t_2 \le t_3 \le n$ (and `0 < q`).
 -/
 

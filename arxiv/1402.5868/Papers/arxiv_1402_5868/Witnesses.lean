@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos R. Handy, Daniel Vrinceanu, Rahul
    Gupta, "A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the
-   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v2 (17 Feb 2014),
+   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v1 (17 Feb 2014),
    https://arxiv.org/abs/1402.5868, DOI: https://doi.org/10.1088/1751-8113/47/29/295203.
    Original paper copyright (c) 2014 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -15,12 +15,13 @@ module
 public import PaperLib.Analysis.Calculus.IteratedAntiderivative
 public import PaperLib.Analysis.OrthogonalPolynomials.MomentProjection.Basic
 public import PaperLib.Analysis.OrthogonalPolynomials.MomentProjection.Quantization
-public import Papers.arxiv_1402_5868.OppqGeneral
 public import Papers.arxiv_1402_5868.SexticPsi
 public import Papers.arxiv_1402_5868.SexticBessis
 public import Papers.arxiv_1402_5868.SexticConfig
 public import Papers.arxiv_1402_5868.SexticFactorization
 public import Papers.arxiv_1402_5868.BenderDunne
+
+import Papers.arxiv_1402_5868.OppqGeneral
 
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -37,7 +38,7 @@ import Mathlib.Topology.Algebra.Polynomial
 # Concrete QES Eigenstate Witnesses and Section 4.2 Parity Counterexample
 
 This module formalizes concrete non-degenerate quasi-exactly solvable (QES) excited-state
-witnesses and the Section 4.2 odd-parity antiderivative counterexample for `arXiv:1402.5868v2` under
+witnesses and the Section 4.2 odd-parity antiderivative counterexample for `arXiv:1402.5868v1` under
 standard Lean axioms:
 
 1. **Even excited sextic QES eigenstate (`n_star = 1, σ_star = 0`)**: `sexticEvenExcitedPsi` for
@@ -59,6 +60,12 @@ standard Lean axioms:
    $\Phi(x) = (-8x^3 + 12x)e^{-x^2}$ with even $C^3$ antiderivative $\Upsilon(x) = e^{-x^2}$ and
    nonexistence of any odd $C^3$ antiderivative, and the sextic non-QES odd-sector instantiation at
    $(g, b, m) = (1, 0, -5)$ for nontrivial odd eigenstates at energy $E \neq 0$.
+5. **Table 7 and Eq. (79) QES higher-moment vanishing counterexamples (`n_star = 2, E = 0`)**:
+   explicit QES eigenstates (`table7_sextic_qes_moment_vanishes_counterexample` at
+   $(g, b, m) = (1, 0, -11), \sigma_* = 0$ and `eq79_bd_qes_moment_vanishes_counterexample` at
+   $s = 1, \gamma = \frac{3}{2}, b = \frac{3}{4}, n_0 = 2, m = -14$) having nonzero zeroth moment
+   but vanishing first moment ($v_0(1) = 0$ and $\nu(1) = 0$), refuting the universal claim
+   $v_{\sigma_*}(\rho) \neq 0$ / $\nu_{\mathrm{QES}}(\rho) \neq 0$ for all $0 \le \rho \le n_*$.
 
 ## Main declarations
 
@@ -73,10 +80,14 @@ standard Lean axioms:
   sextic QES excited witness.
 * `Papers.arxiv_1402_5868.section_four_two_odd_parity_counterexample`: Section 4.2 odd-parity
   antiderivative counterexample and sextic non-QES odd-sector witness.
+* `Papers.arxiv_1402_5868.table7_sextic_qes_moment_vanishes_counterexample`,
+  `Papers.arxiv_1402_5868.eq79_bd_qes_moment_vanishes_counterexample`: counterexamples to Table 7
+  (`main.tex` line 691) and Eq. (79) (`main.tex` line 1113) showing QES moments at
+  $1 \le \rho \le n_*$ can vanish when $E = 0$.
 
 ## Source correspondence
 
-Sections 1.1, 3.2, 4.1, 4.2, 5.1, 6, and 7 of `arXiv:1402.5868v2`:
+Sections 1.1, 3.2, 4.1, 4.2, 5.1, 6, and 7 of `arXiv:1402.5868v1`:
 * Even and odd sextic QES excited witnesses: Sections 1.1, 3.2, 4.1, 4.2, 5.1, and 6
   (`sexticEvenExcitedPsi`, `sextic_even_excited_qes_witness`, `sexticOddExcitedPsi`,
   `sextic_odd_excited_qes_witness`).
@@ -84,6 +95,9 @@ Sections 1.1, 3.2, 4.1, 4.2, 5.1, 6, and 7 of `arXiv:1402.5868v2`:
   `bender_dunne_excited_qes_witness`).
 * Section 4.2 odd-parity antiderivative counterexample: Section 4.2 (`main.tex` lines 610–615,
   `section_four_two_odd_parity_counterexample`).
+* Table 7 and Eq. (79) higher-moment vanishing counterexamples: Section 4.2 Table 7 (`main.tex`
+  line 691, `table7_sextic_qes_moment_vanishes_counterexample`) and Section 7 Eq. (79) (`main.tex`
+  line 1113, `eq79_bd_qes_moment_vanishes_counterexample`).
 
 ## Formalization notes
 
@@ -91,9 +105,12 @@ Sections 1.1, 3.2, 4.1, 4.2, 5.1, 6, and 7 of `arXiv:1402.5868v2`:
 counterexample and the sextic non-QES odd-sector counterexample showing that for $\sigma_* = 1$,
 the differentiation order $2n_* + 3$ reverses parity, so the $C^{2n_*+3}$ antiderivative
 $\Upsilon$ is even and no odd $C^{2n_*+3}$ antiderivative can exist.
+`table7_sextic_qes_moment_vanishes_counterexample` and `eq79_bd_qes_moment_vanishes_counterexample`
+verify that while $v_{\sigma_*}(0) \neq 0$ and $\nu_{\mathrm{QES}}(0) \neq 0$ hold for every QES
+state, higher moments at $1 \le \rho \le n_*$ can vanish (e.g., $\rho = 1$ at $E = 0$).
 -/
 
-@[expose] public section
+public section
 
 open Finset Filter MeasureTheory Polynomial Real
 open scoped ContDiff Topology
@@ -201,6 +218,7 @@ private lemma integral_eq_zero_of_odd {f : ℝ → ℝ} (hf : ∀ x : ℝ, f (-x
 
 /-- Even excited QES eigenstate for `V(x) = x^6 - 7x^2` at energy `E = 2 * √2`:
 `Ψ(x) = (1 - √2 * x ^ 2) * sexticAsymp 1 0 4 x`. -/
+@[expose]
 noncomputable def sexticEvenExcitedPsi (x : ℝ) : ℝ :=
   (1 - Real.sqrt 2 * x ^ 2) * sexticAsymp 1 0 4 x
 
@@ -371,6 +389,7 @@ theorem sextic_even_excited_qes_witness :
 
 /-- Odd excited QES eigenstate for `V(x) = x^6 + x^4 - (35 / 4) * x^2` at energy `E = -5 / 2`:
 `Ψ(x) = x * (1 + (2 / 3) * x ^ 2) * sexticAsymp 1 1 4 x`. -/
+@[expose]
 noncomputable def sexticOddExcitedPsi (x : ℝ) : ℝ :=
   x * (1 + (2 / 3 : ℝ) * x ^ 2) * sexticAsymp 1 1 4 x
 
@@ -502,6 +521,7 @@ theorem sextic_odd_excited_qes_witness :
 
 /-- Excited QES eigenstate on `(0, ∞)` for the Bender–Dunne sextic potential with
 `s = 1, n₀ = 1, γ = 3 / 2, b = 3 / 4, m = -10` at energy `E = 4 * √2`. -/
+@[expose]
 noncomputable def bdExcitedPsi (x : ℝ) : ℝ :=
   x ^ (3 / 2 : ℝ) * (1 - (Real.sqrt 2 / 2) * x ^ 2) * Real.exp (-(x ^ 4 / 4))
 
@@ -767,6 +787,207 @@ theorem section_four_two_odd_parity_counterexample :
     non_qes_bessisPhi_even_antiderivative hqes hΨ hpar' hnonqes
   exact ⟨hmom_lt, ⟨Υ₂, hΥ₂_even, hΥ₂_cd, hΥ₂_dec, hΥ₂_deriv⟩,
     not_exists_odd_antiderivative_of_non_qes_odd_state (g := 1) (b := 0) 0 hpar hne⟩
+
+/-! ### 5. Table 7 and Eq. (79) QES Higher-Moment Vanishing Counterexamples (`n_star = 2`) -/
+
+/-- Counterexample to Table 7 (`main.tex` line 691): for the sextic anharmonic oscillator
+`(g, b, m) = (1, 0, -11)` and `(n_star, σ_star) = (2, 0)` at QES eigenvalue `E = 0`, the QES
+eigenstate `Ψ(x) = (1 - (2 / 3) * x ^ 4) * sexticAsymp 1 0 4 x` has nonzero zeroth Bessis
+moment `v₀(0) ≠ 0`, yet `v₀(1) = 0`, refuting `{v_{σ_*}(ρ) ≠ 0 | ρ ≤ n_*}`. -/
+theorem table7_sextic_qes_moment_vanishes_counterexample :
+    let Ψ : ℝ → ℝ := fun x ↦ (1 - (2 / 3 : ℝ) * x ^ 4) * sexticAsymp 1 0 4 x
+    IsSexticQesParams 1 0 (-11) 2 0 ∧
+      (bessisEnergyPoly 1 0 (-11) 0 3).eval 0 = 0 ∧
+      IsSexticEigenstate 1 0 (-11) 0 Ψ ∧
+      (∀ x : ℝ, Ψ (-x) = Ψ x) ∧
+      bessisParityMoment 1 0 Ψ 0 0 ≠ 0 ∧
+      bessisParityMoment 1 0 Ψ 0 1 = 0 := by
+  intro Ψ
+  have hqes : IsSexticQesParams 1 0 (-11) 2 0 := by
+    rw [isSexticQesParams_iff]
+    refine ⟨Or.inl rfl, one_pos, ?_⟩
+    norm_num
+  have hc0 : (configSeriesPoly 1 0 (-11) 0 0).eval 0 = 1 := by
+    simp only [configSeriesPoly_zero, eval_one]
+  have hc1 : (configSeriesPoly 1 0 (-11) 0 1).eval 0 = 0 := by
+    simp only [configSeriesPoly_one, eval_mul, eval_C, eval_sub, eval_X,
+      CharP.cast_eq_zero, Real.sqrt_one]
+    norm_num
+  have hc2 : (configSeriesPoly 1 0 (-11) 0 2).eval 0 = -(2 / 3 : ℝ) := by
+    rw [configSeriesPoly_add_two]
+    simp only [eval_mul, eval_C, eval_add, eval_sub, eval_X, hc0, hc1,
+      CharP.cast_eq_zero, Real.sqrt_one]
+    norm_num
+  have hcfg_root : (configSeriesPoly 1 0 (-11) 0 3).eval 0 = 0 := by
+    rw [configSeriesPoly_add_two]
+    simp only [eval_mul, eval_C, eval_add, eval_sub, eval_X, hc1, hc2,
+      CharP.cast_eq_zero, Real.sqrt_one]
+    norm_num
+  have hbd_root : (bessisEnergyPoly 1 0 (-11) 0 3).eval 0 = 0 :=
+    (bessisEnergyPoly_eval_eq_zero_iff_configSeriesPoly hqes 0).2 hcfg_root
+  have hcons := isSexticEigenstate_of_configSeriesPoly_root one_pos (Or.inl rfl) hqes hcfg_root
+  have hQ_eq : (∑ i ∈ Finset.range 3,
+      C ((configSeriesPoly 1 0 (-11) 0 i).eval 0) * X ^ i) =
+      1 - C (2 / 3 : ℝ) * X ^ 2 := by
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
+    rw [hc0, hc1, hc2]
+    simp only [map_one, pow_zero, mul_one, map_zero, zero_mul, add_zero, map_neg]
+    ring
+  have hΨ_eq : (fun x : ℝ ↦ x ^ 0 *
+      (∑ i ∈ Finset.range 3,
+        C ((configSeriesPoly 1 0 (-11) 0 i).eval 0) * X ^ i).eval (x ^ 2) *
+      sexticAsymp 1 0 4 x) = Ψ := by
+    ext x
+    rw [hQ_eq]
+    simp only [Ψ, pow_zero, one_mul, eval_sub, eval_one, eval_mul, eval_C, eval_pow, eval_X]
+    ring
+  have hEig : IsSexticEigenstate 1 0 (-11) 0 Ψ := by
+    rw [← hΨ_eq]
+    exact hcons.1
+  have hne : ∃ x : ℝ, Ψ x ≠ 0 := ⟨0, by simp [Ψ, sexticAsymp_apply]⟩
+  have hform : ∀ x : ℝ, Ψ x = x ^ 0 * (1 - C (2 / 3 : ℝ) * X ^ 2).eval (x ^ 2) *
+      sexticAsymp 1 0 4 x := by
+    intro x
+    simp only [Ψ, pow_zero, one_mul, eval_sub, eval_one, eval_mul, eval_C, eval_pow, eval_X]
+    ring
+  have hdeg : (1 - C (2 / 3 : ℝ) * X ^ 2).natDegree ≤ 2 :=
+    (Polynomial.natDegree_sub_le _ _).trans
+      (max_le (by simp) ((Polynomial.natDegree_C_mul_le _ _).trans (by simp)))
+  have hseed : bessisParityMoment 1 0 Ψ 0 0 ≠ 0 :=
+    (oppq_nonvanishing_seed_of_qes_form hqes hEig hne hdeg hform).1
+  have hmom1 : bessisParityMoment 1 0 Ψ 0 1 = 0 := by
+    have hrec := bessis_even_moment_equation one_pos hEig 0
+    rw [Real.sqrt_one] at hrec
+    have h8 : (-8 : ℝ) * bessisParityMoment 1 0 Ψ 0 1 = 0 := by
+      calc (-8 : ℝ) * bessisParityMoment 1 0 Ψ 0 1
+          = (-11 + 3 * 1 - 0 ^ 2 / (4 * 1) + 4 * 1 * ((0 : ℕ) : ℝ)) *
+              bessisParityMoment 1 0 Ψ 0 1 := by norm_num
+      _ = (0 - 0 / 1 * (2 * ((0 : ℕ) : ℝ) + 1 / 2)) * bessisParityMoment 1 0 Ψ 0 0 +
+            2 * ((0 : ℕ) : ℝ) * (2 * ((0 : ℕ) : ℝ) - 1) *
+              bessisParityMoment 1 0 Ψ 0 (0 - 1) := hrec
+      _ = 0 := by simp
+    linarith
+  refine ⟨hqes, hbd_root, hEig, ?_, hseed, hmom1⟩
+  intro x
+  simp only [Ψ, sexticAsymp_even]
+  ring
+
+/-- Counterexample to Eq. (79) (`main.tex` line 1113): for the Bender–Dunne sextic potential
+with `s = 1`, `γ = 3 / 2`, `b = 3 / 4`, `n₀ = 2`, `J = 3`, `m = -14` at QES eigenvalue `E = 0`,
+the Bessis transform `Φ(x) = x ^ 3 * exp (-(x ^ 4 / 2)) * (1 - (1 / 3) * x ^ 4)` solves the
+Bessis ODE on `(0, ∞)` and satisfies `ν(0) = 1 / 6 ≠ 0`, yet `ν(1) = 0`, refuting
+`ν_QES(ρ) ≠ 0` for all `0 ≤ ρ ≤ n₀`. -/
+theorem eq79_bd_qes_moment_vanishes_counterexample :
+    let Φ : ℝ → ℝ :=
+      fun x ↦ x ^ (2 * (3 / 2 : ℝ)) * Real.exp (-(x ^ 4 / 2)) * (1 - (1 / 3 : ℝ) * x ^ 4)
+    bdCouplingB 1 = 3 / 4 ∧
+      bdIndicialGamma 1 = 3 / 2 ∧
+      4 * (2 : ℝ) + 2 * bdIndicialGamma 1 + bdCouplingM 1 3 + 3 = 0 ∧
+      bdHillCoeff (3 / 2) (-14) 0 3 = 0 ∧
+      (bdEnergyPoly (3 / 2) 2).eval 0 = 0 ∧
+      (∀ x ∈ Set.Ioi (0 : ℝ),
+        x * deriv (deriv Φ) x + 2 * (-(3 / 2 : ℝ) + x ^ 4) * deriv Φ x +
+          (-2 * (3 / 2 : ℝ) - (-14 : ℝ) + 3) * x ^ 3 * Φ x + 0 * x * Φ x +
+          (2 * (3 / 2 : ℝ) / x) * Φ x = 0) ∧
+      (∫ x in Set.Ioi (0 : ℝ), x ^ (2 * 0) * Φ x) = 1 / 6 ∧
+      (∫ x in Set.Ioi (0 : ℝ), x ^ (2 * 1) * Φ x) = 0 := by
+  intro Φ
+  have hb : bdCouplingB 1 = 3 / 4 := by rw [bdCouplingB_apply]; norm_num
+  have hγ : bdIndicialGamma 1 = 3 / 2 := by rw [bdIndicialGamma_apply]; norm_num
+  have hqes : 4 * ((2 : ℕ) : ℝ) + 2 * (3 / 2 : ℝ) + (-14 : ℝ) + 3 = 0 := by norm_num
+  have hc0 : bdHillCoeff (3 / 2) (-14) 0 0 = 1 := rfl
+  have hc1 : bdHillCoeff (3 / 2) (-14) 0 1 = 0 := by
+    simp only [bdHillCoeff_one, neg_zero, zero_div]
+  have hc2 : bdHillCoeff (3 / 2) (-14) 0 2 = -(1 / 3 : ℝ) := by
+    rw [bdHillCoeff_add_two, hc0, hc1]
+    norm_num
+  have hhill : bdHillCoeff (3 / 2) (-14) 0 3 = 0 := by
+    rw [bdHillCoeff_add_two, hc1, hc2]
+    norm_num
+  have hbd : (bdEnergyPoly (3 / 2) 2).eval 0 = 0 :=
+    (bdEnergyPoly_eval_eq_zero_iff (by norm_num : (-1 / 2 : ℝ) < 3 / 2) 2 hqes 0).2 hhill
+  have hode_raw := bdHillPoly_qes_bessis_ode (by norm_num : (-1 / 2 : ℝ) < 3 / 2) 2 hqes hhill
+  have hH_eq : (∑ k ∈ Finset.range (2 + 1), C (bdHillCoeff (3 / 2) (-14) 0 k) * X ^ k) =
+      1 - C (1 / 3 : ℝ) * X ^ 2 := by
+    rw [show (2 + 1 : ℕ) = 3 by rfl, Finset.sum_range_succ, Finset.sum_range_succ,
+      Finset.sum_range_one]
+    rw [hc0, hc1, hc2]
+    simp only [map_one, pow_zero, mul_one, map_zero, zero_mul, add_zero, map_neg]
+    ring
+  have hΦ_eq : (fun y : ℝ ↦ y ^ (2 * (3 / 2 : ℝ)) * Real.exp (-(y ^ 4 / 2)) *
+      (∑ k ∈ Finset.range (2 + 1),
+        C (bdHillCoeff (3 / 2) (-14) 0 k) * X ^ k).eval (y ^ 2)) = Φ := by
+    ext y
+    rw [hH_eq]
+    simp only [eval_sub, eval_one, eval_mul, eval_C, eval_pow, eval_X, Φ]
+    ring
+  have hΦ_pt : ∀ y : ℝ, y ^ (2 * (3 / 2 : ℝ)) * Real.exp (-(y ^ 4 / 2)) *
+      (∑ k ∈ Finset.range (2 + 1),
+        C (bdHillCoeff (3 / 2) (-14) 0 k) * X ^ k).eval (y ^ 2) = Φ y :=
+    fun y ↦ congrFun hΦ_eq y
+  have hode : ∀ x ∈ Set.Ioi (0 : ℝ),
+      x * deriv (deriv Φ) x + 2 * (-(3 / 2 : ℝ) + x ^ 4) * deriv Φ x +
+        (-2 * (3 / 2 : ℝ) - (-14 : ℝ) + 3) * x ^ 3 * Φ x + 0 * x * Φ x +
+        (2 * (3 / 2 : ℝ) / x) * Φ x = 0 := by
+    intro x hx
+    have h := hode_raw.2.2 x hx
+    dsimp only at h
+    rw [hΦ_eq, hΦ_pt x] at h
+    exact h
+  have hν0 : (∫ x in Set.Ioi (0 : ℝ), x ^ (2 * 0) * Φ x) = 1 / 6 := by
+    have hcov := bdWeight_moment_mul_poly_eq (s := 1) (1 - C (1 / 3 : ℝ) * X ^ 2) 0
+    have hcov' : ∫ x in Set.Ioi (0 : ℝ), x ^ (2 * 0) * Φ x =
+        ∫ ξ in Set.Ioi (0 : ℝ), ξ ^ 0 * (1 - C (1 / 3 : ℝ) * X ^ 2).eval ξ * bdWeight 1 ξ := by
+      rw [hcov]
+      congr 1
+      ext x
+      simp only [eval_sub, eval_one, eval_mul, eval_C, eval_pow, eval_X, Φ]
+      have h3 : (2 : ℝ) * (2 * 1 - 1 / 2) = 2 * (3 / 2 : ℝ) := by norm_num
+      rw [h3]
+      ring
+    rw [hcov']
+    have hsplit : (fun ξ : ℝ ↦ ξ ^ 0 * (1 - C (1 / 3 : ℝ) * X ^ 2).eval ξ * bdWeight 1 ξ) =
+        (fun ξ : ℝ ↦ ξ ^ 0 * bdWeight 1 ξ - (1 / 3 : ℝ) * (ξ ^ 2 * bdWeight 1 ξ)) := by
+      ext ξ
+      simp only [pow_zero, one_mul, eval_sub, eval_one, eval_mul, eval_C, eval_pow, eval_X]
+      ring
+    rw [hsplit, integral_sub (integrableOn_Ioi_pow_mul_bdWeight one_pos 0)
+      ((integrableOn_Ioi_pow_mul_bdWeight one_pos 2).const_mul _), integral_const_mul,
+      bdWeight_moment_eq_gamma one_pos 0, bdWeight_moment_eq_gamma one_pos 2]
+    norm_num [Real.Gamma_one, Real.Gamma_two]
+  have hν1 : (∫ x in Set.Ioi (0 : ℝ), x ^ (2 * 1) * Φ x) = 0 := by
+    have hcov := bdWeight_moment_mul_poly_eq (s := 1) (1 - C (1 / 3 : ℝ) * X ^ 2) 1
+    have hcov' : ∫ x in Set.Ioi (0 : ℝ), x ^ (2 * 1) * Φ x =
+        ∫ ξ in Set.Ioi (0 : ℝ), ξ ^ 1 * (1 - C (1 / 3 : ℝ) * X ^ 2).eval ξ * bdWeight 1 ξ := by
+      rw [hcov]
+      congr 1
+      ext x
+      simp only [eval_sub, eval_one, eval_mul, eval_C, eval_pow, eval_X, Φ]
+      have h3 : (2 : ℝ) * (2 * 1 - 1 / 2) = 2 * (3 / 2 : ℝ) := by norm_num
+      rw [h3]
+      ring
+    rw [hcov']
+    have hsplit : (fun ξ : ℝ ↦ ξ ^ 1 * (1 - C (1 / 3 : ℝ) * X ^ 2).eval ξ * bdWeight 1 ξ) =
+        (fun ξ : ℝ ↦ ξ ^ 1 * bdWeight 1 ξ - (1 / 3 : ℝ) * (ξ ^ 3 * bdWeight 1 ξ)) := by
+      ext ξ
+      simp only [pow_one, eval_sub, eval_one, eval_mul, eval_C, eval_pow, eval_X]
+      ring
+    rw [hsplit, integral_sub (integrableOn_Ioi_pow_mul_bdWeight one_pos 1)
+      ((integrableOn_Ioi_pow_mul_bdWeight one_pos 3).const_mul _), integral_const_mul,
+      bdWeight_moment_eq_gamma one_pos 1, bdWeight_moment_eq_gamma one_pos 3]
+    push_cast
+    have hG : Real.Gamma (3 / 2 + 1) = (3 / 2 : ℝ) * Real.Gamma (3 / 2) :=
+      Real.Gamma_add_one (by norm_num)
+    have h2 : (2 : ℝ) ^ ((3 : ℝ) / 2 + 1) = 2 * (2 : ℝ) ^ ((1 : ℝ) / 2 + 1) := by
+      have : ((3 : ℝ) / 2 + 1) = ((1 : ℝ) / 2 + 1) + 1 := by ring
+      rw [this, Real.rpow_add_one (by norm_num)]
+      ring
+    have h05 : (1 : ℝ) / 2 + 1 = 3 / 2 := by norm_num
+    rw [h2, hG, h05]
+    ring
+  refine ⟨hb, hγ, ?_, hhill, hbd, hode, hν0, hν1⟩
+  rw [bdIndicialGamma_apply, bdCouplingM_apply]
+  norm_num
 
 end Papers.arxiv_1402_5868
 

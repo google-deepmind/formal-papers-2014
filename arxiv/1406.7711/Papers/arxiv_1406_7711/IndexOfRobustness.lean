@@ -22,7 +22,7 @@ import Mathlib.Probability.Moments.Variance
 
 This module formalizes Subsection 3.1.4 (`main.tex` L657–689)
 of Henryk Zähle, *"A definition of qualitative robustness for general point estimators, and
-examples"* (`arXiv:1406.7711v1`):
+examples"* (`arXiv:1406.7711v3`):
 
 1. **Index of robustness**: `indexOfRobustness` (`{\rm ior}_\Theta(T_n)`), together with its
    boundary conventions (`1 / ∞ = 0`, `1 / 0 = ∞`), threshold characterization, and subset
@@ -50,7 +50,7 @@ examples"* (`arXiv:1406.7711v1`):
 
 ## Source correspondence
 
-From `main.tex` (`arXiv:1406.7711v1`):
+From `main.tex` (`arXiv:1406.7711v3`):
 - Subsection 3.1.4 (L657–673): `indexOfRobustness`,
   `absMomentFunctional`, `absMomentEst`, `absMomentEst_eq_mean`.
 - Lemma 3.11 (L675–681): `isPsiBounded_abs_rpow`,

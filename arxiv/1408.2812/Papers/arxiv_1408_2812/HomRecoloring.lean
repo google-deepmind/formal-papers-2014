@@ -54,11 +54,9 @@ Formalizes Sections 4 and 5 of *Homomorphism reconfiguration via homotopy* (`arX
 ## Source correspondence
 
 - `homoReconf.tex` (`arXiv:1408.2812v2`, March 2017):
-  lines 315–363 (Lemma 4.1, `\label{lem:onePathImpliesAll}`), lines 381–387
-  (Definition 4.2, `\label{def:topoValidDef}`), lines 389–394 (Corollary 4.3,
-  `\label{cor:topoValid}`), lines 407–422 (Lemma 4.4, `\label{lem:oneImpliesAll}`),
-  lines 439–451 (Lemma 5.1, `\label{lem:tightAreFrozen}`), lines 461–467 (Corollary 5.2,
-  `\label{cor:tightDeterminesQ}`), lines 481–490 (Lemma 5.3, `\label{lem:tightAlgo}`).
+  lines 315–363 (Lemma 4.1), lines 381–387 (Definition 4.2), lines 389–394 (Corollary 4.3),
+  lines 407–422 (Lemma 4.4), lines 439–451 (Lemma 5.1), lines 461–467 (Corollary 5.2),
+  lines 481–490 (Lemma 5.3).
 -/
 
 public section

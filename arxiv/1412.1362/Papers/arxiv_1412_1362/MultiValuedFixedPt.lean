@@ -31,7 +31,7 @@ a fixed point $x \in T x$, without assuming `IsSymmAttainableRadius`.
 
 ## Formalization Notes
 
-See `Papers/arxiv-1412.1362/README.md` (`## Formalization Notes`) for non-uniqueness in
+See `README.md` (`## Formalization Notes`) for non-uniqueness in
 Theorem 4.2 and the failure of the intermediate symmetrized radius-attainment inequality in
 `main.tex:277, 312`.
 -/
@@ -1176,9 +1176,10 @@ private lemma exists_fixedPt_of_bdd {d : X → X → ℝ} [hd : IsT0UltraQuasiMe
     exact max_lt hdxw' (max_lt ((hbeta_lt_sSup hx).trans_eq (hdw_eq x hx).symm |>.trans_eq
       hdw'x.symm) ((hβw'.trans_lt hβw_x).trans_eq hdw'x.symm))
 
-/-- Repaired multi-valued Agyingi fixed point theorem without `IsSymmAttainableRadius`:
+/-- **Theorem 4.2** (`main.tex:237-239`, repaired) and **Remark 4.5** (`main.tex:364`):
 every joincompact-valued `IsMultiAgyingiContraction` on a $q$-spherically complete
-$T_0$-ultra-quasi-metric space admits a fixed point $x \in T x$. -/
+$T_0$-ultra-quasi-metric space admits a fixed point $x \in T x$, without assuming
+`IsSymmAttainableRadius`. -/
 theorem multivalued_agyingi_fixedPt_repaired {d : X → X → ℝ} [hd : IsT0UltraQuasiMetric d]
     {T : X → JoinCompacts d} (hq : IsQSphericallyComplete d)
     (hcontr : IsMultiAgyingiContraction d (fun x ↦ (T x : Set X))) :

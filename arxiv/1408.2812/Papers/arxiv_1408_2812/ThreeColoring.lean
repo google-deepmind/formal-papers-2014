@@ -19,7 +19,7 @@ import Mathlib.Tactic.FinCases
 /-!
 # Homomorphism Reconfiguration: 3-Coloring via Reconfiguration (Theorem 9.1)
 
-Formalizes Theorem 9.1 (`\label{lem:3col}`) from Section 9 of *Homomorphism reconfiguration via
+Formalizes Theorem 9.1 from Section 9 of *Homomorphism reconfiguration via
 homotopy* (`arXiv:1408.2812` v2, `homoReconf.tex`):
 
 > Every finite simple graph `G` with no cycle of length divisible by `3` is `3`-colorable.

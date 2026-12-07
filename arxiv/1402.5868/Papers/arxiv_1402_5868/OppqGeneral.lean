@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Carlos R. Handy, Daniel Vrinceanu, Rahul
    Gupta, "A Moments' Analysis of Quasi-Exactly Solvable Systems: A New Perspective on the
-   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v2 (17 Feb 2014),
+   Sextic Anharmonic and Bender-Dunne Potentials", arXiv:1402.5868v1 (17 Feb 2014),
    https://arxiv.org/abs/1402.5868, DOI: https://doi.org/10.1088/1751-8113/47/29/295203.
    Original paper copyright (c) 2014 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
@@ -57,7 +57,7 @@ axioms:
 
 ## Source correspondence
 
-Sections 2.2, 2.3, 3, and 3.1, Eqs. (7)--(23) of `arXiv:1402.5868v2`:
+Sections 2.2, 2.3, 3, and 3.1, Eqs. (7)--(23) of `arXiv:1402.5868v1`:
 
 * Section 2.2, Eq. (7): `oppqPoly`, `oppqPoly_orthonormal`.
 * Section 2.2, Eqs. (8)--(16): `oppq_bessel_and_decay`, `oppq_moment_projection`,
@@ -79,7 +79,7 @@ Sections 2.2, 2.3, 3, and 3.1, Eqs. (7)--(23) of `arXiv:1402.5868v2`:
   `s ⊆ Set.Ioi 0` (since even weights on `ℝ` have `m 1 = 0`).
 -/
 
-@[expose] public section
+public section
 
 open Finset Filter MeasureTheory
 open scoped Polynomial Topology
@@ -90,6 +90,7 @@ namespace Papers.arxiv_1402_5868
 
 /-- The `j`-th orthonormal polynomial associated with a monic orthogonal polynomial sequence
 `Ptilde` and squared-norm sequence `h`. -/
+@[expose]
 noncomputable def oppqPoly (Ptilde : ℕ → ℝ[X]) (h : ℕ → ℝ) (j : ℕ) : ℝ[X] :=
   Polynomial.orthonormalPoly Ptilde h j
 
@@ -105,6 +106,7 @@ theorem oppqPoly_apply (Ptilde : ℕ → ℝ[X]) (h : ℕ → ℝ) (j : ℕ) :
   rfl
 
 /-- The leading coefficient of the `j`-th normalized orthogonal polynomial `oppqPoly Ptilde h j`. -/
+@[expose]
 noncomputable def oppqLead (h : ℕ → ℝ) (j : ℕ) : ℝ :=
   Polynomial.orthonormalLeadingCoeff h j
 
@@ -121,6 +123,7 @@ theorem oppqLead_apply (h : ℕ → ℝ) (j : ℕ) :
 
 /-- The consecutive leading-coefficient ratio `oppqLead h (j + 1) / oppqLead h j` of the
 normalized orthogonal polynomial basis. -/
+@[expose]
 noncomputable def oppqRatio (h : ℕ → ℝ) (j : ℕ) : ℝ :=
   Polynomial.orthonormalNormRatio h j
 
@@ -566,22 +569,18 @@ theorem qes_det_vanishes_for_all_ge {s : Set ℝ} {w : ℝ → ℝ} {P : ℕ →
 moments `0, ..., j - 1`. -/
 theorem qes_moment_recurrence {s : Set ℝ} {w : ℝ → ℝ} {P : ℕ → ℝ[X]}
     (hO : Polynomial.IsOrthonormalOn s w P) {Ψ : ℝ → ℝ} {Q : ℝ[X]} {d : ℕ}
+    (hΨm : MeasureTheory.AEStronglyMeasurable Ψ (MeasureTheory.volume.restrict s))
     (hΨ : ∀ x ∈ s, Ψ x = Q.eval x * w x) (hQ : Q = 0 ∨ Q.natDegree ≤ d) :
     ∀ j, d + 1 ≤ j →
       ∫ x in s, x ^ j * Ψ x =
         -((P j).coeff j)⁻¹ *
           ∑ i ∈ Finset.range j, (P j).coeff i * ∫ x in s, x ^ i * Ψ x := by
   intro j hj
-  by_cases hΨm : MeasureTheory.AEStronglyMeasurable Ψ (MeasureTheory.volume.restrict s)
-  · exact Polynomial.moment_eq_neg_div_sum_of_orthoProjCoeff_eq_zero
-      (qes_projection_vanishes hO hΨ hQ j hj)
-      (hO.natDegree j).le
-      (hO.coeff_self_ne_zero j)
-      (fun i _ ↦ integrableOn_pow_mul_qes hO hΨ hΨm i)
-  · have hint_zero : ∀ k : ℕ, ∫ x in s, x ^ k * Ψ x = 0 := fun k ↦
-      MeasureTheory.integral_undef fun hint ↦
-        hΨm (aestronglyMeasurable_of_pow_mul hint.aestronglyMeasurable)
-    simp [hint_zero]
+  exact Polynomial.moment_eq_neg_div_sum_of_orthoProjCoeff_eq_zero
+    (qes_projection_vanishes hO hΨ hQ j hj)
+    (hO.natDegree j).le
+    (hO.coeff_self_ne_zero j)
+    (fun i _ ↦ integrableOn_pow_mul_qes hO hΨ hΨm i)
 
 private noncomputable def reflectedPoly (f : ℝ[X]) (d : ℕ) : ℝ[X] :=
   ∑ i ∈ Finset.range (d + 1), Polynomial.C ((-1 : ℝ) ^ i * f.coeff i) * Polynomial.X ^ i
@@ -796,9 +795,24 @@ theorem qes_parity_moment_recurrence {w : ℝ → ℝ} {P : ℕ → ℝ[X]}
     rw [hfun, MeasureTheory.integral_neg] at hsym
     linarith
   refine ⟨hvanish, fun q ↦ ?_⟩
+  have hΨm : MeasureTheory.AEStronglyMeasurable Ψ (MeasureTheory.volume.restrict Set.univ) := by
+    have hP0 : P 0 = Polynomial.C ((P 0).coeff 0) :=
+      Polynomial.eq_C_of_natDegree_eq_zero (hO.natDegree 0)
+    have hc0 : (P 0).coeff 0 ≠ 0 := hO.coeff_self_ne_zero 0
+    have hw_eq : w = fun x ↦ (((P 0).coeff 0) ^ 2)⁻¹ * ((P 0).eval x * (P 0).eval x * w x) := by
+      ext x
+      have hP0_eval : (P 0).eval x = (P 0).coeff 0 := by conv_lhs => rw [hP0, Polynomial.eval_C]
+      rw [hP0_eval]
+      field_simp [hc0]
+    have hw_m : MeasureTheory.AEStronglyMeasurable w (MeasureTheory.volume.restrict Set.univ) := by
+      rw [hw_eq]
+      exact (hO.integrable 0 0).const_mul _ |>.aestronglyMeasurable
+    have hfun : Ψ = fun x ↦ Q.eval x * w x := funext hΨ
+    rw [hfun]
+    exact Q.continuous.aestronglyMeasurable.mul hw_m
   let j : ℕ := d + 2 * (q + 1)
   have hj : d + 1 ≤ j := by omega
-  have hrec := qes_moment_recurrence hO (fun x _ ↦ hΨ x) hQ j hj
+  have hrec := qes_moment_recurrence hO hΨm (fun x _ ↦ hΨ x) hQ j hj
   simp only [MeasureTheory.Measure.restrict_univ, ← hμ] at hrec
   rw [hrec]
   congr 1

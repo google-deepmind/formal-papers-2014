@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Ali S. Janfada and Sajad Salami,
-"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v1),
+"On $\theta$-congruent numbers on real quadratic number fields", arXiv:1412.3258 (v2),
 https://arxiv.org/abs/1412.3258. Original paper copyright (c) 2014 the author(s), licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -14,6 +14,7 @@ public import Papers.arxiv_1412_3258.Defs
 import PaperLib.AlgebraicGeometry.AbelianVariety.MazurConsequences
 import Mathlib.NumberTheory.PythagoreanTriples
 import Papers.arxiv_1412_3258.TriangleClassification
+import Papers.arxiv_1412_3258.TwoDivisibility
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLutz
 
 /-!
@@ -22,7 +23,7 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLut
 This module formalizes Fujiwara's classification of the rational torsion subgroup
 $T_{n,\theta}(\mathbb{Q}) = E_{n,\theta}(\mathbb{Q})_{\mathrm{tors}}$ for squarefree $n > 0$,
 the positive-rank equivalence for $n \notin \{1, 2, 3, 6\}$, and sharp counterexamples to the
-printed $8$-torsion exponent typo (`arXiv:1412.3258v1`).
+printed $8$-torsion exponent typo (`arXiv:1412.3258v2`).
 
 ## Main declarations
 
@@ -52,21 +53,21 @@ printed $8$-torsion exponent typo (`arXiv:1412.3258v1`).
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1412.3258v1`):
-* Section 2, `\label{fuj1}`(2) (lines 235–236):
+`main.tex` (`arXiv:1412.3258v2`):
+* Section 2, Theorem 2.4(2) (lines 235–236):
   `isThetaCongruentOver_rat_iff_pos_finrank` (`Squarefree n` restored).
-* Section 2, `\label{fuj2}` (lines 242–270):
+* Section 2, Theorem 2.5 (lines 242–270):
   `IsFujiwaraEightTorsionParam`, `IsFujiwaraSixTorsionParam`,
   `IsFujiwaraFourTorsionParam`, `torsion_thetaCongruentCurve_addEquiv_zmod_two_prod_zmod_*`,
   and `torsion_thetaCongruentCurve_classification`.
 
 ## Formalization notes
 
-1. **Printed `(a - b)^4` in `\label{fuj2}`(1)(i) (line 251)**: the printed text writes
+1. **Printed `(a - b)^4` in Theorem 2.5(1)(i) (line 251)**: the printed text writes
    `r - s = (a - b)^4` instead of `r - s = (a^2 - b^2)^4`. At `(128, 127, 1, 2, 1)`,
    all printed hypotheses hold yet `T_{1,θ}(ℚ) ≇ ZMod 2 × ZMod 8`; conversely `(128, 47, 1)`
    satisfies `T_{1,θ}(ℚ) ≃+ ZMod 2 × ZMod 8` while failing the printed condition.
-2. **Standing `Squarefree n` convention in `\label{fuj1}`(2) (lines 235–236)**:
+2. **Standing `Squarefree n` convention in Theorem 2.4(2) (lines 235–236)**:
    `isThetaCongruentOver_rat_iff_pos_finrank` incorporates the standing `Squarefree n` convention
    stated on line 106.
 -/

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Ryszard Deszcz, Marian
-   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v1,
+   Hotloś, Jan Jełowicki, Haradhan Kundu, "On pseudosymmetric manifolds", arXiv:1405.2181v2,
    https://arxiv.org/abs/1405.2181, DOI: https://doi.org/10.5486/PMD.2015.7057. Original paper
    copyright (c) 2014 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -20,7 +20,7 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
 /-!
-# Master Curvature-Action Identity for Weak Symmetry (`arXiv:1405.2181v1`)
+# Master Curvature-Action Identity for Weak Symmetry (`arXiv:1405.2181v2`)
 
 Formalizes the algebraic `(0, k + 2)` tensor packaging, Kulkarni–Nomizu annihilation
 `Q(D, D ∧ D) = 0`, the associated `(0, 2)` tensor `assocJ` (`J = π ⊗ π - ∇π`), the torsion-free
