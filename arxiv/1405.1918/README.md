@@ -135,20 +135,19 @@ Every formalizable definition, connection relation, polynomial/coefficient growt
 
 | Module | Summary |
 |:--- |:--- |
-| `Papers/arxiv-1405.1918.lean` | Root umbrella importing and exporting all 13 formalized paper modules. |
-| `Papers/arxiv-1405.1918/Defs.lean` | Complex Wilson carrier `wilsonPolyC`, `IsConjPairMultiset`, raw weights, and `MpRadiusCond`/`mpTildeRho`. |
-| `Papers/arxiv-1405.1918/Wilson.lean` | Section 2 Wilson connection identities (Eqs. (2.1)–(2.2)) and polynomial/coefficient bounds. |
-| `Papers/arxiv-1405.1918/WilsonGenFun.lean` | Section 2 Wilson generalized generating functions (Theorems 2.1–2.2, Eqs. (2.7), (2.13)) and `a + b + c + d ≠ 1` counterexample. |
-| `Papers/arxiv-1405.1918/WilsonOrth.lean` | Section 2/6 Wilson conjugate-pair orthogonality via Barnes's first lemma and $L^2$ bounds. |
-| `Papers/arxiv-1405.1918/ContinuousDualHahn.lean` | Section 3 continuous dual Hahn connection relations (Lemma 3.1, Eqs. (3.1), (3.3)), pointwise bound (Lemma 3.2), and $x$-uniformity counterexample. |
-| `Papers/arxiv-1405.1918/ContinuousDualHahnGenFun.lean` | Section 3 continuous dual Hahn generating functions (Theorems 3.4–3.6, Eqs. (3.7), (3.13), (3.20)) and `-d` counterexample. |
-| `Papers/arxiv-1405.1918/ContinuousDualHahnOrth.lean` | Section 3/6 continuous dual Hahn conjugate-pair orthogonality and $L^2$ bounds. |
-| `Papers/arxiv-1405.1918/ContinuousHahn.lean` | Section 4 continuous Hahn limit (Eq. (4.1)), connection relations (Theorem 4.1, Eqs. (4.2)–(4.3)), and polynomial/coefficient bounds (Lemma 4.2). |
-| `Papers/arxiv-1405.1918/ContinuousHahnGenFun.lean` | Section 4 continuous Hahn generating functions (Theorems 4.3–4.4) and `Re a + Re b ≠ 1/2` counterexample. |
-| `Papers/arxiv-1405.1918/ContinuousHahnOrth.lean` | Section 4/6 continuous Hahn orthogonality and $L^2$ bounds. |
-| `Papers/arxiv-1405.1918/MeixnerPollaczek.lean` | Section 5 Meixner–Pollaczek connection formula (Lemma 5.1), bounds (Lemma 5.2), generating functions (Theorems 5.3–5.5, Eqs. (5.6), (5.10), (5.14)), and $L^2$ bounds. |
-| `Papers/arxiv-1405.1918/DefiniteIntegrals.lean` | Section 6 definite integrals (Corollaries 6.1–6.10) via weighted-$L^2$ orthogonality. |
-| `Papers/arxiv-1405.1918/DefiniteIntegralsErrata.lean` | Counterexamples demonstrating every missing hypothesis, factor, and parameter typo in Section 6. |
+| `Papers/arxiv_1405_1918/Defs.lean` | Complex Wilson carrier `wilsonPolyC`, `IsConjPairMultiset`, raw weights, and `MpRadiusCond`/`mpTildeRho`. |
+| `Papers/arxiv_1405_1918/Wilson.lean` | Section 2 Wilson connection identities (Eqs. (2.1)–(2.2)) and polynomial/coefficient bounds. |
+| `Papers/arxiv_1405_1918/WilsonGenFun.lean` | Section 2 Wilson generalized generating functions (Theorems 2.1–2.2, Eqs. (2.7), (2.13)) and `a + b + c + d ≠ 1` counterexample. |
+| `Papers/arxiv_1405_1918/WilsonOrth.lean` | Section 2/6 Wilson conjugate-pair orthogonality via Barnes's first lemma and $L^2$ bounds. |
+| `Papers/arxiv_1405_1918/ContinuousDualHahn.lean` | Section 3 continuous dual Hahn connection relations (Lemma 3.1, Eqs. (3.1), (3.3)), pointwise bound (Lemma 3.2), and $x$-uniformity counterexample. |
+| `Papers/arxiv_1405_1918/ContinuousDualHahnGenFun.lean` | Section 3 continuous dual Hahn generating functions (Theorems 3.4–3.6, Eqs. (3.7), (3.13), (3.20)) and `-d` counterexample. |
+| `Papers/arxiv_1405_1918/ContinuousDualHahnOrth.lean` | Section 3/6 continuous dual Hahn conjugate-pair orthogonality and $L^2$ bounds. |
+| `Papers/arxiv_1405_1918/ContinuousHahn.lean` | Section 4 continuous Hahn limit (Eq. (4.1)), connection relations (Theorem 4.1, Eqs. (4.2)–(4.3)), and polynomial/coefficient bounds (Lemma 4.2). |
+| `Papers/arxiv_1405_1918/ContinuousHahnGenFun.lean` | Section 4 continuous Hahn generating functions (Theorems 4.3–4.4) and `Re a + Re b ≠ 1/2` counterexample. |
+| `Papers/arxiv_1405_1918/ContinuousHahnOrth.lean` | Section 4/6 continuous Hahn orthogonality and $L^2$ bounds. |
+| `Papers/arxiv_1405_1918/MeixnerPollaczek.lean` | Section 5 Meixner–Pollaczek connection formula (Lemma 5.1), bounds (Lemma 5.2), generating functions (Theorems 5.3–5.5, Eqs. (5.6), (5.10), (5.14)), and $L^2$ bounds. |
+| `Papers/arxiv_1405_1918/DefiniteIntegrals.lean` | Section 6 definite integrals (Corollaries 6.1–6.10) via weighted-$L^2$ orthogonality. |
+| `Papers/arxiv_1405_1918/DefiniteIntegralsErrata.lean` | Counterexamples demonstrating every missing hypothesis, factor, and parameter typo in Section 6. |
 
 ### Shared Reusable Library Modules Added
 

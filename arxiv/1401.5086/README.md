@@ -67,7 +67,7 @@ This section documents mathematical statement discrepancies observed while forma
 
 ## Scope and Verification
 
-- **Axiom footprint**: Verified with zero `sorry`s strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) — no `megatheorem`s or custom axioms are used.
+- **Axiom footprint**: Verified with zero `sorry`s strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) — no custom axioms are used.
 - **Mathematical coverage**: Formalizes all mathematical definitions, propositions, lemmas, theorems, and corollaries across Sections 1–4 of `Submitted.tex`, reusing shared canonical carriers and theorems from `Mathlib`, `TauCeti`, and `PaperLib` (`Matrix.pinv`, `Matrix.IsLeastSquaresSol`, Wirtinger derivatives, matrix calculus, and conjugate-direction minimization).
 - **Statement discrepancies and repairs (`## Formalization Notes`)**: Several compiled statements in `Submitted.tex` omit regularity/symmetry hypotheses or contain constant/sign slips, each documented with a formal Lean counterexample and amended theorem in `## Formalization Notes`:
   - **Proposition 4.5 (`Submitted.tex:1119`)**: The literal unscaled derivative inequality fails to guarantee local attractivity or Lyapunov stability (`Papers.arxiv_1401_5086.gaussNewtonMap_prop45_counterexample`), missing a `√2` Euclidean norm factor between real directions `v` and `(v, \bar v)`; the sharp `√2`-corrected theorem is proved in `Papers.arxiv_1401_5086.gaussNewtonMap_attractive_of_sqrt_two_block_lt_one` alongside the exact operator-norm theorem `gaussNewtonMap_attractive_of_fderiv_lt_one`.
@@ -77,16 +77,15 @@ This section documents mathematical statement discrepancies observed while forma
 
 ## Module Structure
 
-- `Papers/arxiv-1401.5086.lean`: Root module exporting all formalization submodules.
-- `Papers/arxiv-1401.5086/Defs.lean`: Support subspaces, coefficient norms, generalized Vandermonde/Gram matrices, regular loci, Lagrange functions, perturbation spaces, and Weierstrass maps.
-- `Papers/arxiv-1401.5086/MatrixCalculus.lean`: Full-rank pseudoinverse formulas, block-diagonal matrix identities, openness of full-rank loci, and Wirtinger / Fréchet matrix calculus helpers.
-- `Papers/arxiv-1401.5086/Univariate.lean`: Section 2.1, 2.2, and 2.4 univariate Lagrange interpolation, Karmarkar–Lakshman duality, generalized Weierstrass map, off-locus counterexample, and simplified iteration.
-- `Papers/arxiv-1401.5086/UnivariateGN.lean`: Section 2.3 univariate Gauss–Newton carriers, specialization from multivariate Gauss–Newton, Proposition 2.9 (`Weierit2`), reduction to `univSimpStep`, and joint non-vacuity witness.
-- `Papers/arxiv-1401.5086/Multivariate.lean`: Section 3 multivariate regular loci, generalized Lagrange interpolation (Proposition 3.6 `MKLProp`), Karmarkar–Lakshman theorem (Theorem 3.7 `MLagTheorem`), multivariate Weierstrass map (Definition 3.8 `multWeiermap`, Proposition 3.9), and joint non-vacuity witnesses.
-- `Papers/arxiv-1401.5086/GaussNewton.lean`: Section 4.1 block-Vandermonde and Gauss–Newton carriers, smoothness, Lemma 4.1 (`JacobianOfC`), Lemma 4.2, Corollary 4.3, and Corollary 4.4.
-- `Papers/arxiv-1401.5086/GaussNewtonIteration.lean`: Section 4.1 Proposition 4.6 (`G-Nformula` / `MultIt2`), Proposition 4.5 literal counterexample, and sharp `√2`-corrected local convergence theorem.
-- `Papers/arxiv-1401.5086/SimplifiedGN.lean`: Section 4.2 multivariate simplified Gauss–Newton iteration (`SimpGNFormula`, Lemma 4.7 `PartialFormula`, Definition 4.8 `simpGN`, Theorem 4.9 `MultSimpTheorem`) and inconsistent non-vacuous fixed-point witness.
-- `Papers/arxiv-1401.5086/QuadraticAndCG.lean`: Sections 4.3–4.4 real gradient/criticality of `‖W(z)‖^2`, second-order Taylor quadratic model, Wirtinger `(2 × 2)`-block system, and conjugate-gradient quadratic decoupling and finite-step minimization.
+- `Papers/arxiv_1401_5086/Defs.lean`: Support subspaces, coefficient norms, generalized Vandermonde/Gram matrices, regular loci, Lagrange functions, perturbation spaces, and Weierstrass maps.
+- `Papers/arxiv_1401_5086/MatrixCalculus.lean`: Full-rank pseudoinverse formulas, block-diagonal matrix identities, openness of full-rank loci, and Wirtinger / Fréchet matrix calculus helpers.
+- `Papers/arxiv_1401_5086/Univariate.lean`: Section 2.1, 2.2, and 2.4 univariate Lagrange interpolation, Karmarkar–Lakshman duality, generalized Weierstrass map, off-locus counterexample, and simplified iteration.
+- `Papers/arxiv_1401_5086/UnivariateGN.lean`: Section 2.3 univariate Gauss–Newton carriers, specialization from multivariate Gauss–Newton, Proposition 2.9 (`Weierit2`), reduction to `univSimpStep`, and joint non-vacuity witness.
+- `Papers/arxiv_1401_5086/Multivariate.lean`: Section 3 multivariate regular loci, generalized Lagrange interpolation (Proposition 3.6 `MKLProp`), Karmarkar–Lakshman theorem (Theorem 3.7 `MLagTheorem`), multivariate Weierstrass map (Definition 3.8 `multWeiermap`, Proposition 3.9), and joint non-vacuity witnesses.
+- `Papers/arxiv_1401_5086/GaussNewton.lean`: Section 4.1 block-Vandermonde and Gauss–Newton carriers, smoothness, Lemma 4.1 (`JacobianOfC`), Lemma 4.2, Corollary 4.3, and Corollary 4.4.
+- `Papers/arxiv_1401_5086/GaussNewtonIteration.lean`: Section 4.1 Proposition 4.6 (`G-Nformula` / `MultIt2`), Proposition 4.5 literal counterexample, and sharp `√2`-corrected local convergence theorem.
+- `Papers/arxiv_1401_5086/SimplifiedGN.lean`: Section 4.2 multivariate simplified Gauss–Newton iteration (`SimpGNFormula`, Lemma 4.7 `PartialFormula`, Definition 4.8 `simpGN`, Theorem 4.9 `MultSimpTheorem`) and inconsistent non-vacuous fixed-point witness.
+- `Papers/arxiv_1401_5086/QuadraticAndCG.lean`: Sections 4.3–4.4 real gradient/criticality of `‖W(z)‖^2`, second-order Taylor quadratic model, Wirtinger `(2 × 2)`-block system, and conjugate-gradient quadratic decoupling and finite-step minimization.
 
 ## Source Correspondence
 

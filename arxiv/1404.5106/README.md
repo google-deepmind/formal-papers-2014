@@ -29,14 +29,13 @@ The trinomial triangle coefficients $\binom{n}{k}_2$ (Andrews 1990) and their ge
 
 ### Module Map
 
-- `Papers/arxiv-1404.5106.lean`: top-level export module.
-- `Papers/arxiv-1404.5106/PascalHockeyStick.lean`:
+- `Papers/arxiv_1404_5106/PascalHockeyStick.lean`:
   - `Papers.arxiv_1404_5106.big_hockey_stick_and_puck` and `big_hockey_stick_and_puck_nat` — Theorem 1.1 (`hockeys.tex:52-55`, citing Hilton–Pedersen [2]; diagram in Figure 1, `hockeys.tex:57-61`):
     $$\binom{n}{0} + \binom{n+2}{1} + \binom{n+4}{2} + \binom{n+6}{3} = \binom{n+7}{3} - \binom{n+6}{1}$$
   - `Papers.arxiv_1404_5106.pascal_hockey_stick` — Theorem 1.2 and Eq. (1) (`hockeys.tex:63-67`, proved `hockeys.tex:223-234`):
     $$\sum_{i=0}^{k} \binom{n+2i}{i} = \sum_{j=0}^{\lfloor k/2 \rfloor} (-1)^j \binom{n+2k-j+1}{k-2j}$$
   - `Papers.arxiv_1404_5106.pascal_hockey_stick_example_one_three` — Figure 2 (`hockeys.tex:70-126`): $1 + 3 + 10 + 35 = 56 - 7$.
-- `Papers/arxiv-1404.5106/TrinomialHockeyStick.lean`:
+- `Papers/arxiv_1404_5106/TrinomialHockeyStick.lean`:
   - `Papers.arxiv_1404_5106.trinomial_hockey_stick` — Theorem 1.3 and Eq. (2) (`hockeys.tex:152-157`, proved `hockeys.tex:237-244`; trinomial triangle definitions at `hockeys.tex:130-136` and coefficient placement in Figure 3, `hockeys.tex:137-148`):
     $$\sum_{i=0}^{k} \binom{n+i}{n}_2 = \sum_{s=0}^{\lfloor k/2 \rfloor} (-1)^s \binom{n+k+1}{n+2s+1}_2$$
   - `Papers.arxiv_1404_5106.trinomial_hockey_stick_example_one_four` — Figure 4 (`hockeys.tex:160-220`): $1 + 2 + 6 + 16 + 45 = 90 - 21 + 1$.

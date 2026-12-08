@@ -8,7 +8,7 @@ Lean 4 formalization of Amanda Cameron, *"Kinser inequalities and related matroi
 All compiled definitions, lemmas, propositions, theorems, and corollaries across Chapters 1–8 are
 formalized faithfully inside `namespace Papers.arxiv_1401_0500` (together with reusable
 paper-independent matroid modules in `PaperLib/Combinatorics/Matroid/`), verified solely under
-standard Lean axioms with zero `sorry`s and zero megatheorems. Chapter 8 includes a minor
+standard Lean axioms with zero `sorry`s and zero custom axioms. Chapter 8 includes a minor
 boundary-condition repair of Lemma 8.6 (Oxley Theorem 6.10.10, `3 ≤ r`, see
 `## Formalization Notes` below).
 
@@ -24,35 +24,34 @@ boundary-condition repair of Lemma 8.6 (Oxley Theorem 6.10.10, `3 ≤ r`, see
 
 ## Module Structure
 
-### Paper Modules (`Papers/arxiv-1401.0500/`)
+### Paper Modules (`Papers/arxiv_1401_0500/`)
 
-- `Papers/arxiv-1401.0500.lean` — Umbrella re-export module for `Papers.arxiv_1401_0500`.
-- `Papers/arxiv-1401.0500/VMatroidAndBasics.lean` — Chapters 1–2: Ingleton and Kinser inequalities,
+- `Papers/arxiv_1401_0500/VMatroidAndBasics.lean` — Chapters 1–2: Ingleton and Kinser inequalities,
   finite-rank-axiom impossibility conjecture, Vámos' `VMatroid`, finite matroids, rank axioms
   R1–R3 and `matroidOfRank`, closure axioms CL1–CL4, circuit axioms C1–C3 and `matroidOfCircuits`,
   circuit–hyperplane relaxation, deletion, contraction, duality, Oxley Props. 2.1.7 and 3.3.5,
   transversal matroids, and truncation.
-- `Papers/arxiv-1401.0500/KinserClasses.lean` — Chapters 3–4: representable matroids satisfy all
+- `Papers/arxiv_1401_0500/KinserClasses.lean` — Chapters 3–4: representable matroids satisfy all
   Kinser inequalities, Kinser matroids `Kin(r)`, `Kin(r)^-`, and `Kin(r)_i^=`, minor and direct-sum
   closure of $\mathcal{K}_n$, independent/flat bad-family reductions, strict containment of
   representable matroids in $\mathcal{K}_\infty$ via $F_7 \oplus F_7^-$, hierarchy containment
   $\mathcal{K}_n \supseteq \mathcal{K}_{n+1}$, strict separation
   $\mathrm{Kin}(n)^- \in \mathcal{K}_{n-1} \setminus \mathcal{K}_n$, excluded-minor partition for
   $\mathcal{K}_4$, and $\mathcal{K}_4 = \mathcal{K}_4^*$.
-- `Papers/arxiv-1401.0500/KinserFiveDualSetup.lean` — Chapter 5 setup: rank formulas, single-element
+- `Papers/arxiv_1401_0500/KinserFiveDualSetup.lean` — Chapter 5 setup: rank formulas, single-element
   contraction representability, dual-deletion membership, bad-flat reductions, and symmetry
   involution for $\mathrm{Kin}(5)^-$.
-- `Papers/arxiv-1401.0500/KinserFiveDual.lean` — Chapter 5 main proof: exhaustive case analysis
+- `Papers/arxiv_1401_0500/KinserFiveDual.lean` — Chapter 5 main proof: exhaustive case analysis
   (Cases 1–4) proving $\mathrm{Kin}(5)^- \in \mathcal{K}_5^*$ (`kinserFive_dual_mem`) and
   $\mathcal{K}_5 \neq \mathcal{K}_5^*$ (`kinserFive_ne_dual`).
-- `Papers/arxiv-1401.0500/Complexity.lean` — Chapter 6: binary spikes $Z_r$, matrix representation
+- `Papers/arxiv_1401_0500/Complexity.lean` — Chapter 6: binary spikes $Z_r$, matrix representation
   $[I_r \mid J_r - I_r]$ over $\mathrm{GF}(2)$, even-rank relaxation failure of Ingleton and Kinser
   inequalities, and the $2^{r-1}$ independence-oracle query lower bound ruling out polynomial-time
   oracle machines for $\mathcal{K}_n$ and $\mathcal{K}_n^*$ ($n \ge 4$).
-- `Papers/arxiv-1401.0500/ExcludedMinors.lean` — Chapter 7 Lemma 7.2: embedding any
+- `Papers/arxiv_1401_0500/ExcludedMinors.lean` — Chapter 7 Lemma 7.2: embedding any
   finite $\mathbb{K}$-representable matroid as a minor of a rank-$r$ matroid partitioned into two
   independent hyperplanes over an infinite field $\mathbb{K}$.
-- `Papers/arxiv-1401.0500/ExcludedMinorsBase.lean`, `ExcludedMinorsBuild.lean`,
+- `Papers/arxiv_1401_0500/ExcludedMinorsBase.lean`, `ExcludedMinorsBuild.lean`,
   `ExcludedMinorsProps.lean`, `ExcludedMinorsContract.lean`, `ExcludedMinorsDoubleRelax.lean`,
   `ExcludedMinorsMain.lean` — Chapter 7 main construction and theorem: building $N$ and its
   relaxation $N' = N\text{.relax}(H_0 \cup \{e,f\})$ with $N' \in \mathcal{K}_n \setminus
@@ -62,7 +61,7 @@ boundary-condition repair of Lemma 8.6 (Oxley Theorem 6.10.10, `3 ≤ r`, see
   (Theorems 1.5 and 7.1, `mnw_excludedMinor_of_representable`), the infinite excluded-minors
   strengthening (`infinite_excludedMinors_representable`), and an unconditional witness over
   $\mathbb{Q}$ (`excludedMinor_kinserSucc_witness`).
-- `Papers/arxiv-1401.0500/ConjecturesAndErrata.lean` — Chapter 8: open conjectures on
+- `Papers/arxiv_1401_0500/ConjecturesAndErrata.lean` — Chapter 8: open conjectures on
   $\mathcal{K}_n^*$, implication Conjecture 8.3 $\Rightarrow$ Conjecture 8.4
   ($\mathcal{K}_\infty^* = \mathcal{K}_\infty$), Dowling geometries, repaired Lemma 8.6 (Oxley
   Theorem 6.10.10, $r \ge 3$) with $r = 1, 2$ counterexamples and non-vacuity witnesses, skew
