@@ -29,13 +29,13 @@ exchangeable measure by a linear functional `E` on `ℝ[x_1, …, x_n]` with `E[
 `E[P^π] = E[P]` for every permutation `π` of the variables, and `E[P²] ≥ 0`
 (`IsExchangeable`).
 
-* `influence E i j f = ½ E[(f^{(i j)} - f)²]` (Definition `def:influence`);
+* `influence E i j f = ½ E[(f^{(i j)} - f)²]` (Definition 5.1);
 * `IsExchangeable.influence_eq`: `Inf_{ij}[f] = ‖f‖² - ⟨f, f^{(i j)}⟩`;
-* `influence_le_six_three` and **Lemma `lem:triangle`** (`influence_triangle`):
+* `influence_le_six_three` and **Lemma 5.1** (`influence_triangle`):
   `Inf_{ij}[f] ≤ 9/2 (Inf_{ik}[f] + Inf_{jk}[f])`;
-* `tau_eq`: the closing algebraic identity for `τ_m(B)` in Lemma `lem:total-influence`;
+* `tau_eq`: the closing algebraic identity for `τ_m(B)` in Lemma 5.5;
 * `johnson_eigenvalue_injective`: the eigenvalues `C(n,2) - d(n+1-d)`, `0 ≤ d ≤ n/2`, are
-  distinct (proof of Lemma `lem:idempotents`).
+  distinct (proof of Lemma 4.3).
 -/
 
 public section
@@ -46,7 +46,7 @@ namespace Papers.arxiv_1406_0142
 
 variable {n : ℕ}
 
-/-- An *exchangeable expectation* on polynomials in `x_1, …, x_n` (Definition `def:invariant`):
+/-- An *exchangeable expectation* on polynomials in `x_1, …, x_n` (Definition 3.1):
 a normalized, positive linear functional invariant under permutations of the variables. -/
 structure IsExchangeable (E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ) : Prop where
   map_one : E 1 = 1
@@ -54,7 +54,7 @@ structure IsExchangeable (E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ) : Prop w
   sq_nonneg : ∀ P : MvPolynomial (Fin n) ℝ, 0 ≤ E (P ^ 2)
 
 /-- The influence `Inf_{ij}[f] = ½ ‖f^{(i j)} - f‖²` of the pair `(i, j)`, where `f^{(i j)}` is
-obtained from `f` by switching `x_i` and `x_j` (Definition `def:influence`). -/
+obtained from `f` by switching `x_i` and `x_j` (Definition 5.1). -/
 noncomputable def influence (E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ) (i j : Fin n)
     (f : MvPolynomial (Fin n) ℝ) : ℝ :=
   E ((rename (swap i j) f - f) ^ 2) / 2
@@ -68,7 +68,7 @@ theorem influence_comm (E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ) (i j : Fin
     (f : MvPolynomial (Fin n) ℝ) : influence E j i f = influence E i j f := by
   rw [influence_def, influence_def, swap_comm]
 
-/-- `Inf_{ij}[f] = ‖f‖² - ⟨f, f^{(i j)}⟩` (proof of Lemma `lem:total-influence`). -/
+/-- `Inf_{ij}[f] = ‖f‖² - ⟨f, f^{(i j)}⟩` (proof of Lemma 5.5). -/
 theorem IsExchangeable.influence_eq {E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ}
     (hE : IsExchangeable E) (i j : Fin n) (f : MvPolynomial (Fin n) ℝ) :
     influence E i j f = E (f ^ 2) - E (f * rename (swap i j) f) := by
@@ -93,7 +93,7 @@ theorem IsExchangeable.sq_add_add_le {E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] �
   linarith
 
 /-- `Inf_{ij}[f] ≤ 6 Inf_{ik}[f] + 3 Inf_{jk}[f]`, from `(i j) = (i k)(j k)(i k)`
-(proof of Lemma `lem:triangle`). -/
+(proof of Lemma 5.1). -/
 theorem influence_le_six_three {E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ} (hE : IsExchangeable E)
     (f : MvPolynomial (Fin n) ℝ) {i j k : Fin n} (hji : j ≠ i) (hjk : j ≠ k) :
     influence E i j f ≤ 6 * influence E i k f + 3 * influence E j k f := by
@@ -121,7 +121,7 @@ theorem influence_le_six_three {E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ} (h
   rw [influence_def, hsum, neg_sq]
   linarith
 
-/-- **Lemma `lem:triangle`.** For distinct `i, j, k`,
+/-- **Lemma 5.1.** For distinct `i, j, k`,
 `Inf_{ij}[f] ≤ 9/2 (Inf_{ik}[f] + Inf_{jk}[f])`. -/
 theorem influence_triangle {E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ} (hE : IsExchangeable E)
     (f : MvPolynomial (Fin n) ℝ) {i j k : Fin n} (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
@@ -133,14 +133,33 @@ theorem influence_triangle {E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ} (hE : 
 
 /-! ### Algebraic identities -/
 
-/-- The closing identity of the proof of Lemma `lem:total-influence`: with `t = |B ∩ [m]|`,
+/-- The symmetrized transposition operator `T f = ∑_{i < j} f^{(i j)}` (Section 4). -/
+noncomputable def transpositionOp (f : MvPolynomial (Fin n) ℝ) : MvPolynomial (Fin n) ℝ :=
+  ∑ i : Fin n, ∑ j : Fin n, if i < j then rename (swap i j) f else 0
+
+/-- Under an exchangeable expectation, `transpositionOp` is self-adjoint:
+`E[f * T g] = E[T f * g]`. -/
+theorem IsExchangeable.transpositionOp_selfAdjoint {E : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ}
+    (hE : IsExchangeable E) (f g : MvPolynomial (Fin n) ℝ) :
+    E (f * transpositionOp g) = E (transpositionOp f * g) := by
+  simp only [transpositionOp, Finset.mul_sum, Finset.sum_mul, map_sum]
+  refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
+  split_ifs
+  · have h := hE.map_rename (swap i j) (f * rename (swap i j) g)
+    rw [map_mul, rename_rename,
+      show (swap i j : Fin n → Fin n) ∘ swap i j = id by funext k; simp,
+      rename_id, AlgHom.id_apply] at h
+    rw [← h, mul_comm]
+  · simp
+
+/-- The closing identity of the proof of Lemma 5.5: with `t = |B ∩ [m]|`,
 `(t(t - 3) + (m - t)(m - t - 1))/2 = m(m - 1)/2 - t(m + 1 - t)`. -/
 theorem tau_eq (m t : ℚ) :
     (t * (t - 3) + (m - t) * (m - t - 1)) / 2 = m * (m - 1) / 2 - t * (m + 1 - t) := by
   ring
 
 /-- The eigenvalues `C(n, 2) - d(n + 1 - d)` of the operator `f ↦ ∑_{i<j} f^{(i j)}` on the
-`d`-th level are distinct for `0 ≤ d ≤ n/2` (proof of Lemma `lem:idempotents`). -/
+`d`-th level are distinct for `0 ≤ d ≤ n/2` (proof of Lemma 4.3). -/
 theorem johnson_eigenvalue_injective {d₁ d₂ : ℕ} (h₁ : 2 * d₁ ≤ n) (h₂ : 2 * d₂ ≤ n)
     (h : ((n.choose 2 : ℤ) - d₁ * (n + 1 - d₁)) = (n.choose 2 : ℤ) - d₂ * (n + 1 - d₂)) :
     d₁ = d₂ := by

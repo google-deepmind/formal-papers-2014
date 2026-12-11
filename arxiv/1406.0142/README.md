@@ -7,16 +7,16 @@ Electronic Journal of Combinatorics 23(1), P1.23, 2016). It covers three parts o
 - **The Frankl–Graham polynomials and Young's basis (§2–3).** The paper defines sequences, top
   sets, the polynomials `χ_{A,B} = ∏ (x_{a_i} - x_{b_i})` and the basis elements
   `χ_B = ∑_{A < B} χ_{A,B}`. We prove that `χ_{A,B}` and `χ_B` are harmonic multilinear
-  polynomials of pure degree `d` (the first half of Lemma `lem:frankl-graham`). We also prove
+  polynomials of pure degree `d` (the first half of Lemma 2.3). We also prove
   that `χ_{2,4,…,2d} = ∏ (x_{2i-1} - x_{2i})`.
 - **Top sets (§2).** An increasing sequence is a top set iff `b_i ≥ 2i` for all `i`. The number
-  of top sets of length `d ≤ n/2` is `C(n, d) - C(n, d - 1)` (Lemma `lem:top-sets`). We also
+  of top sets of length `d ≤ n/2` is `C(n, d) - C(n, d - 1)` (Lemma 2.2). We also
   prove the binomial identity that closes the paper's proof, and the properties of the constant
-  `c_B` of Theorem `thm:norms`: `c_B ≥ 1` for top sets, and `c_{2,4,…,2d} = 1`.
+  `c_B` of Theorem 3.2: `c_B ≥ 1` for top sets, and `c_{2,4,…,2d} = 1`.
 - **Influences (§5).** This part contains the definition of the influence `Inf_{ij}`, the identity
   `Inf_{ij}[f] = ‖f‖² - ⟨f, f^{(i j)}⟩`, and the triangle inequality for influences
-  (Lemma `lem:triangle`). It also contains two algebraic steps: the closing identity of Lemma
-  `lem:total-influence` and the distinctness of the eigenvalues in Lemma `lem:idempotents`.
+  (Lemma 5.1). It also contains two algebraic steps: the closing identity of Lemma
+  5.5 and the distinctness of the eigenvalues in Lemma 4.3.
 
 ## Source & Attribution
 
@@ -39,17 +39,17 @@ Electronic Journal of Combinatorics 23(1), P1.23, 2016). It covers three parts o
 
 This is a **partial** formalization. The following are **out of scope**:
 
-- Lemma `lem:dimension` (`dim H_{n,d} = C(n, d)`), the linear independence half of Lemma
-  `lem:frankl-graham`, and the basis statements of Theorems `thm:orthogonal` and
-  `thm:slice-basis`;
+- Lemma 2.1 (`dim H_{n,d} = C(n, d)`), the linear independence half of Lemma
+  2.3, and the basis statements of Theorems 3.1 and
+  Theorem 4.1;
 - the orthogonality of Young's basis under every exchangeable measure (Theorem
-  `thm:orthogonal`, a sign-reversing involution on quadratic products) and the norm formula
-  `‖χ_B‖² = c_B ‖χ_d‖²` (Theorem `thm:norms`);
-- the Young–Fourier expansion and its consequences: Lemmas `lem:moments` and `lem:averaging`,
-  Theorems `thm:slice-basis` and `thm:slice-cube`, and Lemma `lem:idempotents` beyond the
+  3.1, a sign-reversing involution on quadratic products) and the norm formula
+  `‖χ_B‖² = c_B ‖χ_d‖²` (Theorem 3.2);
+- the Young–Fourier expansion and its consequences: Lemmas 3.3 and Lemma 3.4,
+  Theorems 4.1 and Theorem 4.2, and Lemma 4.3 beyond the
   distinctness of the eigenvalues;
-- Lemmas `lem:important`, `lem:transposition`, `lem:transposition-sum`, `lem:poincare` and the
-  formulas of Lemma `lem:total-influence` that rely on the expansion;
+- Lemmas 5.2, Lemma 5.3, Lemma 5.4, Lemma 5.6 and the
+  formulas of Lemma 5.5 that rely on the expansion;
 - the Wimmer–Friedgut junta theorem (§6) and its analytic tools (hypercontractivity, the
   Kindler–Safra theorem).
 
@@ -69,24 +69,24 @@ Conventions:
 
 | Source Result | Lean Declaration |
 | :--- | :--- |
-| Definition `def:harmonic` (harmonic multilinear polynomial) | `Papers.arxiv_1406_0142.laplacian`, `Papers.arxiv_1406_0142.IsMultilinear`, `Papers.arxiv_1406_0142.IsHarmonic` |
-| Definition `def:frankl-graham` (`χ_{A,B}`) | `Papers.arxiv_1406_0142.chiAB` |
-| Definition `def:top-set` (`A < B`, top sets) | `Papers.arxiv_1406_0142.SeqLT`, `Papers.arxiv_1406_0142.SeqDisjoint`, `Papers.arxiv_1406_0142.IsTopSet` |
-| Definition `def:young-basis` (`χ_B`) | `Papers.arxiv_1406_0142.lowerSeqs`, `Papers.arxiv_1406_0142.chiB` |
-| Definition `def:young-basis` (`χ_d = χ_{2,4,…,2d}`) | `Papers.arxiv_1406_0142.chiB_stdTop`, `Papers.arxiv_1406_0142.lowerSeqs_stdTop` |
-| Lemma `lem:frankl-graham` (harmonicity of `χ_{A,B}`) | `Papers.arxiv_1406_0142.isHarmonic_chiAB`, `Papers.arxiv_1406_0142.laplacian_chiAB` |
-| Theorem `thm:orthogonal` (`χ_B ∈ Ĥ_{n,d}`) | `Papers.arxiv_1406_0142.isHarmonic_chiB` |
-| Top sets: `b_i ≥ 2i` characterization (proof of `lem:top-sets`) | `Papers.arxiv_1406_0142.isTopSet_iff`, `Papers.arxiv_1406_0142.IsTopSet.two_mul_add_one_le` |
-| Lemma `lem:top-sets` | `Papers.arxiv_1406_0142.card_topSets` |
-| Lemma `lem:top-sets`, closing binomial identity | `Papers.arxiv_1406_0142.ballot_binomial` |
-| Theorem `thm:norms`: the constant `c_B` | `Papers.arxiv_1406_0142.cB`, `Papers.arxiv_1406_0142.cB_eq_prod_choose`, `Papers.arxiv_1406_0142.one_le_cB` |
-| Theorem `thm:norms`: `c_{2,4,…,2d} = 1` | `Papers.arxiv_1406_0142.cB_stdTop` |
-| Definition `def:invariant` (exchangeable measure) | `Papers.arxiv_1406_0142.IsExchangeable` |
-| Definition `def:influence` | `Papers.arxiv_1406_0142.influence` |
-| `Inf_{ij}[f] = ‖f‖² - ⟨f, f^{(i j)}⟩` (proof of `lem:total-influence`) | `Papers.arxiv_1406_0142.IsExchangeable.influence_eq` |
-| Lemma `lem:triangle` | `Papers.arxiv_1406_0142.influence_triangle`, `Papers.arxiv_1406_0142.influence_le_six_three` |
-| Lemma `lem:total-influence`, closing identity for `τ_m(B)` | `Papers.arxiv_1406_0142.tau_eq` |
-| Lemma `lem:idempotents`: the eigenvalues are distinct | `Papers.arxiv_1406_0142.johnson_eigenvalue_injective` |
+| Definition 2.1 (harmonic multilinear polynomial) | `Papers.arxiv_1406_0142.laplacian`, `Papers.arxiv_1406_0142.IsMultilinear`, `Papers.arxiv_1406_0142.IsHarmonic` |
+| Definition 2.2 (`χ_{A,B}`) | `Papers.arxiv_1406_0142.chiAB` |
+| Definition 2.3 (`A < B`, top sets) | `Papers.arxiv_1406_0142.SeqLT`, `Papers.arxiv_1406_0142.SeqDisjoint`, `Papers.arxiv_1406_0142.IsTopSet` |
+| Definition 3.2 (`χ_B`) | `Papers.arxiv_1406_0142.lowerSeqs`, `Papers.arxiv_1406_0142.chiB` |
+| Definition 3.2 (`χ_d = χ_{2,4,…,2d}`) | `Papers.arxiv_1406_0142.chiB_stdTop`, `Papers.arxiv_1406_0142.lowerSeqs_stdTop` |
+| Lemma 2.3 (harmonicity of `χ_{A,B}`) | `Papers.arxiv_1406_0142.isHarmonic_chiAB`, `Papers.arxiv_1406_0142.laplacian_chiAB` |
+| Theorem 3.1 (`χ_B ∈ Ĥ_{n,d}`) | `Papers.arxiv_1406_0142.isHarmonic_chiB` |
+| Top sets: `b_i ≥ 2i` characterization (proof of Lemma 2.2) | `Papers.arxiv_1406_0142.isTopSet_iff`, `Papers.arxiv_1406_0142.IsTopSet.two_mul_add_one_le` |
+| Lemma 2.2 | `Papers.arxiv_1406_0142.card_topSets` |
+| Lemma 2.2, closing binomial identity | `Papers.arxiv_1406_0142.ballot_binomial` |
+| Theorem 3.2: the constant `c_B` | `Papers.arxiv_1406_0142.cB`, `Papers.arxiv_1406_0142.cB_eq_prod_choose`, `Papers.arxiv_1406_0142.one_le_cB` |
+| Theorem 3.2: `c_{2,4,…,2d} = 1` | `Papers.arxiv_1406_0142.cB_stdTop` |
+| Definition 3.1 (exchangeable measure) | `Papers.arxiv_1406_0142.IsExchangeable` |
+| Definition 5.1 | `Papers.arxiv_1406_0142.influence` |
+| `Inf_{ij}[f] = ‖f‖² - ⟨f, f^{(i j)}⟩` (proof of Lemma 5.5) | `Papers.arxiv_1406_0142.IsExchangeable.influence_eq` |
+| Lemma 5.1 | `Papers.arxiv_1406_0142.influence_triangle`, `Papers.arxiv_1406_0142.influence_le_six_three` |
+| Lemma 5.5, closing identity for `τ_m(B)` | `Papers.arxiv_1406_0142.tau_eq` |
+| Lemma 4.3: the eigenvalues are distinct | `Papers.arxiv_1406_0142.johnson_eigenvalue_injective` |
 
 Non-vacuity witnesses are in `Papers/arxiv_1406_0142/NonVacuity.lean`:
 
@@ -96,7 +96,7 @@ Non-vacuity witnesses are in `Papers/arxiv_1406_0142/NonVacuity.lean`:
 
 ## Formalization Notes
 
-1. **Proof of Lemma `lem:top-sets`.** The paper encodes a sequence as `β_0, …, β_d`, setting
+1. **Proof of Lemma 2.2.** The paper encodes a sequence as `β_0, …, β_d`, setting
    `β_i = ±1` "for `i ∈ [d]`". Both should refer to `n`, i.e. `β_0, …, β_n` and `i ∈ [n]`: the
    sequence has `n - d + 1` entries `1` and `d` entries `-1`. The paper then applies Bertrand's ballot theorem. Our proof
    (`card_topSets`) avoids the ballot theorem:
@@ -112,7 +112,7 @@ Non-vacuity witnesses are in `Papers/arxiv_1406_0142/NonVacuity.lean`:
    sequences `A`, `B` (`laplacian_chiAB`). Disjointness and distinctness are used only for
    multilinearity (`isMultilinear_chiAB`).
 
-3. **Lemma `lem:triangle`.** The formal proof follows the paper. It shows
+3. **Lemma 5.1.** The formal proof follows the paper. It shows
    `Inf_{ij} ≤ 6 Inf_{ik} + 3 Inf_{jk}` from `(i j) = (i k)(j k)(i k)` and averages it with the
    symmetric inequality. The bound `(a + b + c)² ≤ 3(a² + b² + c²)` is obtained from the
    identity `3(a² + b² + c²) - (a + b + c)² = (a - b)² + (b - c)² + (a - c)²` and the

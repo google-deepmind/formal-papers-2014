@@ -78,6 +78,58 @@ theorem isExchangeable_cubeExpectation : IsExchangeable (cubeExpectation n) wher
     rw [map_pow]
     positivity
 
+/-- The `k`-slice of the Boolean hypercube: `k`-element subsets of `Fin n` (Definition 4.1). -/
+def slice (n k : ℕ) : Finset (Finset (Fin n)) :=
+  (Finset.univ : Finset (Fin n)).powersetCard k
+
+/-- The uniform expectation on the `k`-slice of the Boolean hypercube (when `k ≤ n`). -/
+noncomputable def sliceExpectation (n k : ℕ) : MvPolynomial (Fin n) ℝ →ₗ[ℝ] ℝ :=
+  ((Nat.choose n k : ℝ)⁻¹) •
+    ∑ S ∈ slice n k, (aeval fun i ↦ if i ∈ S then (1 : ℝ) else 0).toLinearMap
+
+theorem sliceExpectation_apply (n k : ℕ) (P : MvPolynomial (Fin n) ℝ) :
+    sliceExpectation n k P =
+      (Nat.choose n k : ℝ)⁻¹ *
+        ∑ S ∈ slice n k, aeval (fun i ↦ if i ∈ S then (1 : ℝ) else 0) P := by
+  simp [sliceExpectation]
+
+/-- The uniform distribution on the `k`-slice (`k ≤ n`) is exchangeable. -/
+theorem isExchangeable_sliceExpectation {n k : ℕ} (hk : k ≤ n) :
+    IsExchangeable (sliceExpectation n k) where
+  map_one := by
+    rw [sliceExpectation_apply]
+    simp only [map_one, Finset.sum_const, nsmul_eq_mul, mul_one, slice, Finset.card_powersetCard,
+      Finset.card_univ, Fintype.card_fin]
+    have hpos : (0 : ℝ) < Nat.choose n k := Nat.cast_pos.mpr (Nat.choose_pos hk)
+    exact inv_mul_cancel₀ hpos.ne'
+  map_rename π P := by
+    rw [sliceExpectation_apply, sliceExpectation_apply]
+    congr 1
+    simp only [aeval_rename]
+    refine Finset.sum_bij (fun S _ ↦ S.map π.symm.toEmbedding) ?_ ?_ ?_ ?_
+    · intro S hS
+      simp only [slice, Finset.mem_powersetCard, Finset.subset_univ, true_and,
+        Finset.card_map] at hS ⊢
+      exact hS
+    · intro S₁ _ S₂ _ h
+      exact Finset.map_injective π.symm.toEmbedding h
+    · intro T hT
+      refine ⟨T.map π.toEmbedding, ?_, ?_⟩
+      · simp only [slice, Finset.mem_powersetCard, Finset.subset_univ, true_and,
+          Finset.card_map] at hT ⊢
+        exact hT
+      · ext i
+        simp
+    · intro S _
+      congr 1
+      ext i
+      simp
+  sq_nonneg P := by
+    rw [sliceExpectation_apply]
+    refine mul_nonneg (by positivity) (sum_nonneg fun S _ ↦ ?_)
+    rw [map_pow]
+    positivity
+
 /-- **Non-vacuity of `influence_triangle`.** -/
 theorem influence_triangle_witness :
     IsExchangeable (cubeExpectation 3) ∧ (0 : Fin 3) ≠ 1 ∧ (0 : Fin 3) ≠ 2 ∧ (1 : Fin 3) ≠ 2 :=

@@ -27,12 +27,12 @@ import Mathlib.Tactic.Ring
 
 * `isTopSet_iff`: an increasing sequence `B` is a top set iff `b_i ≥ 2i` for all `i`
   (1-based), i.e. `2 i + 1 ≤ B i` (0-based). This is the characterization behind the
-  ballot-sequence encoding in the proof of Lemma `lem:top-sets`.
-* `card_topSets`: **Lemma `lem:top-sets`**, `|B_{n,d}| = C(n,d) - C(n,d-1)` for `d ≤ n/2`.
+  ballot-sequence encoding in the proof of Lemma 2.2.
+* `card_topSets`: **Lemma 2.2**, `|B_{n,d}| = C(n,d) - C(n,d-1)` for `d ≤ n/2`.
 * `ballot_binomial`: the binomial identity used at the end of that proof.
-* `cB`, the constant of Theorem `thm:norms`; `cB_std`: `c_{2,4,…,2d} = 1`; `one_le_cB`.
-* `chiB_std`: `χ_{2,4,…,2d} = χ_{1,3,…,2d-1; 2,4,…,2d} = ∏ (x_{2i-1} - x_{2i})`
-  (Definition `def:young-basis`).
+* `cB`, the constant of Theorem 3.2; `cB_stdTop`: `c_{2,4,…,2d} = 1`; `one_le_cB`.
+* `chiB_stdTop`: `χ_{2,4,…,2d} = χ_{1,3,…,2d-1; 2,4,…,2d} = ∏ (x_{2i-1} - x_{2i})`
+  (Definition 3.2).
 -/
 
 public section
@@ -296,7 +296,7 @@ theorem natCard_topSets (n d : ℕ) :
   rw [Nat.card_congr (Equiv.ofBijective _ bijective_toFinset'), Nat.card_eq_fintype_card,
     Fintype.card_coe]
 
-/-- **Lemma `lem:top-sets`.** For `0 ≤ d ≤ n/2`, the number of top sets of length `d` is
+/-- **Lemma 2.2.** For `0 ≤ d ≤ n/2`, the number of top sets of length `d` is
 `C(n, d) - C(n, d - 1)`, with the convention `C(n, -1) = 0`. -/
 theorem card_topSets (h : 2 * d ≤ n) :
     (Nat.card {B : Fin d → Fin n // IsTopSet B} : ℤ) =
@@ -308,7 +308,7 @@ theorem card_topSets (h : 2 * d ≤ n) :
     simp only [Nat.add_one_ne_zero, ↓reduceIte, Nat.add_sub_cancel]
     omega
 
-/-- The binomial identity concluding the proof of Lemma `lem:top-sets`:
+/-- The binomial identity concluding the proof of Lemma 2.2:
 `((n - d + 1) - d)/(n + 1) · C(n + 1, d) = C(n, d) - C(n, d - 1)` for `1 ≤ d ≤ n + 1`. -/
 theorem ballot_binomial (h : d + 1 ≤ n + 1) :
     ((n - (d + 1) + 1 - (d + 1) : ℚ) / (n + 1)) * ((n + 1).choose (d + 1) : ℚ) =
@@ -326,7 +326,7 @@ theorem ballot_binomial (h : d + 1 ≤ n + 1) :
 
 /-! ### The constant `c_B` -/
 
-/-- The constant `c_B = ∏ (b_i - 2(i-1))(b_i - 2(i-1) - 1)/2` of Theorem `thm:norms`
+/-- The constant `c_B = ∏ (b_i - 2(i-1))(b_i - 2(i-1) - 1)/2` of Theorem 3.2
 (1-based `b_i = B i + 1` and `i ↦ i + 1`). -/
 noncomputable def cB (B : Fin d → Fin n) : ℚ :=
   ∏ i : Fin d, (((B i : ℕ) + 1 - 2 * (i : ℕ) : ℚ) * ((B i : ℕ) - 2 * (i : ℕ) : ℚ) / 2)
@@ -357,7 +357,7 @@ theorem isTopSet_stdTop (h : 2 * d ≤ n) : IsTopSet (stdTop h) :=
     rw [Fin.lt_def] at hij ⊢; simp only [stdTop]; omega,
     fun i ↦ le_rfl⟩
 
-/-- **`c_{2,4,…,2d} = 1`** (proof of Theorem `thm:norms`). -/
+/-- **`c_{2,4,…,2d} = 1`** (proof of Theorem 3.2). -/
 theorem cB_stdTop (h : 2 * d ≤ n) : cB (stdTop h) = 1 := by
   refine prod_eq_one fun i _ ↦ ?_
   simp only [stdTop]
@@ -401,7 +401,7 @@ theorem lowerSeqs_stdTop (h : 2 * d ≤ n) : lowerSeqs (stdTop h) = {stdLow h} :
       omega
     · rw [Fin.lt_def]; simp only [stdLow, stdTop]; omega
 
-/-- `χ_{2,4,…,2d} = ∏ (x_{2i-1} - x_{2i})` (Definition `def:young-basis`, 1-based). -/
+/-- `χ_{2,4,…,2d} = ∏ (x_{2i-1} - x_{2i})` (Definition 3.2, 1-based). -/
 theorem chiB_stdTop {R : Type*} [CommRing R] (h : 2 * d ≤ n) :
     (chiB (stdTop h) : MvPolynomial (Fin n) R) =
       ∏ i : Fin d, (X ⟨2 * i, by omega⟩ - X ⟨2 * i + 1, by omega⟩) := by

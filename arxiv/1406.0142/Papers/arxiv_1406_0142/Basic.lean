@@ -21,15 +21,15 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 
 Sequences of length `d` in `[n]` are maps `Fin d → Fin n` (indices and values are 0-based).
 
-* `chiAB A B = ∏ i, (x_{a_i} - x_{b_i})` (Definition `def:frankl-graham`);
+* `chiAB A B = ∏ i, (x_{a_i} - x_{b_i})` (Definition 2.2);
 * `IsTopSet B`: `B` is increasing and some disjoint sequence `A` satisfies `A < B`
-  (Definition `def:top-set`);
+  (Definition 2.3);
 * `chiB B = ∑_{A < B} chiAB A B`, the elements of Young's orthogonal basis
-  (Definition `def:young-basis`);
-* `laplacian P = ∑ i, ∂P/∂x_i` and `IsHarmonic` (Definition `def:harmonic`).
+  (Definition 3.2);
+* `laplacian P = ∑ i, ∂P/∂x_i` and `IsHarmonic` (Definition 2.1).
 
 The main results are that `chiAB A B` and `chiB B` are harmonic multilinear polynomials of pure
-degree `d` (the first half of Lemma `lem:frankl-graham`).
+degree `d` (the first half of Lemma 2.3).
 -/
 
 public section
@@ -40,7 +40,7 @@ namespace Papers.arxiv_1406_0142
 
 variable {R : Type*} [CommRing R] {n d : ℕ}
 
-/-- `A < B`: `a_i < b_i` for all `i` (Definition `def:top-set`). -/
+/-- `A < B`: `a_i < b_i` for all `i` (Definition 2.3). -/
 def SeqLT (A B : Fin d → Fin n) : Prop := ∀ i, A i < B i
 
 /-- The sequences `A` and `B` are disjoint. -/
@@ -56,7 +56,7 @@ instance (A B : Fin d → Fin n) : Decidable (SeqLT A B) :=
 instance (A B : Fin d → Fin n) : Decidable (SeqDisjoint A B) :=
   inferInstanceAs (Decidable (∀ i j, A i ≠ B j))
 
-/-- A *top set* (Definition `def:top-set`): an increasing sequence `B` such that some sequence
+/-- A *top set* (Definition 2.3): an increasing sequence `B` such that some sequence
 `A` of distinct elements, disjoint from `B`, satisfies `A < B`. -/
 def IsTopSet (B : Fin d → Fin n) : Prop :=
   StrictMono B ∧ ∃ A : Fin d → Fin n, Function.Injective A ∧ SeqDisjoint A B ∧ SeqLT A B
@@ -82,7 +82,7 @@ theorem mem_lowerSeqs {A B : Fin d → Fin n} :
   simp [lowerSeqs]
 
 /-- The element `χ_B = ∑_{A < B} χ_{A,B}` of Young's orthogonal basis
-(Definition `def:young-basis`). -/
+(Definition 3.2). -/
 noncomputable def chiB (B : Fin d → Fin n) : MvPolynomial (Fin n) R :=
   ∑ A ∈ lowerSeqs B, chiAB A B
 
@@ -97,7 +97,7 @@ noncomputable def laplacian (P : MvPolynomial (Fin n) R) : MvPolynomial (Fin n) 
 /-- A polynomial is *multilinear* if every variable appears with degree at most `1`. -/
 def IsMultilinear (P : MvPolynomial (Fin n) R) : Prop := ∀ i, degreeOf i P ≤ 1
 
-/-- A *harmonic multilinear polynomial* (Definition `def:harmonic`): a multilinear polynomial
+/-- A *harmonic multilinear polynomial* (Definition 2.1): a multilinear polynomial
 `P` with `∑ i, ∂P/∂x_i = 0`. -/
 def IsHarmonic (P : MvPolynomial (Fin n) R) : Prop := IsMultilinear P ∧ laplacian P = 0
 
@@ -127,7 +127,7 @@ theorem laplacian_prod_eq_zero {ι : Type*} (s : Finset ι) (f : ι → MvPolyno
       ih fun j hj ↦ h j (mem_insert_of_mem hj)]
     simp
 
-/-- `χ_{A,B}` is annihilated by `∑ i, ∂/∂x_i` (Lemma `lem:frankl-graham`). -/
+/-- `χ_{A,B}` is annihilated by `∑ i, ∂/∂x_i` (Lemma 2.3). -/
 theorem laplacian_chiAB (A B : Fin d → Fin n) :
     laplacian (chiAB A B : MvPolynomial (Fin n) R) = 0 :=
   laplacian_prod_eq_zero _ _ fun _ _ ↦ laplacian_X_sub_X _ _
@@ -182,7 +182,7 @@ theorem isMultilinear_sum {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial 
     (h : ∀ j ∈ s, IsMultilinear (f j)) : IsMultilinear (∑ j ∈ s, f j) := fun i ↦
   (degreeOf_sum_le _ _ _).trans (Finset.sup_le fun j hj ↦ h j hj i)
 
-/-- **Lemma `lem:frankl-graham` (harmonicity).** For disjoint sequences `A`, `B` of distinct
+/-- **Lemma 2.3 (harmonicity).** For disjoint sequences `A`, `B` of distinct
 elements, `χ_{A,B}` is a harmonic multilinear polynomial of pure degree `d`. -/
 theorem isHarmonic_chiAB {A B : Fin d → Fin n} (hA : Function.Injective A)
     (hB : Function.Injective B) (hAB : SeqDisjoint A B) :
@@ -191,7 +191,7 @@ theorem isHarmonic_chiAB {A B : Fin d → Fin n} (hA : Function.Injective A)
   ⟨⟨isMultilinear_chiAB hA hB hAB, laplacian_chiAB A B⟩, isHomogeneous_chiAB A B⟩
 
 /-- For a top set `B`, `χ_B` is a harmonic multilinear polynomial of pure degree `d`, i.e.
-`χ_B ∈ Ĥ_{n,d}` (proof of Theorem `thm:orthogonal`). -/
+`χ_B ∈ Ĥ_{n,d}` (proof of Theorem 3.1). -/
 theorem isHarmonic_chiB {B : Fin d → Fin n} (hB : IsTopSet B) :
     IsHarmonic (chiB B : MvPolynomial (Fin n) R) ∧
       (chiB B : MvPolynomial (Fin n) R).IsHomogeneous d := by
