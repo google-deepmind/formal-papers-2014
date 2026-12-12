@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1406.0142v2`: *Orthogonal basis for functions over a slice of the Boolean hypercube*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Standalone Lean 4 formalization of the exact algebraic and combinatorial core of Yuval Filmus's
 *Orthogonal basis for functions over a slice of the Boolean hypercube* (`arXiv:1406.0142v2`,
 Electronic Journal of Combinatorics 23(1), P1.23, 2016). It covers three parts of the paper:
@@ -117,6 +119,3 @@ Non-vacuity witnesses are in `Papers/arxiv_1406_0142/NonVacuity.lean`:
    symmetric inequality. The bound `(a + b + c)² ≤ 3(a² + b² + c²)` is obtained from the
    identity `3(a² + b² + c²) - (a + b + c)² = (a - b)² + (b - c)² + (a - c)²` and the
    positivity of `E`, so no Cauchy–Schwarz inequality is needed.
-
-All declarations are `sorry`-free and depend only on the standard Lean axioms (`propext`,
-`Classical.choice`, `Quot.sound`).

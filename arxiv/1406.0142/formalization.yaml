@@ -44,6 +44,7 @@ automation:
     - method: "autonomous"
 
 status:
+  scope: "partial (harmonicity of Frankl-Graham polynomials and Young's basis elements, top-set characterization and count, constant c_B, and triangle inequality for influences; orthogonality, basis/spanning, Young-Fourier expansion, and Wimmer-Friedgut junta theorem out of scope)"
   sorry_count: 0
   sorry_in_definitions: 0
 
