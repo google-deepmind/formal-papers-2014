@@ -74,7 +74,7 @@ Conventions:
 | Lemma 2.1 (`dim H_{n,d} = C(n, d)`) | `Papers.arxiv_1406_0142.finrank_harmonicHomogeneousSubspace` |
 | Lemma 2.2 | `Papers.arxiv_1406_0142.card_topSets` |
 | Lemma 2.2, closing binomial identity | `Papers.arxiv_1406_0142.ballot_binomial` |
-| Lemma 2.3 (harmonicity and basis of `H_{n,d}`) | `Papers.arxiv_1406_0142.isHarmonic_chiAB`, `Papers.arxiv_1406_0142.basis_chiB`, `Papers.arxiv_1406_0142.span_chiB_topSets` |
+| Lemma 2.3 (harmonicity and basis of `H_{n,d}`) | `Papers.arxiv_1406_0142.isHarmonic_chiAB`, `Papers.arxiv_1406_0142.basisChiB`, `Papers.arxiv_1406_0142.span_chiB_topSets` |
 | Definition 3.1 (exchangeable measure) | `Papers.arxiv_1406_0142.IsExchangeable` |
 | Theorem 3.1 (`χ_B ∈ Ĥ_{n,d}`, orthogonality, Young–Fourier expansion) | `Papers.arxiv_1406_0142.isHarmonic_chiB`, `Papers.arxiv_1406_0142.IsExchangeable.chiB_orthogonal`, `Papers.arxiv_1406_0142.IsExchangeable.chiB_orthogonal_of_ne_deg`, `Papers.arxiv_1406_0142.youngFourier_expansion` |
 | Theorem 3.2: the constant `c_B` and `‖χ_B‖² = c_B ‖χ_d‖²` | `Papers.arxiv_1406_0142.cB`, `Papers.arxiv_1406_0142.cB_eq_prod_choose`, `Papers.arxiv_1406_0142.one_le_cB`, `Papers.arxiv_1406_0142.cB_stdTop`, `Papers.arxiv_1406_0142.IsExchangeable.chiB_sq_norm` |

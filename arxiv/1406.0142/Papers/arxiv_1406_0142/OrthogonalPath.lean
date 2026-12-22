@@ -188,6 +188,8 @@ theorem compMax_map (G : QuadGraph n) {vs : List (Fin n)} {c₀ : Bool}
     obtain ⟨w, hvw, hw⟩ := (hin_iff _).mpr ⟨u, hvu, hu⟩
     exact le_compMax G' hex' hvw hw
 
+/-- Stronger endpoint condition requiring external neighbors of path endpoints to exceed every
+vertex on the path. -/
 @[expose] def EndLtStrong (G : QuadGraph n) (vs : List (Fin n)) (c₀ : Bool) : Prop :=
   ∀ h : 2 ≤ vs.length,
     (∀ z, G.edgeColor (!c₀) vs[0] = some z → z ∉ vs ∧ ∀ u ∈ vs, u < z) ∧
@@ -202,6 +204,8 @@ theorem endLt_of_endLtStrong {G : QuadGraph n} {vs : List (Fin n)} {c₀ : Bool}
       ((h hlen).2 z hz).2 _ (List.getElem_mem (by omega)),
       ((h hlen).2 z hz).2 _ (List.getElem_mem (by omega))⟩⟩
 
+/-- Endpoint condition for an odd-length alternating interval whose endpoints have opposite
+free colors. -/
 @[expose] def EndLtOdd (G : QuadGraph n) (W : List (Fin n)) (c₀ : Bool) : Prop :=
   ∀ h : 1 ≤ W.length,
     (∀ z, G.edgeColor (!c₀) W[0] = some z → z ∉ W ∧ ∀ u ∈ W, u < z) ∧
@@ -521,6 +525,8 @@ theorem mkQuadGraph_map {d₁ d₂ : ℕ} {B₁ : Fin d₁ → Fin n} {B₂ : Fi
         change G'.edgeColor false u = (mkQuadGraph A₁' B₁ A₂' B₂ _ _ _ _ _ _).m₂ u
         rw [h2, mkQuadGraph_m₂_none (fun r h ↦ huA ⟨r, h⟩) (fun r h ↦ huB ⟨r, h⟩)]
 
+/-- Greedily follows an alternating path from `u` starting with color `c` for up to `k` steps,
+stopping at a dead end or a previously seen vertex. -/
 @[expose] def walkDir (G : QuadGraph n) (seen : Finset (Fin n)) (u : Fin n) (c : Bool) :
     ℕ → List (Fin n)
   | 0 => [u]
@@ -785,6 +791,8 @@ theorem walkDir_cycle_only_start {G : QuadGraph n} {M : Fin n} {c : Bool}
       have hlast_eq : W.length - 1 = j - 1 := hnd.getElem_inj_iff.mp (Option.some.inj heq).symm
       omega
 
+/-- Recursively splits an odd-length alternating interval at its maximum vertex until reaching a
+valid even-length path or length-1 witness. -/
 @[expose] noncomputable def splitInterval (G : QuadGraph n)
     (W : List (Fin n)) (c₀ : Bool) : List (Fin n) × Bool :=
   if h : W.length ≤ 1 ∨ Even W.length then (W, c₀)
@@ -830,6 +838,7 @@ theorem walkDir_cycle_only_start {G : QuadGraph n} {M : Fin n} {c : Bool}
         else splitInterval G W₂ c₂
 termination_by W.length
 
+/-- Constructs the initial alternating interval containing the maximum in-degree-1 vertex. -/
 @[expose] noncomputable def initInterval (G : QuadGraph n) (hex : ∃ u, G.inDeg u = 1) :
     List (Fin n) × Bool :=
   let M := compMax G hex
@@ -843,6 +852,7 @@ termination_by W.length
     let c_start := if b.tail.length % 2 = 0 then true else false
     (b.tail.reverse ++ f, c_start)
 
+/-- Finds an odd-length alternating interval around the maximum in-degree-1 vertex in `G`. -/
 @[expose] noncomputable def findOddInterval (G : QuadGraph n) (hex : ∃ u, G.inDeg u = 1) :
     List (Fin n) × Bool :=
   let I₀ := initInterval G hex

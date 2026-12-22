@@ -43,7 +43,9 @@ variable {n : ℕ}
 /-- A 2-colored partial matching on `Fin n` representing a quadratic product
 `(A₁, A₂) ∈ lowerSeqs B₁ ×ˢ lowerSeqs B₂`. -/
 structure QuadGraph (n : ℕ) where
+  /-- First color partial matching (representing `A₁` paired with `B₁`). -/
   m₁ : Fin n → Option (Fin n)
+  /-- Second color partial matching (representing `A₂` paired with `B₂`). -/
   m₂ : Fin n → Option (Fin n)
   sym₁ : ∀ u v, m₁ u = some v → m₁ v = some u
   sym₂ : ∀ u v, m₂ u = some v → m₂ v = some u
@@ -54,6 +56,7 @@ theorem QuadGraph.ext {G₁ G₂ : QuadGraph n} (h₁ : G₁.m₁ = G₂.m₁) (
     G₁ = G₂ := by
   cases G₁; cases G₂; simp only [mk.injEq]; exact ⟨h₁, h₂⟩
 
+/-- Selects the partial matching for color `c` (`true` for `m₁`, `false` for `m₂`). -/
 @[expose] def QuadGraph.edgeColor (G : QuadGraph n) (c : Bool) : Fin n → Option (Fin n) :=
   if c then G.m₁ else G.m₂
 
@@ -786,12 +789,14 @@ theorem inDeg_eq_one_of_symmDiff {d : ℕ} {A₁ B₁ A₂ B₂ : Fin d → Fin 
           (fun s hs ↦ hv1 ⟨s, mem_univ s, hs⟩)]
     simp [hlt2, h1]
 
+/-- Adjacency relation in `G` ignoring edge colors. -/
 def quadAdj (G : QuadGraph n) (u v : Fin n) : Prop :=
   G.m₁ u = some v ∨ G.m₂ u = some v
 
 theorem quadAdj_iff {G : QuadGraph n} {u v : Fin n} :
     quadAdj G u v ↔ G.m₁ u = some v ∨ G.m₂ u = some v := Iff.rfl
 
+/-- Reflexive-transitive reachability relation in `G`. -/
 @[expose] def quadReach (G : QuadGraph n) (u v : Fin n) : Prop :=
   Relation.ReflTransGen (quadAdj G) u v
 

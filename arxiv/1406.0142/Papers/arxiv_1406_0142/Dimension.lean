@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
   polynomial in `n` variables over `ℝ` has degree at most `n / 2`.
 * `finrank_harmonicHomogeneousSubspace` and `finrank_harmonicDegLeSubspace`: **Lemma 2.1 (part 2)**,
   `dim Ĥ_{n,d} = C(n, d) - C(n, d - 1)` and `dim H_{n,d} = C(n, d)` for `2d ≤ n`.
-* `linearIndependent_chiAB_topSets`, `basis_franklGraham`: **Lemma 2.3 (basis)**,
+* `linearIndependent_chiAB_topSets`, `basisFranklGraham`: **Lemma 2.3 (basis)**,
   `{χ_{φ(B),B} : B ∈ B_{n,d}}` is a basis of `Ĥ_{n,d}`.
 * `linearIndependent_chiB_topSets`, `span_chiB_topSets`: `{χ_B : B ∈ B_{n,d}}` is linearly
   independent and spans `Ĥ_{n,d}`.
@@ -1178,7 +1178,7 @@ theorem linearIndependent_chiAB_topSets
 
 /-- **Lemma 2.3 (basis).** For `2 * d ≤ n` and any choice `φ(B) < B`,
 `{χ_{φ(B),B} : B ∈ B_{n,d}}` is a basis of `Ĥ_{n,d}`. -/
-noncomputable def basis_franklGraham (h : 2 * d ≤ n)
+noncomputable def basisFranklGraham (h : 2 * d ≤ n)
     (φ : {B : Fin d → Fin n // IsTopSet B} → Fin d → Fin n)
     (hφ : ∀ B, φ B ∈ lowerSeqs B.1) :
     Module.Basis {B : Fin d → Fin n // IsTopSet B} ℝ (harmonicHomogeneousSubspace n d) := by
@@ -1220,7 +1220,7 @@ theorem linearIndependent_chiB_topSets :
     exact ⟨hle, fun hsum ↦ Subtype.ext (heq hsum)⟩
 
 /-- Young's basis `{χ_B : B ∈ B_{n,d}}` is a basis of `Ĥ_{n,d}` for `2 * d ≤ n`. -/
-noncomputable def basis_chiB (h : 2 * d ≤ n) :
+noncomputable def basisChiB (h : 2 * d ≤ n) :
     Module.Basis {B : Fin d → Fin n // IsTopSet B} ℝ (harmonicHomogeneousSubspace n d) := by
   have : Nonempty {B : Fin d → Fin n // IsTopSet B} := ⟨⟨stdTop h, isTopSet_stdTop h⟩⟩
   let v : {B : Fin d → Fin n // IsTopSet B} → harmonicHomogeneousSubspace n d := fun B ↦
@@ -1237,28 +1237,28 @@ noncomputable def basis_chiB (h : 2 * d ≤ n) :
   exact basisOfLinearIndependentOfCardEqFinrank hv_indep hcard
 
 @[simp]
-theorem basis_chiB_apply (h : 2 * d ≤ n) (B : {B : Fin d → Fin n // IsTopSet B}) :
-    ((basis_chiB h B : harmonicHomogeneousSubspace n d) : MvPolynomial (Fin n) ℝ) = chiB B.1 := by
-  simp [basis_chiB]
+theorem basisChiB_apply (h : 2 * d ≤ n) (B : {B : Fin d → Fin n // IsTopSet B}) :
+    ((basisChiB h B : harmonicHomogeneousSubspace n d) : MvPolynomial (Fin n) ℝ) = chiB B.1 := by
+  simp [basisChiB]
 
 /-- `{χ_B : B ∈ B_{n,d}}` spans `Ĥ_{n,d}` for `2 * d ≤ n`. -/
 theorem span_chiB_topSets (h : 2 * d ≤ n) :
     Submodule.span ℝ (Set.range fun B : {B : Fin d → Fin n // IsTopSet B} ↦
       (chiB B.1 : MvPolynomial (Fin n) ℝ)) = harmonicHomogeneousSubspace n d := by
-  have hsp := (basis_chiB h).span_eq
+  have hsp := (basisChiB h).span_eq
   apply le_antisymm
   · rw [Submodule.span_le]
     rintro _ ⟨B, rfl⟩
     exact isHarmonic_chiB B.2
   · intro P hP
     have hmem : (⟨P, hP⟩ : harmonicHomogeneousSubspace n d) ∈
-        Submodule.span ℝ (Set.range (basis_chiB h)) := by
+        Submodule.span ℝ (Set.range (basisChiB h)) := by
       rw [hsp]; trivial
     rw [Submodule.mem_span_range_iff_exists_fun] at hmem ⊢
     obtain ⟨c, hc⟩ := hmem
     refine ⟨c, ?_⟩
     have hc' := congrArg Subtype.val hc
-    simpa [basis_chiB] using hc'
+    simpa [basisChiB] using hc'
 
 end Papers.arxiv_1406_0142
 

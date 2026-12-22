@@ -873,7 +873,7 @@ noncomputable def youngFourierCoeff {n d : ℕ} (f : MvPolynomial (Fin n) ℝ)
   classical
   exact if hf : f ∈ harmonicSubspace n then
     if hd : 2 * d ≤ n then
-      (basis_chiB hd).repr ⟨homogeneousComponent d f,
+      (basisChiB hd).repr ⟨homogeneousComponent d f,
         homogeneousComponent_mem_harmonicHomogeneousSubspace hf d⟩ B
     else 0
   else 0
@@ -906,10 +906,10 @@ theorem youngFourier_expansion {n : ℕ} {f : MvPolynomial (Fin n) ℝ} (hf : f 
   conv_lhs => rw [hcomp]
   refine Finset.sum_congr rfl fun d hd_mem ↦ ?_
   have hd : 2 * d ≤ n := by rw [Finset.mem_range] at hd_mem; omega
-  have hsum := ((basis_chiB hd).sum_repr
+  have hsum := ((basisChiB hd).sum_repr
     ⟨homogeneousComponent d f, homogeneousComponent_mem_harmonicHomogeneousSubspace hf d⟩).symm
   have hval := congrArg Subtype.val hsum
-  simp only [Submodule.coe_sum, SetLike.val_smul, basis_chiB_apply] at hval
+  simp only [Submodule.coe_sum, SetLike.val_smul, basisChiB_apply] at hval
   exact hval.trans (Finset.sum_congr rfl fun B _ ↦ by simp [youngFourierCoeff, hf, hd])
 
 /-- **Lemma 3.3** (`lem:moments`, inner product). For `f ∈ harmonicSubspace n`,
