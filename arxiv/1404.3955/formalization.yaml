@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1404.3955"
+  description: "Lean 4 formalization of \"The centre of the extended Haagerup subfactor has 22 simple objects\" (arxiv:1404.3955)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The centre of the extended Haagerup subfactor has 22 simple objects"
+    authors:
+      - "Kim Morrison"
+      - "Kevin Walker"
+    id: "arxiv:1404.3955"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "participated"
+    year: 2014
+    url: "https://arxiv.org/abs/1404.3955"
+    source_category: "arxiv"
+    arxiv: "1404.3955"
+    arxiv_version: "v1"
+    submitted_date: "2014-04-15"
+    updated_date: "2014-04-15"
+
+classification:
+  arxiv:
+    - "math.CT"
+    - "math.CO"
+    - "math.QA"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.arxiv_1404_3955.extended_haagerup_center_has_22_simple_objects"
+      file: "Papers/arxiv_1404_3955/ExtendedHaagerup.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1404_3955.ehM_algDecomp_unique"
+      file: "Papers/arxiv_1404_3955/ExtendedHaagerup.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1404_3955.ehMPrime_algDecomp_unique"
+      file: "Papers/arxiv_1404_3955/ExtendedHaagerup.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1404_3955.theorem_2_1_induction_isAlgDecomp"
+      file: "Papers/arxiv_1404_3955/Fusion2Category.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1404_3955.theorem_2_2_reduce"
+      file: "Papers/arxiv_1404_3955/RankReduction.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1404_3955.lemma_2_3_deleteCol"
+      file: "Papers/arxiv_1404_3955/AlgebraicDecomposition.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1404_3955.theorem_2_4_algDecomp_reachable"
+      file: "Papers/arxiv_1404_3955/NewColumn.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1404_3955.bwd_nonunique_algDecomps"
+      file: "Papers/arxiv_1404_3955/NonUniquenessExample.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_1404_3955.bwd_algDecomp_complete"
+      file: "Papers/arxiv_1404_3955/NonUniquenessExample.lean"
+      sorry_count: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"
